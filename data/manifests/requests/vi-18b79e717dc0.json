@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Beta Group",
+    "Betacam",
+    "Billboard",
+    "Bitexco Financial Tower",
+    "Biên Hòa (thành phố)",
+    "Boeing",
+    "Boeing 787 Dreamliner",
+    "Boeing 787-8",
+    "Boeing Commercial Airplanes",
+    "Box Office Việt Nam",
+    "Bphone",
+    "Brett Krause",
+    "Buôn Ma Thuột (thành phố)",
+    "Bà Rịa – Vũng Tàu",
+    "Bách Hóa Xanh",
+    "Bán đảo Đông Dương",
+    "Bình Dương (tỉnh)",
+    "Bình Giang (huyện)",
+    "Bình Thuận (tỉnh)",
+    "Bình Tân (quận)"
+  ],
+  "missing_titles": [
+    "Bách Hóa Xanh",
+    "Brett Krause",
+    "Beta Group"
+  ],
+  "retrieved_at": "2026-11-09T22:09:13.453203+00:00"
+}

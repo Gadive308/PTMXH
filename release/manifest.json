@@ -1,0 +1,146 @@
+{
+  "created_at": "2026-11-10T08:07:23.352193+00:00",
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "files": [
+    {
+      "file": "source-and-results.zip",
+      "bytes": 761064,
+      "sha256": "330c26ce7803ce2667cfe3b732da75125723e4ba077c858201598f97c0f09817",
+      "members": 49
+    },
+    {
+      "file": "wikipedia-data.zip",
+      "bytes": 115797042,
+      "sha256": "17368a8628e151ca39e930fb6ca8d66aa80e41a093d803013a595a0cc1d2ebd9",
+      "members": 6803
+    }
+  ],
+  "source_sha256": {
+    "src/vnbizgraph/analysis.py": "5627dc1a777d16da3d2b54639c6025d8410cabbdbc07c55aa1b79d00b8d6ef2d",
+    "src/vnbizgraph/audit.py": "481e655aba91dca66cf2e895262241942146be3fdd00418ac26ed48b8e7f4b92",
+    "src/vnbizgraph/collect.py": "40bb482de8e774578f817d92b473b1a617d275d5af32e0c9b58639e98d716adc",
+    "src/vnbizgraph/database.py": "c38b48c9e7231c5989883d6f8304a33f2be69599894a63630fbac189924fada1",
+    "src/vnbizgraph/entities.py": "20a3ac209056b6253236832a659af6bde19df9f58f09127f631c056cd5294705",
+    "src/vnbizgraph/evaluate.py": "162b045fe2e3ff29269d74714f3c739d1e3e79ed39f1c9788e2581a1ccd82902",
+    "src/vnbizgraph/extract.py": "362f9a5c12a4094b5702833c73f0d08d1749d904762af1bc73fc0f64a2764c90",
+    "src/vnbizgraph/schema.py": "bbb80ec96e2007d879245b36a020d8cf040facfdc20f48e53384344107d7441b",
+    "src/vnbizgraph/storage.py": "7db48983a9f44e4bf2b429a76ea8724ce8c44129a662dad3d5e3dfd4ddd1973e",
+    "src/vnbizgraph/__init__.py": "9a9a065ed27299c792e8ae55ba63d2062d83b9efc226816ee1816d38816476bd",
+    "scripts/bootstrap_neo4j.py": "d7b74f8e8d32fa305f1e8f4e56c400474098a70e6ae9810cf28ebc4a2088e942",
+    "scripts/build_report.py": "7ef93f3396077ef817bb08109859addc32c652b7b4da02d873de2b257c9b8f31",
+    "scripts/finalize_dataset.py": "d7b38c1267396ed24398188553858b2423c03b644115eb4d0f133832359b3a44",
+    "scripts/inspect_development.py": "0565686c04c96aade0a62a8e79b7eca704711e95245bdac87de108d906ad2323",
+    "scripts/package_release.py": "74362455fbd9bdc646f098bdf2bd2a3efc256ba65b0733699d6807d3f00618af",
+    "scripts/survey_corpus.py": "f98ad9fb1f1f08a9aa273ac525abb5b6337c1f90ea95fd41806a1872dcb9a733",
+    "tests/test_pipeline.py": "240f7f01079d239bd41cd3423c8f0f366b85f35c8b59b0c93ddc81cf460b8774",
+    "pyproject.toml": "70b093ba898ffa539257840e17f0f9fc34fce8177ebef62065ced3bd7e20a3ba"
+  },
+  "metrics": {
+    "generated_at": "2026-11-10T07:58:16.270962+00:00",
+    "pages": 3296,
+    "pages_by_language": {
+      "en": 1256,
+      "vi": 2040
+    },
+    "typed_entities_before_edge_filter": 838,
+    "cross_language_merges": 180,
+    "accepted_nodes": 136,
+    "nodes_by_type": {
+      "Organization": 100,
+      "Person": 36
+    },
+    "accepted_edges": 105,
+    "relation_types": 7,
+    "edges_by_type": {
+      "CHAIRPERSON_OF": 18,
+      "FOUNDED": 30,
+      "CEO_OF": 8,
+      "SUBSIDIARY_OF": 32,
+      "ACQUIRED_STAKE_IN": 1,
+      "OWNS": 15,
+      "DIVESTED": 1
+    },
+    "edges_with_text_evidence": 6,
+    "candidate_observations": 158,
+    "review_observations": 27,
+    "review_reasons": {
+      "parent_field_lists_shareholders_without_control": 7,
+      "role_after_death_or_undated_deceased_person": 3,
+      "indirect_ownership_needs_review": 2,
+      "role_field_has_unresolved_context": 8,
+      "event_date_missing_or_ambiguous": 1,
+      "unparsed_role_clause": 5,
+      "negated_or_proposed_or_future": 1
+    },
+    "evidence_records": 143,
+    "development_edges": 52,
+    "evaluation_edges": 53,
+    "precision_independent": null,
+    "precision_status": "chưa xác nhận Precision độc lập",
+    "targets": {
+      "nodes_2000": false,
+      "edges_5000": false,
+      "types_10": false,
+      "precision_gt_90": null
+    },
+    "resolver_pages": 3296
+  },
+  "neo4j": {
+    "checked_at": "2026-11-10T08:01:16.242594+00:00",
+    "snapshot": "356ea312544b9b261c48822ed30500d3fac85eb6e3131fbeed8b9b3ae113bc5b",
+    "expected": {
+      "nodes": 136,
+      "edges": 105,
+      "types": {
+        "CHAIRPERSON_OF": 18,
+        "FOUNDED": 30,
+        "CEO_OF": 8,
+        "SUBSIDIARY_OF": 32,
+        "ACQUIRED_STAKE_IN": 1,
+        "OWNS": 15,
+        "DIVESTED": 1
+      }
+    },
+    "first_import": {
+      "nodes": 136,
+      "edges": 105,
+      "types": {
+        "FOUNDED": 30,
+        "CHAIRPERSON_OF": 18,
+        "CEO_OF": 8,
+        "OWNS": 15,
+        "SUBSIDIARY_OF": 32,
+        "DIVESTED": 1,
+        "ACQUIRED_STAKE_IN": 1
+      }
+    },
+    "second_import": {
+      "nodes": 136,
+      "edges": 105,
+      "types": {
+        "FOUNDED": 30,
+        "CHAIRPERSON_OF": 18,
+        "CEO_OF": 8,
+        "OWNS": 15,
+        "SUBSIDIARY_OF": 32,
+        "DIVESTED": 1,
+        "ACQUIRED_STAKE_IN": 1
+      }
+    },
+    "idempotent": true,
+    "server": [
+      {
+        "name": "Neo4j Kernel",
+        "versions": [
+          "5.26.33"
+        ],
+        "edition": "community"
+      }
+    ]
+  },
+  "precision": "chưa xác nhận Precision độc lập",
+  "llm_in_extraction_pipeline": false,
+  "development_review": "assistant preliminary inspection; not independent human annotation",
+  "raw_replay": "Unzip wikipedia-data.zip into the project before running extractor; exact article revisions are cached."
+}

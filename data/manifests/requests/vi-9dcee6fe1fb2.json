@@ -1,0 +1,30 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "trắc địa",
+    "trắc địa địa hình",
+    "tuyên truyền",
+    "tài chính",
+    "tài nguyên",
+    "tài nguyên thiên nhiên",
+    "tái bảo hiểm",
+    "tên lửa chống hạm",
+    "tư bản",
+    "tư nhân",
+    "tập đoàn Alibaba",
+    "tập đoàn Bitexco",
+    "tập đoàn kinh doanh",
+    "tập đoàn đa ngành",
+    "tỉnh (Việt Nam)",
+    "tỉnh thành Việt Nam",
+    "tốc độ",
+    "tổ chức phi chính phủ",
+    "tổ chức phi lợi nhuận",
+    "tổ chức tín dụng"
+  ],
+  "missing_titles": [
+    "Tập đoàn Bitexco",
+    "Trắc địa địa hình"
+  ],
+  "retrieved_at": "2026-11-09T22:16:35.717725+00:00"
+}

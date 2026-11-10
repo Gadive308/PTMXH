@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Power Matters Alliance",
+    "President of Vietnam",
+    "PricewaterhouseCoopers",
+    "Prime Minister of Vanuatu",
+    "Public Bank Berhad",
+    "Public transport bus service",
+    "Pulitzer Prize",
+    "Quang Binh",
+    "Quy Nhon",
+    "Quảng Ngãi (city)",
+    "Quảng Trị Province",
+    "Quảng Văn Viết Cương",
+    "RAS syndrome",
+    "Radio, Television Agency",
+    "Radio-Television Public Broadcasting CentreNational GovernmentJoint General Staff",
+    "Ramachandran A.S., Citi Country Officer",
+    "Reidius Media",
+    "Republic of Vietnam",
+    "Republic of Vietnam Air Force",
+    "Retail banking"
+  ],
+  "missing_titles": [
+    "Reidius Media",
+    "Ramachandran A.S., Citi Country Officer",
+    "Radio-Television Public Broadcasting CentreNational GovernmentJoint General Staff",
+    "Radio, Television Agency",
+    "Quảng Văn Viết Cương"
+  ],
+  "retrieved_at": "2026-11-09T22:05:41.124210+00:00"
+}

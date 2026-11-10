@@ -1,0 +1,12 @@
+[
+  {
+    "file": "source-and-results.zip",
+    "hash_matches": true,
+    "bad_zip_member": null
+  },
+  {
+    "file": "wikipedia-data.zip",
+    "hash_matches": true,
+    "bad_zip_member": null
+  }
+]

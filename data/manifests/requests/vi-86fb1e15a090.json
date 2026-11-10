@@ -1,0 +1,41 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "EDAG",
+    "Elizabeth Fong",
+    "Excess (Kazakhstan)",
+    "Experian",
+    "FIDE",
+    "FPT IS",
+    "FPT Play",
+    "FPT Software",
+    "FPT Telecom",
+    "Facebook",
+    "Fidel Castro",
+    "Flappy Bird",
+    "Fogbreak",
+    "Forbes 30 Under 30",
+    "Ford",
+    "Founder",
+    "Furama Resort Danang",
+    "GIBC",
+    "GIC Private Limited",
+    "GM Korea"
+  ],
+  "missing_titles": [
+    "GM Korea",
+    "GIC Private Limited",
+    "GIBC",
+    "Furama Resort Danang",
+    "Founder",
+    "Forbes 30 Under 30",
+    "Fogbreak",
+    "FPT Software",
+    "FPT IS",
+    "Experian",
+    "Excess (Kazakhstan)",
+    "Elizabeth Fong",
+    "EDAG"
+  ],
+  "retrieved_at": "2026-11-09T22:10:30.683497+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Lê Hoàng Hoa",
+    "Lê Hùng Dũng",
+    "Lê Hồng Hà",
+    "Lê Kiên Thành",
+    "Lê Minh Hương",
+    "Lê Nguyên Hòa",
+    "Lê Ngọc Quang",
+    "Lê Phước Tứ",
+    "Lê Quỳnh",
+    "Lê Thanh Cung",
+    "Lê Trung Chinh",
+    "Lê Tấn Lộc",
+    "Lê Văn Lý",
+    "Lê Văn Thành (chính khách)",
+    "Lê Vĩnh Tân",
+    "Lê Đào Nguyên",
+    "Lê Đức Anh",
+    "Lê Ất Hợi",
+    "Lò Đúc",
+    "Lư Hòa Nghĩa"
+  ],
+  "missing_titles": [
+    "Lư Hòa Nghĩa",
+    "Lò Đúc",
+    "Lê Đào Nguyên",
+    "Lê Văn Lý",
+    "Lê Tấn Lộc",
+    "Lê Nguyên Hòa",
+    "Lê Kiên Thành"
+  ],
+  "retrieved_at": "2026-11-09T22:11:41.303612+00:00"
+}

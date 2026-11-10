@@ -1,0 +1,15 @@
+.venv/
+.runtime/
+__pycache__/
+.pytest_cache/
+.env
+*.log
+data/cache/
+data/raw/
+data/raw_revisions/
+data/processed/
+data/evaluation/*labels*.csv
+!data/evaluation/labels.example.csv
+release/*.zip
+checkpoints/
+src/*.egg-info/

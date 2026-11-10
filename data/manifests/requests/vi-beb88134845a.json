@@ -1,0 +1,32 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Bình Định (tỉnh)",
+    "Bùi Hữu Đức",
+    "Bùi Quang Dũng",
+    "Bùi Quang Ngọc",
+    "Bùi Thị Thanh Hương",
+    "Bùi Tín",
+    "Bạc Liêu (tỉnh)",
+    "Bạch Đằng",
+    "Bảo Lộc",
+    "Bảo Quốc",
+    "Bảo Đại",
+    "Bắc Kỳ",
+    "Bến Cát (thành phố)",
+    "Bến Nghé",
+    "Bệnh viện Triều An",
+    "Bồ Đề (phường)",
+    "Bộ Chính trị",
+    "Bộ Chính trị Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam",
+    "Bộ Công Thương (Việt Nam)",
+    "Bộ Công an (Việt Nam)"
+  ],
+  "missing_titles": [
+    "Bệnh viện Triều An",
+    "Bùi Thị Thanh Hương",
+    "Bùi Quang Ngọc",
+    "Bùi Hữu Đức"
+  ],
+  "retrieved_at": "2026-11-09T22:09:21.470945+00:00"
+}

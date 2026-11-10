@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-10T10:49:58.313299+00:00",
+  "passed": false,
+  "nodes": 1230,
+  "edges": 1135,
+  "errors": {
+    "entity name absent from visible source": 12
+  }
+}

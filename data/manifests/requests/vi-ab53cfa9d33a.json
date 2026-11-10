@@ -1,0 +1,30 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Bộ Dân tộc và Tôn giáo",
+    "Bộ Giao thông Vận tải (Việt Nam)",
+    "Bộ Giáo dục và Đào tạo",
+    "Bộ Giáo dục và Đào tạo (Việt Nam)",
+    "Bộ Khoa học và Công nghệ (Việt Nam)",
+    "Bộ Kế hoạch và Đầu tư",
+    "Bộ Ngoại giao (Việt Nam)",
+    "Bộ Nông nghiệp và Môi trường",
+    "Bộ Nông nghiệp và Phát triển Nông thôn (Việt Nam)",
+    "Bộ Nông nghiệp và Phát triển nông thôn",
+    "Bộ Nội vụ (Việt Nam)",
+    "Bộ Nội vụ Việt Nam",
+    "Bộ Quốc phòng",
+    "Bộ Quốc phòng (Việt Nam)",
+    "Bộ Quốc phòng Việt Nam",
+    "Bộ Thông tin Tuyên truyền",
+    "Bộ Thông tin Việt Nam Cộng hòa",
+    "Bộ Thông tin và Truyền thông",
+    "Bộ Thông tin và Truyền thông (Việt Nam)",
+    "Bộ Thương nghiệp"
+  ],
+  "missing_titles": [
+    "Bộ Thương nghiệp",
+    "Bộ Thông tin Tuyên truyền"
+  ],
+  "retrieved_at": "2026-11-09T22:09:29.035920+00:00"
+}

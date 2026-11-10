@@ -1,0 +1,36 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Điện thoại di động",
+    "Điện ảnh",
+    "Điện ảnh Cách mạng Việt Nam",
+    "Đoàn Quốc Việt",
+    "Đoàn Tùng",
+    "Đoàn tàu Không số",
+    "Đà Nẵng",
+    "Đài Phát thanh - Truyền hình Thành phố Hồ Chí Minh",
+    "Đài Phát thanh – Truyền hình Bình Dương",
+    "Đài Phát thanh – Truyền hình tỉnh Bà Rịa – Vũng Tàu",
+    "Đài Tiếng nói Nhân dân Thành phố Hồ Chí Minh",
+    "Đài Truyền hình Thành phố Hồ Chí Minh",
+    "Đào Chí Công",
+    "Đào Duy Khương",
+    "Đào Ngọc Thạch",
+    "Đào Đình Bình",
+    "Đào Đình Thi",
+    "Đào Đức Vũ",
+    "Đô Lương (huyện)",
+    "Đô la Mỹ"
+  ],
+  "missing_titles": [
+    "Đào Đức Vũ",
+    "Đào Đình Thi",
+    "Đào Ngọc Thạch",
+    "Đào Duy Khương",
+    "Đào Chí Công",
+    "Đoàn tàu Không số",
+    "Đoàn Quốc Việt",
+    "Điện ảnh Cách mạng Việt Nam"
+  ],
+  "retrieved_at": "2026-11-09T22:16:51.372719+00:00"
+}

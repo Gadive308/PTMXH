@@ -1,0 +1,34 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Alitalia",
+    "Amadeo Giannini",
+    "Amadou-Mahtar M'Bow",
+    "American Airlines",
+    "An Dương (quận)",
+    "An Giang",
+    "An Lão (huyện Bình Định)",
+    "An Lão (huyện Hải Phòng)",
+    "An Lư",
+    "An Nhơn (thị xã)",
+    "An Viên Group",
+    "Andrés Conesa",
+    "Andy Williams",
+    "Anh Tuấn (biên tập viên)",
+    "Anh hùng Lực lượng vũ trang nhân dân",
+    "Antigua và Barbuda",
+    "Argentina",
+    "Aurora Flight Sciences",
+    "Australia Asia Airlines",
+    "Australia Post"
+  ],
+  "missing_titles": [
+    "Australia Post",
+    "Australia Asia Airlines",
+    "Aurora Flight Sciences",
+    "Andrés Conesa",
+    "An Viên Group",
+    "Amadou-Mahtar M'Bow"
+  ],
+  "retrieved_at": "2026-11-10T10:50:08.157379+00:00"
+}

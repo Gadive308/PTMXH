@@ -1,0 +1,30 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Trần Vĩnh Tuyến",
+    "Trần Đình Thành",
+    "Trần Đức Nguyên",
+    "Trịnh Bằng",
+    "Trịnh Ngọc Phương",
+    "Trịnh Văn Tuấn",
+    "Trịnh Xuân An",
+    "Trịnh Đình Thảo",
+    "Trực Ninh (huyện)",
+    "Tuy Phong (huyện)",
+    "Tuyên Hóa (huyện)",
+    "Tuyên ngôn độc lập (Việt Nam Dân chủ Cộng hòa)",
+    "Tuyết nhiệt đới",
+    "Tuần Giáo (huyện)",
+    "Tân An (thành phố)",
+    "Tân Hồng (huyện)",
+    "Tân Phú (huyện)",
+    "Tân Uyên (huyện)",
+    "Tân Uyên (thành phố)",
+    "Tây Hồ (quận)"
+  ],
+  "missing_titles": [
+    "Trịnh Văn Tuấn",
+    "Trịnh Bằng"
+  ],
+  "retrieved_at": "2026-11-10T10:58:25.660161+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Nguyễn Cảnh Anh",
+    "Nguyễn Cảnh Tĩnh",
+    "Nguyễn Cẩm Phương",
+    "Nguyễn Doãn Anh",
+    "Nguyễn Duy Minh",
+    "Nguyễn Duy Thanh",
+    "Nguyễn Duyên Hiếu",
+    "Nguyễn Hoàng Giang",
+    "Nguyễn Hoàng Hà",
+    "Nguyễn Hoàng Hải",
+    "Nguyễn Hoàng Nam",
+    "Nguyễn Hoàng Tùng",
+    "Nguyễn Hải Anh (chính khách)",
+    "Nguyễn Hải Trung",
+    "Nguyễn Hồng Quân",
+    "Nguyễn Hồng Trường",
+    "Nguyễn Hồng Việt",
+    "Nguyễn Hữu Nhân",
+    "Nguyễn Hữu Phước",
+    "Nguyễn Hữu Thông"
+  ],
+  "missing_titles": [
+    "Nguyễn Hữu Nhân",
+    "Nguyễn Hoàng Tùng",
+    "Nguyễn Hoàng Nam",
+    "Nguyễn Hoàng Hà",
+    "Nguyễn Duyên Hiếu",
+    "Nguyễn Duy Thanh",
+    "Nguyễn Cẩm Phương",
+    "Nguyễn Cảnh Tĩnh",
+    "Nguyễn Cảnh Anh"
+  ],
+  "retrieved_at": "2026-11-10T10:54:51.306717+00:00"
+}

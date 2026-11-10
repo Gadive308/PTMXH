@@ -1,0 +1,35 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Nguyễn Đình Lâm",
+    "Nguyễn Đình Đức",
+    "Nguyễn Đóa",
+    "Nguyễn Đăng Bình",
+    "Nguyễn Đắc Xuân",
+    "Nguyễn Đặng Ân",
+    "Nguyễn Đức Chung",
+    "Nguyễn Đức Hùng",
+    "Nguyễn Đức Hạt",
+    "Nguyễn Đức Hải (chính khách)",
+    "Nguyễn Đức Khương",
+    "Nguyễn Đức Lâm",
+    "Nguyễn Đức Nhanh",
+    "Ngân Sơn (huyện)",
+    "Ngân hàng HSBC (Châu Âu)",
+    "Ngân hàng Marine Midland",
+    "Ngân hàng Phương Nam",
+    "Ngân hàng Việt Nam Thịnh Vượng",
+    "Ngân hàng ngoài quốc doanh",
+    "Ngân hàng Đông Dương"
+  ],
+  "missing_titles": [
+    "Ngân hàng ngoài quốc doanh",
+    "Ngân hàng Việt Nam Thịnh Vượng",
+    "Ngân hàng Phương Nam",
+    "Ngân hàng Marine Midland",
+    "Ngân hàng HSBC (Châu Âu)",
+    "Nguyễn Đặng Ân",
+    "Nguyễn Đình Lâm"
+  ],
+  "retrieved_at": "2026-11-10T10:55:36.364042+00:00"
+}

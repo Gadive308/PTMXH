@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "3 tháng 8",
+    "30 tháng 9",
+    "31 tháng 10",
+    "31 tháng 8",
+    "4 tháng 4",
+    "5 tháng 11",
+    "5 tháng 7",
+    "7 tháng 11",
+    "8 tháng 6",
+    "8 tháng 7",
+    "A320neo",
+    "ADSL",
+    "AVG",
+    "Advanced Mobile Phone System",
+    "Agribank",
+    "Ai Cập",
+    "Air Mekong Company",
+    "Air Vanuatu",
+    "AirAsia",
+    "Airbus"
+  ],
+  "missing_titles": [
+    "Air Vanuatu",
+    "Air Mekong Company",
+    "Advanced Mobile Phone System"
+  ],
+  "retrieved_at": "2026-11-09T22:08:50.172194+00:00"
+}

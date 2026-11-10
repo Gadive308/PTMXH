@@ -1,0 +1,37 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "District 8, Ho Chi Minh City",
+    "Division (business)",
+    "Doan Van Hieu Em",
+    "Dominic Scriven",
+    "Dominique Dinh",
+    "Domino's Pizza",
+    "Don Lam",
+    "Dong Hoi",
+    "Dong Nguyen",
+    "Dong Tay Promotion Joint Stock Company",
+    "Douglas C-47",
+    "Douglas C-54",
+    "Douglas DC-4",
+    "Doveair",
+    "Downtown Disney (Disneyland Resort)",
+    "Dr. Nguyen Huu Le",
+    "Dr. Tuan Le Anh",
+    "Dubai Holding",
+    "Duc-Vinh Nguyen",
+    "Duong Quang Thanh Chairman"
+  ],
+  "missing_titles": [
+    "Duong Quang Thanh Chairman",
+    "Duc-Vinh Nguyen",
+    "Dr. Tuan Le Anh",
+    "Dr. Nguyen Huu Le",
+    "Doveair",
+    "Dong Tay Promotion Joint Stock Company",
+    "Don Lam",
+    "Dominique Dinh",
+    "Doan Van Hieu Em"
+  ],
+  "retrieved_at": "2026-11-09T22:03:23.801680+00:00"
+}

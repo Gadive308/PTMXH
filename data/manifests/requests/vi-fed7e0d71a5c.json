@@ -1,0 +1,33 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Thanh Xuân (phường)",
+    "Thanh Xuân (quận)",
+    "Thanh niên xung phong",
+    "The Hongkong and Shanghai Banking Corporation",
+    "The Sunrise Bay Đà Nẵng",
+    "The Wall Street Journal",
+    "Thiên Tân",
+    "Thiếu tướng Công an nhân dân Việt Nam",
+    "Thiệu Hóa (huyện)",
+    "Thomas Sutherland",
+    "Thomas Sutherland (banker)",
+    "Thoại Sơn (huyện)",
+    "Thuận Nam (huyện)",
+    "Thuận Thành (thị xã)",
+    "Thành phố (Việt Nam)",
+    "Thành ủy Huế",
+    "Thành ủy Hải Phòng",
+    "Thành ủy Quảng Ninh",
+    "Thái Lan",
+    "Thái Ngọc Quý"
+  ],
+  "missing_titles": [
+    "Thái Ngọc Quý",
+    "Thomas Sutherland (banker)",
+    "Thomas Sutherland",
+    "The Sunrise Bay Đà Nẵng",
+    "The Hongkong and Shanghai Banking Corporation"
+  ],
+  "retrieved_at": "2026-11-10T10:57:23.879769+00:00"
+}

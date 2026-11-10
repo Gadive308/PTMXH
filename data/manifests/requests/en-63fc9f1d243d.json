@@ -1,0 +1,38 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "National Assembly (Vietnam)",
+    "National Assembly of Vietnam",
+    "National Defense and Security Council (Vietnam)",
+    "National Labor Relations Board",
+    "National United Party (Vanuatu)",
+    "Natural Resources Defense Council",
+    "Neal Mohan",
+    "Neo Gim Siong Bennett",
+    "New South Wales",
+    "New York City",
+    "Ngo Chi Dzung",
+    "Nguyen Anh Phong",
+    "Nguyen Duc Tai",
+    "Nguyen Duc Thuy",
+    "Nguyen Duy Thinh",
+    "Nguyen Hoang Ngan",
+    "Nguyen Huu Le Trong Tin",
+    "Nguyen Le Thanh",
+    "Nguyen Minh Triet",
+    "Nguyen Ngoc Su"
+  ],
+  "missing_titles": [
+    "Nguyen Ngoc Su",
+    "Nguyen Le Thanh",
+    "Nguyen Huu Le Trong Tin",
+    "Nguyen Hoang Ngan",
+    "Nguyen Duy Thinh",
+    "Nguyen Duc Thuy",
+    "Nguyen Duc Tai",
+    "Nguyen Anh Phong",
+    "Ngo Chi Dzung",
+    "Neo Gim Siong Bennett"
+  ],
+  "retrieved_at": "2026-11-09T22:05:03.539693+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Land O'Lakes",
+    "Lausanne",
+    "Lawrence Ting",
+    "Laxman Narasimhan",
+    "Le Giang Anh",
+    "Le Hong Ha",
+    "Le Hong Minh",
+    "Le Ly Hayslip",
+    "Le Quang Doanh",
+    "Le Thai Sam",
+    "Lecrae",
+    "Lee Jae Myung",
+    "Los Angeles",
+    "Luang Prabang",
+    "Luger P08",
+    "Luong Hoai Nam",
+    "Luu Phuoc Sang",
+    "Lào Cai (city)",
+    "Légion d'honneur",
+    "Lê Hoàng Hoa"
+  ],
+  "missing_titles": [
+    "Lê Hoàng Hoa",
+    "Luu Phuoc Sang",
+    "Luong Hoai Nam",
+    "Le Thai Sam",
+    "Le Quang Doanh",
+    "Le Hong Ha",
+    "Le Giang Anh"
+  ],
+  "retrieved_at": "2026-11-09T22:04:32.253828+00:00"
+}

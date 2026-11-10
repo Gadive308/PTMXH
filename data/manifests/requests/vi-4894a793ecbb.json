@@ -1,0 +1,33 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Airbus A320",
+    "Airbus A320neo",
+    "Airbus A350 XWB",
+    "Alain Kittler",
+    "Alexander Izosimov",
+    "Alexander Izosimov, CEO",
+    "Alibaba (tập đoàn)",
+    "Allison Thomas",
+    "Amazon.com",
+    "Amsterdam",
+    "An Khánh (phường)",
+    "An Lạc (phường)",
+    "Anh Bằng",
+    "Anh Thư",
+    "Anh hùng Lao động",
+    "Anh hùng Lao động (Việt Nam)",
+    "Archimedes Patti",
+    "Archos",
+    "ArmenTel",
+    "BBC"
+  ],
+  "missing_titles": [
+    "ArmenTel",
+    "Allison Thomas",
+    "Alexander Izosimov, CEO",
+    "Alexander Izosimov",
+    "Alain Kittler"
+  ],
+  "retrieved_at": "2026-11-09T22:08:57.976731+00:00"
+}

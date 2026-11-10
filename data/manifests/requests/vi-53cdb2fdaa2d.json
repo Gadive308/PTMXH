@@ -1,0 +1,35 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Nguyễn Khánh Ngọc",
+    "Nguyễn Khánh Vũ",
+    "Nguyễn Khải Hoàn",
+    "Nguyễn Khắc Định",
+    "Nguyễn Kim Tuyến",
+    "Nguyễn Lâm Thành",
+    "Nguyễn Lân Hiếu",
+    "Nguyễn Lê Ngọc Linh",
+    "Nguyễn Lê Thành",
+    "Nguyễn Minh Châu (thượng tướng)",
+    "Nguyễn Minh Hoàng (thiếu tướng)",
+    "Nguyễn Minh Tâm",
+    "Nguyễn Mạnh Khương",
+    "Nguyễn Ngọc Thanh",
+    "Nguyễn Ngọc Thơ",
+    "Nguyễn Ngọc Thủy (doanh nhân)",
+    "Nguyễn Ngọc Tuấn (Hà Nội)",
+    "Nguyễn Ngọc Đông",
+    "Nguyễn Phi Thường",
+    "Nguyễn Phúc Bửu Lộc"
+  ],
+  "missing_titles": [
+    "Nguyễn Ngọc Thủy (doanh nhân)",
+    "Nguyễn Mạnh Khương",
+    "Nguyễn Minh Tâm",
+    "Nguyễn Lê Thành",
+    "Nguyễn Lê Ngọc Linh",
+    "Nguyễn Khải Hoàn",
+    "Nguyễn Khánh Vũ"
+  ],
+  "retrieved_at": "2026-11-10T10:54:58.635929+00:00"
+}

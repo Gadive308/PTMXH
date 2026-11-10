@@ -1,0 +1,37 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Phạm Văn Phong",
+    "Phạm Văn Thanh",
+    "Phạm Văn Thư, TGĐ",
+    "Phạm Văn Thịnh",
+    "Phạm Văn Trinh",
+    "Phạm Vĩnh Thái",
+    "Phạm Vũ Hồng",
+    "Phạm Đình Thanh",
+    "Phả Lễ",
+    "Phật giáo Hòa Hảo",
+    "Phục Lễ",
+    "Phụng Hiệp (huyện)",
+    "Phủ Lý (thành phố)",
+    "Pininfarina Battista",
+    "President (corporate title)",
+    "Pác Nặm",
+    "Q Catering",
+    "Qantas Freight",
+    "Qantas Ground Services",
+    "Qantas Holidays"
+  ],
+  "missing_titles": [
+    "Qantas Holidays",
+    "Qantas Ground Services",
+    "Qantas Freight",
+    "Q Catering",
+    "President (corporate title)",
+    "Phạm Vĩnh Thái",
+    "Phạm Văn Trinh",
+    "Phạm Văn Thư, TGĐ",
+    "Phạm Văn Thanh"
+  ],
+  "retrieved_at": "2026-11-10T10:56:29.488466+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Viettel",
+    "Viettel (định hướng)",
+    "Viettel Mobile",
+    "VimpelCom Ltd.",
+    "VinFuture",
+    "VinGroup",
+    "Vinatex",
+    "Vincom Retail",
+    "Vingroup",
+    "Vinh",
+    "Vinschool",
+    "Virgin Australia",
+    "Viện Công nghệ Thông tin (Việt Nam)",
+    "Viện Dân biểu Bắc Kỳ",
+    "Viện Hàn lâm Khoa học Quốc gia Belarus",
+    "Viện Trao đổi Văn hóa với Pháp",
+    "Viện kiểm sát nhân dân tối cao Việt Nam",
+    "Viện nghiên cứu tâm lý người sử dụng ma túy",
+    "Việt Bắc",
+    "Việt Minh"
+  ],
+  "missing_titles": [
+    "Viện nghiên cứu tâm lý người sử dụng ma túy",
+    "Vinschool",
+    "Vincom Retail",
+    "VimpelCom Ltd."
+  ],
+  "retrieved_at": "2026-11-09T22:15:02.807265+00:00"
+}

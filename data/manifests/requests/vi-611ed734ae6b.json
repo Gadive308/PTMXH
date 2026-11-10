@@ -1,0 +1,30 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Hội Hóa học Việt Nam",
+    "Hội Kiến trúc sư Việt Nam",
+    "Hội Liên hiệp Thanh niên Việt Nam",
+    "Hội Luật gia Việt Nam",
+    "Hội Nghệ sĩ Nhiếp ảnh Việt Nam",
+    "Hội Nhà báo Việt Nam",
+    "Hội Nhà văn Việt Nam",
+    "Hội Nông dân Việt Nam",
+    "Hội Nạn nhân chất độc da cam/đioxin Việt Nam",
+    "Hội Toán học Việt Nam",
+    "Hội Toán học Đông Nam Á",
+    "Hội Việt Nam Cách mạng Thanh niên",
+    "Hội côn trùng học Việt Nam",
+    "Hội nghị Paris",
+    "Hội nghị cấp cao ASEAN",
+    "Hội Điện ảnh Việt Nam",
+    "Hội đồng Dân tộc (Việt Nam)",
+    "Hội đồng Giáo sư Nhà nước (Việt Nam)",
+    "Hội đồng Hòa bình",
+    "Hội đồng Lý luận Trung ương Đảng Cộng sản Việt Nam"
+  ],
+  "missing_titles": [
+    "Hội côn trùng học Việt Nam",
+    "Hội Toán học Đông Nam Á"
+  ],
+  "retrieved_at": "2026-11-10T10:53:11.542958+00:00"
+}

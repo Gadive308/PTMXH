@@ -1,0 +1,35 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Bộ Chính trị Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam khóa XIII",
+    "Bộ Giao thông Vận tải Việt Nam",
+    "Bộ Lại",
+    "Bộ Ngoại giao",
+    "Bộ Ngoại giao Đức",
+    "Bộ Năng lượng",
+    "Bộ Nội vụ",
+    "Bộ Tư lệnh Bảo vệ Lăng Chủ tịch Hồ Chí Minh",
+    "Bộ Tư pháp Hoa Kỳ",
+    "Bộ trưởng Bộ Dân tộc và Tôn giáo (Việt Nam)",
+    "Bộ trưởng Bộ Giao thông Vận tải (Việt Nam)",
+    "Bộ trưởng Bộ Quốc phòng Hoa Kỳ",
+    "CB Bank",
+    "CDC",
+    "CFA Institute",
+    "CITIC Pacific",
+    "CJ HelloVision",
+    "CJ O Shopping",
+    "California",
+    "Cam Lộ (huyện)"
+  ],
+  "missing_titles": [
+    "CJ O Shopping",
+    "CJ HelloVision",
+    "CITIC Pacific",
+    "CFA Institute",
+    "CB Bank",
+    "Bộ Năng lượng",
+    "Bộ Ngoại giao Đức"
+  ],
+  "retrieved_at": "2026-11-10T10:51:01.633571+00:00"
+}

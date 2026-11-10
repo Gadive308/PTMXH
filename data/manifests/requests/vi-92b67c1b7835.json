@@ -1,0 +1,38 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Ea Kar (huyện)",
+    "Eastern Australia Airlines",
+    "Electrolux",
+    "Em của ngày hôm qua",
+    "Embraer",
+    "Embraer ERJ 145",
+    "Emmanuel Macron",
+    "Esther Nguyễn",
+    "Express Freighters Australia",
+    "Express Ground Handling",
+    "Fergus McMaster",
+    "Fivimart",
+    "Fontainebleau",
+    "Frank-Walter Steinmeier",
+    "Frankfurt am Main",
+    "Galaxy Group",
+    "Galaxy StudioGalaxy PlayGalaxy ProductionGalaxy EducationGalaxy Media",
+    "Geoff Dixon",
+    "George Conrad Westervelt",
+    "George Town, Penang"
+  ],
+  "missing_titles": [
+    "George Conrad Westervelt",
+    "Geoff Dixon",
+    "Galaxy StudioGalaxy PlayGalaxy ProductionGalaxy EducationGalaxy Media",
+    "Galaxy Group",
+    "Fivimart",
+    "Fergus McMaster",
+    "Express Ground Handling",
+    "Express Freighters Australia",
+    "Esther Nguyễn",
+    "Eastern Australia Airlines"
+  ],
+  "retrieved_at": "2026-11-10T10:52:09.947296+00:00"
+}

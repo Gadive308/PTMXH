@@ -1,0 +1,33 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "phong trào Duy Tân",
+    "phong trào Minh Tân",
+    "phong trào Đông Du",
+    "pháo",
+    "phát thanh",
+    "phần mềm",
+    "quân sự",
+    "quân đội",
+    "quản lý người mẫu",
+    "quản trị mạng",
+    "quảng cáo",
+    "quận 1",
+    "quận 3",
+    "quận 6",
+    "quốc hữu hóa",
+    "quốc tế",
+    "quỹ Tín dụng Nhân dân",
+    "quỹ học bổng Ngô Công Đức",
+    "quỹ mở",
+    "quỹ đóng"
+  ],
+  "missing_titles": [
+    "Quỹ đóng",
+    "Quỹ mở",
+    "Quỹ học bổng Ngô Công Đức",
+    "Quỹ Tín dụng Nhân dân",
+    "Quản lý người mẫu"
+  ],
+  "retrieved_at": "2026-11-09T22:16:12.380626+00:00"
+}

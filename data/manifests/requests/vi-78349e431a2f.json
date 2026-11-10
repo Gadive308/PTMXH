@@ -1,0 +1,35 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Quỹ Ngân hàng Quốc gia Việt Nam",
+    "Quỹ Nhi đồng Liên Hợp Quốc",
+    "Quỹ Thiện Tâm",
+    "R&D",
+    "Rap Việt (mùa 3)",
+    "Rap Việt (mùa 4)",
+    "Raymond Tan",
+    "Richard Nixon",
+    "Rihanna",
+    "România",
+    "Roy Farrell",
+    "Royal Dutch Airlines",
+    "SARS-CoV-2",
+    "SB19",
+    "SCG",
+    "SEAMS",
+    "SK Group",
+    "SWIFT",
+    "Sa Đéc (thành phố)",
+    "Saigon Broadcasting Television Network"
+  ],
+  "missing_titles": [
+    "SEAMS",
+    "SB19",
+    "Royal Dutch Airlines",
+    "Roy Farrell",
+    "Raymond Tan",
+    "Quỹ Thiện Tâm",
+    "Quỹ Ngân hàng Quốc gia Việt Nam"
+  ],
+  "retrieved_at": "2026-11-10T10:56:53.366807+00:00"
+}

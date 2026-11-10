@@ -1,0 +1,34 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Masahiro Hashimoto",
+    "McDonnell Douglas",
+    "Merrill Lynch",
+    "Merrill Lynch, U.S. Trust Corporation",
+    "Mezzo-soprano",
+    "Michael Geoghegan",
+    "Michael Mondavi Family",
+    "Mikhail Vladimirovich Mishustin",
+    "Minh Hóa (huyện)",
+    "Minh Long (huyện)",
+    "Miền Nam (Việt Nam)",
+    "Modagat Ahmet",
+    "Muộn rồi mà sao còn",
+    "Myanmar",
+    "Mông Cổ",
+    "Mù Cang Chải (huyện)",
+    "Mường Chà (huyện)",
+    "Mường La (huyện)",
+    "Mường Lay (thị xã)",
+    "Mường Nhé (huyện)"
+  ],
+  "missing_titles": [
+    "Modagat Ahmet",
+    "Michael Mondavi Family",
+    "Michael Geoghegan",
+    "Merrill Lynch, U.S. Trust Corporation",
+    "Merrill Lynch",
+    "Masahiro Hashimoto"
+  ],
+  "retrieved_at": "2026-11-10T10:54:29.046298+00:00"
+}

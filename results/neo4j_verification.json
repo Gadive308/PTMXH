@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-11-10T09:57:37.469554+00:00",
+  "snapshot": "92a9d27efe83f30bea1f9bdc711aab91402d8eb0306879f4e801a2de512f7bff",
+  "expected": {
+    "nodes": 1058,
+    "edges": 966,
+    "types": {
+      "FOUNDED": 162,
+      "SUBSIDIARY_OF": 418,
+      "CEO_OF": 152,
+      "CHAIRPERSON_OF": 145,
+      "BOARD_MEMBER_OF": 12,
+      "OWNS": 67,
+      "MERGED_INTO": 1,
+      "ACQUIRED_STAKE_IN": 2,
+      "ACQUIRED": 1,
+      "PRESIDENT_OF": 5,
+      "DIVESTED": 1
+    }
+  },
+  "first_import": {
+    "nodes": 1058,
+    "edges": 966,
+    "types": {
+      "FOUNDED": 162,
+      "CHAIRPERSON_OF": 145,
+      "CEO_OF": 152,
+      "OWNS": 67,
+      "SUBSIDIARY_OF": 418,
+      "DIVESTED": 1,
+      "ACQUIRED_STAKE_IN": 2,
+      "BOARD_MEMBER_OF": 12,
+      "ACQUIRED": 1,
+      "MERGED_INTO": 1,
+      "PRESIDENT_OF": 5
+    }
+  },
+  "second_import": {
+    "nodes": 1058,
+    "edges": 966,
+    "types": {
+      "FOUNDED": 162,
+      "CHAIRPERSON_OF": 145,
+      "CEO_OF": 152,
+      "OWNS": 67,
+      "SUBSIDIARY_OF": 418,
+      "DIVESTED": 1,
+      "ACQUIRED_STAKE_IN": 2,
+      "BOARD_MEMBER_OF": 12,
+      "ACQUIRED": 1,
+      "MERGED_INTO": 1,
+      "PRESIDENT_OF": 5
+    }
+  },
+  "idempotent": true,
+  "server": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.33"
+      ],
+      "edition": "community"
+    }
+  ]
+}

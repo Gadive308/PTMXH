@@ -1,0 +1,12 @@
+{
+  "java": {
+    "link": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_windows_hotspot_21.0.13_9.zip",
+    "checksum": "2332c0b4cff6bed722da3567c91d5e47568bcba863fa4945d0a8d6fc76158628",
+    "name": "OpenJDK21U-jre_x64_windows_hotspot_21.0.13_9.zip"
+  },
+  "neo4j": {
+    "version": "5.26.33",
+    "url": "https://dist.neo4j.org/neo4j-community-5.26.33-windows.zip",
+    "sha256": "380a4cfd26ea23ece35922ed1ab27c33503eebda634e4e58cdd6f908bd0166ff"
+  }
+}

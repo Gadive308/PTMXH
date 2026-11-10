@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "1969 Da Nang mid-air collision",
+    "2002 Ho Chi Minh City ITC fire",
+    "2008 financial crisis",
+    "2021 Myanmar protests",
+    "2022 Russian invasion of Ukraine",
+    "3rd Military Region (Vietnam People's Army)",
+    "7TRIP International Co., Ltd",
+    "ACB Securities, ACB Leasing, ACB Real Estate",
+    "AFC Enterprises",
+    "AK-74",
+    "ATR 72",
+    "Adib Kouteili",
+    "Air America (airline)",
+    "Air Asia (Taiwan)",
+    "Air France",
+    "Air Mekong Aviation Joint Stock Company",
+    "Air Mekong Aviation Joint Stock Company Eximbank",
+    "AirAsia",
+    "Alibaba Pictures Group",
+    "Allen Hershkowitz"
+  ],
+  "missing_titles": [
+    "Air Mekong Aviation Joint Stock Company Eximbank",
+    "Air Mekong Aviation Joint Stock Company",
+    "Adib Kouteili",
+    "ACB Securities, ACB Leasing, ACB Real Estate",
+    "7TRIP International Co., Ltd"
+  ],
+  "retrieved_at": "2026-11-09T22:02:21.756122+00:00"
+}

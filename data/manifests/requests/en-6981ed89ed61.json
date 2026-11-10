@@ -1,0 +1,35 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Vietnamese American",
+    "Vietnamese Ministry of Defence",
+    "Vietnamese Ministry of National Defence",
+    "Vietnamese government",
+    "Vietnamese people",
+    "Vietravel Holdings",
+    "Viettel Group",
+    "Viettel Telecom",
+    "Vinh",
+    "Vong Savang",
+    "Vung Ang Economic Zone",
+    "Vuong Quang Khai",
+    "Vĩnh Long Province People's Committee",
+    "Vĩnh Long province",
+    "Vũ Thế Phiệt",
+    "Vũng Tàu",
+    "Wal-Mart",
+    "Walter Lini",
+    "West Coast of the United States",
+    "Western Australia"
+  ],
+  "missing_titles": [
+    "Vũ Thế Phiệt",
+    "Vĩnh Long Province People's Committee",
+    "Vuong Quang Khai",
+    "Vung Ang Economic Zone",
+    "Viettel Telecom",
+    "Vietravel Holdings",
+    "Vietnamese Ministry of National Defence"
+  ],
+  "retrieved_at": "2026-11-09T22:06:44.202630+00:00"
+}

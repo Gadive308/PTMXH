@@ -1,0 +1,39 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "John Travolta",
+    "Joko Widodo",
+    "Juan Almeida Bosque",
+    "Jung Ho Park",
+    "Justin Bieber",
+    "Jörg Astalosch",
+    "Jörg Astalosch CEO",
+    "KAL Catering",
+    "KLM Cityhopper",
+    "KLM Cityhopper Martinair Transavia",
+    "KLM UK",
+    "KT Corporation",
+    "Kamala Harris",
+    "Kan Air",
+    "Kantzow",
+    "Kathmandu",
+    "Kazakhstan",
+    "Kelly Ortber",
+    "Kelly Wong",
+    "Kenya Airways"
+  ],
+  "missing_titles": [
+    "Kelly Wong",
+    "Kelly Ortber",
+    "Kantzow",
+    "Kan Air",
+    "KT Corporation",
+    "KLM UK",
+    "KLM Cityhopper Martinair Transavia",
+    "KAL Catering",
+    "Jörg Astalosch CEO",
+    "Jörg Astalosch",
+    "Jung Ho Park"
+  ],
+  "retrieved_at": "2026-11-10T10:53:27.273554+00:00"
+}

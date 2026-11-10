@@ -1,0 +1,34 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Kyoto",
+    "Kỳ Anh (thị xã)",
+    "L&T Investment Management",
+    "LSG Sky Chefs",
+    "Lai Châu",
+    "Lai Châu (thành phố)",
+    "Lamborghini",
+    "Larsen & Toubro",
+    "Leigh Clifford",
+    "Leigh Clifford, AO",
+    "Li Ka-shing",
+    "Liên Hợp Quốc",
+    "Liên Xô",
+    "Liên bang Nga",
+    "Liên bang Đông Dương",
+    "Liên hiệp Pháp",
+    "Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam",
+    "Liên đoàn Bóng đá Quốc tế",
+    "Liên đoàn Lao động",
+    "Liên đoàn Luật sư Việt Nam"
+  ],
+  "missing_titles": [
+    "Liên đoàn Lao động",
+    "Leigh Clifford, AO",
+    "Leigh Clifford",
+    "Larsen & Toubro",
+    "LSG Sky Chefs",
+    "L&T Investment Management"
+  ],
+  "retrieved_at": "2026-11-10T10:53:43.421300+00:00"
+}

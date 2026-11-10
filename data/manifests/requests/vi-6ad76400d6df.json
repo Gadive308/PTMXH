@@ -1,0 +1,43 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Grupo Financiero Bital",
+    "Gucci",
+    "Guido Westerwelle",
+    "Guillermo Putzeys Alvarez",
+    "H.E.Tekreth Samrach",
+    "HOP!",
+    "HSBC Bank (Europe)",
+    "HSBC Bank Canada",
+    "HSBC Bank India",
+    "HSBC Bank Malaysia",
+    "HSBC Bank Middle East",
+    "HSBC Bank USA",
+    "HSBC Finance",
+    "HSBC México",
+    "HSBC Sri Lanka",
+    "Hai Bà Trưng (quận)",
+    "Hang Seng Bank",
+    "Hangul",
+    "Hanjin",
+    "Harry Hohmeister"
+  ],
+  "missing_titles": [
+    "Harry Hohmeister",
+    "Hang Seng Bank",
+    "HSBC Sri Lanka",
+    "HSBC México",
+    "HSBC Finance",
+    "HSBC Bank USA",
+    "HSBC Bank Middle East",
+    "HSBC Bank Malaysia",
+    "HSBC Bank India",
+    "HSBC Bank Canada",
+    "HSBC Bank (Europe)",
+    "HOP!",
+    "H.E.Tekreth Samrach",
+    "Guillermo Putzeys Alvarez",
+    "Grupo Financiero Bital"
+  ],
+  "retrieved_at": "2026-11-10T10:52:25.145178+00:00"
+}

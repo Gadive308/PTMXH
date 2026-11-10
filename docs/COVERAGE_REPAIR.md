@@ -1,0 +1,63 @@
+# Đợt cải thiện độ phủ trong hạn 12 giờ
+
+Hạn bàn giao phần kỹ thuật: **03:02 ngày 11/11/2026, UTC+07**. Không viết báo cáo học thuật.
+
+## So sánh trên cùng corpus
+
+| Mốc | Bài đã lưu | Nút có cạnh | Cạnh sau chuẩn hóa | Loại quan hệ | Cạnh có bằng chứng văn bản |
+|---|---:|---:|---:|---:|---:|
+| Trước đợt sửa | 3.296 | 136 | 105 | 7 | 6 |
+| Chạy lúc 16:55 ngày 10/11 | 3.296 | 1.058 | 966 | 11 | 156 |
+
+Mốc sau có 181 cạnh được hỗ trợ bằng bảng và 208 cạnh được hỗ trợ bằng danh sách có tiêu đề ngữ cảnh. Các nhóm phương pháp có thể giao nhau, không cộng chúng để tính tổng cạnh. Có 724 nút được nêu tên trong nguồn nhưng không cần một bài Wikipedia riêng. Mọi con số trên lấy từ `results/metrics.json` của mốc tương ứng, không phải dự báo.
+
+Đây là các cạnh **được luật chấp nhận và chưa kiểm chứng độc lập**. Số liệu sẽ còn thay đổi khi sửa lỗi, hợp nhất định danh hoặc mở rộng corpus. Số cạnh/ngưỡng không thay thế đánh giá ngữ nghĩa.
+
+## Các nguyên nhân đã tìm được
+
+- Biểu thức xóa chú thích nhận nhầm `<ref .../>` thành thẻ mở và xóa tới `</ref>` tiếp theo. Điều này làm mất câu và tiêu đề, thậm chí gán danh sách giải thưởng vào mục công ty con. Đã ưu tiên nhận thẻ tự đóng, có kiểm thử hồi quy.
+- Mẫu Infobox tiếng Việt `Tóm tắt về công ty` và trường `thành viên chủ chốt` chưa được nhận diện. Đã bổ sung cùng biến thể tên trường; phân loại bằng câu giới thiệu cho phép tính từ ngành nghề.
+- Bộ cũ chỉ nhận thực thể đã có bài riêng. Bộ mới nhận tên trong ô quan hệ có kiểu rõ ràng, lưu tên nguyên văn, loại thực thể, vị trí và phiên bản nguồn. Tên không được tạo chỉ từ đồng xuất hiện.
+- Bảng chưa được căn theo cột. Bộ mới đọc tiêu đề cột, `rowspan`/`colspan`, công ty mẹ của từng dòng và danh sách công ty con trong ô; phân biệt nhóm công ty liên kết và sở hữu gián tiếp.
+- Câu văn bị ràng buộc quá chặt vào hai tên liên tiếp. Bộ bổ sung phân tích cụm chức vụ, chủ thể đại từ có tiền ngữ không nhập nhằng, câu thành lập trong lịch sử và sự kiện có mốc năm gắn với vị từ.
+- Tên viết tắt công ty ba chữ in hoa như FPT/AVG chưa được khớp khi không có liên kết. Chỉ nhận nếu đó là bí danh có bằng chứng trong bài và không nhập nhằng.
+
+## Định danh và bảo vệ tập đánh giá
+
+Tên người không có bài riêng được giữ kèm ngữ cảnh nguồn. Chỉ hợp nhất khi tên trùng chính xác và có cùng doanh nghiệp liên hệ; các trường hợp cùng tên chưa có căn cứ phân giải được đưa vào hàng chờ. Mốc 16:55 có 7 phép hợp nhất bổ sung và 16 cạnh bị cách ly do định danh chưa rõ. Tên công ty chuẩn hóa cách viết loại hình pháp lý; không bỏ dấu tiếng Việt và không dùng so khớp gần đúng để gộp người.
+
+Các nguồn đọc để sửa luật được ghi vào `data/manifests/development-additions.json`; các cạnh có bằng chứng từ chúng không thuộc tập đánh giá. Bộ kiểm duyệt ở mốc này gồm toàn bộ 425 cạnh còn lại vì tổng thể nhỏ hơn 450. Các nhãn phải do người kiểm tra điền. **Chưa xác nhận Precision độc lập.** Nhãn của một mốc chỉ mô tả mốc đó; không tự áp dụng kết quả cho tổng thể mở rộng sau này.
+
+## Kiểm tra khả thi và bước tiếp theo
+
+Sửa độ phủ đem lại cải thiện rõ rệt trên corpus cố định, nhưng vẫn thiếu 942 nút và 4.034 cạnh so với yêu cầu. Không có căn cứ bảo đảm Wikipedia sẽ cung cấp đủ 5.000 cạnh hợp lệ trong hạn. Không ngoại suy tuyến tính từ số cạnh trung bình trên bài.
+
+Giai đoạn tiếp theo tập trung vào danh sách/cấu trúc tập đoàn và các trang có nội dung lãnh đạo, sở hữu, bổ nhiệm và M&A: mở sâu thể loại, tìm kiếm trực tiếp bằng API Wikipedia vi/en và theo các tên/liên kết còn thiếu. `scripts/target_expand.py` lưu manifest, dùng cache và bỏ qua tiêu đề đã tải hoặc đã thử. Không truy cập liên kết tham khảo, báo chí hay Wikidata.
+
+Bản đầu đã được giữ trong `checkpoints/20261110-1502/`. Các checkpoint sau giữ dữ liệu xử lý, mẫu kiểm duyệt, mã nguồn và số liệu; corpus gốc tiếp tục được lưu theo phiên bản.
+
+## Chấm nhãn của checkpoint cố định
+
+Mở `checkpoints/20261110-1655/data/evaluation/review.html`, nhập người kiểm tra, chấm đúng/sai và tải CSV nhãn. Để chấm đúng mẫu của checkpoint dù dữ liệu hiện hành đã thay đổi:
+
+```powershell
+.\.venv\Scripts\python.exe -m vnbizgraph.evaluate --labels path\to\review_labels.csv --sample checkpoints\20261110-1655\data\evaluation\review_sample.csv
+```
+
+Kết quả được ghi vào `precision.json` cạnh mẫu cố định; không ghi đè Precision của tập hiện hành. Nhãn sai không được sửa trực tiếp các cột gốc; dùng các cột `corrected_*` để đề xuất sửa.
+
+## Kiểm tra phát triển sau checkpoint
+
+Sau checkpoint, trợ lý kiểm tra 20 cạnh có bằng chứng văn xuôi được chọn ngẫu nhiên trong **tập phát triển** (seed `2026111017`). Có 11 cạnh được đánh dấu đúng sơ bộ và 9 cạnh có ít nhất một lỗi. Đây không phải Precision tổng thể, không phải tập holdout và không phải kiểm chứng độc lập. Chi tiết nằm trong `results/development_text_sample.json` và `results/development_text_sample_review.json`.
+
+Các lỗi gồm tên doanh nghiệp bị kéo dài sang mệnh đề thời gian, bí danh ngắn khớp nhầm đầu tên dài hơn, chủ tịch hội đồng sáng lập bị đồng nhất với chủ tịch HĐQT, thời gian bị lấy từ mệnh đề khác, và thuộc tính của hai người trong một câu ghi đè cùng bản ghi bằng chứng. Các lỗi này đã có sửa mã và kiểm thử hồi quy. Mẫu kiểm duyệt 16:55 vẫn là bản đóng băng trước các sửa này; không dùng nhãn của nó để tuyên bố chất lượng bản mới.
+
+Định danh công ty giữ nguyên sự khác biệt giữa CP và TNHH; chỉ chuẩn hóa cách viết tương đương của cùng loại hình. Việc hợp nhất hai tên khác nhau cần bằng chứng rõ, ví dụ cột tên viết tắt và tên pháp nhân trên cùng dòng bảng.
+
+Các lần chạy mới ghi `data/processed/input_snapshot.json` và giữ đúng từng phiên bản trong `data/raw_revisions`. Vì vậy có thể tiếp tục thu thập mà vẫn kiểm toán và tái chạy được tập đầu vào của một mốc:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\finalize_dataset.py --snapshot data\processed\input_snapshot.json
+```
+
+`results/extraction_run.json` ghi hash mã nguồn và kiểm tra mã không thay đổi trong quá trình trích xuất.

@@ -1,0 +1,36 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Robert James Cissell, CEO",
+    "Rolls-Royce Ghost",
+    "Rolls-Royce Phantom",
+    "Réunion",
+    "SCIC",
+    "Samsung",
+    "SaoTV",
+    "Shinhan Card",
+    "Sir Thomas Sutherland",
+    "Société Générale",
+    "Soobin Hoàng Sơn",
+    "Sovico Holdings",
+    "Sovico, HDBank",
+    "Sumitomo",
+    "Sumitomo Life",
+    "Suntory",
+    "Suối Trầu",
+    "Sydney",
+    "Sài Gòn (phường)",
+    "Sài Gòn (thành phố)"
+  ],
+  "missing_titles": [
+    "Sovico, HDBank",
+    "Sovico Holdings",
+    "Sir Thomas Sutherland",
+    "Shinhan Card",
+    "SaoTV",
+    "Rolls-Royce Phantom",
+    "Rolls-Royce Ghost",
+    "Robert James Cissell, CEO"
+  ],
+  "retrieved_at": "2026-11-09T22:13:36.881248+00:00"
+}

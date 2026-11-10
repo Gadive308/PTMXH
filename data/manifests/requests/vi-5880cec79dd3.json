@@ -1,0 +1,36 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Lại Văn Hoàn",
+    "Lạng Sơn",
+    "Lập Lễ",
+    "Lực lượng Bình Xuyên",
+    "Lực lượng Vũ trang nhân dân Việt Nam",
+    "M&S Bank",
+    "MB Group",
+    "Madrid",
+    "Mai Hương Nội, Phạm Thùy Linh",
+    "Mai Văn Tuất",
+    "Malaysia",
+    "Malcolm Browne",
+    "Mang Thít",
+    "Manila",
+    "Marc Merrill",
+    "Marius Moutet",
+    "Mark Tucker",
+    "Mark Tucker (kinh doanh)",
+    "Martinair",
+    "Marty d'Abbadie"
+  ],
+  "missing_titles": [
+    "Marty d'Abbadie",
+    "Mark Tucker (kinh doanh)",
+    "Mark Tucker",
+    "Marc Merrill",
+    "Mai Văn Tuất",
+    "Mai Hương Nội, Phạm Thùy Linh",
+    "MB Group",
+    "M&S Bank"
+  ],
+  "retrieved_at": "2026-11-10T10:54:21.915231+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Admirals Club",
+    "Aeromexico Connect",
+    "Aeroméxico",
+    "Air China",
+    "Air Europa",
+    "Air France",
+    "Air France-KLM",
+    "Air France–KLM",
+    "Air Hong Kong",
+    "Air Japan",
+    "Air Trust",
+    "Airbus A330",
+    "Airbus A340",
+    "Airbus A380",
+    "Alan Joyce (giám đốc)",
+    "Albert Plesman",
+    "Alberto Méndez",
+    "Aldo Mantovani",
+    "Alexei Kosygin",
+    "Alibaba Group"
+  ],
+  "missing_titles": [
+    "Aldo Mantovani",
+    "Alberto Méndez",
+    "Albert Plesman",
+    "Alan Joyce (giám đốc)",
+    "Air Trust",
+    "Air Japan",
+    "Aeromexico Connect",
+    "Admirals Club"
+  ],
+  "retrieved_at": "2026-11-10T10:50:00.297458+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Allure of the Seas",
+    "An Pha Property Investment & Development Co., Ltd",
+    "An Thinh Phat Property Investment Co., Ltd",
+    "Andrej Kiska",
+    "Annette Herfkens",
+    "App Store (iOS/iPadOS)",
+    "Arisaka",
+    "Army of the Republic of Vietnam",
+    "Asia Entertainment Inc.",
+    "Asia Pacific Breweries",
+    "AsiaSat 5",
+    "Asian Football Confederation",
+    "Asian cuisine",
+    "Audio Visual Global JSC",
+    "BBC News",
+    "BCBG Max Azria",
+    "BQ (company)",
+    "Bahamas",
+    "Bankstown",
+    "Beauty salon"
+  ],
+  "missing_titles": [
+    "Audio Visual Global JSC",
+    "Asia Entertainment Inc.",
+    "An Thinh Phat Property Investment Co., Ltd",
+    "An Pha Property Investment & Development Co., Ltd"
+  ],
+  "retrieved_at": "2026-11-09T22:02:29.781682+00:00"
+}

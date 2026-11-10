@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-11-09T21:07:12.867651+00:00",
+  "pages": 100,
+  "pages_by_language": {
+    "en": 72,
+    "vi": 28
+  },
+  "typed_entities_before_edge_filter": 81,
+  "cross_language_merges": 1,
+  "accepted_nodes": 7,
+  "nodes_by_type": {
+    "Organization": 6,
+    "Person": 1
+  },
+  "accepted_edges": 5,
+  "relation_types": 4,
+  "edges_by_type": {
+    "CEO_OF": 1,
+    "FOUNDED": 1,
+    "OWNS": 1,
+    "SUBSIDIARY_OF": 2
+  },
+  "edges_with_text_evidence": 1,
+  "candidate_observations": 6,
+  "review_observations": 0,
+  "review_reasons": {},
+  "evidence_records": 6,
+  "development_edges": 5,
+  "evaluation_edges": 0,
+  "precision_independent": null,
+  "precision_status": "chưa xác nhận Precision độc lập",
+  "targets": {
+    "nodes_2000": false,
+    "edges_5000": false,
+    "types_10": false,
+    "precision_gt_90": null
+  }
+}

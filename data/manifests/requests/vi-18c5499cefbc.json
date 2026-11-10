@@ -1,0 +1,32 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Uỷ ban Kinh tế của Quốc hội",
+    "V.League 1",
+    "VCD",
+    "VCM-01",
+    "VIDECO",
+    "VND",
+    "VNPT",
+    "VNĐ",
+    "VTV10",
+    "VTV3",
+    "VTV6",
+    "VTV8",
+    "VTV9",
+    "Victor Larue",
+    "Video on demand",
+    "Vie DRAMAS",
+    "Vie Giải Trí",
+    "VietJet Kazakhstan",
+    "VietinBank",
+    "Vietnam Airlines Cargo"
+  ],
+  "missing_titles": [
+    "Vietnam Airlines Cargo",
+    "VietJet Kazakhstan",
+    "Victor Larue",
+    "VIDECO"
+  ],
+  "retrieved_at": "2026-11-09T22:14:54.976069+00:00"
+}

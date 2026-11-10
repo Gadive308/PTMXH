@@ -1,0 +1,131 @@
+{
+  "reviewed_at": "2026-11-10T10:13:26.234911+00:00",
+  "source_snapshot": "checkpoints/20261110-1655",
+  "sampling": "20 randomly selected development edges with text evidence; NOT overall sample",
+  "independent": false,
+  "correct_preliminary": 11,
+  "reviewed": 20,
+  "not_an_independent_precision_estimate": true,
+  "items": [
+    {
+      "edge_id": "edge:10352bf87931745a7566a623",
+      "correct_preliminary": 0,
+      "reason": "Organization name includes temporal tail",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:d3e82820ad89f8b4fb5e06ad",
+      "correct_preliminary": 0,
+      "reason": "Founding council chair is not board chair",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:7ceae469ae5a90a412d258af",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:fb07f25fa097ae4a2f5eec95",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:5dd7b7145eb3310a7496badc",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:fad4901086bd74f78f9912cd",
+      "correct_preliminary": 0,
+      "reason": "Organization name includes descriptive clause",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:75c8c99b2c479401de1c51ec",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:7327e571f9c56c27ff2a889b",
+      "correct_preliminary": 0,
+      "reason": "Temporal status leaked from former-owner clause",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:2ff348e6a8a03f82486d6842",
+      "correct_preliminary": 0,
+      "reason": "Evidence role_text overwritten by another person in same sentence",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:57c2a6bf1e462f0739c08769",
+      "correct_preliminary": 0,
+      "reason": "Partial person name with discourse adverb",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:9c26dc16507ae1bd881a0a00",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:258fe2b8875c693ac0fef11e",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:936e1116afc4973eccf7a9e3",
+      "correct_preliminary": 0,
+      "reason": "Short Vincom alias matched inside Vincom Retail",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:4c2325743be3ff8929ef25e6",
+      "correct_preliminary": 0,
+      "reason": "Short bank alias matched inside Sai Gon-Ha Noi bank name",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:96112ff0a430164f59981aa1",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:54d78fd20f72f850a5679f51",
+      "correct_preliminary": 0,
+      "reason": "Different legal forms merged without identity evidence",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:0fc9add8f5f72bf5352df765",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:e46f44eba4c764f26427aa03",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:fa0bde8a21f88f9f72451d1e",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:aa8949812a4f66bc2c0f3411",
+      "correct_preliminary": 1,
+      "reason": "Source supports displayed relation and inspected attributes",
+      "reviewer_type": "assistant_development_review"
+    }
+  ]
+}

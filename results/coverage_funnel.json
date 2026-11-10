@@ -1,0 +1,16 @@
+{
+  "measured_at": "2026-11-10T08:20:02.828369+00:00",
+  "raw_pages": 3296,
+  "typed_pages": 1018,
+  "in_scope_source_pages": 584,
+  "relation_sentences": 3484,
+  "candidate_observations": 158,
+  "pages_with_candidates": 104,
+  "scope_type_distribution": {
+    "('Organization', False)": 202,
+    "(None, False)": 2278,
+    "('Organization', True)": 375,
+    "('Person', False)": 232,
+    "('Person', True)": 209
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-11-10T10:44:11.149439+00:00",
+  "pages": 5450,
+  "pages_by_language": {
+    "en": 1894,
+    "vi": 3556
+  },
+  "typed_entities_before_edge_filter": 4510,
+  "cross_language_merges": 214,
+  "source_modes": {
+    "vietnam_entity": 659,
+    "foreign_source_with_vietnam_link": 218,
+    "vietnam_list": 32
+  },
+  "accepted_nodes": 1230,
+  "nodes_by_type": {
+    "Person": 465,
+    "Organization": 765
+  },
+  "accepted_edges": 1135,
+  "relation_types": 14,
+  "edges_by_type": {
+    "FOUNDED": 167,
+    "SUBSIDIARY_OF": 428,
+    "CEO_OF": 163,
+    "CHAIRPERSON_OF": 157,
+    "BOARD_MEMBER_OF": 14,
+    "DEPUTY_CEO_OF": 70,
+    "DIRECTOR_OF": 25,
+    "OWNS": 67,
+    "MERGED_INTO": 1,
+    "ACQUIRED_STAKE_IN": 3,
+    "VICE_CHAIRPERSON_OF": 30,
+    "CFO_OF": 2,
+    "PRESIDENT_OF": 6,
+    "DIVESTED": 2
+  },
+  "edges_with_text_evidence": 228,
+  "edges_with_table_evidence": 185,
+  "edges_with_list_evidence": 270,
+  "nodes_without_own_article": 844,
+  "mention_identity_merges": 22,
+  "identity_quarantined_edges": 18,
+  "candidate_observations": 2238,
+  "review_observations": 739,
+  "review_reasons": {
+    "outside_vietnam_one_hop_scope": 607,
+    "empty_visible_evidence": 5,
+    "event_date_missing_or_ambiguous": 3,
+    "identity_same_name_without_corroboration": 18,
+    "parent_field_lists_shareholders_without_control": 37,
+    "share_purchase_not_whole_company": 2,
+    "negated_or_proposed_or_future": 24,
+    "role_after_death_or_undated_deceased_person": 16,
+    "indirect_ownership_needs_review": 2,
+    "role_field_has_unresolved_context": 22,
+    "asset_or_division_not_company": 1,
+    "unparsed_role_clause": 2
+  },
+  "evidence_records": 2166,
+  "development_edges": 583,
+  "evaluation_edges": 552,
+  "precision_independent": null,
+  "precision_status": "chưa xác nhận Precision độc lập",
+  "targets": {
+    "nodes_2000": false,
+    "edges_5000": false,
+    "types_10": true,
+    "precision_gt_90": null
+  },
+  "resolver_pages": 5450
+}

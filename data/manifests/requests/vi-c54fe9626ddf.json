@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Groupe Casino",
+    "Gtel Mobile",
+    "Géant Casino",
+    "Gò Vấp",
+    "HDBank",
+    "HSBC Holdings",
+    "HTV",
+    "HTV2 - Vie Channel",
+    "HTV3",
+    "HTVC",
+    "Hai Bà Trưng",
+    "Haiti",
+    "Hanoi Telecom",
+    "HanoiTelecom, Hutchison",
+    "Harvard",
+    "Hillary Clinton",
+    "Hiệp hội Doanh nghiệp nhỏ và vừa Việt Nam",
+    "Hiệp hội Thép Việt Nam",
+    "Hiệp hội Vận tải Hàng không Quốc tế",
+    "Hiệp hội Điều Việt Nam"
+  ],
+  "missing_titles": [
+    "HanoiTelecom, Hutchison",
+    "HSBC Holdings",
+    "Géant Casino"
+  ],
+  "retrieved_at": "2026-11-09T22:10:46.453573+00:00"
+}
