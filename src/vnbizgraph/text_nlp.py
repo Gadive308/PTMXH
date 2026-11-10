@@ -42,7 +42,7 @@ def name_before_role(prefix):
     if len(suffix)<2:return None
     before=text[:suffix[-1].start()]
     # A country or company-name suffix in a biography is not a new person.
-    if before.strip() and not re.search(r'(?:[,;:–—\-(*#]|\b(?:ông|bà|Mr\.?|Mrs\.?|Ms\.?))\s*$',before,re.I):return None
+    if before.strip() and not re.search(r'(?:[,;:–—\-(*#]|\b(?:and|và|ông|bà|Mr\.?|Mrs\.?|Ms\.?))\s*$',before,re.I):return None
     name=text[suffix[-1].start():suffix[0].end()]
     if len(suffix)==2 and not name.isascii() and not re.search(r'\b(?:ông|bà)\s*$',before,re.I):return None
     return name
@@ -60,6 +60,27 @@ def context_mentions(ex,page,subject,text,mentions):
             if continuation and continuation[1][0].isupper() and continuation[1].casefold() not in {'ceo','chairman','chairperson','president','chủ','tổng','là'}:continue
             mentions.append((match.start(),match.end(),eid));occupied.append((match.start(),match.end()))
     return sorted(mentions)
+
+def explicit_role_list(ex,page,subject,text,mentions,role_end,locator):
+    """Resolve a semicolon list explicitly introduced by 'of:'/'của:'."""
+    tail=text[role_end:]
+    lead=re.match(r'^\s*(?:(?:of|at|của|tại)\b\s*:|:)\s*',tail,re.I)
+    if not lead or ';' not in tail:return []
+    result=[];base=role_end+lead.end()
+    for match in re.finditer(r'[^;]+',text[base:]):
+        start,end=base+match.start(),base+match.end()
+        contained=[m for m in mentions if start<=m[0] and m[1]<=end and ex.index.entities[m[2]]['type']=='Organization']
+        org=None
+        if len(contained)==1:
+            a,b,eid=contained[0]
+            residue=text[start:a]+text[b:end]
+            residue=re.sub(r'\([^)]*\)','',residue)
+            residue=re.sub(r'\b(?:'+ORG_WORDS+r')\b','',residue,flags=re.I)
+            if not any(c.isalpha() for c in residue):org=eid
+        elif not contained:
+            org=resolve_mention(ex.index,page,match[0].strip().rstrip('.'),'Organization',subject,locator,typed_slot=False)
+        if org and org not in result:result.append(org)
+    return result
 
 def extract_text(ex,page,subject,raw):
     from .extract import roles,clear_role_context,role_is_valid,attributes
@@ -117,7 +138,7 @@ def extract_text(ex,page,subject,raw):
                     if re.fullmatch(r'\s*[,;]?\s*(?:(?:và|kiêm|and|also|đồng thời|nguyên|cựu|former|currently|hiện|từng|là)\s*)*',gap,re.I):
                         person=previous_role['person'];role_prefix=gap
                         role_context['coordinated_role_subject']=person
-                if not person and subject_type=='Person' and career_prefix(text[:role.start()],section):
+                if not person and subject_type=='Person' and re.match(r'^\s*[*#]',sentence) and career_prefix('* '+text[:role.start()].lstrip('*# '),section):
                     person=subject;role_prefix=text[:role.start()]
                     role_context['implicit_subject']='article_person_in_dated_career_list'
                 if not person:
@@ -127,6 +148,13 @@ def extract_text(ex,page,subject,raw):
                         pos=text[:role.start()].rfind(name)
                         role_prefix=text[pos+len(name):role.start()] if pos>=0 else ''
                 if not person:continue
+                listed=explicit_role_list(ex,page,subject,text,mentions,role.end(),loc)
+                if listed:
+                    temporal=attributes(role_prefix+role[0],'state')['temporal_status']
+                    if re.search(r'\bnguyên\b',role_prefix,re.I):temporal='historical'
+                    for target in listed:
+                        ex.propose(page,person,relation,target,sentence,'text_coordinated_role_list',loc,extra=dict(role_context,role_text=role[0],temporal_status=temporal,role_target_list=True))
+                    continue
                 org=None
                 target_end=role.end()
                 after=[m for m in mentions if m[0]>=role.end() and ex.index.entities[m[2]]['type']=='Organization']
@@ -135,7 +163,7 @@ def extract_text(ex,page,subject,raw):
                     if len(gap)<100 and clear_role_context(gap):org=first[2];target_end=first[1]
                 tail=text[role.end():]
                 if not org:
-                    tail_name=re.sub(r'^\s*(?:of|at|của|tại)\s+','',tail,flags=re.I)
+                    tail_name=re.sub(r'^\s*(?:of|at|của|tại)\b\s*:?\s*','',tail,flags=re.I)
                     tail_name=re.split(r'[,;.!?]|\s+(?:từ|đến|hoạt động|toàn cầu|since|until|in|vào năm|năm)\b',tail_name)[0].strip()
                     if valid_name(tail_name,'Organization',typed_slot=True):
                         org=resolve_mention(ex.index,page,tail_name,'Organization',subject,loc,typed_slot=True)

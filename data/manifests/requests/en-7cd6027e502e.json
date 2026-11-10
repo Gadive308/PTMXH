@@ -1,0 +1,32 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "smart television app",
+    "socialist camp",
+    "solid-state battery",
+    "southern Vietnam",
+    "speed of sound",
+    "stock exchange",
+    "transistor",
+    "vacuum tube",
+    "ward (electoral subdivision)",
+    "ward speaker",
+    "whisky",
+    "yeast",
+    "yen",
+    "À la carte",
+    "Đinh La Thăng",
+    "Đinh Đức Thiện",
+    "Đặng Xuân Khu",
+    "Đồng Sĩ Nguyên",
+    "İlker Aycı",
+    "Ōita Prefecture"
+  ],
+  "missing_titles": [
+    "Đặng Xuân Khu",
+    "Đinh Đức Thiện",
+    "Ward speaker"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:59:49.652302+00:00"
+}

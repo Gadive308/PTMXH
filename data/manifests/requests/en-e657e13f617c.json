@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Abu Dhabi Developmental Holding Company",
+    "AdTruth",
+    "Adam Opel",
+    "Adaptive Transform Acoustic Coding",
+    "Administrator (business)",
+    "Adriana Cisneros",
+    "Advanced Mobile Phone System",
+    "Aegean Airlines",
+    "Africa",
+    "Aging in the American workforce",
+    "Agustín Pichot",
+    "Ahmed bin Saif Al Nahyan",
+    "Ahmet Bolat",
+    "Air Afrique",
+    "Air Albania",
+    "Air Arabia Abu Dhabi",
+    "Air Astana Terminal Services",
+    "Air Berlin",
+    "Air Canada",
+    "Air Charter International"
+  ],
+  "missing_titles": [
+    "Air Astana Terminal Services",
+    "Ahmet Bolat"
+  ],
+  "retrieved_at": "2026-11-10T11:04:32.402977+00:00"
+}

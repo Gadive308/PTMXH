@@ -61,3 +61,45 @@ Các lần chạy mới ghi `data/processed/input_snapshot.json` và giữ đún
 ```
 
 `results/extraction_run.json` ghi hash mã nguồn và kiểm tra mã không thay đổi trong quá trình trích xuất.
+
+## Kiểm tra chạy lại sau khi nhận kết quả từ máy khác
+
+Ảnh người dùng cung cấp ghi 4.449 trang, 1.131 nút, 1.048 cạnh, 14 loại;
+94 kiểm thử đạt, 2 thất bại và 12 lỗi audit. Đây là số liệu người dùng cung cấp,
+không phải kết quả đã đọc trực tiếp từ máy đó. Đầu vào nhỏ hơn snapshot 5.450
+trang trên máy phát triển nên không so sánh số cạnh như hai lần tái tạo cùng dữ liệu.
+
+Hai kiểm thử phối hợp chức vụ/danh sách công tác đã được sửa. 12 lỗi tên đều do
+`bulleted list` bị bộ làm sạch bỏ mất; kiểm toán bản 7.410 trang sau sửa đạt lúc
+23:58 ngày 10/11, gồm kiểm tra 7.410 hash bài gốc. Kiểm toán này chỉ chứng minh
+tính toàn vẹn và cấu trúc, không thay thế kiểm tra ngữ nghĩa.
+
+Lỗi API thiếu `pageid` đã được tái hiện bằng kiểm thử và xử lý trong collector.
+Rà lại request phát hiện một lô thật bị gián đoạn bởi `Air France{{endash}}KLM`.
+Đã khôi phục 18 trang hợp lệ, gồm 17 trang chưa lưu; một tiêu đề không hợp lệ và
+một tiêu đề không tồn tại được ghi riêng. Manifest mới phân biệt `processing`
+và `complete`, tránh bỏ sót cả lô khi chạy tiếp sau gián đoạn.
+
+Rà soát phát triển 15 cạnh thuộc chức vụ mới có 14 quan sát được trợ lý đánh dấu
+đúng sơ bộ, một đích UBND sai phạm vi. Quét cấu trúc tên phát hiện thêm hội đoàn
+không thuộc lõi công ty; đã chặn các tên này. VTC và Đoàn cải lương Thanh Nga được
+giữ vì chính Wikipedia định kiểu doanh nghiệp; không quyết định chỉ theo tiền tố tên.
+Các kết quả sơ bộ đều được lưu riêng và không phải Precision độc lập.
+
+Kiểm tra lại 9 lỗi văn bản cũ dùng đúng các trích đoạn phát triển đã đọc trước,
+không đọc mẫu holdout để sửa luật. Một lỗi còn kéo `của:` vào tên ngân hàng đã
+được sửa thêm; chức vụ áp dụng cho danh sách công ty sau dấu hai chấm được xử lý
+theo từng mục, với kiểm thử chặn cơ quan công quyền và mệnh đề không phải tên.
+
+Kiểm tra định danh tiếp theo phát hiện hai cạnh chức vụ Vietcombank bị nối với
+bài nghệ danh Sơn Tùng M-TP qua bí danh Nguyễn Thanh Tùng. Infobox ở phiên bản
+vi:52742/75627658 liên kết tới `[[Nguyễn Thanh Tùng]]`. Danh sách lãnh đạo ghi tên
+bằng văn bản. Một bí danh trong Infobox của bài nghệ sĩ không đủ để định danh
+đích của liên kết đó. Bộ phân giải kiểm tra tiêu đề bài đích theo ngôn ngữ và
+giữ tên lãnh đạo theo ngữ cảnh ngân hàng. `identity_cautions` lưu căn cứ tách
+hai người. Kiểm tra lại trên phiên bản bài đã lưu thu được hai chức vụ cùng gắn
+với tên Nguyễn Thanh Tùng trong ngữ cảnh ngân hàng.
+
+Khảo sát phát triển cũng tìm thấy 9 dòng tên dưới tiêu đề chức vụ rõ (VinFast và
+Viettel) chưa được nhận. Bộ đọc danh sách đã hỗ trợ dạng này; tiêu đề “Previous
+CEO” giữ trạng thái quá khứ. Tiêu đề chung “Leadership” không tự tạo chức vụ.

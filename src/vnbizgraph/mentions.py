@@ -11,7 +11,7 @@ from .storage import digest
 
 ORG_WORDS=r'công ty|tổng công ty|tập đoàn|ngân hàng|hãng hàng không|doanh nghiệp|CTCP|TNHH|corporation|company|limited|ltd\.?|inc\.?|group|bank|airlines?|holdings?|Pte\.?'
 BAD_NAMES=re.compile(r'^(?:công ty|công ty con|công ty cổ phần|tập đoàn|doanh nghiệp|ngân hàng|company|subsidiary|corporation|group|unknown|none|n/?a|không|chính phủ|nhà nước|government|state|tư nhân|cá nhân|public|private|cổ đông|shareholders?|các cổ đông|gia đình|family)$',re.I)
-BAD_ORG=re.compile(r'^(?:bộ |ủy ban|uỷ ban|chính phủ|nhà nước|đảng |quân đội|hội đồng|ban |sở |cục |tổng cục|vụ |đài |trung tâm|nhà hát|bệnh viện|khách sạn|sân bay|ministry|government|people.s committee|university|trường |nhà máy|factory|chi nhánh|branch|văn phòng|office|cửa hàng|showroom|dự án|project|thương hiệu|brand)',re.I)
+BAD_ORG=re.compile(r'^(?:bộ |ủy ban|uỷ ban|UBND\b|HĐND\b|HDND\b|quốc hội|hội |hiệp hội|liên đoàn|chính phủ|nhà nước|đảng |quân đội|hội đồng|ban |sở |cục |tổng cục|vụ |đài |trung tâm|nhà hát|bệnh viện|khách sạn|sân bay|ministry|government|association|federation|council|people.s committee|university|trường |nhà máy|factory|chi nhánh|branch|văn phòng|office|cửa hàng|showroom|dự án|project|thương hiệu|brand)',re.I)
 
 def name_key(name):
     # Punctuation/case and legal-form spelling, never accents or token order.
@@ -35,6 +35,7 @@ def clean_name(raw):
 
 def valid_name(name,expected,typed_slot=False):
     if not 3<=len(name)<=180 or BAD_NAMES.fullmatch(name):return False
+    if name.count('(')!=name.count(')'):return False
     if re.search(r'ENTITYwpZ|UNKNOWNLINK|context:|mention:',name):return False
     if re.search(r'https?://|[{}<>\n;=|]|\b(?:và|and|hoặc|or|là|was|is|đã|được|sở hữu|thành lập|kiêm|gồm|bao gồm|hoạt động|theo mô hình|từ cuối|đến đầu)\b',name,re.I):return False
     if expected=='Person':
@@ -42,12 +43,12 @@ def valid_name(name,expected,typed_slot=False):
         if re.search(r'[\d%()/:,]',name):return False
         tokens=name.replace('-',' ').split()
         return 2<=len(tokens)<=7 and all(t[0].isupper() or t in ('de','van','von','bin','al') for t in tokens) and sum(c.isalpha() for c in name)>4
-    if BAD_ORG.search(name) or re.search(r'\d\s*%|\b(?:tỷ|triệu|billion|million|university|school|award|awards|center|centre)\b|^trung tâm|^viện ',name,re.I):return False
+    if BAD_ORG.search(name) or re.search(r'\d\s*%|\b(?:tỷ|triệu|billion|million|university|school|award|awards|center|centre)\b|^(?:trung tâm|viện |học viện|đại học|kho bạc|tòa án|toà án|binh đoàn|sư đoàn|lữ đoàn|trung đoàn|tiểu đoàn|cộng hòa|cộng hoà|republic of|socialist republic|nước |tỉnh |thành phố |quận |huyện |xã |phường |tỉnh ủy|tỉnh uỷ|thành ủy|thành uỷ)',name,re.I):return False
     if not any(c.isupper() for c in name):return False
     if not typed_slot and not re.search(ORG_WORDS,name,re.I):return False
     return len(name.split())<=28
 
-def resolve_mention(index,page,raw,expected,anchor,locator,typed_slot=False,scope=False):
+def resolve_mention(index,page,raw,expected,anchor,locator,typed_slot=False,scope=False,issuer_cell=False):
     """Resolve an entire typed slot; preserve its explicit name and provenance."""
     name=clean_name(raw)
     # A single identity link is useful, but an airport/company piped mismatch
@@ -55,12 +56,22 @@ def resolve_mention(index,page,raw,expected,anchor,locator,typed_slot=False,scop
     links=index.linked_entities(page['language'],raw)
     direct=index.resolve(page['language'],name)
     if direct and index.entities[direct]['type']!=expected:return None
+    weak_alias=None
+    if direct and expected=='Person' and direct!=anchor and norm(name) not in index.entities[direct].get('primary_names',[]):
+        if not any(eid==direct and name==display for eid,_,display in links):
+            weak_alias=direct;direct=None
     if direct and index.entities[direct]['type']==expected:
         if (page['language'],norm(name)) not in index.ambiguous_names:return direct
         return None
     if len(links)==1 and links[0][0] and index.entities[links[0][0]]['type']==expected:
         if name==links[0][2]:return links[0][0]
-    if not valid_name(name,expected,typed_slot):return None
+    validation_name=name
+    if issuer_cell and expected=='Organization' and re.match(r'^(?:công ty|tổng công ty|ngân hàng|tập đoàn|CTCP)\b',name,re.I):
+        # A legal issuer name may join activities with "và". Reject a second
+        # legal entity or a full clause after the conjunction.
+        if re.search(r'\bvà\s+(?:công ty|tổng công ty|ngân hàng|tập đoàn|CTCP)\b',name,re.I):return None
+        validation_name=re.sub(r'\bvà\b',' ',name,flags=re.I)
+    if not valid_name(validation_name,expected,typed_slot):return None
     # Do not create a second identity for a known ambiguous/disallowed page.
     if (page['language'],norm(name)) in index.ambiguous_names:return None
     known=index.by_title.get((page['language'],norm(name)))
@@ -72,6 +83,7 @@ def resolve_mention(index,page,raw,expected,anchor,locator,typed_slot=False,scop
         index.exact_name_lookup={}
         for eid,entity in index.entities.items():
             for alias in entity['aliases']:
+                if entity['type']=='Person' and entity.get('pages') and norm(alias) not in entity.get('primary_names',[]):continue
                 index.exact_name_lookup.setdefault((entity['type'],name_key(alias)),set()).add(eid)
         lookup=index.mention_lookup
     candidates=index.exact_name_lookup.get((expected,key),set())
@@ -93,6 +105,9 @@ def resolve_mention(index,page,raw,expected,anchor,locator,typed_slot=False,scop
             'identity_method':'source_typed_name','identity_status':'context_qualified' if expected=='Person' else 'exact_name_unlinked',
             'identity_anchor':identity_anchor,'normalized_name':key,'mentions':[]}
     entity=index.entities[eid]
+    if weak_alias:
+        caution={'article_entity_id':weak_alias,'reason':'secondary personal alias alone is insufficient identity evidence'}
+        if caution not in entity.setdefault('identity_cautions',[]):entity['identity_cautions'].append(caution)
     if scope:entity['in_vietnam_scope']=True
     if name not in entity['aliases']:entity['aliases'].append(name)
     observation={'language':page['language'],'page_id':page['page_id'],'revision_id':page['revision_id'],
@@ -109,7 +124,7 @@ def split_names(raw):
     value=strip_refs(raw)
     code=mw.parse(value)
     for template in list(code.filter_templates()):
-        if norm(str(template.name)) in ('ubl','unbulleted list','hlist','plainlist','plain list','flatlist'):
+        if norm(str(template.name)) in ('ubl','unbulleted list','bulleted list','bullet list','hlist','plainlist','plain list','flatlist'):
             code.replace(template,'\n'.join(str(p.value) for p in template.params if str(p.name).strip().isdigit()))
     value=str(code)
     return [x.strip(' *#\n\t') for x in re.split(r'<br\s*/?>|\n\s*[*#]|\n|;',value,flags=re.I) if x.strip(' *#\n\t')]

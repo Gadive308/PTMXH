@@ -1,9 +1,26 @@
 {
-  "checked_at": "2026-11-10T10:49:58.313299+00:00",
-  "passed": false,
-  "nodes": 1230,
-  "edges": 1135,
-  "errors": {
-    "entity name absent from visible source": 12
-  }
+  "checked_at": "2026-11-10T22:21:14.682774+00:00",
+  "passed": true,
+  "nodes": 1305,
+  "edges": 1224,
+  "raw_pages": 8809,
+  "raw_hashes_verified": 8809,
+  "checks": [
+    "unique canonical IDs",
+    "unique semantic edges",
+    "typed endpoints and direction schema",
+    "no self edges",
+    "every counted node incident to accepted edge",
+    "source-only names have typed naming evidence and matching revision",
+    "every edge has a Vietnam-scoped endpoint",
+    "every accepted edge has nonempty evidence",
+    "only vi/en Wikipedia evidence URLs",
+    "revision IDs match cached pages",
+    "SHA256 raw page integrity"
+  ],
+  "not_proven": [
+    "semantic truth",
+    "independent Precision",
+    "all homonyms and cross-language duplicates resolved"
+  ]
 }

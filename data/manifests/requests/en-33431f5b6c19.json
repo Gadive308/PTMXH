@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Judy Hopps",
+    "Julia Haart",
+    "Jun Young-Hyun",
+    "Jungheinrich",
+    "Jurong Point",
+    "Justin Bieber",
+    "K-Mobile (Kazakhstan)",
+    "KLCC Park",
+    "KLCC Property Holdings",
+    "KLM",
+    "KLM Asia",
+    "KT Corporation",
+    "KT Wiz",
+    "Kakao",
+    "Kakuei Tanaka",
+    "Kamala Harris",
+    "Kampuchean Communist Party",
+    "Kampuchean People's Revolutionary Party",
+    "Kangar",
+    "Kansas City, Missouri"
+  ],
+  "missing_titles": [
+    "K-Mobile (Kazakhstan)",
+    "Jun Young-Hyun"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:52:19.257535+00:00"
+}

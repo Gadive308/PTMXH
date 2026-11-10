@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Vietnam Bond Indexes",
+    "Vietnam Consumer Confidence Index",
+    "Vietnam Investor Confidence Index",
+    "Vietnam Securities Indexes",
+    "Vietnam Software Association",
+    "Vietnamese Fatherland Front",
+    "Vietnamese Fatherland Front#Former Front organisations",
+    "VimpelCom Ltd.",
+    "Vinashin",
+    "Vincent Yang",
+    "Virgin Atlantic",
+    "Virgin Australia",
+    "Virgin Mobile USA",
+    "Vishipco Line",
+    "Vitaly Vorotnikov",
+    "Vivo Energy",
+    "Vladimir Putin",
+    "Volkswagen Group",
+    "Voluntary Employee Beneficiary Association",
+    "Volvo"
+  ],
+  "missing_titles": [
+    "Vishipco Line",
+    "Vincent Yang"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:58:16.784592+00:00"
+}

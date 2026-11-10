@@ -79,8 +79,11 @@ def extract_table(ex,page,subject,table,ti,section):
             oc=org_cols[0]
             group_context=group or section
             group_member=bool(re.search(r'công ty con|subsidiar',group_context,re.I)) and not re.search(r'liên kết|liên doanh|associat|joint.venture|dưới 50|under 50',group_context,re.I)
+            # Explicit corporate-group membership establishes relevance to the
+            # Vietnamese group, but does not by itself establish control.
+            scope_member=group_member or bool(re.search(r'tập đoàn thành viên|công ty thành viên',group_context,re.I))
             listed_domestic=subject_type=='SourceContext' and not re.search(r'foreign|nước ngoài|overseas',context,re.I)
-            org=resolve_mention(ex.index,page,row[oc].raw,'Organization',subject,loc+f'.col.{oc}',typed_slot=True,scope=(group_member or listed_domestic) and ex.index.entities[subject]['in_vietnam_scope'])
+            org=resolve_mention(ex.index,page,row[oc].raw,'Organization',subject,loc+f'.col.{oc}',typed_slot=True,scope=(scope_member or listed_domestic) and ex.index.entities[subject]['in_vietnam_scope'])
             if org:
                 # Same-row name/legal-name columns are explicit alias evidence.
                 for ai,h in enumerate(hdr):
@@ -146,7 +149,7 @@ def extract_lists(ex,page,subject,raw):
             name=re.split(r'\s*[:;]|\s+[–—]\s+',value,maxsplit=1)[0]
             org=resolve_mention(ex.index,page,name,'Organization',subject,loc,typed_slot=True,scope=ex.index.entities[subject]['in_vietnam_scope'])
             ex.propose(page,org,'SUBSIDIARY_OF',subject,'Section: '+section+'\n'+line,'section_list',loc)
-        if not re.search(r'lãnh đạo|quản trị|giám đốc|chair|board|management|leadership|executive|president',section,re.I):continue
+        if not re.search(r'lãnh đạo|quản trị|giám đốc|chair|board|management|leadership|executive|president|\b(?:CEO|CFO|COO)\b',section,re.I):continue
         if ':' in text:
             first,last=value.split(':',1)
             if roles(plain(first)) and clear_role_context(plain(first)):
@@ -156,9 +159,14 @@ def extract_lists(ex,page,subject,raw):
             elif re.fullmatch(r'\s*(?:19|20)\d{2}\s*[-–—]\s*(?:(?:19|20)\d{2}|nay|present)\s*',plain(first),re.I) and roles(next(reversed(hierarchy.values()),'')):
                 name=last;role_text=next(reversed(hierarchy.values()))
             else:continue
-            person=resolve_mention(ex.index,page,name,'Person',subject,loc,typed_slot=True)
-            for rel in roles(role_text):
-                historical=bool(re.search(r'(?:19|20)\d{2}\s*[-–—]\s*(?:19|20)\d{2}',text))
-                extra={'role_text':role_text,'section_context':section}
-                if historical:extra['temporal_status']='historical'
-                ex.propose(page,person,rel,subject,'Section: '+section+'\n'+line,'section_list',loc,extra=extra)
+        else:
+            role_text=next(reversed(hierarchy.values()),'')
+            role_header=re.sub(r'^(?:các|danh sách|previous|former|past|current)\s+','',role_text,flags=re.I)
+            if not roles(role_header) or not clear_role_context(role_header):continue
+            name=value
+        person=resolve_mention(ex.index,page,name,'Person',subject,loc,typed_slot=True)
+        for rel in roles(role_text):
+            historical=bool(re.search(r'(?:19|20)\d{2}\s*[-–—]\s*(?:19|20)\d{2}',text) or re.search(r'previous|former|past|nguyên|cựu|qua các thời kỳ',role_text,re.I))
+            extra={'role_text':role_text,'section_context':section}
+            if historical:extra['temporal_status']='historical'
+            ex.propose(page,person,rel,subject,'Section: '+section+'\n'+line,'section_list',loc,extra=extra)

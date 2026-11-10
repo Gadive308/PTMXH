@@ -1,12 +1,22 @@
-[
-  {
-    "file": "source-and-results.zip",
-    "hash_matches": true,
-    "bad_zip_member": null
-  },
-  {
-    "file": "wikipedia-data.zip",
-    "hash_matches": true,
-    "bad_zip_member": null
-  }
-]
+{
+  "checked_at": "2026-11-10T22:32:51.616395+00:00",
+  "passed": true,
+  "archives": [
+    {
+      "file": "source-and-results.zip",
+      "sha256_verified": true,
+      "crc_verified": true,
+      "members": 87
+    },
+    {
+      "file": "wikipedia-data.zip",
+      "sha256_verified": true,
+      "crc_verified": true,
+      "members": 19809
+    }
+  ],
+  "snapshot": "948186ce7bf5f92b3d7745f12f2c88f46e30d10e23022a95e2ca4dc1c4cc4e3b",
+  "replay_revisions_present": 8809,
+  "packaged_source_matches_extraction": true,
+  "packaged_graph_matches_neo4j": true
+}

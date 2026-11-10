@@ -2,7 +2,7 @@
 import re
 import unicodedata
 from collections import defaultdict
-from .mentions import name_key
+from .mentions import name_key,valid_name
 from .storage import digest
 from .schema import RELATIONS
 
@@ -31,7 +31,7 @@ def reconcile(ex):
     for pair in getattr(ex.index,'explicit_identity_pairs',[]):
         if pair['a'] in used and pair['b'] in used:merge(pair['a'],pair['b'],'same_row_name_and_legal_name: '+pair['revision_url']+' '+pair['locator'])
     groups=defaultdict(set)
-    for eid in used:
+    for eid in sorted(used):
         entity=entities[eid]
         if entity['type']=='Organization':
             for alias in entity['aliases']:
@@ -48,23 +48,26 @@ def reconcile(ex):
         if entities[src]['type']=='Person' and entities[dst]['type']=='Organization':employers[src].add(find(dst))
         if entities[dst]['type']=='Person' and entities[src]['type']=='Organization':employers[dst].add(find(src))
     people=defaultdict(set)
-    for eid in used:
-        if entities[eid]['type']=='Person':people[name_key(entities[eid]['name'])].add(eid)
+    for eid in sorted(used):
+        if entities[eid]['type']=='Person':
+            people[name_key(entities[eid]['name'])].add(eid)
+            for alias in entities[eid]['aliases']:
+                if valid_name(alias,'Person',typed_slot=True):people[name_key(alias)].add(eid)
     for key,ids in people.items():
         ordered=sorted(ids)
         for i,a in enumerate(ordered):
             for b in ordered[i+1:]:
-                if employers[a]&employers[b]:merge(a,b,'exact_person_name_and_shared_corporate_endpoint')
+                if employers[a]&employers[b]:merge(a,b,'explicit_person_name_or_alias_and_shared_corporate_endpoint')
     # English Wikipedia sometimes writes Vietnamese names without accents.
     # Permit only ASCII -> one accented candidate, with the same employer;
     # never merge two differently accented Vietnamese names by accent removal.
     transliterations=defaultdict(set)
-    for eid in used:
+    for eid in sorted(used):
         if entities[eid]['type']!='Person':continue
         folded=''.join(c for c in unicodedata.normalize('NFD',name_key(entities[eid]['name']).replace('đ','d')) if not unicodedata.combining(c))
         transliterations[folded].add(eid)
     for ids in transliterations.values():
-        for a in ids:
+        for a in sorted(ids):
             if not entities[a]['name'].isascii():continue
             matches={find(b) for b in ids if not entities[b]['name'].isascii() and employers[a]&employers[b]}
             if len(matches)==1:merge(a,next(iter(matches)),'unaccented_name_and_shared_corporate_endpoint')
@@ -75,7 +78,7 @@ def reconcile(ex):
             unresolved={eid for eid in roots if not entities[eid]['pages']}
             quarantine.update(unresolved)
             conflicts.append({'normalized_name':key,'entity_ids':sorted(roots),'status':'review_same_name_without_corroboration'})
-    for eid in used:
+    for eid in sorted(used):
         root=find(eid)
         if root==eid:continue
         target,other=entities[root],entities[eid]
@@ -103,4 +106,28 @@ def reconcile(ex):
         event=candidate['attributes'].get('event_year') if RELATIONS[candidate['type']]['kind']=='event' else ''
         candidate['id']='edge:'+digest('|'.join((candidate['source'],candidate['type'],candidate['target'],event or '')))[:24]
     ex.edges=new_edges
-    return {'merges':log,'unresolved_name_groups':conflicts,'quarantined_edges':dropped,'policy':'Exact company names normalize legal forms; people need exact name plus common corporate endpoint. Remaining unlinked person homonyms are excluded from accepted graph.'}
+    # One explicit appointment predicate is counted as an event. Do not also
+    # count its paraphrase as a role state; independent role evidence survives.
+    from .extract import roles
+    appointment_observations=set()
+    for edge in new_edges.values():
+        if edge['type']!='APPOINTED':continue
+        for evid in edge['evidence_ids']:
+            ev=ex.evidence[evid];company=ev['attributes'].get('role_company_id',edge['source'])
+            if company in parent:company=find(company)
+            for role in roles(ev['attributes'].get('role_text','')):
+                appointment_observations.add((edge['target'],role,company,ev['language'],ev['revision_id'],ev['text']))
+    suppressed=set()
+    for key,edge in list(new_edges.items()):
+        keep=[]
+        for evid in edge['evidence_ids']:
+            ev=ex.evidence[evid]
+            observation=(edge['source'],edge['type'],edge['target'],ev['language'],ev['revision_id'],ev['text'])
+            if observation in appointment_observations:suppressed.add(evid)
+            else:keep.append(evid)
+        if keep:edge['evidence_ids']=keep
+        else:del new_edges[key]
+    for candidate in ex.candidates:
+        if candidate['evidence_id'] in suppressed and candidate['status']=='accepted_rule':
+            candidate.update(status='review',reason='role_state_duplicate_of_explicit_appointment_event')
+    return {'merges':log,'unresolved_name_groups':conflicts,'quarantined_edges':dropped,'appointment_state_observations_suppressed':len(suppressed),'policy':'Exact company names normalize legal forms; people need exact name plus common corporate endpoint. Remaining unlinked person homonyms are excluded from accepted graph.'}

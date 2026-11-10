@@ -1,0 +1,35 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Đảng Dân chủ (Việt Nam Cộng hòa)",
+    "Đảng Dân chủ Tự do (Đức)",
+    "Đảng Xã hội (Pháp)",
+    "Đảng Xã hội Thiên Chúa giáo",
+    "Đảng bộ Chính phủ Việt Nam",
+    "Đảng bộ các cơ quan Đảng Trung ương",
+    "Đảng bộ cấp huyện (Việt Nam)",
+    "Đảng Đại Việt",
+    "Đảng đoàn Quốc hội",
+    "Đảng ủy Bộ Công Thương Đảng Cộng sản Việt Nam",
+    "Đảng ủy Công an Trung ương (Việt Nam)",
+    "Đảng ủy Khối Doanh nghiệp Trung ương (Việt Nam)",
+    "Đảng ủy Khối doanh nghiệp Trung ương",
+    "Đặc khu (Việt Nam)",
+    "Đặng Bích Ngọc",
+    "Đặng Doãn Thành",
+    "Đặng Gian Dũng",
+    "Đặng Minh Lượm",
+    "Đặng Ngọc Lan",
+    "Đặng Thị Hoàng Phượng"
+  ],
+  "missing_titles": [
+    "Đặng Thị Hoàng Phượng",
+    "Đặng Ngọc Lan",
+    "Đặng Minh Lượm",
+    "Đặng Gian Dũng",
+    "Đặng Doãn Thành",
+    "Đảng ủy Khối doanh nghiệp Trung ương",
+    "Đảng Xã hội Thiên Chúa giáo"
+  ],
+  "retrieved_at": "2026-11-10T11:00:52.043810+00:00"
+}

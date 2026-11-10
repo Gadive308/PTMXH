@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-11-10T22:46:33.461115+00:00",
+  "pages": 160,
+  "pages_by_language": {
+    "en": 70,
+    "vi": 90
+  },
+  "typed_entities_before_edge_filter": 4233,
+  "cross_language_merges": 318,
+  "source_modes": {
+    "vietnam_entity": 142,
+    "vietnam_list": 9,
+    "foreign_source_with_vietnam_link": 3
+  },
+  "accepted_nodes": 552,
+  "nodes_by_type": {
+    "Person": 139,
+    "Organization": 413
+  },
+  "accepted_edges": 548,
+  "relation_types": 15,
+  "edges_by_type": {
+    "CHAIRPERSON_OF": 73,
+    "SUBSIDIARY_OF": 281,
+    "FOUNDED": 44,
+    "CEO_OF": 59,
+    "DIRECTOR_OF": 5,
+    "OWNS": 41,
+    "MERGED_INTO": 1,
+    "ACQUIRED_STAKE_IN": 2,
+    "DEPUTY_CEO_OF": 14,
+    "VICE_CHAIRPERSON_OF": 14,
+    "BOARD_MEMBER_OF": 6,
+    "CFO_OF": 2,
+    "PRESIDENT_OF": 3,
+    "APPOINTED": 1,
+    "DIVESTED": 2
+  },
+  "edges_with_text_evidence": 123,
+  "edges_with_table_evidence": 168,
+  "edges_with_list_evidence": 130,
+  "nodes_without_own_article": 404,
+  "mention_identity_merges": 11,
+  "identity_quarantined_edges": 10,
+  "candidate_observations": 762,
+  "review_observations": 65,
+  "review_reasons": {
+    "identity_same_name_without_corroboration": 11,
+    "outside_vietnam_one_hop_scope": 21,
+    "parent_field_lists_shareholders_without_control": 8,
+    "role_after_death_or_undated_deceased_person": 6,
+    "indirect_ownership_needs_review": 2,
+    "role_field_has_unresolved_context": 9,
+    "negated_or_proposed_or_future": 5,
+    "asset_or_division_not_company": 1,
+    "unparsed_role_clause": 2
+  },
+  "evidence_records": 745,
+  "development_edges": 548,
+  "evaluation_edges": 0,
+  "precision_independent": null,
+  "precision_status": "chưa xác nhận Precision độc lập",
+  "targets": {
+    "nodes_2000": false,
+    "edges_5000": false,
+    "types_10": true,
+    "precision_gt_90": null
+  }
+}

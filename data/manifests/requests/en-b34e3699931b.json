@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Sheraton Hotel",
+    "Shin Je-Yoon",
+    "Shingo Kunieda",
+    "Shinichi Inoue",
+    "Shinsegae",
+    "Shinya Katanozaka",
+    "Shiodome City Center",
+    "Siam City Cement Group",
+    "Siemens",
+    "Silicon Valley",
+    "Silvio Scaglia",
+    "Singapore Changi Airport",
+    "Singaporean dollar",
+    "Sino-Vietnamese War",
+    "Sky Muster",
+    "SkyTeam Cargo",
+    "Skytel (Mongolia)",
+    "Slur (music)",
+    "SmartThings",
+    "Smashburger (restaurant chain)"
+  ],
+  "missing_titles": [
+    "Siam City Cement Group",
+    "Shinya Katanozaka",
+    "Shinichi Inoue",
+    "Shin Je-Yoon"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:56:20.500841+00:00"
+}

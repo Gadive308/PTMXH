@@ -1,58 +1,58 @@
 {
-  "generated_at": "2026-11-10T10:41:45.784919+00:00",
+  "generated_at": "2026-11-10T22:24:00.507900+00:00",
   "pages": 100,
   "pages_by_language": {
     "en": 72,
     "vi": 28
   },
-  "typed_entities_before_edge_filter": 1877,
-  "cross_language_merges": 214,
+  "typed_entities_before_edge_filter": 2799,
+  "cross_language_merges": 318,
   "source_modes": {
-    "vietnam_entity": 71,
+    "vietnam_entity": 72,
     "vietnam_list": 6,
     "foreign_source_with_vietnam_link": 2
   },
-  "accepted_nodes": 190,
+  "accepted_nodes": 199,
   "nodes_by_type": {
-    "Person": 49,
-    "Organization": 141
+    "Person": 53,
+    "Organization": 146
   },
-  "accepted_edges": 177,
+  "accepted_edges": 186,
   "relation_types": 12,
   "edges_by_type": {
-    "SUBSIDIARY_OF": 95,
-    "CHAIRPERSON_OF": 31,
-    "CEO_OF": 20,
+    "SUBSIDIARY_OF": 93,
+    "CHAIRPERSON_OF": 35,
+    "CEO_OF": 25,
     "ACQUIRED_STAKE_IN": 2,
     "OWNS": 6,
-    "BOARD_MEMBER_OF": 1,
-    "FOUNDED": 15,
+    "BOARD_MEMBER_OF": 2,
+    "FOUNDED": 16,
     "CFO_OF": 1,
     "PRESIDENT_OF": 2,
     "DIVESTED": 2,
     "VICE_CHAIRPERSON_OF": 1,
     "DEPUTY_CEO_OF": 1
   },
-  "edges_with_text_evidence": 37,
+  "edges_with_text_evidence": 46,
   "edges_with_table_evidence": 6,
   "edges_with_list_evidence": 73,
-  "nodes_without_own_article": 114,
+  "nodes_without_own_article": 120,
   "mention_identity_merges": 1,
   "identity_quarantined_edges": 0,
-  "candidate_observations": 255,
-  "review_observations": 22,
+  "candidate_observations": 269,
+  "review_observations": 23,
   "review_reasons": {
     "outside_vietnam_one_hop_scope": 3,
     "parent_field_lists_shareholders_without_control": 3,
-    "role_after_death_or_undated_deceased_person": 4,
+    "role_after_death_or_undated_deceased_person": 5,
     "indirect_ownership_needs_review": 2,
     "role_field_has_unresolved_context": 6,
     "negated_or_proposed_or_future": 2,
     "asset_or_division_not_company": 1,
     "unparsed_role_clause": 1
   },
-  "evidence_records": 248,
-  "development_edges": 177,
+  "evidence_records": 262,
+  "development_edges": 186,
   "evaluation_edges": 0,
   "precision_independent": null,
   "precision_status": "chưa xác nhận Precision độc lập",
@@ -62,5 +62,5 @@
     "types_10": true,
     "precision_gt_90": null
   },
-  "resolver_pages": 5450
+  "resolver_pages": 8809
 }

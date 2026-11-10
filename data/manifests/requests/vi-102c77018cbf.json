@@ -1,0 +1,33 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Đài Á Châu Tự Do",
+    "Đàm Hải Giang",
+    "Đàm Thế Thái",
+    "Đào Hồng Vận",
+    "Đào Hữu Duy Anh",
+    "Đào Hữu Huyền",
+    "Đào Việt Trung",
+    "Đào Xuân Cần",
+    "Đông Hà (thành phố)",
+    "Đông Hưng (huyện)",
+    "Đông Hải (huyện)",
+    "Đông Kinh Nghĩa Thục",
+    "Đông Nam Bộ",
+    "Đông Triều (thành phố)",
+    "Đại Hội đồng Liên Hợp Quốc",
+    "Đại Từ (huyện)",
+    "Đại Việt Phục hưng Hội",
+    "Đại Việt Quốc dân đảng",
+    "Đại Việt Quốc gia Xã hội Đảng",
+    "Đại biểu Quốc hội"
+  ],
+  "missing_titles": [
+    "Đào Xuân Cần",
+    "Đào Hữu Huyền",
+    "Đào Hữu Duy Anh",
+    "Đàm Thế Thái",
+    "Đàm Hải Giang"
+  ],
+  "retrieved_at": "2026-11-10T11:00:36.352453+00:00"
+}

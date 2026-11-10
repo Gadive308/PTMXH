@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Văn phòng Trung ương Đảng Cộng sản Việt Nam",
+    "Văn Đức Mười",
+    "Vĩ tuyến 17 Bắc",
+    "Vĩnh Bảo (huyện)",
+    "Vĩnh Châu (thị xã)",
+    "Vĩnh Cửu (huyện)",
+    "Vĩnh Long (thành phố)",
+    "Vĩnh Lộc (huyện)",
+    "Vĩnh Lợi (huyện)",
+    "Vĩnh Phú",
+    "Vĩnh Phúc (tỉnh)",
+    "Vũ Anh Tuân",
+    "Vũ Bằng (tiến sĩ kinh tế)",
+    "Vũ Hiền",
+    "Vũ Hùng Vương",
+    "Vũ Hải Quân",
+    "Vũ Hồng Luyến",
+    "Vũ Hồng Quân",
+    "Vũ Hồng Văn",
+    "Vũ Ngọc Long"
+  ],
+  "missing_titles": [
+    "Vũ Hiền",
+    "Vũ Anh Tuân",
+    "Văn Đức Mười"
+  ],
+  "retrieved_at": "2026-11-10T10:59:19.965611+00:00"
+}

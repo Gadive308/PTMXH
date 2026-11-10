@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Trần Độ",
+    "Trần Đức Lương",
+    "Tulsa",
+    "Turkey Wealth Fund",
+    "Turkish Airlines Flight 981",
+    "Turkish Airlines Flight Academy",
+    "Turkish Cargo",
+    "Turkish DO & CO",
+    "Turkish Engine Center",
+    "Turkish Ground Services",
+    "Turkish Nacelle Center",
+    "Turkish Technic",
+    "Turkish language",
+    "Turndown service",
+    "Tây Nguyên",
+    "Tây Ninh province",
+    "Tố Hữu",
+    "UDA Holdings",
+    "UMTS",
+    "US Airways"
+  ],
+  "missing_titles": [
+    "Turkish Nacelle Center",
+    "Turkish Ground Services",
+    "Turkish DO & CO",
+    "Turkish Airlines Flight Academy"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:57:52.751179+00:00"
+}

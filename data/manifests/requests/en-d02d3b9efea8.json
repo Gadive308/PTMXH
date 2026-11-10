@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Lê Đức Anh",
+    "Lương Cường",
+    "Lương Tam Quang",
+    "Lạc trôi",
+    "M1919 Browning machine gun",
+    "M2 Browning machine gun",
+    "MAPNA Group",
+    "MISC Berhad",
+    "MTN Group",
+    "Madras Central Prison",
+    "Madras High Court",
+    "Madrid",
+    "Magic Kaito",
+    "Mahathir Mohamad",
+    "Mai Chí Thọ",
+    "Maintenance of Internal Security Act",
+    "Malacañang Palace",
+    "Malaysia",
+    "Malaysian Marine and Heavy Engineering",
+    "Management control system"
+  ],
+  "missing_titles": [
+    "Mai Chí Thọ"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:53:06.595004+00:00"
+}

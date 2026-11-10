@@ -1,0 +1,32 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Ministry of National Defense (Turkey)",
+    "Ministry of Transport (Japan)",
+    "Minneapolis",
+    "Mint Mobile",
+    "Mitsubishi Heavy Industries",
+    "Mitsubishi Motors",
+    "Mitsui",
+    "Mk 19 grenade launcher",
+    "Mobile phone network",
+    "Mobile telephony",
+    "Model Masters",
+    "Mohamed Ali Al Shorafa",
+    "Mohammad Mokhber",
+    "Mohd Bakke Salleh",
+    "Monaco Grand Prix",
+    "Moody's",
+    "Morteza Mollanejad",
+    "MotoGP",
+    "Motorola",
+    "Mount Erebus disaster"
+  ],
+  "missing_titles": [
+    "Morteza Mollanejad",
+    "Mohd Bakke Salleh",
+    "Model Masters"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:53:51.935117+00:00"
+}

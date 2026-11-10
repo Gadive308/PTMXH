@@ -94,6 +94,23 @@ def test_visible_list_template_evidence():
     from vnbizgraph.entities import plain
     assert 'Beta' in plain('{{ubl|[[Beta]]|[[Gamma]]}}')
 
+def test_collector_skips_invalid_api_title_and_records_reason(tmp_path,monkeypatch):
+    import vnbizgraph.collect as collect
+    from vnbizgraph.storage import read_json
+    monkeypatch.setattr(collect,'ROOT',tmp_path)
+    client=collect.WikiClient(delay=0)
+    value={'_retrieved_at':'2026-11-10T00:00:00Z','query':{'pages':[
+        {'ns':0,'title':'Air France{{endash}}KLM','invalid':True,'invalidreason':'Invalid title'},
+        {'ns':0,'title':'Missing Company','missing':True},
+        {'pageid':1,'ns':0,'title':'Alpha','revisions':[{'revid':100,'timestamp':'2026-11-10T00:00:00Z','slots':{'main':{'content':'Example'}}}]}]}}
+    monkeypatch.setattr(client,'get',lambda *a,**k:value)
+    assert client.fetch('en',['Air France{{endash}}KLM','Missing Company','Alpha'])==1
+    record=read_json(next((tmp_path/'data/manifests/requests').glob('*.json')))
+    assert record['invalid_titles'][0]['title']=='Air France{{endash}}KLM'
+    assert record['missing_titles']==['Missing Company']
+    assert record['state']=='complete' and record['completed_at']
+    assert read_json(tmp_path/'data/raw/en/1.json')['revision_id']==100
+
 def test_central_bank_not_counted_as_company():
     from vnbizgraph.entities import classify
     p=page('Central Bank',9,'');p['categories']=['Category:Central banks']

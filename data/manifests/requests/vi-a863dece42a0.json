@@ -1,0 +1,30 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Ủy ban Dân nguyện và Giám sát của Quốc hội (Việt Nam)",
+    "Ủy ban Dân tộc (Việt Nam)",
+    "Ủy ban Giao dịch và Chứng khoán Hoa Kỳ",
+    "Ủy ban Giám sát Tài chính Quốc gia",
+    "Ủy ban Hành pháp Trung ương (Việt Nam Cộng hòa)",
+    "Ủy ban Kinh tế và Tài chính của Quốc hội (Việt Nam)",
+    "Ủy ban Kiến quốc",
+    "Ủy ban Lãnh đạo Quốc gia (Việt Nam Cộng hòa)",
+    "Ủy ban Pháp luật Quốc hội Việt Nam",
+    "Ủy ban Quốc phòng và An ninh của Quốc hội (Việt Nam)",
+    "Ủy ban Tài chính - Ngân sách Quốc hội (Việt Nam)",
+    "Ủy ban Tài chính – Ngân sách của Quốc hội (Việt Nam)",
+    "Ủy ban Tư pháp của Quốc hội (Việt Nam)",
+    "Ủy ban Văn hóa và Xã hội của Quốc hội (Việt Nam)",
+    "Ủy ban Văn hóa, Giáo dục của Quốc hội (Việt Nam)",
+    "Ủy ban nhân dân thành phố Hà Nội",
+    "Ủy ban nhân dân thành phố Đà Nẵng",
+    "Ủy ban thường vụ Quốc hội (Việt Nam)",
+    "Ủy ban thường vụ Quốc hội Việt Nam khóa XIV",
+    "Ủy ban Đoàn kết Công giáo Việt Nam"
+  ],
+  "missing_titles": [
+    "Ủy ban nhân dân thành phố Đà Nẵng",
+    "Ủy ban Kiến quốc"
+  ],
+  "retrieved_at": "2026-11-10T11:01:15.454420+00:00"
+}

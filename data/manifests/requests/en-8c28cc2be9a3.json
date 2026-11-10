@@ -1,0 +1,32 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Nguyen Van Du",
+    "Nguyen Van Thieu",
+    "Nguyễn Cao Kỳ Duyên (presenter)",
+    "Nguyễn Chí Thanh",
+    "Nguyễn Côn",
+    "Nguyễn Cơ Thạch",
+    "Nguyễn Hải Ninh",
+    "Nguyễn Sơn",
+    "Nguyễn Thị Kim Ngân",
+    "Nguyễn Thị Định",
+    "Nguyễn Văn Hiện",
+    "Nguyễn Văn Kiệt",
+    "Nguyễn Xuân Phúc",
+    "Nguyễn Đức Chung",
+    "Nick Wilde",
+    "Nihonbashi",
+    "Nikola Corporation",
+    "Ninoy Aquino",
+    "Nippon Cargo Airlines",
+    "Nippon Express"
+  ],
+  "missing_titles": [
+    "Nguyễn Văn Hiện",
+    "Nguyễn Hải Ninh",
+    "Nguyen Van Du"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:54:14.951314+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "measured_at": "2026-11-10T17:32:37.855569+00:00",
+  "raw_pages": 8809,
+  "languages": {
+    "en": 3533,
+    "vi": 5276
+  },
+  "raw_bytes": 320135535,
+  "request_manifests": 512,
+  "invalid_api_entries": 1,
+  "missing_title_observations": 1674,
+  "note": "Missing/invalid observations may repeat across requests; not unique research entities."
+}

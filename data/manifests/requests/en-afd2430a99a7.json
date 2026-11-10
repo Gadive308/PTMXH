@@ -1,0 +1,40 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Thien Tam Fund",
+    "VietinBank Global Money Transfer Company",
+    "Andrew Stephens",
+    "state-run real estate company Vinaconex - PVC",
+    "Central Power Corporation",
+    "NoiBai Catering Services",
+    "Đinh Nhật Hạnh",
+    "VinAI",
+    "VNH South",
+    "Petrolimex Land Holdings JSC",
+    "Lê Hòa Nhã",
+    "Electric Power Trading Company",
+    "VNH Central",
+    "Vietnam Dairy Factory, Binh Duong province",
+    "Vung Tau Khai Hoan Group Co., Ltd",
+    "SHINEC Joint Stock Company"
+  ],
+  "missing_titles": [
+    "SHINEC Joint Stock Company",
+    "Vung Tau Khai Hoan Group Co., Ltd",
+    "Vietnam Dairy Factory, Binh Duong province",
+    "VNH Central",
+    "Electric Power Trading Company",
+    "Lê Hòa Nhã",
+    "Petrolimex Land Holdings JSC",
+    "VNH South",
+    "VinAI",
+    "Đinh Nhật Hạnh",
+    "NoiBai Catering Services",
+    "Central Power Corporation",
+    "State-run real estate company Vinaconex - PVC",
+    "VietinBank Global Money Transfer Company",
+    "Thien Tam Fund"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T17:00:30.499608+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Istanbul Atatürk Airport",
+    "Ivar Kreuger",
+    "JBL (company)",
+    "Jacob Wallenberg",
+    "Jacques Nasser",
+    "Jaguar Cars",
+    "Jakaya Kikwete",
+    "James Hackett (businessman)",
+    "James Hogan (CEO)",
+    "Jan Carlson",
+    "Japan",
+    "Japan Air Self-Defense Force",
+    "Japan Airlines",
+    "Japan Asia Airways",
+    "Japan Civil Aviation Bureau",
+    "Japan Display Inc.",
+    "Japan Industrial Partners",
+    "Japan Post",
+    "Jardine Strategic",
+    "Jari-Matti Latvala"
+  ],
+  "missing_titles": [
+    "Jan Carlson"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:51:54.614649+00:00"
+}

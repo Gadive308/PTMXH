@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Kao Shing-Hwang",
+    "Kaohsiung International Airport",
+    "Karl Fredric Wincrantz",
+    "Karl-Friedrich Stracke",
+    "Karribi Developments Pty Ltd",
+    "Kassym-Jomart Tokayev",
+    "Kayin State",
+    "Kaz Hirai",
+    "Kazuo Hirai",
+    "Ken Paxton",
+    "Kenichiro Yoshida",
+    "Kenya Airways",
+    "Kerteh",
+    "Kevin Costner",
+    "Kevin McCarthy",
+    "Khalifa bin Zayed Al Nahyan",
+    "Khieu Samphan",
+    "Khin Maung Soe, CEO",
+    "Khon Kaen Airport",
+    "Kia"
+  ],
+  "missing_titles": [
+    "Khin Maung Soe, CEO",
+    "Karribi Developments Pty Ltd",
+    "Karl Fredric Wincrantz",
+    "Kao Shing-Hwang"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:52:26.835029+00:00"
+}

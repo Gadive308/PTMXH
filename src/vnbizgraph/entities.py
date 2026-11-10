@@ -20,7 +20,7 @@ def plain(text):
     for template in reversed(code.filter_templates()):
         name=norm(str(template.name))
         replacement=None
-        if name in ('ubl','unbulleted list','plainlist','plain list','hlist','flatlist','flat list'):
+        if name in ('ubl','unbulleted list','bulleted list','bullet list','plainlist','plain list','hlist','flatlist','flat list'):
             replacement=' ; '.join(str(p.value) for p in template.params if str(p.name).strip().isdigit())
         elif name in ('start date','start date and age','end date','end date and age','birth date','birth date and age','ngày bắt đầu','ngày bắt đầu và tuổi','ngày kết thúc','ngày sinh','ngày sinh và tuổi'):
             values=[str(p.value).strip() for p in template.params if str(p.name).strip().isdigit()]
@@ -44,6 +44,8 @@ def infoboxes(page):
 
 def classify(page):
     text=page['wikitext']
+    if re.search(r'\{\{\s*Infobox exchange\b',text,re.I) and exchange_codes(page):
+        return 'Organization'
     lead=text.split('\n==')[0]
     cats=' '.join(page['categories']).casefold()
     if norm(page['title']).startswith(('list of ','danh sách ')) or norm(page['title']) in {'businessperson','businessman','businesswoman','entrepreneur','billionaire','founder','chairperson','chief executive officer','doanh nhân','thương nhân','tỷ phú','tỉ phú','nhà sáng lập','chủ tịch','giám đốc','tổng giám đốc điều hành','hội đồng quản trị','board of directors','ngân hàng thương mại cổ phần','ngân hàng thương mại','commercial bank'}:
@@ -67,7 +69,7 @@ def classify(page):
         return 'Organization'
     return None
 
-def vietnam_scope(page):
+def vietnam_scope(page,entity_type=None):
     for category in page['categories']:
         category=category.casefold()
         if re.search(r'nước ngoài|foreign companies|operations in',category): continue
@@ -77,7 +79,26 @@ def vietnam_scope(page):
         for p in box.params:
             if norm(str(p.name)) in ('hq location country','location country','country','trụ sở','trụ sở chính','hội sở','location','headquarters') and re.search(r'Vietnam|Việt Nam|\{\{\s*(?:VIE|VNM)\s*\}\}',str(p.value),re.I):
                 return True
+            if entity_type=='Person' and norm(str(p.name)) in ('nationality','citizenship','quốc tịch') and re.search(r'Vietnamese|Vietnam|Việt Nam',plain(str(p.value)),re.I):return True
+    # Limit this fallback to the article subject's first definition sentence.
+    # A later reference to a Vietnamese partner does not change a foreign firm.
+    lead=plain(page['wikitext'].split('\n==')[0]).split('. ')[0][:600]
+    if entity_type=='Person' and re.search(r'\b(?:is|was) (?:a|an) Vietnamese\b|\blà\b[^.;]{0,100}\bngười Việt Nam\b',lead,re.I):return True
+    if entity_type=='Organization' and re.search(r'\b(?:is|was) (?:a|an) Vietnamese\b[^.;]{0,70}\b(?:company|corporation|bank|airline)|\blà\b[^.;]{0,80}\b(?:công ty|doanh nghiệp|tập đoàn) (?:của )?Việt Nam\b',lead,re.I):return True
     return False
+
+def exchange_codes(page):
+    if not re.search(r'\{\{\s*Infobox exchange\b',page['wikitext'],re.I):return []
+    lead=plain(page['wikitext'].split('\n==')[0])
+    title=page['title']
+    match=re.search(re.escape(title)+r'\s*\(([^)]{1,120})\)',lead,re.I)
+    if not match:return []
+    codes=re.findall(r'\b[A-Z]{2,6}\b',match[1])
+    # Require a corporate-status statement about this named exchange.
+    body=norm(plain(page['wikitext'])).replace('tp.hcm','thành phố hồ chí minh')
+    names=[norm(title)]+[norm(c) for c in codes]
+    if not any(re.search(r'(?<!\w)'+re.escape(n)+r'\s+(?:hiện |đã )?(?:là|trở thành) công ty con',body) for n in names):return []
+    return codes
 
 class EntityIndex:
     def __init__(self,pages):
@@ -112,7 +133,7 @@ class EntityIndex:
         for root,ps in groups.items():
             eid=f'wp:{root[0]}:{root[1]}'
             preferred=next((p for p in ps if p['language']=='vi'),ps[0])
-            e={'id':eid,'name':preferred['title'],'type':self.types[root],'in_vietnam_scope':any(vietnam_scope(p) for p in ps),'aliases':[], 'pages':[{k:p[k] for k in ('language','page_id','title','url','revision_id','revision_url')} for p in ps]}
+            e={'id':eid,'name':preferred['title'],'type':self.types[root],'in_vietnam_scope':any(vietnam_scope(p,self.types[root]) for p in ps),'aliases':[], 'pages':[{k:p[k] for k in ('language','page_id','title','url','revision_id','revision_url')} for p in ps]}
             for p in ps:
                 self.page_entity[(p['language'],p['page_id'])]=eid
                 names={p['title']}
@@ -128,10 +149,18 @@ class EntityIndex:
                         if norm(str(par.name)) in ('name','company name','native name','tên','tên bản địa','tên gọi','other names','tên khác','tên đầy đủ'):
                             v=plain(str(par.value))
                             if 3<=len(v)<=100 and not re.search(r'[;\n]|\([^)]{30,}',v): names.add(v)
+                        if norm(str(par.name)) in ('former name','former names','tên cũ','tên trước đây'):
+                            for v in plain(str(par.value)).split(';'):
+                                alias=re.sub(r'\s*\((?:\d{4})[^)]*\)\s*$','',v).strip()
+                                if 3<=len(alias)<=100 and not re.search(r'[{}<>]|\b(?:merged|acquired|sáp nhập|mua lại)\b',alias,re.I):
+                                    names.add(alias)
+                                    e.setdefault('alias_evidence',[]).append({'alias':alias,'field':norm(str(par.name)),'revision_url':p['revision_url'],'basis':'explicit former-name Infobox field; not predecessor inference'})
                 for name in names:
                     self.aliases[(p['language'],norm(name))].add(eid)
                     e['aliases'].append(name)
             e['aliases']=sorted(set(e['aliases']))
+            if e['type']=='Person':
+                e['primary_names']=sorted({norm(p['title']) for p in ps}|{norm(re.sub(r'\s*\([^)]*\)\s*$','',p['title'])) for p in ps})
             death_years=set()
             if e['type']=='Person':
                 for p in ps:
@@ -165,24 +194,38 @@ class EntityIndex:
         self.ambiguous_names={key for key,ids in bases.items() if len(ids)>1}
         for lang in ('vi','en'):
             def usable_alias(key,ids):
+                entity=self.entities[next(iter(ids))]
+                # A stage-name article's birth-name alias is not sufficient to
+                # identify an unlinked corporate officer with that common name.
+                if entity['type']=='Person' and key[1] not in entity['primary_names']:return False
                 if len(key[1])>=4:return True
                 if len(key[1])!=3:return False
-                entity=self.entities[next(iter(ids))]
                 return entity['type']=='Organization' and any(norm(a)==key[1] and a.isascii() and a.isupper() and a.isalpha() for a in entity['aliases'])
             aliases=[k[1] for k,v in self.aliases.items() if k[0]==lang and len(v)==1 and usable_alias(k,v) and k not in self.ambiguous_names]
-            self.alias_patterns[lang]=re.compile(r'(?<!\w)('+ '|'.join(re.escape(a) for a in sorted(aliases,key=len,reverse=True))+r')(?!\w)',re.I) if aliases else None
+            self.alias_patterns[lang]=re.compile(r'(?<!\w)('+ '|'.join(re.escape(a) for a in sorted(aliases,key=lambda a:(-len(a),a)))+r')(?!\w)',re.I) if aliases else None
 
     def resolve(self,lang,title):
         title=title.split('#')[0].strip()
         ids=self.aliases.get((lang,norm(title)),set())
         return next(iter(ids)) if len(ids)==1 else None
 
+    def resolve_link(self,lang,title):
+        target=norm(title.split('#')[0].strip())
+        page=self.by_title.get((lang,target))
+        if page is not None:
+            return self.page_entity.get((lang,page['page_id']))
+        eid=self.resolve(lang,title)
+        # A link to a secondary personal name does not establish that its
+        # target is the article from whose Infobox that name was learned.
+        if eid and self.entities[eid]['type']=='Person':return None
+        return eid
+
     def linked_entities(self,lang,raw):
         found=[]
         for link in mw.parse(strip_refs(raw)).filter_wikilinks():
             title=str(link.title).strip()
             if ':' not in title:
-                found.append((self.resolve(lang,title),title,plain(str(link.text or link.title))))
+                found.append((self.resolve_link(lang,title),title,plain(str(link.text or link.title))))
         return found
 
     def resolved_mentions(self,lang,raw):
@@ -198,7 +241,7 @@ class EntityIndex:
     def mark(self,lang,raw):
         code=mw.parse(strip_refs(raw))
         for link in code.filter_wikilinks():
-            eid=self.resolve(lang,str(link.title))
+            eid=self.resolve_link(lang,str(link.title))
             if eid:
                 code.replace(link,' ENTITY'+eid.replace(':','Z')+' ')
         text=plain(str(code))

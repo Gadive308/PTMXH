@@ -1,5 +1,5 @@
 """Freeze a consistent pilot comparison and full output from one loaded corpus."""
-from vnbizgraph.collect import load_pages
+from vnbizgraph.collect import load_pages,load_snapshot
 from vnbizgraph.entities import EntityIndex
 from vnbizgraph.extract import Extractor
 from vnbizgraph.storage import ROOT, read_json, save_json
@@ -10,10 +10,9 @@ import hashlib
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--snapshot');args=parser.parse_args()
+    print('Loading cached Wikipedia revisions',flush=True)
     if args.snapshot:
-        records=read_json(ROOT/args.snapshot)['pages']
-        pages=[read_json(ROOT/'data/raw_revisions'/p['language']/f'{p["page_id"]}-{p["revision_id"]}.json') for p in records]
-        if any(p is None for p in pages):raise ValueError('Snapshot revision missing')
+        pages=load_snapshot(ROOT/args.snapshot)
     else:pages=load_pages()
     def code_hashes():return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'src/vnbizgraph').glob('*.py')}
     source_hashes=code_hashes()

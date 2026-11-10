@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Kia Bongo",
+    "Kim Jung-Tai",
+    "Kim's Club Mart",
+    "Kimberly Casiano",
+    "Kiwi Mart",
+    "Kobe Bryant",
+    "Koji Shibata",
+    "Kolathur (state assembly constituency)",
+    "Korea",
+    "Korea Development Bank",
+    "Korea Exchange Bank",
+    "Korea Food and Drug Administration",
+    "Korea under Japanese rule",
+    "Kuala Lumpur",
+    "Kuala Lumpur City Centre",
+    "Kuala Lumpur, Malaysia",
+    "Kuching",
+    "Kuomintang",
+    "Kushimoto, Wakayama",
+    "Kwon Oh-hyun"
+  ],
+  "missing_titles": [
+    "Koji Shibata",
+    "Kiwi Mart",
+    "Kim's Club Mart",
+    "Kim Jung-Tai"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:52:34.762619+00:00"
+}

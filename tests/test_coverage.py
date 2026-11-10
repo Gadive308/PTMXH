@@ -109,6 +109,20 @@ def test_passive_appointment_does_not_invent_appointing_company():
     assert not any(e['type']=='APPOINTED' for e in ex.edges.values())
     assert any(e['type']=='CEO_OF' for e in ex.edges.values())
 
+def test_explicit_appointment_not_counted_again_as_same_predicate_role():
+    from vnbizgraph.identity import reconcile
+    ex=run('',[page('Alpha',1,'In 2020, Alpha appointed Jane Smith as CEO of Beta.'),page('Beta',2,'')])
+    reconcile(ex)
+    assert {e['type'] for e in ex.edges.values()}=={'APPOINTED'}
+
+def test_independent_role_observation_survives_appointment_deduplication():
+    from vnbizgraph.identity import reconcile
+    ex=run('',[page('Alpha',1,'In 2020, Alpha appointed Jane Smith as CEO of Beta.\nJane Smith is CEO of Beta.'),page('Beta',2,'')])
+    reconcile(ex)
+    assert {e['type'] for e in ex.edges.values()}=={'APPOINTED','CEO_OF'}
+    edge=next(e for e in ex.edges.values() if e['type']=='CEO_OF')
+    assert all('appointed' not in ex.evidence[i]['text'] for i in edge['evidence_ids'])
+
 def test_coordinated_roles_keep_person_but_change_company():
     ex=run('',[page('Alpha',1,'Jane Smith is chairman of Alpha and CEO of Beta.'),page('Beta',2,'')])
     triples={(ex.index.entities[e['source']]['name'],e['type'],ex.index.entities[e['target']]['name']) for e in ex.edges.values()}
@@ -133,17 +147,107 @@ def test_family_list_does_not_inherit_biography_person():
     assert not run('',[p,page('Alpha',2,'')]).edges
 
 def test_unlinked_department_or_institution_is_not_company():
-    for name in ('Cục Hàng không Việt Nam','Tổng cục Thuế','Sân bay Nội Bài','Bệnh viện Trung ương'):
+    for name in ('Cục Hàng không Việt Nam','Tổng cục Thuế','Sân bay Nội Bài','Bệnh viện Trung ương','UBND tỉnh Hậu Giang','Hiệp hội Thép Việt Nam'):
         ex=run('Ông Nguyễn Minh An là Giám đốc '+name+'.')
         assert not ex.edges
 
 def test_group_membership_does_not_imply_subsidiary_control():
     ex=run('== Tập đoàn thành viên ==\n{|\n!Company!!CEO\n|-\n|Beta Limited||Jane Smith\n|}')
     assert not any(e['type']=='SUBSIDIARY_OF' for e in ex.edges.values())
+    assert any(e['type']=='CEO_OF' for e in ex.edges.values())
+
+def test_board_membership_vietnamese_synonym():
+    from vnbizgraph.extract import roles
+    assert roles('Ủy viên HĐQT')==['BOARD_MEMBER_OF']
+
+def test_former_name_field_is_identity_but_predecessor_is_not():
+    p=page('Alpha',1,'');p['wikitext']='{{Infobox company|former_names={{ubl|Beta Limited (1990–2000)|Gamma Limited (2000–2010)}}|predecessor=Delta Limited}}'
+    index=EntityIndex([p])
+    assert index.resolve('en','Beta Limited')=='wp:en:1'
+    assert index.resolve('en','Gamma Limited')=='wp:en:1'
+    assert index.resolve('en','Delta Limited') is None
+    assert len(index.entities['wp:en:1']['alias_evidence'])==2
+
+def test_explicit_vietnamese_person_scope_without_business_category():
+    p=page('Jane Smith',1,'Jane Smith is a Vietnamese entrepreneur.','person');p['categories']=[]
+    assert EntityIndex([p]).entities['wp:en:1']['in_vietnam_scope']
+
+def test_foreign_company_mentioning_vietnamese_partner_keeps_foreign_scope():
+    p=page('Alpha',1,'Alpha is a company based in France. Its partner is the Vietnamese company Beta.');p['categories']=[]
+    assert not EntityIndex([p]).entities['wp:en:1']['in_vietnam_scope']
+
+def test_noncorporate_geographic_and_military_roles_rejected():
+    from vnbizgraph.mentions import valid_name
+    for name in ('nước Việt Nam','Tỉnh ủy Hà Nam','Binh đoàn 16','Kho bạc Nhà nước Việt Nam'):
+        assert not valid_name(name,'Organization',typed_slot=True)
+
+def test_explicit_role_applies_to_each_company_in_colon_list():
+    ex=run('',[page('Jane Smith',1,'Jane Smith is chairman of: Alpha; Beta.','person'),page('Alpha',2,''),page('Beta',3,'')])
+    assert {(e['type'],ex.index.entities[e['target']]['name']) for e in ex.edges.values()}=={('CHAIRPERSON_OF','Alpha'),('CHAIRPERSON_OF','Beta')}
+
+def test_role_list_does_not_create_government_or_clause_targets():
+    p=page('Nguyễn Minh An',1,'Ông là Chủ tịch HĐQT của: Công ty TNHH Beta; UBND tỉnh Hà Nam; Công ty Gamma là một đối tác.','person')
+    ex=run('',[p])
+    assert len(ex.edges)==1
+    assert ex.index.entities[next(iter(ex.edges.values()))['target']]['name']=='Công ty TNHH Beta'
+
+def test_role_preposition_colon_is_not_entity_name():
+    p=page('Nguyễn Minh An',1,'Ông là Chủ tịch HĐQT của: Ngân hàng Beta.','person')
+    ex=run('',[p])
+    assert ex.index.entities[next(iter(ex.edges.values()))['target']]['name']=='Ngân hàng Beta'
+
+def test_unlinked_birth_name_does_not_become_stage_name_bank_officer():
+    from vnbizgraph.entities import infoboxes
+    bank=page('Alpha Bank',1,'');bank['wikitext']='{{Infobox company|key_people=Nguyễn Minh An (CEO)}}'
+    artist=page('Stage Artist',2,'','person');artist['wikitext']="{{Infobox person|name=Nguyễn Minh An}}\n'''Stage Artist''' is a musician."
+    ex=Extractor(EntityIndex([bank,artist]));ex.structured(bank,'wp:en:1',infoboxes(bank)[0])
+    edge=next(iter(ex.edges.values()))
+    assert edge['source']!='wp:en:2'
+    assert ex.index.entities[edge['source']]['name']=='Nguyễn Minh An'
+    assert all(eid!='wp:en:2' for _,__,eid in ex.index.mark('en','Nguyễn Minh An is CEO of Alpha Bank.')[1])
+
+def test_explicit_link_to_person_alias_retains_article_identity():
+    from vnbizgraph.mentions import resolve_mention
+    artist=page('Stage Artist',2,'','person');artist['wikitext']='{{Infobox person|name=Nguyễn Minh An}}'
+    bank=page('Alpha Bank',1,'');index=EntityIndex([bank,artist])
+    assert resolve_mention(index,bank,'[[Stage Artist|Nguyễn Minh An]]','Person','wp:en:1','test',typed_slot=True)=='wp:en:2'
+
+def test_bank_link_to_secondary_name_does_not_merge_officer_with_artist():
+    bank=page('Alpha Bank',1,'');bank['wikitext']='{{Infobox company|key_people=[[Nguyễn Minh An]] - CEO}}'
+    artist=page('Stage Artist',2,'','person');artist['wikitext']='{{Infobox person|name=Nguyễn Minh An}}'
+    index=EntityIndex([bank,artist])
+    assert index.linked_entities('en','[[Nguyễn Minh An]]')[0][0] is None
+    ex=Extractor(index);ex.run([bank],persist=False)
+    officers=[index.entities[e['source']] for e in ex.edges.values() if e['type']=='CEO_OF']
+    assert len(officers)==1
+    assert officers[0]['name']=='Nguyễn Minh An' and not officers[0]['pages']
+
+def test_names_under_explicit_previous_role_heading_are_historical():
+    ex=run('== Previous CEO ==\n* Jane Smith (2000–2005)\n* John Smith (2006)\n')
+    assert len(ex.edges)==2
+    assert all(ex.evidence[i]['attributes']['temporal_status']=='historical' for e in ex.edges.values() for i in e['evidence_ids'])
+
+def test_names_under_generic_leadership_heading_do_not_invent_role():
+    assert not run('== Leadership ==\n* Jane Smith\n').edges
+
+def test_appointment_resolution_does_not_take_predecessor_company():
+    ex=run('',[page('Alpha',1,'Tháng 2 năm 2011, Alpha có nghị quyết bổ nhiệm Nguyễn Minh An làm Tổng giám đốc thay thế cho Jane Smith của Beta.'),page('Beta',2,'')])
+    edge=next(e for e in ex.edges.values() if e['type']=='APPOINTED')
+    ev=ex.evidence[edge['evidence_ids'][0]]
+    assert edge['event_year']=='2011'
+    assert ex.index.entities[edge['target']]['name']=='Nguyễn Minh An'
+    assert 'role_company_id' not in ev['attributes']
 
 def test_vietnamese_date_template_keeps_founding_date():
     from vnbizgraph.entities import plain
     assert plain('{{Ngày bắt đầu và tuổi|1990|2|3}}')=='1990-02-03'
+
+def test_bulleted_template_preserves_visible_names_and_separate_slots():
+    from vnbizgraph.entities import plain
+    from vnbizgraph.mentions import split_names
+    raw='{{bulleted list|\n | Jane Smith (CEO)\n | John Smith (Chairman)\n}}'
+    assert 'Jane Smith' in plain(raw) and 'John Smith' in plain(raw)
+    assert split_names(raw)==['Jane Smith (CEO)','John Smith (Chairman)']
 
 def test_own_board_is_contextual_appointing_actor():
     ex=run('In 2020, the board appointed Jane Smith as CEO.')

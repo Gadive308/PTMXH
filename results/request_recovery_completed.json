@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-11-10T17:08:40.453596+00:00",
+  "recovered_batches": [
+    {
+      "manifest": "data/manifests/requests/en-948330fcf041.json",
+      "stored_pages": 18,
+      "request_titles": 20
+    }
+  ],
+  "note": "Cached API responses are reused; invalid page records are logged and skipped, valid pages are retained."
+}

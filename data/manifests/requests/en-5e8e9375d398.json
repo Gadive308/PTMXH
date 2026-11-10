@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Battle of Dien Bien Phu",
+    "Bedford CF",
+    "Beja Airbase",
+    "Bell 47D",
+    "Bell Labs",
+    "Benigno Aquino III",
+    "Benjamin Birks",
+    "Benjamin Smith",
+    "Benjamin Smith (Canadian businessman)",
+    "Bertelsmann",
+    "Bertelsmann Music Group",
+    "Best Buy",
+    "Betacam",
+    "Bilal Ekşi",
+    "Bill Gates",
+    "Bintulu",
+    "Black Saturday bushfires",
+    "Blackstone Inc.",
+    "Blockbuster Inc.",
+    "Bluepoint Games"
+  ],
+  "missing_titles": [
+    "Benjamin Birks"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:48:19.806505+00:00"
+}

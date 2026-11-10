@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-10T22:19:23.675886+00:00",
+  "passed": true,
+  "page_id": 52742,
+  "revision_id": 75627658,
+  "scope": "Known development case, verified in the accepted graph",
+  "observations": [
+    {
+      "edge_id": "edge:41654a1f565e45f50d986e58",
+      "person_id": "mention:7cc5ee4ad7fcd742bf5ae09a",
+      "name": "Nguyễn Thanh Tùng",
+      "relation": "CEO_OF",
+      "bank_id": "wp:en:48594413",
+      "evidence_ids": [
+        "ev:0d8bdb83d4c006d0fdc9e71a",
+        "ev:8d8f2e261f5a39ab91987093"
+      ],
+      "source": "https://vi.wikipedia.org/w/index.php?oldid=75627658"
+    },
+    {
+      "edge_id": "edge:a0f4b537c93b48afc40c22dd",
+      "person_id": "mention:7cc5ee4ad7fcd742bf5ae09a",
+      "name": "Nguyễn Thanh Tùng",
+      "relation": "CHAIRPERSON_OF",
+      "bank_id": "wp:en:48594413",
+      "evidence_ids": [
+        "ev:2f883430f7d78b02608ee41a",
+        "ev:c5a9b51ef94a8ab228f4da01"
+      ],
+      "source": "https://vi.wikipedia.org/w/index.php?oldid=75627658"
+    }
+  ]
+}

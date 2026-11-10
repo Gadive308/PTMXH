@@ -14,7 +14,13 @@ def attempted():
     for path in (ROOT/'data/raw').glob('*/aliases-*.json'):
         keys.update((path.parent.name,norm(r['from'])) for r in read_json(path,[]))
     for path in (ROOT/'data/manifests/requests').glob('*.json'):
-        record=read_json(path);keys.update((record['language'],norm(t)) for t in record['requested_titles'])
+        record=read_json(path)
+        alias_file=ROOT/'data/raw'/record['language']/('aliases-'+path.stem.split('-',1)[1]+'.json')
+        # Legacy requests were logged before page processing. A crash before
+        # alias creation must not mark all remaining valid titles as completed.
+        complete=bool(record.get('completed_at')) if record.get('manifest_version')==2 else alias_file.exists()
+        titles=record['requested_titles'] if complete else record.get('missing_titles',[])
+        keys.update((record['language'],norm(t)) for t in titles)
     return keys
 
 def main():

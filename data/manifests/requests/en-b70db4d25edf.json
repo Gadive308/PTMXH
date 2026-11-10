@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "S-DMB",
+    "S-LCD",
+    "S-LCD Corporation",
+    "SAS Connect",
+    "SAS Group",
+    "SAS Link",
+    "SBI Holdings",
+    "SITA (IT company)",
+    "SK Hawks",
+    "SK Inc.",
+    "SK Sugar Gliders",
+    "SK Teletech",
+    "SK Telink",
+    "SNES-CD",
+    "SSG Landers",
+    "STMicroelectronics",
+    "Sabah",
+    "Sabah People's United Front",
+    "Saigon Notre-Dame Basilica",
+    "Samcor"
+  ],
+  "missing_titles": [
+    "SK Hawks"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:55:55.666645+00:00"
+}

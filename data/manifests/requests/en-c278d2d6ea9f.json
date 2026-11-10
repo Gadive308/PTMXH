@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "CBS/Sony Records",
+    "CD-ROM",
+    "CDMA2000",
+    "CFO",
+    "CIA",
+    "COMECON",
+    "COVID-19 pandemic",
+    "COVID-19 pandemic in Tamil Nadu",
+    "Cadillac Escalade",
+    "Caltex",
+    "Canadian Airlines",
+    "Canberra Airport",
+    "Caretaker government",
+    "Carl Zeiss AG",
+    "Carl-Peter Forster",
+    "Caroline Wozniacki",
+    "Carsten Dilling",
+    "Catalonia",
+    "Cathay Pacific",
+    "Central Africa"
+  ],
+  "missing_titles": [
+    "Carsten Dilling"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:48:51.067618+00:00"
+}

@@ -1,0 +1,99 @@
+{
+  "reviewed_at": "2026-11-10T16:49:20.162922+00:00",
+  "independent": false,
+  "sampling": "15 development edges among newly supported leadership roles; not overall Precision",
+  "reviewed": 15,
+  "correct_preliminary": 14,
+  "items": [
+    {
+      "edge_id": "edge:703b076e0c52eb55cbe185db",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:a8b7367e6e0c87f9adae8921",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:ee87ecf846b66b8002cb88c8",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:5e11b1740f9154c78c4f4fb9",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:82edf13140066612f3179bec",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:7fb49b0272cf37e576734142",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:56a44a005cc93f89ecc6275a",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:dc142dcbe835a31d278162b9",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:52388345169599e13a7f0c5e",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:f97c13f7299ab761157f4163",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:bac4435c7db718ccacef1284",
+      "correct_preliminary": false,
+      "reason": "UBND is a public authority, not a company",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:9efa3ad3c6dd057d313b1da8",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:b7c21029237f26570425be7e",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:fce4fdd093508688868323bd",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    },
+    {
+      "edge_id": "edge:ff91ac08fc6d71afa4928888",
+      "correct_preliminary": true,
+      "reason": "Inspected observation supports endpoints, role and displayed attributes",
+      "reviewer_type": "assistant_development_review"
+    }
+  ]
+}

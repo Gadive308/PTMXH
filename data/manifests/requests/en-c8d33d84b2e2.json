@@ -1,0 +1,32 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Dunedin Airport",
+    "Dunkin' Donuts",
+    "Dunkirk",
+    "Dusseldorf Airport",
+    "Dwyane Wade",
+    "EMI Music Publishing",
+    "Eastern Australia Airlines",
+    "Edsel Ford II",
+    "Edward Heath",
+    "Ehud Gazit",
+    "Eldik Bank",
+    "Electronic Frontier Foundation",
+    "Elite Model Look",
+    "Elite Model World Elite World SA Elite World Group",
+    "Elite Models Copenhagen",
+    "Emily Kame Kngwarreye",
+    "Eminem",
+    "Emmanuel Macron",
+    "Emodo",
+    "Empas"
+  ],
+  "missing_titles": [
+    "Emodo",
+    "Elite Model World Elite World SA Elite World Group",
+    "Eldik Bank"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:50:05.973456+00:00"
+}

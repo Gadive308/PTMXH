@@ -67,12 +67,13 @@ def extract_events(ex,page,subject,text,mentions,raw,loc,context,previous):
                 ex.propose(page,b,'OWNS',a,raw,'text_ownership_span',loc,extra=context)
         if at=='Organization' and bt=='Person':
             for relation,verb in [('APPOINTED',r'appointed|bổ nhiệm'),('DISMISSED',r'dismissed|miễn nhiệm')]:
-                if not re.fullmatch(r'(?:(?:đã|chính thức|công bố)\s+)*(?:'+verb+r')\s*(?:ông|bà)?\s*',gap,re.I):continue
+                if not re.fullmatch(r'(?:(?:đã|chính thức|công bố|có nghị quyết|ra nghị quyết|ra quyết định|quyết định)\s+)*(?:'+verb+r')\s*(?:ông|bà)?\s*',gap,re.I):continue
                 suffix=text[second[1]:]
-                role_clause=re.split(r'[.;]|\s+(?:in|on|vào năm|năm)\s+(?:19|20)\d{2}',suffix)[0].strip()
+                raw_clause=re.split(r'[.;]|\s+(?:in|on|vào năm|năm)\s+(?:19|20)\d{2}|\s+(?:thay thế|kế nhiệm|replacing|succeeding)\b',suffix,flags=re.I)[0]
+                role_clause=raw_clause.strip()
                 if not re.match(r'^(?:as(?: the| new)?|làm|giữ chức(?: vụ)?|from (?:his|her|the) (?:role|position) as)\s+',role_clause,re.I):continue
                 simplified=re.sub(r'^(?:as(?: the| new)?|làm|giữ chức(?: vụ)?|from (?:his|her|the) (?:role|position) as)\s+','',role_clause,flags=re.I)
-                role_orgs=[m for m in mentions if m[0]>=second[1] and ex.index.entities[m[2]]['type']=='Organization']
+                role_orgs=[m for m in mentions if m[0]>=second[1] and m[1]<=second[1]+len(raw_clause) and ex.index.entities[m[2]]['type']=='Organization']
                 for m in role_orgs:simplified=simplified.replace(text[m[0]:m[1]],'')
                 extra=dict(attrs,role_text=role_clause)
                 if len(role_orgs)==1:extra['role_company_id']=role_orgs[0][2]

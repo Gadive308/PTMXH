@@ -170,7 +170,7 @@ class Extractor:
                         clean=clear_role_context(plain(segment),[display for _,_,display in self.index.resolved_mentions(page['language'],segment)])
                         reason='role_field_has_unresolved_context' if not clean else None
                         for rel in roles(plain(segment)+' '+field):
-                            self.propose(page,linked[0],rel,subject,segment,'infobox_role',f'infobox.{field}',reject=reason)
+                            self.propose(page,linked[0],rel,subject,segment,'infobox_role',f'infobox.{field}',extra={'role_text':plain(segment)},reject=reason)
             elif field in ('title','chức vụ','office','chức danh','known for','nổi tiếng') and typ=='Person':
                 self.request_links(page,value)
                 for segment in re.split(r'<br\s*/?>|;|\n',value,flags=re.I):
@@ -178,7 +178,7 @@ class Extractor:
                     if len(set(linked))==1:
                         clean=clear_role_context(plain(segment),[display for _,_,display in self.index.resolved_mentions(page['language'],segment)])
                         for rel in roles(plain(segment)):
-                            self.propose(page,subject,rel,linked[0],segment,'infobox_role',f'infobox.{field}',reject=None if clean else 'role_field_has_unresolved_context')
+                            self.propose(page,subject,rel,linked[0],segment,'infobox_role',f'infobox.{field}',extra={'role_text':plain(segment)},reject=None if clean else 'role_field_has_unresolved_context')
 
     def prose(self,page,subject):
         code=mw.parse(strip_refs(page['wikitext']))
@@ -190,8 +190,11 @@ class Extractor:
         raw=re.split(r'\n==\s*(?:References|External links|Bibliography|Tham khảo|Chú thích|Liên kết ngoài)\s*==',raw,flags=re.I)[0]
         tables=re.findall(r'\{\|.*?\|\}',raw,flags=re.S)
         from .tables import extract_table,extract_lists
+        from .listings import extract_listings
+        listing_tables=extract_listings(self,page,subject,tables,raw.split('\n==')[0])
         cursor=0
         for ti,table in enumerate(tables):
+            if ti in listing_tables:continue
             position=raw.find(table,cursor);cursor=position+len(table)
             hierarchy={}
             for heading in re.finditer(r'^(={2,6})\s*(.*?)\s*\1\s*$',raw[:position],re.M):
@@ -267,6 +270,7 @@ class Extractor:
     def run(self,pages,persist=True):
         source_contexts=[]
         for pi,page in enumerate(pages):
+            if persist and pi and pi%1000==0:print(f'Processed {pi}/{len(pages)} pages; {len(self.edges)} pre-identity edges',flush=True)
             eid=self.index.page_entity.get((page['language'],page['page_id']))
             boxes=infoboxes(page)
             before=len(self.candidates)

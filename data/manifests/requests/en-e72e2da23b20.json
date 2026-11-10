@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Temasek Holdings",
+    "Tengku Muhammad Taufik",
+    "Tengku Muhammad Taufik Tengku Aziz",
+    "Tengku Razaleigh Hamzah",
+    "Terengganu",
+    "Tet Offensive",
+    "Texas Attorney General",
+    "Texas Instruments",
+    "Thai Airways International",
+    "Thai Chinese",
+    "Thang Long Warriors",
+    "Thanh Bùi",
+    "Thapana Sirivadhanabhakdi",
+    "The Asahi Shimbun",
+    "The Bill and Melinda Gates Foundation",
+    "The Boys (TV series)",
+    "The Chemical Brothers",
+    "The Coffee Bean & Tea Leaf",
+    "The Crown (TV series)",
+    "The Emergency (India)"
+  ],
+  "missing_titles": [
+    "Tengku Muhammad Taufik Tengku Aziz"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:57:22.441451+00:00"
+}

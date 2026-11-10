@@ -1,0 +1,33 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Tổng thống Indonesia",
+    "Tổng thống Mỹ",
+    "Tổng thống Pháp",
+    "Tổng thống Việt Nam Cộng hòa",
+    "Tủa Chùa (huyện)",
+    "Tứ trụ",
+    "U Minh (huyện)",
+    "U.S. Trust Corporation",
+    "UBND",
+    "UNESCO",
+    "UnionDigital Bank",
+    "United Airlines",
+    "Uông Bí (thành phố)",
+    "VISA (thẻ tín dụng)",
+    "VPBank",
+    "VTV",
+    "Valentina Ivanovna Matviyenko",
+    "Vanilla Air",
+    "Vauxhall",
+    "Venkaiah Naidu"
+  ],
+  "missing_titles": [
+    "Venkaiah Naidu",
+    "Vauxhall",
+    "Vanilla Air",
+    "UnionDigital Bank",
+    "U.S. Trust Corporation"
+  ],
+  "retrieved_at": "2026-11-10T10:58:56.604762+00:00"
+}

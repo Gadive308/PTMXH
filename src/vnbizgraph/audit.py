@@ -2,7 +2,7 @@ import csv
 import json
 from collections import Counter
 from urllib.parse import urlparse
-from .collect import load_pages
+from .collect import load_pages,load_snapshot
 from .entities import plain,norm,infoboxes
 from .schema import RELATIONS
 from .storage import ROOT, digest, now, read_json, read_jsonl, save_json
@@ -14,8 +14,7 @@ def main():
     entities={n['id']:n for n in nodes}; evs={e['id']:e for e in evidence}
     snapshot=read_json(ROOT/'data/processed/input_snapshot.json')
     if snapshot:
-        pages=[read_json(ROOT/'data/raw_revisions'/p['language']/f'{p["page_id"]}-{p["revision_id"]}.json') for p in snapshot['pages']]
-        if any(p is None for p in pages):raise AssertionError('Missing exact input revision')
+        pages=load_snapshot(ROOT/'data/processed/input_snapshot.json')
     else:pages=load_pages()
     raw={(p['language'],p['page_id']):p for p in pages}
     errors=[]
@@ -69,6 +68,7 @@ def main():
             'checks':['unique canonical IDs','unique semantic edges','typed endpoints and direction schema','no self edges','every counted node incident to accepted edge','source-only names have typed naming evidence and matching revision','every edge has a Vietnam-scoped endpoint','every accepted edge has nonempty evidence','only vi/en Wikipedia evidence URLs','revision IDs match cached pages','SHA256 raw page integrity'],
             'not_proven':['semantic truth','independent Precision','all homonyms and cross-language duplicates resolved']}
     save_json(ROOT/'results/data_audit.json',result)
+    save_json(ROOT/'results/naming_evidence_gaps.json',[])
     # CSVs are flat convenient exports. JSONL retains complete nested evidence.
     folder=ROOT/'data/processed'
     for name,rows in [('nodes',nodes),('edges',edges),('evidence',evidence)]:

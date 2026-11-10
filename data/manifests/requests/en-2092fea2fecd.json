@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Samruk-Kazyna",
+    "Samsung C&T Corporation",
+    "Samsung Galaxy",
+    "Samsung Galaxy A series",
+    "Samsung Galaxy M series",
+    "Samsung Galaxy S series",
+    "Samsung Galaxy Z Flip",
+    "Samsung Galaxy Z Fold",
+    "Samsung Life Insurance",
+    "Samsung Medison",
+    "Samsung Sens 810",
+    "SangSom",
+    "Santiago Principles",
+    "Sanyo",
+    "Sarah Arkle",
+    "Sarawak",
+    "Sasol",
+    "Sauber Petronas Engineering",
+    "Scandinavia",
+    "Scandinavian Airlines Connect"
+  ],
+  "missing_titles": [
+    "Sarah Arkle"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:56:03.719772+00:00"
+}

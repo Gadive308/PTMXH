@@ -1,4 +1,5 @@
 import json
+import textwrap
 from collections import Counter
 import networkx as nx
 import matplotlib
@@ -6,13 +7,17 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from .database import connect
-from .storage import ROOT, now, save_json, write_jsonl
+from .storage import ROOT, now, save_json, write_jsonl, read_jsonl, digest
 
 def main():
     with connect() as driver,driver.session(database='neo4j') as s:
-        nodes=[r.data() for r in s.run('MATCH (n:VNBusinessEntity) RETURN n.id AS id,n.name AS name,labels(n) AS labels')]
-        edges=[r.data() for r in s.run('MATCH (a:VNBusinessEntity)-[r]->(b:VNBusinessEntity) WHERE r.dataset="vnbizgraph" RETURN a.id AS source,b.id AS target,type(r) AS type,r.id AS id')]
+        nodes=[r.data() for r in s.run('MATCH (n:VNBusinessEntity) RETURN n.id AS id,n.name AS name,labels(n) AS labels,n.snapshot AS snapshot')]
+        edges=[r.data() for r in s.run('MATCH (a:VNBusinessEntity)-[r]->(b:VNBusinessEntity) WHERE r.dataset="vnbizgraph" RETURN a.id AS source,b.id AS target,type(r) AS type,r.id AS id,r.snapshot AS snapshot')]
         cypher_degree=[r.data() for r in s.run('MATCH (n:VNBusinessEntity)-[r]-(:VNBusinessEntity) WHERE r.dataset="vnbizgraph" RETURN n.id AS id,n.name AS name,count(r) AS degree ORDER BY degree DESC,name LIMIT 20')]
+    records=[read_jsonl(ROOT/f'data/processed/{name}.jsonl') for name in ('nodes','edges','evidence')]
+    fingerprint=digest(json.dumps(records,sort_keys=True,ensure_ascii=False))
+    assert {r['snapshot'] for r in nodes+edges}=={fingerprint}, 'Neo4j data do not match processed snapshot'
+    nodes.sort(key=lambda n:n['id']);edges.sort(key=lambda e:e['id'])
     names={n['id']:n['name'] for n in nodes}
     person_ids={n['id'] for n in nodes if 'Person' in n['labels']}
     directed=nx.DiGraph(); directed.add_nodes_from(names)
@@ -33,7 +38,7 @@ def main():
         with connect() as driver,driver.session(database='neo4j') as s:
             row=s.run('MATCH (a:VNBusinessEntity {id:$a}),(b:VNBusinessEntity {id:$b}) MATCH p=shortestPath((a)-[*..30]-(b)) WHERE all(r IN relationships(p) WHERE r.dataset="vnbizgraph") AND all(n IN nodes(p) WHERE n:VNBusinessEntity) RETURN [n IN nodes(p)|n.name] AS names,length(p) AS hops',a=path[0],b=path[-1]).single()
             neo_path=row.data() if row else None
-    result={'generated_at':now(),'source':'read back from running Neo4j', 'projection':{'edges':'all accepted relation types','time':'historical aggregate; not a simultaneous present-day network','components_communities_paths':'undirected, parallel relation types collapse to one adjacency','pagerank':'directed according to stored relation direction, unweighted; not interpreted as economic power','derived_edges_counted_in_dataset':False},
+    result={'generated_at':now(),'snapshot':fingerprint,'source':'read back from running Neo4j', 'projection':{'edges':'all accepted relation types','time':'historical aggregate; not a simultaneous present-day network','components_communities_paths':'undirected, parallel relation types collapse to one adjacency','pagerank':'directed according to stored relation direction, unweighted; not interpreted as economic power','derived_edges_counted_in_dataset':False},
             'nodes':len(nodes),'edges':len(edges),'simple_directed_edges':directed.number_of_edges(),'undirected_adjacencies':graph.number_of_edges(),
             'components':len(components),'component_sizes':[len(c) for c in components],
             'communities':len(communities),'community_sizes':sorted([len(c) for c in communities],reverse=True),
@@ -44,11 +49,12 @@ def main():
     fig,ax=plt.subplots(figsize=(9,5)); counts=Counter(e['type'] for e in edges)
     ax.barh(list(counts),list(counts.values()),color='#155e75'); ax.set_xlabel('Accepted unique edges (rule based, unreviewed)'); ax.set_title('Observed relation distribution'); fig.tight_layout(); fig.savefig(out/'relation_distribution.png',dpi=170); plt.close(fig)
     fig,ax=plt.subplots(figsize=(10,6)); top=cypher_degree[:12]
-    ax.barh([r['name'] for r in top][::-1],[r['degree'] for r in top][::-1],color='#0369a1'); ax.set_xlabel('Incident accepted relationships'); ax.set_title('Highest degree: historical aggregate'); fig.tight_layout(); fig.savefig(out/'top_degree.png',dpi=170); plt.close(fig)
+    ax.barh([textwrap.fill(r['name'],width=42) for r in top][::-1],[r['degree'] for r in top][::-1],color='#0369a1'); ax.set_xlabel('Incident accepted relationships'); ax.set_title('Highest degree: historical aggregate'); fig.tight_layout(); fig.savefig(out/'top_degree.png',dpi=170); plt.close(fig)
     if components:
         sub=graph.subgraph(components[0]); fig,ax=plt.subplots(figsize=(12,9))
         pos=nx.spring_layout(sub,seed=20261110)
-        nx.draw_networkx(sub,pos,ax=ax,labels={n:names[n] for n in sub if len(sub)<=30 or sub.degree(n)>=3},node_size=[60+30*sub.degree(n) for n in sub],font_size=8,width=1,node_color=['#f59e0b' if n in person_ids else '#0891b2' for n in sub],edge_color='#94a3b8')
+        labeled=set(sub) if len(sub)<=30 else set(sorted(sub,key=lambda n:(-sub.degree(n),n))[:10])
+        nx.draw_networkx(sub,pos,ax=ax,labels={n:textwrap.fill(names[n],width=28) for n in labeled},node_size=[min(650,45+20*sub.degree(n)) for n in sub],font_size=8,width=.7,node_color=['#f59e0b' if n in person_ids else '#0891b2' for n in sub],edge_color='#94a3b8')
         ax.legend(handles=[Patch(color='#f59e0b',label='Person'),Patch(color='#0891b2',label='Organization')],loc='upper right')
         ax.set_title(f'Largest connected component: {len(sub)} entities — historical aggregate'); ax.axis('off'); fig.tight_layout(); fig.savefig(out/'largest_component.png',dpi=170); plt.close(fig)
     print(json.dumps({k:result[k] for k in ('nodes','edges','components','communities','example_path')},ensure_ascii=False,indent=2))

@@ -1,5 +1,6 @@
 """No inverse types; events require explicit dated event evidence."""
 RELATIONS = {
+ 'LISTED_ON': {'source':['Organization'],'target':['Organization'],'kind':'state','meaning':'Công ty được nguồn ghi nhận niêm yết tại sở giao dịch là doanh nghiệp'},
  'FOUNDED': {'source':['Person','Organization'],'target':['Organization'],'kind':'fact','meaning':'Thực thể nguồn trực tiếp sáng lập tổ chức đích'},
  'CHAIRPERSON_OF': {'source':['Person'],'target':['Organization'],'kind':'state','meaning':'Chủ tịch HĐQT/hội đồng thành viên; không nhận phó chủ tịch'},
  'CEO_OF': {'source':['Person'],'target':['Organization'],'kind':'state','meaning':'Tổng giám đốc/CEO; không nhận giám đốc hoặc phó tổng giám đốc'},
@@ -22,6 +23,7 @@ RELATIONS = {
 }
 
 RULE_DETAILS = {
+ 'LISTED_ON': ('Bảng niêm yết ghi rõ công ty, mã và sở giao dịch đã định danh', 'Chứng chỉ quỹ, thị trường OTC/UPCoM, mã trùng nhiều tên chưa phân giải', 'ticker, exchange_code, exchange_revision, listing_date_text'),
  'FOUNDED': ('Trường founder hoặc mệnh đề founded by/sáng lập có chủ thể xác định', 'Chỉ có năm thành lập; người tài trợ; đổi tên hoặc kế thừa không phải sáng lập', 'mentioned_years, date_mentions, foundation_date_text nếu trường Infobox cung cấp'),
  'CHAIRPERSON_OF': ('Chức danh chairman/chairperson/chủ tịch gắn rõ doanh nghiệp', 'Phó chủ tịch; chủ tịch nước/tỉnh; chức danh của công ty khác; ngữ cảnh chưa phân giải', 'role_text, temporal_status, mentioned_years, date_mentions'),
  'CEO_OF': ('CEO/chief executive officer/tổng giám đốc gắn rõ doanh nghiệp', 'Giám đốc, giám đốc bộ phận, phó tổng giám đốc hoặc chức danh công ty khác', 'role_text, temporal_status, mentioned_years, date_mentions'),
@@ -48,7 +50,7 @@ for relation, (accept,reject,attrs) in RULE_DETAILS.items():
 ROLE_PATTERNS = [
  ('CHAIRPERSON_OF',r'(?<!vice )\b(?:chairman|chairwoman|chairperson)\b|chủ tịch(?: hội đồng quản trị| HĐQT| hội đồng thành viên)?'),
  ('CEO_OF',r'\bCEO\b|chief executive officer|general director|tổng giám đốc'),
- ('BOARD_MEMBER_OF',r'board member|member of (?:the )?board|thành viên (?:hội đồng quản trị|HĐQT)'),
+ ('BOARD_MEMBER_OF',r'board member|member of (?:the )?board|(?:thành viên|ủy viên|uỷ viên) (?:hội đồng quản trị|HĐQT)'),
  ('PRESIDENT_OF',r'\bpresident\b'),
  ('VICE_CHAIRPERSON_OF',r'\bvice[- ](?:chairman|chairwoman|chairperson)\b|phó chủ tịch(?: hội đồng quản trị| HĐQT| hội đồng thành viên)?'),
  ('DEPUTY_CEO_OF',r'\bdeputy (?:CEO|chief executive officer|general director)\b|phó tổng giám đốc'),

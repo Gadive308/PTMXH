@@ -18,7 +18,7 @@ def import_snapshot(driver,nodes,edges,evidence):
         for typ in ('Person','Organization'):
             records=[dict(id=n['id'],name=n['name'],aliases=n['aliases'],in_vietnam_scope=n['in_vietnam_scope'],pages_json=json.dumps(n['pages'],ensure_ascii=False),
                           identity_method=n.get('identity_method','Wikipedia_page_and_language_links'),identity_status=n.get('identity_status','article_resolved'),
-                          naming_evidence_json=json.dumps(n.get('mentions',[]),ensure_ascii=False),merged_ids=n.get('merged_ids',[])) for n in nodes if n['type']==typ]
+                          naming_evidence_json=json.dumps(n.get('mentions',[]),ensure_ascii=False),alias_evidence_json=json.dumps(n.get('alias_evidence',[]),ensure_ascii=False),identity_cautions_json=json.dumps(n.get('identity_cautions',[]),ensure_ascii=False),merged_ids=n.get('merged_ids',[])) for n in nodes if n['type']==typ]
             other='Organization' if typ=='Person' else 'Person'
             session.run(f'UNWIND $rows AS row MERGE (n:VNBusinessEntity {{id:row.id}}) SET n:{typ} REMOVE n:{other} SET n += row, n.snapshot=$snapshot',rows=records,snapshot=snapshot).consume()
         for typ in RELATIONS:
@@ -47,8 +47,13 @@ def main():
         expected={'nodes':len(nodes),'edges':len(edges),'types':dict(Counter(e['type'] for e in edges))}
         assert first==second==expected,(first,second,expected)
         with driver.session(database='neo4j') as s:
+            stored_nodes={r['id'] for r in s.run('MATCH (n:VNBusinessEntity) RETURN n.id AS id')}
+            stored_edges={r['id']:(r['source'],r['type'],r['target'],r['event_year'],tuple(sorted(r['evidence_ids']))) for r in s.run('MATCH (a:VNBusinessEntity)-[r]->(b:VNBusinessEntity) WHERE r.dataset="vnbizgraph" RETURN r.id AS id,a.id AS source,type(r) AS type,b.id AS target,r.event_year AS event_year,r.evidence_ids AS evidence_ids')}
+            expected_edges={e['id']:(e['source'],e['type'],e['target'],e['event_year'],tuple(sorted(e['evidence_ids']))) for e in edges}
+            assert stored_nodes=={n['id'] for n in nodes}, 'Node IDs differ on readback'
+            assert stored_edges==expected_edges, 'Relationship endpoints, types, years or evidence IDs differ on readback'
             version=[r.data() for r in s.run('CALL dbms.components() YIELD name,versions,edition RETURN name,versions,edition')]
-        result={'checked_at':now(),'snapshot':snapshot,'expected':expected,'first_import':first,'second_import':second,'idempotent':True,'server':version}
+        result={'checked_at':now(),'snapshot':snapshot,'expected':expected,'first_import':first,'second_import':second,'idempotent':True,'exact_readback_verified':True,'server':version}
         save_json(ROOT/'results/neo4j_verification.json',result)
         print(json.dumps(result,ensure_ascii=False,indent=2))
 

@@ -3,6 +3,7 @@ import argparse
 import json
 import time
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urlparse
 import requests
 from .storage import ROOT, digest, now, read_json, save_json
@@ -66,9 +67,13 @@ class WikiClient:
                 prop='revisions|langlinks|categories', rvprop='ids|timestamp|content', rvslots='main',
                 lllang='vi' if lang=='en' else 'en', lllimit='max', cllimit='max')
             initial = value
-            missing=[p['title'] for p in value.get('query',{}).get('pages',[]) if 'missing' in p]
-            save_json(ROOT/'data/manifests/requests'/f'{lang}-{digest("|".join(group))[:12]}.json',{'language':lang,'requested_titles':group,'missing_titles':missing,'retrieved_at':initial['_retrieved_at']})
-            pages = {p['pageid']:p for p in value.get('query',{}).get('pages',[]) if 'missing' not in p}
+            returned=value.get('query',{}).get('pages',[])
+            missing=[p['title'] for p in returned if 'missing' in p]
+            invalid=[{'title':p.get('title'),'reason':p.get('invalidreason','missing pageid')} for p in returned if 'invalid' in p or ('pageid' not in p and 'missing' not in p)]
+            request_path=ROOT/'data/manifests/requests'/f'{lang}-{digest("|".join(group))[:12]}.json'
+            request_record={'language':lang,'requested_titles':group,'missing_titles':missing,'invalid_titles':invalid,'retrieved_at':initial['_retrieved_at'],'state':'processing','manifest_version':2}
+            save_json(request_path,request_record)
+            pages = {p['pageid']:p for p in returned if 'missing' not in p and 'invalid' not in p and 'pageid' in p}
             # Categories may continue even in a 20-page batch. Preserve every page.
             while 'continue' in value:
                 value = self.get(lang, titles='|'.join(group), redirects=1,
@@ -97,6 +102,8 @@ class WikiClient:
                 save_json(ROOT/'data/raw_revisions'/lang/f'{page["pageid"]}-{revision["revid"]}.json', item)
                 save_json(ROOT/'data/raw'/lang/f'{page["pageid"]}.json', item)
                 count += 1
+            request_record.update(state='complete',completed_at=now())
+            save_json(request_path,request_record)
             print(f'fetched {lang}: batch {start+1}-{start+len(group)}, {len(pages)} pages', flush=True)
         return count
 
@@ -128,7 +135,23 @@ class WikiClient:
         return sorted(articles)[:max_pages]
 
 def load_pages():
-    return [read_json(p) for p in sorted((ROOT/'data/raw').glob('*/*.json')) if p.stem.isdigit()]
+    paths=[p for p in sorted((ROOT/'data/raw').glob('*/*.json')) if p.stem.isdigit()]
+    # Parallel local reads preserve path order; network requests stay serial.
+    with ThreadPoolExecutor(max_workers=8) as pool:return list(pool.map(read_json,paths))
+
+def load_snapshot(path):
+    records=read_json(path)['pages']
+    paths=[]
+    for p in records:
+        if p['language'] not in ('vi','en') or not isinstance(p['page_id'],int) or not isinstance(p['revision_id'],int):
+            raise ValueError('Invalid snapshot page identity')
+        paths.append(ROOT/'data/raw_revisions'/p['language']/f'{p["page_id"]}-{p["revision_id"]}.json')
+    with ThreadPoolExecutor(max_workers=8) as pool:pages=list(pool.map(read_json,paths))
+    for record,page in zip(records,pages):
+        if page is None:raise ValueError('Snapshot revision missing: '+str(record))
+        if (page['language'],page['page_id'],page['revision_id'],digest(page['wikitext']))!=(record['language'],record['page_id'],record['revision_id'],record['sha256']):
+            raise ValueError('Snapshot identity/hash mismatch: '+str(record))
+    return pages
 
 def main():
     parser=argparse.ArgumentParser()

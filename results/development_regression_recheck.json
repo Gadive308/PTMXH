@@ -1,0 +1,688 @@
+{
+  "generated_at": "2026-11-10T22:19:23.659329+00:00",
+  "independent": false,
+  "purpose": "Inspect effects of fixes on the previously reviewed development sample; not new Precision estimate",
+  "items": [
+    {
+      "number": 1,
+      "old_edge_id": "edge:10352bf87931745a7566a623",
+      "old_triple": [
+        "Nguyễn Xuân Sơn (doanh nhân)",
+        "CEO_OF",
+        "Ngân hàng Ocean Bank từ cuối"
+      ],
+      "text": "Ông Nguyễn Xuân Sơn từng giữ chức Tổng giám đốc Ngân hàng Ocean Bank từ cuối năm 2008 đến đầu năm 2011.",
+      "current_observations": [
+        {
+          "edge_id": "edge:7691badcca30398bfd9cf129",
+          "source": "Nguyễn Xuân Sơn (doanh nhân)",
+          "relation": "CEO_OF",
+          "target": "Ngân hàng Ocean Bank",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "historical",
+            "event_year": null,
+            "mentioned_years": [
+              "2008",
+              "2011"
+            ],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Bị Ngân hàng Nhà nước miễn nhiệm, bị bắt tạm giam để điều tra / Đồng lõa",
+            "article_subject": "wp:en:41976480",
+            "role_text": "Tổng giám đốc"
+          }
+        },
+        {
+          "edge_id": "edge:7691badcca30398bfd9cf129",
+          "source": "Nguyễn Xuân Sơn (doanh nhân)",
+          "relation": "CEO_OF",
+          "target": "Ngân hàng Ocean Bank",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "historical",
+            "event_year": null,
+            "mentioned_years": [
+              "2008",
+              "2011"
+            ],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Công ty trực thuộc / Ngân hàng Thương mại Cổ phần Đại Dương (OceanBank)",
+            "article_subject": "wp:en:41976480",
+            "role_text": "Tổng giám đốc"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "old_edge_id": "edge:d3e82820ad89f8b4fb5e06ad",
+      "old_triple": [
+        "Trịnh Văn Quyết",
+        "CHAIRPERSON_OF",
+        "Tập đoàn FLC"
+      ],
+      "text": "Ông hiện là Chủ tịch Hội đồng Sáng lập Công ty Cổ phần Tập đoàn FLC.",
+      "current_observations": []
+    },
+    {
+      "number": 3,
+      "old_edge_id": "edge:7ceae469ae5a90a412d258af",
+      "old_triple": [
+        "Trần Ngọc Cảnh",
+        "CEO_OF",
+        "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam"
+      ],
+      "text": "nhỏ|phải|Ông Trần Ngọc Cảnh, cựu tổng giám đốc Petrovietnam",
+      "current_observations": [
+        {
+          "edge_id": "edge:7ceae469ae5a90a412d258af",
+          "source": "Trần Ngọc Cảnh",
+          "relation": "CEO_OF",
+          "target": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "historical",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Lịch sử",
+            "article_subject": "wp:en:2790846",
+            "role_text": "tổng giám đốc"
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "old_edge_id": "edge:fb07f25fa097ae4a2f5eec95",
+      "old_triple": [
+        "Trần Đình Long (doanh nhân)",
+        "CHAIRPERSON_OF",
+        "Tập đoàn Hòa Phát"
+      ],
+      "text": "Ông hiện là Chủ tịch Hội đồng quản trị Công ty cổ phần Tập đoàn Hòa Phát (HPG).",
+      "current_observations": [
+        {
+          "edge_id": "edge:eafeb63a84a67eaa3b030a42",
+          "source": "Trần Đình Long (doanh nhân)",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Công ty cổ phần Tập đoàn Hòa Phát",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "current_as_reported",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:en:68924076",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "'''Trần Đình Long''' (sinh ngày 22 tháng 2 năm [[1961]]) là một [[doanh nhân]], [[tỷ phú]] người [[Việt Nam]].",
+            "role_text": "Chủ tịch Hội đồng quản trị"
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "old_edge_id": "edge:5dd7b7145eb3310a7496badc",
+      "old_triple": [
+        "Dang Ngoc Hoa",
+        "CHAIRPERSON_OF",
+        "Vietnam Airlines"
+      ],
+      "text": "As of September 2022, Dang Ngoc Hoa is the chairman of the company, whereas Le Hong Ha is the president and CEO.",
+      "current_observations": []
+    },
+    {
+      "number": 6,
+      "old_edge_id": "edge:fad4901086bd74f78f9912cd",
+      "old_triple": [
+        "Lê Trung Tuấn",
+        "FOUNDED",
+        "công ty Về Nguồn hoạt động theo mô hình doanh nghiệp xã hội"
+      ],
+      "text": "Từ năm 2009 Lê Trung Tuấn đã thành lập công ty Về Nguồn hoạt động theo mô hình doanh nghiệp xã hội, đến nay đã hình thành tập đoàn PSD với 8 công ty thành viên và hoạt động hoàn toàn theo mô hình doanh nghiệp xã hội.",
+      "current_observations": [
+        {
+          "edge_id": "edge:168ce3ebac8a2a667496a28b",
+          "source": "Lê Trung Tuấn",
+          "relation": "FOUNDED",
+          "target": "công ty Về Nguồn",
+          "method": "text_founding_span",
+          "attributes": {
+            "temporal_status": "historical",
+            "event_year": null,
+            "mentioned_years": [
+              "2009"
+            ],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Sự nghiệp",
+            "article_subject": "wp:vi:14726114",
+            "implicit_subject": null
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "old_edge_id": "edge:75c8c99b2c479401de1c51ec",
+      "old_triple": [
+        "Công ty cổ phần Tập đoàn Trường Hải",
+        "FOUNDED",
+        "Công ty Vận tải biển Chu Lai - Trường Hải"
+      ],
+      "text": "Thành lập Công ty Vận tải biển Chu Lai - Trường Hải có vốn điều lệ 70 tỷ đồng.",
+      "current_observations": [
+        {
+          "edge_id": "edge:75c8c99b2c479401de1c51ec",
+          "source": "Công ty cổ phần Tập đoàn Trường Hải",
+          "relation": "FOUNDED",
+          "target": "Công ty Vận tải biển Chu Lai - Trường Hải",
+          "method": "text_founding_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Lịch sử hình thành và phát triển / Công ty cổ phần Tập đoàn Trường Hải",
+            "article_subject": "wp:en:49637952",
+            "implicit_subject": "article_history"
+          }
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "old_edge_id": "edge:7327e571f9c56c27ff2a889b",
+      "old_triple": [
+        "Phạm Nhật Vượng",
+        "CHAIRPERSON_OF",
+        "Tập đoàn Vingroup"
+      ],
+      "text": "He is the founder and chairman of Vingroup, the largest conglomerate in Vietnam, and the creator and former owner of , one of the most popular brands of instant noodles in Ukraine.",
+      "current_observations": [
+        {
+          "edge_id": "edge:7327e571f9c56c27ff2a889b",
+          "source": "Phạm Nhật Vượng",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Tập đoàn Vingroup",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:en:39701244",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "'''Phạm Nhật Vượng''' (, born 5 August 1968) is a Vietnamese property developer and Vietnam's first [[billionaire|USD billionaire]].",
+            "role_text": "chairman"
+          }
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "old_edge_id": "edge:2ff348e6a8a03f82486d6842",
+      "old_triple": [
+        "Lê Nam Trà",
+        "CHAIRPERSON_OF",
+        "Tổng công ty Viễn thông MobiFone"
+      ],
+      "text": "Cơ quan điều tra cũng bổ sung quyết định khởi tố bị can đối với ông Nguyễn Bắc Son, Trương Minh Tuấn cùng là nguyên bộ trưởng Bộ Thông tin truyền thông và Lê Nam Trà (nguyên Chủ tịch Hội đồng thành viên MobiFone), Cao Duy Hải (cựu tổng giám đốc MobiFone) về tội nhận hối lộ quy định tại khoản 4, điều 354 Bộ luật Hình sự năm 2015.",
+      "current_observations": [
+        {
+          "edge_id": "edge:2ff348e6a8a03f82486d6842",
+          "source": "Lê Nam Trà",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Tổng công ty Viễn thông MobiFone",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "historical",
+            "event_year": null,
+            "mentioned_years": [
+              "2015"
+            ],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Vụ án MobiFone mua AVG / Khởi tố",
+            "article_subject": "wp:vi:1261520",
+            "role_text": "Chủ tịch Hội đồng thành viên"
+          }
+        },
+        {
+          "edge_id": "edge:5d81bf5628ac7fd0091b8056",
+          "source": "Cao Duy Hải",
+          "relation": "CEO_OF",
+          "target": "Tổng công ty Viễn thông MobiFone",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "historical",
+            "event_year": null,
+            "mentioned_years": [
+              "2015"
+            ],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Vụ án MobiFone mua AVG / Khởi tố",
+            "article_subject": "wp:vi:1261520",
+            "role_text": "tổng giám đốc"
+          }
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "old_edge_id": "edge:57c2a6bf1e462f0739c08769",
+      "old_triple": [
+        "Hiện Quân Anh",
+        "BOARD_MEMBER_OF",
+        "VinFast"
+      ],
+      "text": "Hiện Quân Anh đang là thành viên hội đồng quản trị VinFast và Tổng Giám Đốc VinMetal, còn Minh Hoàng đang là Phó Tổng Giám Đốc VSmart Future.",
+      "current_observations": []
+    },
+    {
+      "number": 11,
+      "old_edge_id": "edge:9c26dc16507ae1bd881a0a00",
+      "old_triple": [
+        "Trương Gia Bình",
+        "CHAIRPERSON_OF",
+        "Tập đoàn FPT"
+      ],
+      "text": "Trương Gia Bình is the chairman of FPT.",
+      "current_observations": [
+        {
+          "edge_id": "edge:9c26dc16507ae1bd881a0a00",
+          "source": "Trương Gia Bình",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Tập đoàn FPT",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Leadership",
+            "article_subject": "wp:en:47365548",
+            "role_text": "chairman"
+          }
+        },
+        {
+          "edge_id": "edge:9c26dc16507ae1bd881a0a00",
+          "source": "Trương Gia Bình",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Tập đoàn FPT",
+          "method": "text_pattern",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "role_text": "is the chairman of"
+          }
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "old_edge_id": "edge:258fe2b8875c693ac0fef11e",
+      "old_triple": [
+        "Công ty cổ phần Tập đoàn Trường Hải",
+        "FOUNDED",
+        "Công ty Trách nhiệm Hữu hạn Một thành viên Sản xuất khung gầm – Thùng xe Chu Lai - Trường Hải"
+      ],
+      "text": "Thành lập Công ty Trách nhiệm Hữu hạn Một thành viên Sản xuất khung gầm – Thùng xe Chu Lai - Trường Hải.",
+      "current_observations": [
+        {
+          "edge_id": "edge:258fe2b8875c693ac0fef11e",
+          "source": "Công ty cổ phần Tập đoàn Trường Hải",
+          "relation": "FOUNDED",
+          "target": "Công ty Trách nhiệm Hữu hạn Một thành viên Sản xuất khung gầm – Thùng xe Chu Lai - Trường Hải",
+          "method": "text_founding_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Lịch sử hình thành và phát triển / Công ty cổ phần Tập đoàn Trường Hải",
+            "article_subject": "wp:en:49637952",
+            "implicit_subject": "article_history"
+          }
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "old_edge_id": "edge:936e1116afc4973eccf7a9e3",
+      "old_triple": [
+        "Trần Mai Hoa",
+        "CEO_OF",
+        "Vincom"
+      ],
+      "text": "Trần Mai Hoa: tổng giám đốc Vincom Retail.",
+      "current_observations": []
+    },
+    {
+      "number": 14,
+      "old_edge_id": "edge:4c2325743be3ff8929ef25e6",
+      "old_triple": [
+        "Đỗ Quang Hiển",
+        "CHAIRPERSON_OF",
+        "Ngân hàng Thương mại cổ phần Sài Gòn"
+      ],
+      "text": "Ông cũng là Chủ tịch Hội đồng quản trị của: Ngân hàng Thương mại cổ phần Sài Gòn-Hà Nội (SHB); Công ty CP Quản lý Quỹ Sài Gòn - Hà Nội (SHF); Công ty CP Chứng khoán Sài Gòn - Hà Nội (SHS); Công ty CP Phát triển đô thị và khu công nghiệp SHB (SHB Land); Tổng Công ty Bảo hiểm BSH; Công ty TNHH MTV T&T Đà Nẵng; Công ty TNHH T&T Hồ Chí Minh.",
+      "current_observations": [
+        {
+          "edge_id": "edge:3ee80148fec15b2bc2dcc068",
+          "source": "Đỗ Quang Hiển",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Công ty CP Quản lý Quỹ Sài Gòn - Hà Nội",
+          "method": "text_coordinated_role_list",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:vi:3252646",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "Ông là người nắm giữ cương vị Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc [[Tập đoàn T&T Group|Tập đoàn T&T]] (cổ phiếu 6,85%).",
+            "role_text": "Chủ tịch Hội đồng quản trị",
+            "role_target_list": true
+          }
+        },
+        {
+          "edge_id": "edge:62677506a218a6cae608a10b",
+          "source": "Đỗ Quang Hiển",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Công ty TNHH MTV T&T Đà Nẵng",
+          "method": "text_coordinated_role_list",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:vi:3252646",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "Ông là người nắm giữ cương vị Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc [[Tập đoàn T&T Group|Tập đoàn T&T]] (cổ phiếu 6,85%).",
+            "role_text": "Chủ tịch Hội đồng quản trị",
+            "role_target_list": true
+          }
+        },
+        {
+          "edge_id": "edge:9fc84d94e8ba0a2577da59a0",
+          "source": "Đỗ Quang Hiển",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Công ty TNHH T&T Hồ Chí Minh",
+          "method": "text_coordinated_role_list",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:vi:3252646",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "Ông là người nắm giữ cương vị Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc [[Tập đoàn T&T Group|Tập đoàn T&T]] (cổ phiếu 6,85%).",
+            "role_text": "Chủ tịch Hội đồng quản trị",
+            "role_target_list": true
+          }
+        },
+        {
+          "edge_id": "edge:b7cb07e591ba5e2816037d54",
+          "source": "Đỗ Quang Hiển",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Công ty CP Chứng khoán Sài Gòn - Hà Nội",
+          "method": "text_coordinated_role_list",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:vi:3252646",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "Ông là người nắm giữ cương vị Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc [[Tập đoàn T&T Group|Tập đoàn T&T]] (cổ phiếu 6,85%).",
+            "role_text": "Chủ tịch Hội đồng quản trị",
+            "role_target_list": true
+          }
+        },
+        {
+          "edge_id": "edge:d0bfdbd7bcb5217c284f0dfa",
+          "source": "Đỗ Quang Hiển",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Tổng Công ty Bảo hiểm BSH",
+          "method": "text_coordinated_role_list",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:vi:3252646",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "Ông là người nắm giữ cương vị Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc [[Tập đoàn T&T Group|Tập đoàn T&T]] (cổ phiếu 6,85%).",
+            "role_text": "Chủ tịch Hội đồng quản trị",
+            "role_target_list": true
+          }
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "old_edge_id": "edge:96112ff0a430164f59981aa1",
+      "old_triple": [
+        "Dương Công Minh",
+        "CHAIRPERSON_OF",
+        "CTCP Him Lam"
+      ],
+      "text": "Dương Công Minh là chủ tịch CTCP Him Lam (HIMLAM) từ năm 1997",
+      "current_observations": [
+        {
+          "edge_id": "edge:96112ff0a430164f59981aa1",
+          "source": "Dương Công Minh",
+          "relation": "CHAIRPERSON_OF",
+          "target": "CTCP Him Lam",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [
+              "1997"
+            ],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:vi:14669701",
+            "role_text": "chủ tịch"
+          }
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "old_edge_id": "edge:54d78fd20f72f850a5679f51",
+      "old_triple": [
+        "Công ty cổ phần Tập đoàn Trường Hải",
+        "FOUNDED",
+        "Công ty TNHH Sản xuất Phụ tùng ô tô"
+      ],
+      "text": "Thành lập Công ty cổ phần sản xuất phụ tùng Ô tô (Autocom) có năng suất 48.000 bộ ghế/năm.",
+      "current_observations": [
+        {
+          "edge_id": "edge:1c92e0e56f6ba34ba0acdb81",
+          "source": "Công ty cổ phần Tập đoàn Trường Hải",
+          "relation": "FOUNDED",
+          "target": "Công ty cổ phần sản xuất phụ tùng Ô tô",
+          "method": "text_founding_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Lịch sử hình thành và phát triển / Công ty cổ phần Tập đoàn Trường Hải",
+            "article_subject": "wp:en:49637952",
+            "implicit_subject": "article_history"
+          }
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "old_edge_id": "edge:0fc9add8f5f72bf5352df765",
+      "old_triple": [
+        "VinES",
+        "MERGED_INTO",
+        "VinFast"
+      ],
+      "text": "Đầu tháng 10, VinFast nhận sáp nhập VinES từ ông Phạm Nhật Vượng.",
+      "current_observations": [
+        {
+          "edge_id": "edge:0fc9add8f5f72bf5352df765",
+          "source": "VinES",
+          "relation": "MERGED_INTO",
+          "target": "VinFast",
+          "method": "text_event_span",
+          "attributes": {
+            "temporal_status": "event",
+            "event_year": "2023",
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Lịch sử / 2023",
+            "article_subject": "wp:en:58580928",
+            "date_context": "section: Lịch sử / 2023"
+          }
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "old_edge_id": "edge:e46f44eba4c764f26427aa03",
+      "old_triple": [
+        "Hồ Hùng Anh",
+        "CHAIRPERSON_OF",
+        "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam"
+      ],
+      "text": "Ông hiện là Chủ tịch Hội đồng quản trị Ngân hàng thương mại cổ phần Kỹ thương Việt Nam (Techcombank).",
+      "current_observations": [
+        {
+          "edge_id": "edge:e46f44eba4c764f26427aa03",
+          "source": "Hồ Hùng Anh",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "current_as_reported",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:vi:14705088",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "'''Hồ Hùng Anh''' (sinh năm [[1970]]) là [[doanh nhân]], tỉ phú USD người Việt Nam.",
+            "role_text": "Chủ tịch Hội đồng quản trị"
+          }
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "old_edge_id": "edge:fa0bde8a21f88f9f72451d1e",
+      "old_triple": [
+        "Công ty cổ phần Tập đoàn Trường Hải",
+        "FOUNDED",
+        "Công ty Trách nhiệm Hữu hạn Một thành viên Cơ điện Chu Lai – Trường Hải"
+      ],
+      "text": "Thành lập Công ty Trách nhiệm Hữu hạn Một thành viên Cơ điện Chu Lai – Trường Hải, đưa vào hoạt động Công ty Cơ khí và Công ty gia công Thép, xây dựng Cảng và Khu hậu cần cảng Tam Hiệp (nay là Cảng Chu Lai – Trường Hải).",
+      "current_observations": [
+        {
+          "edge_id": "edge:fa0bde8a21f88f9f72451d1e",
+          "source": "Công ty cổ phần Tập đoàn Trường Hải",
+          "relation": "FOUNDED",
+          "target": "Công ty Trách nhiệm Hữu hạn Một thành viên Cơ điện Chu Lai – Trường Hải",
+          "method": "text_founding_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "Lịch sử hình thành và phát triển / Công ty cổ phần Tập đoàn Trường Hải",
+            "article_subject": "wp:en:49637952",
+            "implicit_subject": "article_history"
+          }
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "old_edge_id": "edge:aa8949812a4f66bc2c0f3411",
+      "old_triple": [
+        "Đặng Lê Nguyên Vũ",
+        "CEO_OF",
+        "Trung Nguyên (công ty)"
+      ],
+      "text": "Ông là người sáng lập, chủ tịch kiêm Tổng Giám đốc Tập đoàn Trung Nguyên.",
+      "current_observations": [
+        {
+          "edge_id": "edge:aa8949812a4f66bc2c0f3411",
+          "source": "Đặng Lê Nguyên Vũ",
+          "relation": "CEO_OF",
+          "target": "Trung Nguyên (công ty)",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:en:48995515",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "'''Đặng Lê Nguyên Vũ''' (sinh ngày 10 tháng 2 năm 1971) là một [[doanh nhân]] Việt Nam.",
+            "role_text": "Tổng Giám đốc"
+          }
+        },
+        {
+          "edge_id": "edge:ea5ef4b08d579981d6516adb",
+          "source": "Đặng Lê Nguyên Vũ",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Trung Nguyên (công ty)",
+          "method": "text_role_span",
+          "attributes": {
+            "temporal_status": "unspecified_at_revision",
+            "event_year": null,
+            "mentioned_years": [],
+            "date_mentions": [],
+            "ownership_percent": null,
+            "section_context": "",
+            "article_subject": "wp:en:48995515",
+            "coreference": "previous_unique_typed_antecedent",
+            "antecedent_text": "'''Đặng Lê Nguyên Vũ''' (sinh ngày 10 tháng 2 năm 1971) là một [[doanh nhân]] Việt Nam.",
+            "role_text": "chủ tịch"
+          }
+        }
+      ]
+    }
+  ]
+}

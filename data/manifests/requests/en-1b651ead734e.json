@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Great American Family",
+    "Great American Media",
+    "Green Wave (radio show)",
+    "Greenwich Pizza",
+    "Groupe Casino",
+    "Guangdong Nortel Telecommunication Equipment Company",
+    "Guangxi",
+    "Guglielmo Marconi",
+    "Gulf of Bohai",
+    "Géant Casino",
+    "Gérald Marie",
+    "HAD CCD",
+    "HD DVD",
+    "HEOS",
+    "HSDPA",
+    "HTC",
+    "Hamilton Airport (New Zealand)",
+    "Han Chae-yang",
+    "Han Duck-soo",
+    "Hana Bank"
+  ],
+  "missing_titles": [
+    "Han Chae-yang",
+    "Guangdong Nortel Telecommunication Equipment Company"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:51:08.610456+00:00"
+}

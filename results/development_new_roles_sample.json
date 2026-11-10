@@ -1,0 +1,283 @@
+{
+  "independent": false,
+  "seed": 2026111023,
+  "population": 28,
+  "items": [
+    {
+      "edge_id": "edge:703b076e0c52eb55cbe185db",
+      "source": "Raymond Tan",
+      "type": "DEPUTY_CEO_OF",
+      "target": "VNG",
+      "text": "Raymond Tan (Phó Tổng giám đốc Tài chính)",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Tổng giám đốc Tài chính"
+      },
+      "method": "infobox_named_slot",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75394815"
+    },
+    {
+      "edge_id": "edge:a8b7367e6e0c87f9adae8921",
+      "source": "Hồ Ngọc Yến Phương",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "VietJet Air",
+      "text": "Section: Cơ cấu hoạt động và tổ chức bộ máy / Hội đồng Quản trị Bà Hồ Ngọc Yến Phương: Phó Chủ tịch Hội đồng Quản trị, Phó Tổng Giám đốc Tài chính",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Chủ tịch Hội đồng Quản trị, Phó Tổng Giám đốc Tài chính",
+        "section_context": "Cơ cấu hoạt động và tổ chức bộ máy / Hội đồng Quản trị"
+      },
+      "method": "section_list",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75675151"
+    },
+    {
+      "edge_id": "edge:ee87ecf846b66b8002cb88c8",
+      "source": "Hoàng Thu Trang",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "Ngân hàng Thương mại cổ phần Quốc Dân",
+      "text": "Phó Chủ tịch HĐQT: Hoàng Thu Trang",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Chủ tịch HĐQT"
+      },
+      "method": "infobox_named_slot",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75518457"
+    },
+    {
+      "edge_id": "edge:5e11b1740f9154c78c4f4fb9",
+      "source": "Khuất Việt Hùng",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "VietJet Air",
+      "text": "Phó Chủ tịch Hội đồng Quản trị VietJet Air",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null
+      },
+      "method": "infobox_role",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75671611"
+    },
+    {
+      "edge_id": "edge:82edf13140066612f3179bec",
+      "source": "Nguyễn Hoàng Long",
+      "type": "DEPUTY_CEO_OF",
+      "target": "Tập đoàn Gelex",
+      "text": "Section: Ban lãnh đạo (hiện nay) Phó Tổng giám đốc: Nguyễn Hoàng Long",
+      "attributes": {
+        "temporal_status": "current_as_reported",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Tổng giám đốc",
+        "section_context": "Ban lãnh đạo (hiện nay)"
+      },
+      "method": "section_list",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75672868"
+    },
+    {
+      "edge_id": "edge:7fb49b0272cf37e576734142",
+      "source": "Khúc Thị Quỳnh Lâm",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "Ngân hàng thương mại cổ phần Đông Nam Á",
+      "text": "Khúc Thị Quỳnh Lâm, Phó Chủ tịch",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "section_context": "Lãnh đạo / Chủ tịch Hội đồng quản trị",
+        "article_subject": "wp:vi:152045",
+        "implicit_target": "article_company_in_leadership_context",
+        "role_text": "Phó Chủ tịch"
+      },
+      "method": "text_role_span",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=74776030"
+    },
+    {
+      "edge_id": "edge:56a44a005cc93f89ecc6275a",
+      "source": "Đỗ Vũ Phương Anh",
+      "type": "DEPUTY_CEO_OF",
+      "target": "Tập đoàn Vàng bạc Đá quý DOJI",
+      "text": "Đỗ Vũ Phương Anh (Phó Chủ tịch, Phó Tổng giám đốc)",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Chủ tịch, Phó Tổng giám đốc"
+      },
+      "method": "infobox_named_slot",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75091972"
+    },
+    {
+      "edge_id": "edge:dc142dcbe835a31d278162b9",
+      "source": "Nguyen Minh Hai",
+      "type": "DEPUTY_CEO_OF",
+      "target": "Vietnam Airlines",
+      "text": "On 21 May, during a board meeting, the carrier's Board of Directors passed a Resolution appointing Mr Nguyen Minh Hai, former Deputy CEO of Vietnam Airlines and former CEO of Cambodia Angkor Air, to be the new CEO of the carrier from 24 May, replacing Mr Nguyen Manh Quan who has submitted a Resignation Letter to move up to the board of directors, only to resign after just 2 months.",
+      "attributes": {
+        "temporal_status": "historical",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "section_context": "Corporate affairs / Key people",
+        "article_subject": "wp:en:56954183",
+        "role_text": "Deputy CEO"
+      },
+      "method": "text_role_span",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381315488"
+    },
+    {
+      "edge_id": "edge:52388345169599e13a7f0c5e",
+      "source": "Nguyễn Việt Quang",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "Tập đoàn Vingroup",
+      "text": "Vì vậy, chúng tôi quyết tâm dồn mọi nguồn lực cho mũi nhọn này\" trong 1 cuộc phỏng vấn giữa cộng tác viên của báo Dân trí với ông Nguyễn Việt Quang - Phó Chủ tịch kiêm Tổng Giám đốc Tập đoàn Vingroup.",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "section_context": "Đối tác / Ngừng cho ra mắt điện thoại và TV thông minh",
+        "article_subject": "wp:en:63242985",
+        "role_text": "Phó Chủ tịch"
+      },
+      "method": "text_role_span",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=74508469"
+    },
+    {
+      "edge_id": "edge:f97c13f7299ab761157f4163",
+      "source": "Nguyễn Thanh Hà",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "VietJet Air",
+      "text": "Section: Cơ cấu hoạt động và tổ chức bộ máy / Hội đồng Quản trị Bà Nguyễn Thanh Hà: Phó Chủ tịch Hội đồng Quản trị",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Chủ tịch Hội đồng Quản trị",
+        "section_context": "Cơ cấu hoạt động và tổ chức bộ máy / Hội đồng Quản trị"
+      },
+      "method": "section_list",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75675151"
+    },
+    {
+      "edge_id": "edge:bac4435c7db718ccacef1284",
+      "source": "Trịnh Xuân Thanh",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "UBND tỉnh Hậu Giang",
+      "text": "Ngày 3.6.2016, báo Thanh Niên khui ra việc ông Trịnh Xuân Thanh, Phó chủ tịch UBND tỉnh Hậu Giang, sử dụng xe cá nhân Lexus gắn biển số xanh.",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [
+          "2016"
+        ],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "section_context": "Các vụ bê bối / Chạy xe tư nhân biển số xanh",
+        "article_subject": "wp:en:54743624",
+        "role_text": "Phó chủ tịch"
+      },
+      "method": "text_role_span",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75564464"
+    },
+    {
+      "edge_id": "edge:9efa3ad3c6dd057d313b1da8",
+      "source": "Đinh Nhật Hạnh",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "Khai Hoan Land",
+      "text": "Section: Leadership Đinh Nhật Hạnh: Vice Chairman & CEO",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Vice Chairman & CEO",
+        "section_context": "Leadership"
+      },
+      "method": "section_list",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382097190"
+    },
+    {
+      "edge_id": "edge:b7c21029237f26570425be7e",
+      "source": "Đỗ Vũ Phương Anh",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "Tập đoàn Vàng bạc Đá quý DOJI",
+      "text": "Đỗ Vũ Phương Anh (Phó Chủ tịch, Phó Tổng giám đốc)",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Chủ tịch, Phó Tổng giám đốc"
+      },
+      "method": "infobox_named_slot",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75091972"
+    },
+    {
+      "edge_id": "edge:fce4fdd093508688868323bd",
+      "source": "Đồng Thị Ngọc Ánh",
+      "type": "DEPUTY_CEO_OF",
+      "target": "Sun Group",
+      "text": "Ngày 30 tháng 3 năm 2026: Phần vốn góp của Canal+ trong Công ty TNHH Truyền hình số vệ tinh Việt Nam (VSTV) được chuyển giao cho Công ty TNHH Truyền thông và Giải trí Hà Nội, đồng thời, bà Đồng Thị Ngọc Ánh, Phó Tổng Giám đốc Sun Group, Tổng Giám đốc Công ty TNHH Truyền thông và Giải trí Hà Nội được bổ nhiệm giữ chức vụ Tổng Giám đốc VSTV.",
+      "attributes": {
+        "temporal_status": "unspecified_at_revision",
+        "event_year": null,
+        "mentioned_years": [
+          "2026"
+        ],
+        "date_mentions": [
+          "Ngày 30 tháng 3 năm 2026"
+        ],
+        "ownership_percent": null,
+        "section_context": "Lịch sử",
+        "article_subject": "wp:vi:515853",
+        "role_text": "Phó Tổng Giám đốc"
+      },
+      "method": "text_role_span",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75568562"
+    },
+    {
+      "edge_id": "edge:ff91ac08fc6d71afa4928888",
+      "source": "Lê Bá Thọ",
+      "type": "VICE_CHAIRPERSON_OF",
+      "target": "Tập đoàn Gelex",
+      "text": "Section: Ban lãnh đạo (hiện nay) Phó Chủ tịch HĐQT: Lê Bá Thọ",
+      "attributes": {
+        "temporal_status": "current_as_reported",
+        "event_year": null,
+        "mentioned_years": [],
+        "date_mentions": [],
+        "ownership_percent": null,
+        "role_text": "Phó Chủ tịch HĐQT",
+        "section_context": "Ban lãnh đạo (hiện nay)"
+      },
+      "method": "section_list",
+      "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75672868"
+    }
+  ]
+}

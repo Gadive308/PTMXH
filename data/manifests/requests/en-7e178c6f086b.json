@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Scotch whisky",
+    "Scott Hicks (director)",
+    "Scuderia Ferrari",
+    "Seagate Technology",
+    "Seattle–Tacoma International Airport",
+    "Secretariat of the Communist Party of Vietnam",
+    "Secure Digital card",
+    "Securities and Exchange Commission (Philippines)",
+    "Security Council of Russia",
+    "Seinfeld",
+    "Senegal",
+    "Senior executive",
+    "Sergei Kudryashov",
+    "Servair",
+    "Seven Continents",
+    "Seven Sisters (oil companies)",
+    "Shanghai Airlines",
+    "Shanghai Hongqiao International Airport",
+    "Share capital",
+    "Shenergy Group"
+  ],
+  "missing_titles": [
+    "Sergei Kudryashov"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:56:11.361239+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Air Corsica",
+    "Air Do",
+    "Air Europa",
+    "Air France Flight 447",
+    "Air France Hop",
+    "Air FranceKLM",
+    "Air France{{endash}}KLM",
+    "Air France–KLM",
+    "Air Inter",
+    "Air Japan",
+    "Air Next",
+    "Air Nippon",
+    "Air Orient",
+    "Air Serbia",
+    "Air Union",
+    "Airbus A300",
+    "Airbus A330-203",
+    "Airbus A350-900",
+    "Akio Morita",
+    "Akon"
+  ],
+  "missing_titles": [
+    "Air FranceKLM"
+  ],
+  "invalid_titles": [
+    {
+      "title": "Air France{{endash}}KLM",
+      "reason": "The requested page title contains invalid characters: \"{\"."
+    }
+  ],
+  "retrieved_at": "2026-11-10T11:04:40.539652+00:00"
+}

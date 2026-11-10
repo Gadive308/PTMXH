@@ -11,6 +11,8 @@ mạng có thể chạy lại. **Đọc số liệu thực chạy và các yêu 
 - `data/processed/{nodes,edges,evidence}.jsonl` và CSV: dữ liệu đã chấp nhận theo luật.
 - `data/processed/candidates.jsonl`: tất cả đề xuất, gồm cả trạng thái chờ kiểm tra.
 - `data/processed/entity_merges.json`: từng phép nối bài vi/en và nguồn chứng minh.
+- `data/processed/mention_identity_audit.json`: hợp nhất/cách ly tên không có bài riêng.
+- `data/processed/input_snapshot.json` và `data/raw_revisions/`: tập phiên bản cố định để chạy lại trên máy khác.
 - `data/evaluation/review.html`: bộ kiểm duyệt mở trực tiếp bằng trình duyệt.
 - `results/`: thống kê, kiểm tra Neo4j, thuật toán, biểu đồ, bảng đối chiếu yêu cầu.
 - `docs/METHODS.md`: phạm vi, schema, cách đếm, đánh giá và giới hạn NLP.
@@ -23,8 +25,9 @@ Dùng Python 3.14 để khớp `requirements.lock.txt`; các bản Python khác 
 kiểm chứng với bộ khóa phụ thuộc này. Cần mạng tới Wikipedia, kho gói Python và nhà phân phối
 Neo4j/Java; dữ liệu nghiên cứu vẫn chỉ lấy từ Wikipedia.
 
+Mở PowerShell tại thư mục chứa `pyproject.toml` sau khi giải nén hai gói.
+
 ```powershell
-cd F:\Project\ptmxh
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 .\.venv\Scripts\python.exe -m pip install --no-deps -e .
@@ -38,7 +41,34 @@ tắt xác thực và không dùng cho dịch vụ công khai. Thông tin bí m�
 mã nguồn. Khi dùng server khác, đặt biến môi trường theo `.env.example`; chương
 trình đọc biến môi trường, không tự đọc tệp `.env`.
 
-## Chạy từ đầu
+## Chạy lại đúng bản dữ liệu đã bàn giao
+
+Giải nén `source-and-results.zip` và `wikipedia-data.zip` vào cùng thư mục dự án,
+cài đặt như trên, rồi chạy:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest_cache\workspace-tmp --junitxml=results\tests.xml
+.\.venv\Scripts\python.exe scripts\finalize_dataset.py --snapshot data\processed\input_snapshot.json
+.\.venv\Scripts\python.exe -m vnbizgraph.audit
+.\.venv\Scripts\python.exe -m vnbizgraph.evaluate
+.\.venv\Scripts\python.exe -m vnbizgraph.database
+.\.venv\Scripts\python.exe -m vnbizgraph.analysis
+.\.venv\Scripts\python.exe scripts\build_report.py
+```
+
+Không coi việc chạy hết các lệnh là thành công nếu một lệnh trả mã lỗi. Script
+PowerShell dừng ngay khi lỗi; đóng gói cũng yêu cầu test/audit đạt và số liệu
+Neo4j, phân tích, trích xuất khớp nhau. Bộ thu thập ghi riêng tiêu đề không hợp
+lệ/không tồn tại; phản hồi API thiếu `pageid` không làm dừng cả đợt.
+
+Để kiểm tra tái tạo sau khi cố định mã và manifest phát triển, chạy
+`python scripts/verify_replay.py` bằng Python trong `.venv`. Script chạy lại đúng
+snapshot ở tiến trình có seed băm khác, so sánh nút, cạnh, bằng chứng, ứng viên và
+thống kê sau khi chuẩn hóa thứ tự danh sách; kết quả nằm trong
+`results/replay_verification.json`. Đây là kiểm tra trên cùng máy, không thay thế
+kiểm tra độc lập trên máy khác. Sau đó chạy lại audit/import/analysis để đồng bộ.
+
+## Thu thập mới từ đầu
 
 ```powershell
 .\.venv\Scripts\python.exe -m vnbizgraph.collect pilot
@@ -49,8 +79,11 @@ trình đọc biến môi trường, không tự đọc tệp `.env`.
 .\.venv\Scripts\python.exe -m vnbizgraph.extract
 .\.venv\Scripts\python.exe -m vnbizgraph.collect neighbors --limit 1500
 .\.venv\Scripts\python.exe -m vnbizgraph.collect remainder
+.\.venv\Scripts\python.exe scripts\target_expand.py categories --depth 5 --limit 4000
+.\.venv\Scripts\python.exe scripts\target_expand.py search --per-query 150
+.\.venv\Scripts\python.exe scripts\target_expand.py neighbors --limit 2500
 .\.venv\Scripts\python.exe scripts\finalize_dataset.py
-.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest_cache\workspace-tmp --junitxml=results\tests.xml
 .\.venv\Scripts\python.exe -m vnbizgraph.audit
 .\.venv\Scripts\python.exe -m vnbizgraph.evaluate
 .\.venv\Scripts\python.exe -m vnbizgraph.database
@@ -59,7 +92,8 @@ trình đọc biến môi trường, không tự đọc tệp `.env`.
 ```
 
 Hoặc dùng `scripts/run_pipeline.ps1 -Collect -StartDatabase`. Để chạy lại với dữ
-liệu đã tải, bỏ `-Collect`. Chạy lại collector dùng phản hồi cache; không mặc định
+liệu đã tải, bỏ `-Collect`; để giữ đúng tập phiên bản, thêm `-Snapshot data\processed\input_snapshot.json`.
+Chạy lại collector dùng phản hồi cache; không mặc định
 lấy bản Wikipedia mới nhất. Muốn làm đợt thu thập mới, sao lưu toàn bộ `data/`
 rồi dùng thư mục dự án mới hoặc di chuyển cache có chủ đích. Không trộn kết quả
 từ nhiều phiên bản mà không chạy lại extractor và audit.
@@ -99,3 +133,14 @@ Mã nguồn và tài liệu dùng MIT; văn bản Wikipedia giữ giấy phép n
 người kiểm tra. `scripts/package_release.py` tạo ZIP dữ liệu và mã nguồn kèm
 SHA256 để gắn GitHub Release. Không có thao tác tạo repository hoặc push từ xa.
 Khi công bố, kèm `STATUS.md` để không che các chỉ tiêu chưa đạt.
+
+Sau khi chạy lại cùng snapshot, kiểm toán và nhập Neo4j, dùng hai lệnh dưới đây
+để đóng gói và kiểm tra bản bàn giao. Lệnh kiểm tra đọc lại hai ZIP, đối chiếu
+SHA256, CRC, mã nguồn đã chạy, danh sách phiên bản và đồ thị đã nhập.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\package_release.py
+.\.venv\Scripts\python.exe scripts\verify_release.py
+```
+
+`release/package_verification.json` ghi kết quả kiểm tra gói.

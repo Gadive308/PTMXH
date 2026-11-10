@@ -1,0 +1,35 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "FMG Magnetite Pty Ltd",
+    "FMG Pilbara Pty Ltd",
+    "FMG Resources",
+    "FMG Resources Pty Ltd",
+    "FMG Solomon Pty Ltd",
+    "FNC Entertainment",
+    "FOMA",
+    "Famous Music",
+    "Federal Aviation Administration",
+    "Federal Communications Commission",
+    "Federal Court of Australia",
+    "Federal Stores",
+    "Fergus McMaster",
+    "Fiat Chrysler Automobiles",
+    "Fiber-optic communication",
+    "Financial Times",
+    "Firewalk Studios",
+    "Fixed-wing aircraft",
+    "Florian Huettl",
+    "FlyArystan"
+  ],
+  "missing_titles": [
+    "Florian Huettl",
+    "FMG Solomon Pty Ltd",
+    "FMG Resources Pty Ltd",
+    "FMG Resources",
+    "FMG Pilbara Pty Ltd",
+    "FMG Magnetite Pty Ltd"
+  ],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-10T16:50:28.632268+00:00"
+}

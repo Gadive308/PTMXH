@@ -2,11 +2,22 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from vnbizgraph.schema import RELATIONS
-from vnbizgraph.storage import ROOT, read_json
+from vnbizgraph.storage import ROOT, read_json, read_jsonl
 
 def main():
     m=read_json(ROOT/'results/metrics.json'); db=read_json(ROOT/'results/neo4j_verification.json',{})
     a=read_json(ROOT/'results/network_analysis.json',{}); sample=read_json(ROOT/'data/evaluation/sample_manifest.json',{})
+    audit=read_json(ROOT/'results/data_audit.json',{})
+    accepted_evidence={eid for edge in read_jsonl(ROOT/'data/processed/edges.jsonl') for eid in edge['evidence_ids']}
+    source_pages={(r['language'],r['page_id']) for r in read_jsonl(ROOT/'data/processed/evidence.jsonl') if r['id'] in accepted_evidence}
+    replay=read_json(ROOT/'results/replay_verification.json',{})
+    expected=(m['accepted_nodes'],m['accepted_edges'])
+    if expected!=(db.get('second_import',{}).get('nodes'),db.get('second_import',{}).get('edges')) or expected!=(a.get('nodes'),a.get('edges')):
+        raise RuntimeError('Metrics, Neo4j and network analysis refer to different datasets; refresh downstream results first')
+    if not audit.get('passed') or expected!=(audit.get('nodes'),audit.get('edges')):
+        raise RuntimeError('A passing audit for this dataset is required before building the status report')
+    if a.get('snapshot')!=db.get('snapshot'):
+        raise RuntimeError('Analysis and Neo4j snapshot fingerprints differ')
     pilot=read_json(ROOT/'results/pilot_resolved_metrics.json',read_json(ROOT/'results/pilot_metrics.json',{}))
     survey=read_json(ROOT/'results/survey_summary.json',{})
     additional=read_json(ROOT/'data/manifests/development-additions.json',{})
@@ -19,7 +30,7 @@ def main():
            f'| Ít nhất 10 loại có dữ liệu thực tế | {m["relation_types"]} | {"Đã đạt về số loại" if m["relation_types"]>=10 else "Chưa đạt"} |',
            '| Precision >90% | Không có nhãn độc lập | Chưa được kiểm chứng |',
            f'| Mẫu đánh giá 400–500 cạnh | {sample.get("overall_sample",0)} cạnh | {"Đã chuẩn bị" if 400<=sample.get("overall_sample",0)<=500 else "Chưa đủ quần thể giữ lại để lấy mẫu yêu cầu"} |',
-           f'| Neo4j và nhập lặp | {db.get("second_import",{})} | {"Đã chạy, khớp và không tăng trùng" if db.get("idempotent") else "Chưa chạy xong"} |','',
+           f'| Neo4j và nhập lặp | {m["accepted_nodes"]} nút, {m["accepted_edges"]} cạnh, {m["relation_types"]} loại | {"Hai lần nhập khớp dữ liệu xuất" if db.get("idempotent") else "Chưa chạy xong"} |','',
            '## Phạm vi đã chạy','',f'- {m["pages"]} trang đã tải: {m["pages_by_language"]}.',
            f'- {m["typed_entities_before_edge_filter"]} thực thể định kiểu trước khi lọc cạnh; {m["cross_language_merges"]} phép hợp nhất qua liên kết ngôn ngữ.',
            f'- Nút được tính: {m["nodes_by_type"]}; chỉ nút gắn cạnh được chấp nhận.',
@@ -28,6 +39,10 @@ def main():
            f'- {m.get("nodes_without_own_article",0)} nút được nêu tên trong nguồn mà không cần bài riêng; {m.get("mention_identity_merges",0)} hợp nhất định danh bổ sung, {m.get("identity_quarantined_edges",0)} cạnh cách ly do tên chưa rõ.',
            f'- Tập phát triển {m["development_edges"]} cạnh, phần đánh giá {m["evaluation_edges"]} cạnh.','',
            '## Khảo sát và mở rộng','',f'Tái chạy {pilot.get("pages")} trang nguồn khảo sát cố định bằng bộ luật và từ điển đích cuối cùng thu được {pilot.get("accepted_nodes")} nút và {pilot.get("accepted_edges")} cạnh ({pilot.get("relation_types")} loại). Các bài bổ trợ dùng để định danh không được giả thành nguồn quan hệ trong thống kê này. Thống kê lúc khảo sát ban đầu, trước mở rộng và sửa luật, nằm trong pilot_metrics.json; hai mốc không phải so sánh có kiểm soát chỉ thay kích thước mẫu.','']
+    lines.append(f'- Trong {m["pages"]} trang đầu vào, {len(source_pages)} trang trực tiếp cung cấp bằng chứng cho ít nhất một cạnh được giữ sau chuẩn hóa. Các trang còn lại vẫn có thể hỗ trợ khám phá và định danh.')
+    lines.append(f'- Audit kiểm tra hàm băm của {audit.get("raw_hashes_verified",0)} phiên bản. Hai lần nhập Neo4j cho cùng số lượng, loại và đầu mút đã đối chiếu với dữ liệu xuất.' if db.get('exact_readback_verified') else f'- Audit kiểm tra hàm băm của {audit.get("raw_hashes_verified",0)} phiên bản.')
+    if replay.get('passed') and replay.get('after',{}).get('metrics')=={k:v for k,v in m.items() if k!='generated_at'}:
+        lines.append('- Đã trích xuất lại trên cùng máy với cùng phiên bản Wikipedia và seed băm Python khác. Hai lần chạy khớp nội dung nút, cạnh, bằng chứng, ứng viên và khảo sát từng trang. Xem `replay_verification.json`.')
     for lang,d in discoveries.items():
         lines.append(f'- {lang}: {len(d.get("titles",[]))} tiêu đề trong manifest; {len({r["category"] for r in d.get("trace",[])})} thể loại đã duyệt; độ sâu {d.get("depth")}; hàng đợi còn {d.get("queue_remaining")}.')
     lines.append(f'- 100 trang thô ban đầu có phân bố loại {survey.get("pilot_types")}; không coi trang loại None là thực thể. Khảo sát cấu trúc ghi {survey.get("pilot_tables")} bảng, {survey.get("pilot_table_rows")} dấu phân cách dòng bảng; phần lớn dòng không thể coi là quan hệ kinh doanh.')
