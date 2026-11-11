@@ -1,0 +1,1279 @@
+{
+  "created_at": "2026-11-11T14:55:29.804983+00:00",
+  "records": {
+    "vi:57402381": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 57402381,
+      "revision_timestamp": "2019-12-31T15:32:56Z",
+      "sha256": "fc07f8c053755704f50edf0bc288cc9f6c13e59a9e921f62efe294fb9588df34"
+    },
+    "vi:19933277": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 19933277,
+      "revision_timestamp": "2014-10-30T23:42:37Z",
+      "sha256": "ef51c72d7fdddee6586186277c17ebb33e8079e392ec4316697dcacbc18f0ce8"
+    },
+    "vi:57345646": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 57345646,
+      "revision_timestamp": "2019-12-29T07:11:23Z",
+      "sha256": "f5e6c6ae059c4fd97a01feadf9dfdfd1f8992d445f679ef4c467f2317ad413b3"
+    },
+    "vi:22646878": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 22646878,
+      "revision_timestamp": "2015-12-31T09:43:08Z",
+      "sha256": "4db83585d9c26fd94a5ca4856f6322bfda50b64c166d5fb2d4b263da2900a824"
+    },
+    "vi:26082317": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 26082317,
+      "revision_timestamp": "2016-12-30T11:22:56Z",
+      "sha256": "6e0e8262095fde8cdaa3d750f5f6d52d2af3fccbeb5425a60302ac904beab2bc"
+    },
+    "vi:35892230": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 35892230,
+      "revision_timestamp": "2017-12-13T13:09:27Z",
+      "sha256": "cdaf2188f6b674a1b4d92d0538bff2540e6b148ceeebec289364e2dd1045f93c"
+    },
+    "vi:46805546": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 46805546,
+      "revision_timestamp": "2018-12-30T14:49:25Z",
+      "sha256": "b79886ebd98f391c03a7aececad07e7d18dc1fafa7c512a4e9bafb06bb82775b"
+    },
+    "vi:1357233": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 1357233,
+      "revision_timestamp": "2008-07-30T12:05:17Z",
+      "sha256": "fb25f85596f450dedffd4f2d482e9d6f1e44f9a29edc1dcb9fc859e60c25a5d9"
+    },
+    "vi:2429157": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 2429157,
+      "revision_timestamp": "2009-11-26T15:28:43Z",
+      "sha256": "451954d4312a0c17037e9685727c6d37d244e6390c9ffd99711e56fbcf024f0f"
+    },
+    "vi:3625956": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 3625956,
+      "revision_timestamp": "2010-12-08T04:41:37Z",
+      "sha256": "485919e0b5f2ca25e12801a3cb244cec850e9c94b0f09be5ae6f1b73fafa622a"
+    },
+    "vi:5348617": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 5348617,
+      "revision_timestamp": "2011-12-30T09:30:09Z",
+      "sha256": "30e1c9c30d1de9427542f220fd805f43a2daae0be2b9e0dda26751c6beb85034"
+    },
+    "vi:9084584": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 9084584,
+      "revision_timestamp": "2012-12-05T16:03:01Z",
+      "sha256": "cac86a291ac6070bbe99a992e6444475cd336cb52ce604a0b3db2312fc74952f"
+    },
+    "vi:14827573": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 14827573,
+      "revision_timestamp": "2013-12-17T13:00:38Z",
+      "sha256": "5541a03e1d0b671d7304561a24fb641d6554cdca239f117da69d2224553a333e"
+    },
+    "vi:22621132": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 22621132,
+      "revision_timestamp": "2015-12-26T14:20:12Z",
+      "sha256": "8f35774c22bc1735e49cecb106abce21cfc4bc90dfed6d22754a44f90115101d"
+    },
+    "vi:26074885": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 26074885,
+      "revision_timestamp": "2016-12-28T09:41:02Z",
+      "sha256": "ed751032061842c47f8750392f95f89706a5bddde4bf07c8950499143cf2e088"
+    },
+    "vi:36355046": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 36355046,
+      "revision_timestamp": "2017-12-29T04:24:00Z",
+      "sha256": "05dd95c057dcdeae3e0489ea8fdd0e96add9ff853cc00b0cd36facb8285addf3"
+    },
+    "vi:46799343": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 46799343,
+      "revision_timestamp": "2018-12-30T12:22:32Z",
+      "sha256": "aefc653a356e9841fb5137d6b7c5a23920088952dd9322ba0e13df3fd4f7f676"
+    },
+    "vi:1687974": {
+      "language": "vi",
+      "page_id": 213110,
+      "title": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "revision_id": 1687974,
+      "revision_timestamp": "2008-12-26T12:51:32Z",
+      "sha256": "35ddeedcfbd14e422277320763afa53c4ef195d25e50c430e0592ec2b8e20503"
+    },
+    "vi:2424292": {
+      "language": "vi",
+      "page_id": 213110,
+      "title": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "revision_id": 2424292,
+      "revision_timestamp": "2009-11-24T15:12:39Z",
+      "sha256": "8fd83ed28fdfd61b019912111e8a881bec0293d3cd4666289ceb361bea869690"
+    },
+    "vi:5207718": {
+      "language": "vi",
+      "page_id": 829358,
+      "title": "Tập đoàn Vingroup",
+      "revision_id": 5207718,
+      "revision_timestamp": "2011-12-05T01:03:51Z",
+      "sha256": "d52a3c9f5464a2c6ae799ff22386b5654c5bfa9ede4a9559f158fb5aa0e8c583"
+    },
+    "vi:9251645": {
+      "language": "vi",
+      "page_id": 829358,
+      "title": "Tập đoàn Vingroup",
+      "revision_id": 9251645,
+      "revision_timestamp": "2012-12-13T12:06:34Z",
+      "sha256": "477def3a1720984b899a994441634fcdb0fe2e43497d25e9e41a92537c115e5b"
+    },
+    "vi:14514162": {
+      "language": "vi",
+      "page_id": 829358,
+      "title": "Tập đoàn Vingroup",
+      "revision_id": 14514162,
+      "revision_timestamp": "2013-11-18T10:04:45Z",
+      "sha256": "0e8ee85138cc1fe3696b5d12ebc563d12e4d96613d3b9d83634b0f08e7ba9928"
+    },
+    "vi:20049162": {
+      "language": "vi",
+      "page_id": 829358,
+      "title": "Tập đoàn Vingroup",
+      "revision_id": 20049162,
+      "revision_timestamp": "2014-12-23T04:31:45Z",
+      "sha256": "c303f8b557796bf557b7b0dc6795a6e9843bcd3dfb8665fb7abd989ec93053cd"
+    },
+    "vi:411320": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 411320,
+      "revision_timestamp": "2006-12-25T09:03:34Z",
+      "sha256": "3c2940d474cda26c0ea4923fb1449f19b55a43a57905de362d33bfad3d422a1d"
+    },
+    "vi:886738": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 886738,
+      "revision_timestamp": "2007-12-02T03:05:09Z",
+      "sha256": "a723e14cd4cdec7e75bc61eb6b4735ffb69ceee93ff899159166480f8fa43343"
+    },
+    "vi:1682256": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 1682256,
+      "revision_timestamp": "2008-12-23T09:25:39Z",
+      "sha256": "7d4ce1e88af6cf6d6174a8e9a9719cd5089a68cf5aee0d811b7dbcf0abef41aa"
+    },
+    "vi:2454633": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 2454633,
+      "revision_timestamp": "2009-12-08T11:51:33Z",
+      "sha256": "14cb59159c70226fd02a4c08cac6c717c0edf178e777a3a450bcf87b60761f65"
+    },
+    "vi:3693417": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 3693417,
+      "revision_timestamp": "2010-12-28T01:09:41Z",
+      "sha256": "6146c5075693af1387f865b59e2e835694e85e08737fb0c1ee5d3ce352baa5c9"
+    },
+    "vi:5353589": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 5353589,
+      "revision_timestamp": "2011-12-30T19:44:21Z",
+      "sha256": "e7f517f15f8df95f6890c151d6055688a9beef9eddcb2512c78f6dd5954a7e21"
+    },
+    "vi:64198386": {
+      "language": "vi",
+      "page_id": 248844,
+      "title": "Đài Truyền hình Kỹ thuật số VTC",
+      "revision_id": 64198386,
+      "revision_timestamp": "2020-12-29T03:49:34Z",
+      "sha256": "d9e6a04b4676297b19af010c13302dca10e4a023b2c7ccfd5ee7132cc757e8a2"
+    },
+    "vi:67768284": {
+      "language": "vi",
+      "page_id": 248844,
+      "title": "Đài Truyền hình Kỹ thuật số VTC",
+      "revision_id": 67768284,
+      "revision_timestamp": "2021-12-30T17:00:00Z",
+      "sha256": "116df6ef9b052f3e54e9cfdffe197b9e097cf032472b24f771b516f53207abf0"
+    },
+    "vi:22557314": {
+      "language": "vi",
+      "page_id": 829358,
+      "title": "Tập đoàn Vingroup",
+      "revision_id": 22557314,
+      "revision_timestamp": "2015-12-16T07:16:20Z",
+      "sha256": "90a2578d5d71d4b2a502a18a63a51fb057992e7661e44d0648e3c9b0fab63531"
+    },
+    "vi:26042962": {
+      "language": "vi",
+      "page_id": 829358,
+      "title": "Tập đoàn Vingroup",
+      "revision_id": 26042962,
+      "revision_timestamp": "2016-12-23T13:44:39Z",
+      "sha256": "02e2254ab944772ca0483c29b4ed369190dacd1eda420b84b71d5fb408723d4f"
+    },
+    "vi:35201382": {
+      "language": "vi",
+      "page_id": 829358,
+      "title": "Tập đoàn Vingroup",
+      "revision_id": 35201382,
+      "revision_timestamp": "2017-11-27T03:36:53Z",
+      "sha256": "0869d50827a96f5db5e422bae8b0be822ca50d8574301881043353fd7fa8e644"
+    },
+    "vi:64192589": {
+      "language": "vi",
+      "page_id": 13911722,
+      "title": "VinFast",
+      "revision_id": 64192589,
+      "revision_timestamp": "2020-12-27T17:55:14Z",
+      "sha256": "7990a54e8f5ae044f476d35a37f1d3082bc6a3bc7bd8d40cb91aa9e24936b200"
+    },
+    "vi:67769963": {
+      "language": "vi",
+      "page_id": 13911722,
+      "title": "VinFast",
+      "revision_id": 67769963,
+      "revision_timestamp": "2021-12-31T05:03:36Z",
+      "sha256": "f4fbf11a4143671d5f8925ee6f64a5cd4fb2b96ebf52d1919a91c19db2ffdb26"
+    },
+    "en:933365454": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 933365454,
+      "revision_timestamp": "2019-12-31T13:57:40Z",
+      "sha256": "0913604abadcbe37b16b5fdff9c5aa80d900f82154c61b3348e2cab137c2a658"
+    },
+    "en:930970981": {
+      "language": "en",
+      "page_id": 58580928,
+      "title": "VinFast",
+      "revision_id": 930970981,
+      "revision_timestamp": "2019-12-16T04:15:17Z",
+      "sha256": "e9658e6195d33f59a5a06770e2c052b8b66f4f9775bf83abca400951bc4ec141"
+    },
+    "en:996156950": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 996156950,
+      "revision_timestamp": "2020-12-24T21:30:53Z",
+      "sha256": "6b7da77bd2cffe8a812da49f113a4c26fbc2d59d7cc80c78353a35789d013be5"
+    },
+    "en:1062908240": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 1062908240,
+      "revision_timestamp": "2021-12-31T03:22:42Z",
+      "sha256": "e33644e08085cd1754658fd11413ec532afc96c67547fa90d2a1b7273e5922cd"
+    },
+    "en:581174889": {
+      "language": "en",
+      "page_id": 14551237,
+      "title": "VietJet Air",
+      "revision_id": 581174889,
+      "revision_timestamp": "2013-11-11T12:32:45Z",
+      "sha256": "de6ea1546499e64de9389335ab0b107de6fa4b7daf00df8fe5ddab1a65af75ee"
+    },
+    "en:639770895": {
+      "language": "en",
+      "page_id": 14551237,
+      "title": "VietJet Air",
+      "revision_id": 639770895,
+      "revision_timestamp": "2014-12-27T04:25:45Z",
+      "sha256": "71144f8d2cc082280722387aa2d35266bf30142819d5ebf2559a6514c0bba6ff"
+    },
+    "en:696459521": {
+      "language": "en",
+      "page_id": 14551237,
+      "title": "VietJet Air",
+      "revision_id": 696459521,
+      "revision_timestamp": "2015-12-23T08:31:48Z",
+      "sha256": "0b123da07259f729dbde4da6b90309ddae61786205ff2d70c00fc9c59f808a57"
+    },
+    "en:757411466": {
+      "language": "en",
+      "page_id": 14551237,
+      "title": "VietJet Air",
+      "revision_id": 757411466,
+      "revision_timestamp": "2016-12-30T15:11:36Z",
+      "sha256": "65bb88243b8081f9d40236ea61df490a12007961ecb0a086806eb28abcda926d"
+    },
+    "en:817723059": {
+      "language": "en",
+      "page_id": 14551237,
+      "title": "VietJet Air",
+      "revision_id": 817723059,
+      "revision_timestamp": "2017-12-30T05:10:21Z",
+      "sha256": "717e62c9730384e3da26462ce77d22267d1ff7dd775161f7830388227c43b5b6"
+    },
+    "en:876160054": {
+      "language": "en",
+      "page_id": 14551237,
+      "title": "VietJet Air",
+      "revision_id": 876160054,
+      "revision_timestamp": "2018-12-31T15:06:45Z",
+      "sha256": "08d0d3cc73a1328e3cd6c5b3ec4a256939d3790abfd8fa6931c02577d9065a1d"
+    },
+    "en:933254862": {
+      "language": "en",
+      "page_id": 14551237,
+      "title": "VietJet Air",
+      "revision_id": 933254862,
+      "revision_timestamp": "2019-12-30T21:08:50Z",
+      "sha256": "7cd59ee6ea65d1be1301cd05369b45b9f8c96d30be86653a3e7aff2ced86bb1b"
+    },
+    "en:874764285": {
+      "language": "en",
+      "page_id": 58580928,
+      "title": "VinFast",
+      "revision_id": 874764285,
+      "revision_timestamp": "2018-12-21T11:53:48Z",
+      "sha256": "e14bac30b7afc0e80a11e6b7f409c61c178555ad332ceee2cb92e707c7da6cfc"
+    },
+    "en:996925096": {
+      "language": "en",
+      "page_id": 58580928,
+      "title": "VinFast",
+      "revision_id": 996925096,
+      "revision_timestamp": "2020-12-29T05:45:09Z",
+      "sha256": "00af816b0ae53368add5b6e75c7bedf28f7b36cadb03b8adc3616780c19fce42"
+    },
+    "en:1062474364": {
+      "language": "en",
+      "page_id": 58580928,
+      "title": "VinFast",
+      "revision_id": 1062474364,
+      "revision_timestamp": "2021-12-28T17:47:45Z",
+      "sha256": "21540c223b0cc0162e3747aa5d1cb7ae01132b14935d08286157fae53e35eacc"
+    },
+    "vi:277491": {
+      "language": "vi",
+      "page_id": 29413,
+      "title": "Pacific Airlines",
+      "revision_id": 277491,
+      "revision_timestamp": "2006-07-29T04:06:33Z",
+      "sha256": "2c1abb406777dcc9f5824c33b50a235d70ed2b8e53cc803051724983c15ead70"
+    },
+    "vi:920334": {
+      "language": "vi",
+      "page_id": 29413,
+      "title": "Pacific Airlines",
+      "revision_id": 920334,
+      "revision_timestamp": "2007-12-24T08:16:42Z",
+      "sha256": "a1c85fc0a90d3dc623fe7e1b3b2f7c6859ad81e60e780ddf7a392f6802621f30"
+    },
+    "vi:362038": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 362038,
+      "revision_timestamp": "2006-11-04T01:49:33Z",
+      "sha256": "eb3c80bac854390a2fe5a357413191629fda91fe7a8026ba63792ac4e18729df"
+    },
+    "vi:929661": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 929661,
+      "revision_timestamp": "2007-12-30T01:30:14Z",
+      "sha256": "e4217430fc7369f06880b2fd16945c04a8bb3ad0268c0aa670a0bf7468f8c9e6"
+    },
+    "vi:1630460": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 1630460,
+      "revision_timestamp": "2008-11-27T13:48:57Z",
+      "sha256": "2142433a0a00eb9830ba48d08275e43f6ad43ff19d4f797597eb56702616350d"
+    },
+    "vi:2432619": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 2432619,
+      "revision_timestamp": "2009-11-28T12:17:15Z",
+      "sha256": "8543a3e6747beec61c0bea1fd10ff9c71c753c819e03a92e5e85eaa0b89f58b8"
+    },
+    "vi:3683240": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 3683240,
+      "revision_timestamp": "2010-12-25T07:29:38Z",
+      "sha256": "f6d001fe1c4173501fab748d27eb7453c609464e107c479d5b1bb894bb113e4b"
+    },
+    "vi:5272422": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 5272422,
+      "revision_timestamp": "2011-12-18T00:48:34Z",
+      "sha256": "313f9fbb05ffddc7db73838f37683de6e6b2a779e9dd7af69d8db3c32f1e6f38"
+    },
+    "vi:9546838": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 9546838,
+      "revision_timestamp": "2012-12-31T05:08:10Z",
+      "sha256": "bc2ec1cf85667995223c3fea3bde8a23eb47915d5a114a9844d7233b1f59af8a"
+    },
+    "vi:14584334": {
+      "language": "vi",
+      "page_id": 36858,
+      "title": "VNG",
+      "revision_id": 14584334,
+      "revision_timestamp": "2013-11-30T00:41:48Z",
+      "sha256": "e8f1ece26ab50f98a1d634266d6e573ad3035107d62c8ba638b744c28f998d29"
+    },
+    "vi:9254060": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 9254060,
+      "revision_timestamp": "2012-12-13T14:02:37Z",
+      "sha256": "45aadc0b13f2d3194d058002d3bef6df18c2fc35f0f37965ccdd25cbc35982b1"
+    },
+    "vi:15116570": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 15116570,
+      "revision_timestamp": "2013-12-30T08:58:42Z",
+      "sha256": "df5be6fec510fafeae8a52bfc6275d908e18e098fa0d03cff6034a4dc0b5d425"
+    },
+    "vi:20025234": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 20025234,
+      "revision_timestamp": "2014-12-07T05:08:16Z",
+      "sha256": "071784ead178a4a909baf63ed66b714c14fc952b5425368caed8eac14e9e69a4"
+    },
+    "vi:22476234": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 22476234,
+      "revision_timestamp": "2015-11-28T05:00:02Z",
+      "sha256": "8e6b9a37cdb84b62047a55390a61a6098c9378b9b7393249c32e379e2e3052c1"
+    },
+    "vi:26004651": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 26004651,
+      "revision_timestamp": "2016-12-21T05:24:34Z",
+      "sha256": "4719c46b9239330fa779d010103130891962e969bc02d988b56ba4b8880af367"
+    },
+    "vi:36384143": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 36384143,
+      "revision_timestamp": "2017-12-30T09:10:45Z",
+      "sha256": "3db1d155e6baeaf210d79a182139597f46c76cd3a06c7fc672f0cd270de4c261"
+    },
+    "vi:46828024": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 46828024,
+      "revision_timestamp": "2018-12-30T23:51:49Z",
+      "sha256": "64450334f3d93e24b503b130af74aec3ffd9a2bfcb518c455b34f9adc1ecc5bb"
+    },
+    "vi:57410550": {
+      "language": "vi",
+      "page_id": 821118,
+      "title": "Truyền hình cáp Saigontourist",
+      "revision_id": 57410550,
+      "revision_timestamp": "2019-12-31T23:46:11Z",
+      "sha256": "3d53b7d523f8e4493ec170bf3d4193431fb95eec78babb29bf073af057675ebd"
+    },
+    "vi:46344019": {
+      "language": "vi",
+      "page_id": 13458986,
+      "title": "Bamboo Airways",
+      "revision_id": 46344019,
+      "revision_timestamp": "2018-12-23T04:13:31Z",
+      "sha256": "c15d3256d2a780832ccd02c6f8541ac1e04785526b27bbcbf64a375069648cfb"
+    },
+    "vi:57211967": {
+      "language": "vi",
+      "page_id": 13458986,
+      "title": "Bamboo Airways",
+      "revision_id": 57211967,
+      "revision_timestamp": "2019-12-23T13:20:25Z",
+      "sha256": "15a8af06d616bd05e66eb0a63c249fe15798fd16ee480907753110a3e6a9f4e7"
+    },
+    "vi:1592955": {
+      "language": "vi",
+      "page_id": 270378,
+      "title": "Trung tâm Thúy Nga",
+      "revision_id": 1592955,
+      "revision_timestamp": "2008-11-10T20:44:51Z",
+      "sha256": "f19c980a2d6676d7d0f999e2ac6ec976892b6b7b6511fe58e3886720568a5323"
+    },
+    "vi:2360366": {
+      "language": "vi",
+      "page_id": 270378,
+      "title": "Trung tâm Thúy Nga",
+      "revision_id": 2360366,
+      "revision_timestamp": "2009-10-30T12:00:21Z",
+      "sha256": "fc5aa1824374d9eaf69563b1192bf4d3e0826f78e0626bc1adaf53b372ed0a53"
+    },
+    "vi:14707122": {
+      "language": "vi",
+      "page_id": 2416715,
+      "title": "Trung tâm Phim truyền hình Việt Nam",
+      "revision_id": 14707122,
+      "revision_timestamp": "2013-12-14T01:09:17Z",
+      "sha256": "4a0f8269eb88fd629db7b5558f1ad1b460e500e34b1ade9dd7e672535f2bd1e8"
+    },
+    "en:178029239": {
+      "language": "en",
+      "page_id": 375010,
+      "title": "Pacific Airlines",
+      "revision_id": 178029239,
+      "revision_timestamp": "2007-12-15T05:34:02Z",
+      "sha256": "edc64c3ff280a7cb131b904bfa1754e9767c3a6550e21d582263c277a7c9e795"
+    },
+    "en:258688473": {
+      "language": "en",
+      "page_id": 375010,
+      "title": "Pacific Airlines",
+      "revision_id": 258688473,
+      "revision_timestamp": "2008-12-18T00:56:42Z",
+      "sha256": "a9ec002b197302658a58572c1a7843148a1a37a0cf8b60b5754ff026514121fb"
+    },
+    "en:334239648": {
+      "language": "en",
+      "page_id": 375010,
+      "title": "Pacific Airlines",
+      "revision_id": 334239648,
+      "revision_timestamp": "2009-12-27T10:14:49Z",
+      "sha256": "b8124004af4c717046b9dd332e1030bb5fb7509a19f481055d533d94da3b21e4"
+    },
+    "en:403636692": {
+      "language": "en",
+      "page_id": 375010,
+      "title": "Pacific Airlines",
+      "revision_id": 403636692,
+      "revision_timestamp": "2010-12-22T02:34:08Z",
+      "sha256": "b829d834916da421fc2d4abdd6c9ba45df7090308d15832bdda232db454ad7b3"
+    },
+    "en:461561439": {
+      "language": "en",
+      "page_id": 375010,
+      "title": "Pacific Airlines",
+      "revision_id": 461561439,
+      "revision_timestamp": "2011-11-20T08:12:32Z",
+      "sha256": "6cc04644c76a254beb2c88fcfb964b2ec9d4f44b1e34731135d51f12e92a9b24"
+    },
+    "en:529429069": {
+      "language": "en",
+      "page_id": 375010,
+      "title": "Pacific Airlines",
+      "revision_id": 529429069,
+      "revision_timestamp": "2012-12-23T11:05:35Z",
+      "sha256": "ace30988aa9b7d50d5534e9e20fee8cb950cd36e356b432c61b12f3ad6fc8c90"
+    },
+    "en:587181194": {
+      "language": "en",
+      "page_id": 375010,
+      "title": "Pacific Airlines",
+      "revision_id": 587181194,
+      "revision_timestamp": "2013-12-22T03:46:01Z",
+      "sha256": "fdcf3c7f5a460917fc8436168335d85f080f5acfc4c24689f005b42987ff8dc9"
+    },
+    "en:261080182": {
+      "language": "en",
+      "page_id": 2692786,
+      "title": "Elite Model Management",
+      "revision_id": 261080182,
+      "revision_timestamp": "2008-12-31T12:46:04Z",
+      "sha256": "3bf58f89d9c93b98e1620deeb0e8f4e11fd40ce073212620e0ffe82ce8acfe3c"
+    },
+    "en:334952095": {
+      "language": "en",
+      "page_id": 2692786,
+      "title": "Elite Model Management",
+      "revision_id": 334952095,
+      "revision_timestamp": "2009-12-30T18:24:54Z",
+      "sha256": "c430765b4b8e96d6a928d3e532ee47d44cb861bbe7935ec89592e685dbead360"
+    },
+    "en:17691804": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 17691804,
+      "revision_timestamp": "2005-06-20T19:12:27Z",
+      "sha256": "78a4d14e7a1036459a2ab66d830726b0df994ee260e311bf3d9513c66dbef7c3"
+    },
+    "en:92364635": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 92364635,
+      "revision_timestamp": "2006-12-06T01:55:26Z",
+      "sha256": "274d34f5028c525444ce2365ade84d5a9fbf45fffc44c490a0da7b2961f7da60"
+    },
+    "en:180202982": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 180202982,
+      "revision_timestamp": "2007-12-26T05:01:43Z",
+      "sha256": "b8795be52a167160b459de951a36d282b2f7ec57157fed3ffdd6e7003ece0ae9"
+    },
+    "en:260870574": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 260870574,
+      "revision_timestamp": "2008-12-30T12:53:17Z",
+      "sha256": "4b5683693662cd2c861c0e6c2886b325c9c442b76244e90ea078a18d343878ca"
+    },
+    "en:332336785": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 332336785,
+      "revision_timestamp": "2009-12-17T18:14:13Z",
+      "sha256": "b106e0ccac43320f50a7220317eb4462365f9750ff9f7e6cb62cdd6eb77a76cf"
+    },
+    "en:402724518": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 402724518,
+      "revision_timestamp": "2010-12-16T18:11:15Z",
+      "sha256": "561699086f7f1a126dab0e022a2b0bebeee7e6153d340174fb8a4efcf79fb521"
+    },
+    "en:465272821": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 465272821,
+      "revision_timestamp": "2011-12-11T11:14:05Z",
+      "sha256": "b147afa781e7d8aa604ea558a999d4a48ad7eaa7b0ef844ada11f60030e93ac7"
+    },
+    "en:932061179": {
+      "language": "en",
+      "page_id": 56954183,
+      "title": "Bamboo Airways",
+      "revision_id": 932061179,
+      "revision_timestamp": "2019-12-23T04:26:09Z",
+      "sha256": "b480cfb670ea4197294e08c7c0339dce9f4a718b555ea507dff9606a03304212"
+    },
+    "en:997441046": {
+      "language": "en",
+      "page_id": 56954183,
+      "title": "Bamboo Airways",
+      "revision_id": 997441046,
+      "revision_timestamp": "2020-12-31T14:36:26Z",
+      "sha256": "320b560e7bc6c11bcdbbfbda9aa60b66927aa2c2101b158ab6fd246614b95143"
+    },
+    "en:1054171883": {
+      "language": "en",
+      "page_id": 56954183,
+      "title": "Bamboo Airways",
+      "revision_id": 1054171883,
+      "revision_timestamp": "2021-11-08T13:48:46Z",
+      "sha256": "ec4bbbec1a22856187ec1cf152626b872a58ea574c168ca2c27b66e4e751f685"
+    },
+    "vi:5320559": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 5320559,
+      "revision_timestamp": "2011-12-27T12:34:47Z",
+      "sha256": "634fe32481397c5b3e5eb82c9de13fe08c5b7a757b08246a2de024a0597ea84c"
+    },
+    "vi:9250436": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 9250436,
+      "revision_timestamp": "2012-12-13T11:12:09Z",
+      "sha256": "9a75a628e44cb819572fecf12f55c979a2137e0540fedd61aa92d2d92278d3a9"
+    },
+    "vi:15017097": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 15017097,
+      "revision_timestamp": "2013-12-24T01:59:03Z",
+      "sha256": "fe1330a97b18ee74606948488f4c0c005f9d47ba25397479ce2f2316a3fb5771"
+    },
+    "vi:20106984": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 20106984,
+      "revision_timestamp": "2014-12-30T01:27:48Z",
+      "sha256": "cafcd4d352efbda706e9b669de5510607ff36520c1ca0b2f31066dcee9ba11ee"
+    },
+    "vi:22557835": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 22557835,
+      "revision_timestamp": "2015-12-16T10:11:58Z",
+      "sha256": "d6fbf4e18566ec6588386a1df1ef38a92bc65f61fd0b0f71a6490ec1cfe8cf42"
+    },
+    "vi:26071381": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 26071381,
+      "revision_timestamp": "2016-12-27T08:44:06Z",
+      "sha256": "ecb09b75a07b04bc50584ac714b26a13d1d142113aa4a5ead2e5a40edd0d1dc0"
+    },
+    "vi:35984052": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 35984052,
+      "revision_timestamp": "2017-12-17T03:51:12Z",
+      "sha256": "1bfe7c6939cccfcacef7ee826b7126ec254d17361627e7a3012404553c4f92bb"
+    },
+    "vi:46767040": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 46767040,
+      "revision_timestamp": "2018-12-29T22:28:32Z",
+      "sha256": "ad36e99d224e8e0bd44f4498afb52ae19d33638eb89b5fb7e611b4b1cc91e503"
+    },
+    "vi:57212239": {
+      "language": "vi",
+      "page_id": 29067,
+      "title": "Sân bay quốc tế Tân Sơn Nhất",
+      "revision_id": 57212239,
+      "revision_timestamp": "2019-12-23T13:37:06Z",
+      "sha256": "4c1b1566d12ace69ccc4ba17e48f05a43b7bc6b35a4203ac5d32772ac640593a"
+    },
+    "vi:409311": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 409311,
+      "revision_timestamp": "2006-12-22T09:55:28Z",
+      "sha256": "673fc2638c645a3c5fa1471578d97561ea6342597e8cb2f4d980afebbe3aeb57"
+    },
+    "vi:926282": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 926282,
+      "revision_timestamp": "2007-12-28T00:35:02Z",
+      "sha256": "0ba098cc1274e9948a7a9c1c51ce8ae38983c0444c57abb2de606be086706de3"
+    },
+    "vi:401674": {
+      "language": "vi",
+      "page_id": 52736,
+      "title": "Tổng công ty Truyền thông đa phương tiện VTC",
+      "revision_id": 401674,
+      "revision_timestamp": "2006-12-15T09:08:27Z",
+      "sha256": "d1ea909e1220de455ee3e4c2f02febe78d2150413f7db85ae1201bbbaab3917e"
+    },
+    "vi:926002": {
+      "language": "vi",
+      "page_id": 52736,
+      "title": "Tổng công ty Truyền thông đa phương tiện VTC",
+      "revision_id": 926002,
+      "revision_timestamp": "2007-12-27T18:29:11Z",
+      "sha256": "802c7b2776fd3b35c92304ab7a64bf54eeb35c2dece98ec3ecaabb1ddd141feb"
+    },
+    "vi:1626290": {
+      "language": "vi",
+      "page_id": 52736,
+      "title": "Tổng công ty Truyền thông đa phương tiện VTC",
+      "revision_id": 1626290,
+      "revision_timestamp": "2008-11-25T19:39:06Z",
+      "sha256": "1083df8c086bb08b96e0dd7a73edf734eda3f2b74dd634bb695e543b407a3bed"
+    },
+    "vi:2506386": {
+      "language": "vi",
+      "page_id": 52736,
+      "title": "Tổng công ty Truyền thông đa phương tiện VTC",
+      "revision_id": 2506386,
+      "revision_timestamp": "2009-12-30T10:57:49Z",
+      "sha256": "bfca52fc8b445ce566e0297e32eccfd357b9369e057180d077efed52f25b4c47"
+    },
+    "vi:1100817": {
+      "language": "vi",
+      "page_id": 199790,
+      "title": "Hãng phim Truyền hình Thành phố Hồ Chí Minh",
+      "revision_id": 1100817,
+      "revision_timestamp": "2008-03-20T09:47:29Z",
+      "sha256": "10348a0980f878ffc3fa72aad81d914a269e1706ef8447a7c9e18480e3f85670"
+    },
+    "vi:2146324": {
+      "language": "vi",
+      "page_id": 199790,
+      "title": "Hãng phim Truyền hình Thành phố Hồ Chí Minh",
+      "revision_id": 2146324,
+      "revision_timestamp": "2009-07-25T14:13:21Z",
+      "sha256": "e01966a2cd0041af300dc35fc7161fee2c356f3e65ae93b12e57e203e77b8fca"
+    },
+    "vi:9415524": {
+      "language": "vi",
+      "page_id": 199790,
+      "title": "Hãng phim Truyền hình Thành phố Hồ Chí Minh",
+      "revision_id": 9415524,
+      "revision_timestamp": "2012-12-23T15:49:57Z",
+      "sha256": "f43cd802dd602e9fd0a2847c1b871e5ccbda8f9c57f39a4e982399aa3e1bafca"
+    },
+    "vi:14989756": {
+      "language": "vi",
+      "page_id": 199790,
+      "title": "Hãng phim Truyền hình Thành phố Hồ Chí Minh",
+      "revision_id": 14989756,
+      "revision_timestamp": "2013-12-22T05:53:34Z",
+      "sha256": "d444624f8a6fe304a45cd139fbfeeeb2c0878141c7310979439f450f693b461a"
+    },
+    "vi:36384880": {
+      "language": "vi",
+      "page_id": 3706174,
+      "title": "St.319 Entertainment",
+      "revision_id": 36384880,
+      "revision_timestamp": "2017-12-30T16:08:22Z",
+      "sha256": "9b060ca7fb30be338b575143d9329f0191d47911e000f1bdc0c24e67e3f85fdb"
+    },
+    "vi:1667857": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 1667857,
+      "revision_timestamp": "2008-12-16T09:27:41Z",
+      "sha256": "b8d5bff3977c1b7bfccba05333ac6c39a279f8f2f32409cf02efb340d8fe1014"
+    },
+    "vi:2507176": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 2507176,
+      "revision_timestamp": "2009-12-30T18:38:46Z",
+      "sha256": "d7bed745ddba4ef166840bc044bf27893958e1d061760a61e7c18ace4909e2e9"
+    },
+    "vi:3698043": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 3698043,
+      "revision_timestamp": "2010-12-29T10:05:02Z",
+      "sha256": "68a1b4c7be9e03d4023f5907e7f72dd3a9b817d8bb75d2d05d698af1213b25e9"
+    },
+    "vi:5205261": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 5205261,
+      "revision_timestamp": "2011-12-04T00:26:25Z",
+      "sha256": "b22684c943624a22b45c35df7f03a73127b306102e75ab2cc2da1a0efe45745f"
+    },
+    "vi:9517043": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 9517043,
+      "revision_timestamp": "2012-12-30T04:05:16Z",
+      "sha256": "4f2050b7b924b64ed32255afff22a47af263899267a5e8a3c92b2fa4a7daad5f"
+    },
+    "vi:14662065": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 14662065,
+      "revision_timestamp": "2013-12-08T08:00:51Z",
+      "sha256": "88a888c1d300cf5884eb37d705a1dbde1f06bf9da01e48d3d564561d7d19e5fa"
+    },
+    "vi:20056204": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 20056204,
+      "revision_timestamp": "2014-12-26T13:44:00Z",
+      "sha256": "fc70a30d360cc758a7b2c2098aff958a12aa4ea0c68edacdc91b475100fb955c"
+    },
+    "vi:22646381": {
+      "language": "vi",
+      "page_id": 29183,
+      "title": "Sân bay quốc tế Nội Bài",
+      "revision_id": 22646381,
+      "revision_timestamp": "2015-12-31T05:57:00Z",
+      "sha256": "548396b5dcb000f46ae8185f6ad5345e1fccb89b1a9d356d6161fa8d1a60d577"
+    },
+    "vi:36384835": {
+      "language": "vi",
+      "page_id": 7534543,
+      "title": "Truyền hình Kỹ thuật số Miền Nam",
+      "revision_id": 36384835,
+      "revision_timestamp": "2017-12-30T15:42:52Z",
+      "sha256": "13fe3ecdbc48be6a10b54839870198fd2a39530dfac25f0a960a628222b49d3f"
+    }
+  },
+  "completed_sources": {
+    "vi:31414": {
+      "selected_revision_ids": [
+        22646878,
+        26082317,
+        35892230,
+        46805546,
+        57402381
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "vi:200476": {
+      "selected_revision_ids": [
+        1357233,
+        2429157,
+        3625956,
+        5348617,
+        9084584,
+        14827573,
+        19933277,
+        22621132,
+        26074885,
+        36355046,
+        46799343,
+        57345646
+      ],
+      "timestamp_records": 417,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:213110": {
+      "selected_revision_ids": [
+        1687974,
+        2424292
+      ],
+      "timestamp_records": 80,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:829358": {
+      "selected_revision_ids": [
+        5207718,
+        9251645,
+        14514162,
+        20049162,
+        22557314,
+        26042962,
+        35201382
+      ],
+      "timestamp_records": 128,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:25496": {
+      "selected_revision_ids": [
+        411320,
+        886738,
+        1682256,
+        2454633,
+        3693417,
+        5353589
+      ],
+      "timestamp_records": 286,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:13911722": {
+      "selected_revision_ids": [
+        64192589,
+        67769963
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "vi:248844": {
+      "selected_revision_ids": [
+        64198386,
+        67768284
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "en:375019": {
+      "selected_revision_ids": [
+        933365454,
+        996156950,
+        1062908240
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "en:58580928": {
+      "selected_revision_ids": [
+        874764285,
+        930970981,
+        996925096,
+        1062474364
+      ],
+      "timestamp_records": 383,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "en:14551237": {
+      "selected_revision_ids": [
+        581174889,
+        639770895,
+        696459521,
+        757411466,
+        817723059,
+        876160054,
+        933254862
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "vi:821118": {
+      "selected_revision_ids": [
+        9254060,
+        15116570,
+        20025234,
+        22476234,
+        26004651,
+        36384143,
+        46828024,
+        57410550
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "vi:36858": {
+      "selected_revision_ids": [
+        362038,
+        929661,
+        1630460,
+        2432619,
+        3683240,
+        5272422,
+        9546838,
+        14584334
+      ],
+      "timestamp_records": 331,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:13458986": {
+      "selected_revision_ids": [
+        46344019,
+        57211967
+      ],
+      "timestamp_records": 283,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:29413": {
+      "selected_revision_ids": [
+        277491,
+        920334
+      ],
+      "timestamp_records": 70,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:2416715": {
+      "selected_revision_ids": [
+        14707122
+      ],
+      "timestamp_records": 84,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:270378": {
+      "selected_revision_ids": [
+        1592955,
+        2360366
+      ],
+      "timestamp_records": 49,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "en:56954183": {
+      "selected_revision_ids": [
+        932061179,
+        997441046,
+        1054171883
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "en:375010": {
+      "selected_revision_ids": [
+        178029239,
+        258688473,
+        334239648,
+        403636692,
+        461561439,
+        529429069,
+        587181194
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "en:2692786": {
+      "selected_revision_ids": [
+        261080182,
+        334952095
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "en:5248736": {
+      "selected_revision_ids": [
+        17691804,
+        92364635,
+        180202982,
+        260870574,
+        332336785,
+        402724518,
+        465272821
+      ],
+      "timestamp_records": 354,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:3706174": {
+      "selected_revision_ids": [
+        36384880
+      ],
+      "timestamp_records": 61,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:52736": {
+      "selected_revision_ids": [
+        401674,
+        926002,
+        1626290,
+        2506386
+      ],
+      "timestamp_records": 202,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:199790": {
+      "selected_revision_ids": [
+        1100817,
+        2146324,
+        9415524,
+        14989756
+      ],
+      "timestamp_records": 20,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:29067": {
+      "selected_revision_ids": [
+        5320559,
+        9250436,
+        15017097,
+        20106984,
+        22557835,
+        26071381,
+        35984052,
+        46767040,
+        57212239
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": true,
+      "unavailable_revision_ids": []
+    },
+    "vi:29183": {
+      "selected_revision_ids": [
+        409311,
+        926282,
+        1667857,
+        2507176,
+        3698043,
+        5205261,
+        9517043,
+        14662065,
+        20056204,
+        22646381
+      ],
+      "timestamp_records": 500,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    },
+    "vi:7534543": {
+      "selected_revision_ids": [
+        36384835
+      ],
+      "timestamp_records": 102,
+      "earlier_history_exists": false,
+      "unavailable_revision_ids": []
+    }
+  },
+  "method": "Latest observed revision on or before each cutoff. At most 500 timestamp records per article; dates earlier than retrieved history may have no selection."
+}

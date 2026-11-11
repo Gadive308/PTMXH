@@ -1,0 +1,135 @@
+{
+  "before": {
+    "path": "checkpoints/coverage-2467/data/processed",
+    "total": {
+      "edges": 2467,
+      "nodes": 2445,
+      "relation_types": {
+        "ACQUIRED_STAKE_IN": 3,
+        "APPOINTED": 1,
+        "BOARD_MEMBER_OF": 41,
+        "CEO_OF": 251,
+        "CFO_OF": 6,
+        "CHAIRPERSON_OF": 264,
+        "COO_OF": 1,
+        "DEPUTY_CEO_OF": 187,
+        "DIRECTOR_OF": 59,
+        "DIVESTED": 3,
+        "FOUNDED": 169,
+        "LISTED_ON": 778,
+        "MEMBER_COMPANY_OF": 50,
+        "MERGED_INTO": 1,
+        "OWNS": 66,
+        "PRESIDENT_OF": 8,
+        "SUBSIDIARY_OF": 524,
+        "VICE_CHAIRPERSON_OF": 55
+      }
+    },
+    "core": {
+      "edges": 1639,
+      "nodes": 1680,
+      "relation_types": {
+        "ACQUIRED_STAKE_IN": 3,
+        "APPOINTED": 1,
+        "BOARD_MEMBER_OF": 41,
+        "CEO_OF": 251,
+        "CFO_OF": 6,
+        "CHAIRPERSON_OF": 264,
+        "COO_OF": 1,
+        "DEPUTY_CEO_OF": 187,
+        "DIRECTOR_OF": 59,
+        "DIVESTED": 3,
+        "FOUNDED": 169,
+        "MERGED_INTO": 1,
+        "OWNS": 66,
+        "PRESIDENT_OF": 8,
+        "SUBSIDIARY_OF": 524,
+        "VICE_CHAIRPERSON_OF": 55
+      }
+    },
+    "listing": {
+      "edges": 778,
+      "nodes": 768,
+      "relation_types": {
+        "LISTED_ON": 778
+      }
+    },
+    "membership": {
+      "edges": 50,
+      "nodes": 58,
+      "relation_types": {
+        "MEMBER_COMPANY_OF": 50
+      }
+    },
+    "with_history": 911,
+    "history_only": 250
+  },
+  "after": {
+    "path": "data/processed",
+    "total": {
+      "edges": 2526,
+      "nodes": 2468,
+      "relation_types": {
+        "ACQUIRED_STAKE_IN": 3,
+        "APPOINTED": 1,
+        "BOARD_MEMBER_OF": 40,
+        "CEO_OF": 264,
+        "CFO_OF": 8,
+        "CHAIRPERSON_OF": 279,
+        "COO_OF": 1,
+        "DEPUTY_CEO_OF": 211,
+        "DIRECTOR_OF": 60,
+        "DIVESTED": 3,
+        "FOUNDED": 174,
+        "LISTED_ON": 778,
+        "MEMBER_COMPANY_OF": 53,
+        "MERGED_INTO": 1,
+        "OWNS": 86,
+        "PRESIDENT_OF": 9,
+        "SUBSIDIARY_OF": 500,
+        "VICE_CHAIRPERSON_OF": 55
+      }
+    },
+    "core": {
+      "edges": 1695,
+      "nodes": 1699,
+      "relation_types": {
+        "ACQUIRED_STAKE_IN": 3,
+        "APPOINTED": 1,
+        "BOARD_MEMBER_OF": 40,
+        "CEO_OF": 264,
+        "CFO_OF": 8,
+        "CHAIRPERSON_OF": 279,
+        "COO_OF": 1,
+        "DEPUTY_CEO_OF": 211,
+        "DIRECTOR_OF": 60,
+        "DIVESTED": 3,
+        "FOUNDED": 174,
+        "MERGED_INTO": 1,
+        "OWNS": 86,
+        "PRESIDENT_OF": 9,
+        "SUBSIDIARY_OF": 500,
+        "VICE_CHAIRPERSON_OF": 55
+      }
+    },
+    "listing": {
+      "edges": 778,
+      "nodes": 768,
+      "relation_types": {
+        "LISTED_ON": 778
+      }
+    },
+    "membership": {
+      "edges": 53,
+      "nodes": 61,
+      "relation_types": {
+        "MEMBER_COMPANY_OF": 53
+      }
+    },
+    "with_history": 1126,
+    "history_only": 332
+  },
+  "added_edge_ids": 143,
+  "removed_edge_ids": 84,
+  "net_edges": 59
+}

@@ -6,15 +6,35 @@ from vnbizgraph.collect import WikiClient
 from vnbizgraph.storage import ROOT,digest,now,read_json,read_jsonl,save_json
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--limit',type=int,default=100);parser.add_argument('--people',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--limit',type=int,default=100)
+    sources=parser.add_mutually_exclusive_group()
+    sources.add_argument('--people',action='store_true')
+    sources.add_argument('--lists',action='store_true',help='Vietnam business lists with accepted direct core relations in the current graph')
+    sources.add_argument('--earlier',action='store_true',help='Recover earlier annual observations for corporate pages truncated at 500 revisions')
+    args=parser.parse_args()
     kind='Person' if args.people else 'Organization'
     surveyed=read_jsonl(ROOT/'data/processed/page_survey.jsonl')
     pool={}
+    list_sources=set()
+    if args.lists:
+        edges=read_jsonl(ROOT/'data/processed/edges.jsonl')
+        used={i for e in edges if e['type'] not in ('LISTED_ON','MEMBER_COMPANY_OF') for i in e['evidence_ids']}
+        list_sources={(v['language'],v['page_id']) for v in read_jsonl(ROOT/'data/processed/evidence.jsonl') if v['id'] in used}
     for r in surveyed:
         key=(r['language'],r['page_id'])
-        if r['entity_type']==kind and r['in_scope'] and (key not in pool or r['candidates']>pool[key]['candidates']):pool[key]=r
+        eligible=(r['source_mode']=='vietnam_list' and key in list_sources) if args.lists else (r['entity_type']==kind and r['in_scope'])
+        if eligible and (key not in pool or r['candidates']>pool[key]['candidates']):pool[key]=r
+    cutoffs={}
+    if args.earlier:
+        previous=read_json(ROOT/'data/manifests/historical-expanded.json')
+        for key,entry in previous['completed_sources'].items():
+            if not entry['earlier_history_exists']:continue
+            lang=key.split(':')[0]
+            years=[int(previous['records'][f'{lang}:{rid}']['revision_timestamp'][:4]) for rid in entry['selected_revision_ids'] if f'{lang}:{rid}' in previous['records']]
+            if years:cutoffs[key]=min(years)-1
+        pool={k:r for k,r in pool.items() if f'{k[0]}:{k[1]}' in cutoffs}
     ranked=sorted(pool.values(),key=lambda r:(-r['candidates'],-r['relation_sentences'],r['language'],r['page_id']))[:args.limit]
-    client=WikiClient();output=ROOT/'data/manifests'/('historical-people.json' if args.people else 'historical-expanded.json')
+    client=WikiClient();output=ROOT/'data/manifests'/('historical-earlier.json' if args.earlier else 'historical-lists.json' if args.lists else 'historical-people.json' if args.people else 'historical-expanded.json')
     manifest=read_json(output,{'created_at':now(),'records':{},'completed_sources':{},'method':'Latest observed revision on or before each cutoff. At most 500 timestamp records per article; dates earlier than retrieved history may have no selection.'})
     for start in range(0,len(ranked),10):
         batch=[r for r in ranked[start:start+10] if f"{r['language']}:{r['page_id']}" not in manifest['completed_sources']]
@@ -23,10 +43,11 @@ def main():
             needed={};completed={}
             for row in group:
                 pid=row['page_id'];key=f'{lang}:{pid}'
-                response=client.get(lang,pageids=pid,prop='revisions',rvlimit=500,rvprop='ids|timestamp',rvstart='2025-12-31T23:59:59Z')
+                end=cutoffs.get(key,2025)
+                response=client.get(lang,pageids=pid,prop='revisions',rvlimit=500,rvprop='ids|timestamp',rvstart=f'{end}-12-31T23:59:59Z')
                 page=response['query']['pages'][0];revs=page.get('revisions',[])
                 ids=[]
-                for year in (2008,2010,2012,2014,2016,2018,2020,2022,2024,2025):
+                for year in (range(2001,end+1) if args.earlier else (2008,2010,2012,2014,2016,2018,2020,2022,2024,2025)):
                     hit=next((r for r in revs if int(r['timestamp'][:4])<=year),None)
                     if hit:
                         rid=hit['revid'];ids.append(rid);needed[rid]=(pid,page['title'])

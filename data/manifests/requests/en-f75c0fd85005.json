@@ -1,0 +1,18 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Diners Club International",
+    "Emotiv",
+    "National Economics University",
+    "Nguyễn Bá Thanh",
+    "Phạm Văn Phú",
+    "Republic of Vietnam Military Forces",
+    "Vạn Thịnh Phát fraud case"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T14:48:07.536152+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T14:48:07.556770+00:00"
+}

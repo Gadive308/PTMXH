@@ -28,7 +28,8 @@ def main():
         report[side] = {
             'path': getattr(args, side),
             'total': partition(edges),
-            'core': partition([e for e in edges if e['type'] not in ('LISTED_ON', 'MEMBER_COMPANY_OF')]),
+            'core': partition([e for e in edges if e['type'] not in ('LISTED_ON', 'MEMBER_COMPANY_OF','CODESHARES_WITH')]),
+            'codeshares': partition([e for e in edges if e['type']=='CODESHARES_WITH']),
             'listing': partition([e for e in edges if e['type'] == 'LISTED_ON']),
             'membership': partition([e for e in edges if e['type'] == 'MEMBER_COMPANY_OF']),
             'with_history': sum(bool(history.intersection(e['evidence_ids'])) for e in edges),

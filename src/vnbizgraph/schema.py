@@ -1,5 +1,6 @@
 """No inverse types; events require explicit dated event evidence."""
 RELATIONS = {
+ 'CODESHARES_WITH': {'source':['Organization'],'target':['Organization'],'kind':'state','meaning':'Hai hãng hàng không có thỏa thuận liên danh chuyến bay được nêu trực tiếp. Quan hệ đối xứng, lưu một lần.'},
  'MEMBER_COMPANY_OF': {'source':['Organization'],'target':['Organization'],'kind':'state','meaning':'Công ty được nêu đích danh là thành viên của tập đoàn doanh nghiệp'},
  'LISTED_ON': {'source':['Organization'],'target':['Organization'],'kind':'state','meaning':'Công ty được nguồn ghi nhận niêm yết tại sở giao dịch là doanh nghiệp'},
  'FOUNDED': {'source':['Person','Organization'],'target':['Organization'],'kind':'fact','meaning':'Thực thể nguồn trực tiếp sáng lập tổ chức đích'},
@@ -24,6 +25,7 @@ RELATIONS = {
 }
 
 RULE_DETAILS = {
+ 'CODESHARES_WITH': ('Mục thỏa thuận liên danh nêu đích danh hãng chủ thể và danh sách hãng đối tác', 'Loại liên minh chung, tuyến bay, liên doanh sở hữu, thông báo dự kiến và hàng có tên chưa phân giải', 'section_context, temporal_status'),
  'MEMBER_COMPANY_OF': ('Mục công ty thành viên, dòng cấp đầu nêu một doanh nghiệp', 'Chi nhánh, đơn vị nhà nước, thành viên gián tiếp, hoặc cặp đã có SUBSIDIARY_OF', 'section_context, temporal_status'),
  'LISTED_ON': ('Bảng niêm yết ghi rõ công ty, mã và sở giao dịch đã định danh', 'Chứng chỉ quỹ, thị trường OTC/UPCoM, mã trùng nhiều tên chưa phân giải', 'ticker, exchange_code, exchange_revision, listing_date_text'),
  'FOUNDED': ('Trường founder hoặc mệnh đề founded by/sáng lập có chủ thể xác định', 'Chỉ có năm thành lập; người tài trợ; đổi tên hoặc kế thừa không phải sáng lập', 'mentioned_years, date_mentions, foundation_date_text nếu trường Infobox cung cấp'),

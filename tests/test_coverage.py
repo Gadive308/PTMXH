@@ -142,9 +142,28 @@ def test_mixed_facilities_and_subsidiaries_need_explicit_subheading():
            '=== Subsidiaries ===\n* Beta Limited\n** Delta Limited\n')
     assert [ex.index.entities[e['source']]['name'] for e in ex.edges.values()]==['Beta Limited']
 
+def test_reciprocal_codeshare_lists_count_once():
+    def body(carrier,partner):
+        return f'== Codeshare agreements ==\n{carrier} codeshares with the following airlines:\n* [[{partner}]]\n== Fleet ==\n* [[Unrelated]]'
+    pages=[page('Alpha',1,body('Alpha','Beta')),page('Beta',2,body('Beta','Alpha'))]
+    ex=Extractor(EntityIndex(pages));ex.run(pages,persist=False)
+    edge,=ex.edges.values()
+    assert edge['type']=='CODESHARES_WITH' and len(edge['evidence_ids'])==2
+
+def test_subsidiary_address_changes_do_not_create_distinct_companies():
+    ex=run('== Subsidiaries ==\n* Beta Dairy Co., Ltd., District 7\n* Beta Dairy Co., Ltd., District 9\n* Delta Inc. Joint venture with Gamma\n')
+    edge,=ex.edges.values()
+    assert ex.index.entities[edge['source']]['name']=='Beta Dairy Co., Ltd'
+    assert len(edge['evidence_ids'])==2
+
 def test_school_is_not_company_from_subsidiaries_field():
     from vnbizgraph.mentions import valid_name
     assert not valid_name('FPT University','Organization',typed_slot=True)
+
+def test_counts_and_unbalanced_wikilinks_do_not_name_a_corporation():
+    from vnbizgraph.mentions import valid_name
+    assert not valid_name('19 công ty TNHH MTV','Organization',typed_slot=True)
+    assert not valid_name('Beta Limited]]','Organization',typed_slot=True)
 
 def test_vietnamese_summary_infobox_is_corporate_template():
     from vnbizgraph.entities import classify,infoboxes

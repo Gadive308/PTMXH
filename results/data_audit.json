@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-11-11T09:26:21.873713+00:00",
+  "checked_at": "2026-11-11T15:15:13.102389+00:00",
   "passed": true,
-  "nodes": 2357,
-  "edges": 2346,
-  "raw_pages": 9360,
-  "raw_hashes_verified": 9412,
+  "nodes": 2662,
+  "edges": 2754,
+  "raw_pages": 9441,
+  "raw_hashes_verified": 12562,
   "checks": [
     "unique canonical IDs",
     "unique semantic edges",

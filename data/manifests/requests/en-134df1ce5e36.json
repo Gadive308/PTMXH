@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Nguyễn An Ninh",
+    "Nhất Linh",
+    "Bùi Bằng Đoàn",
+    "Nguyễn Thế Thảo",
+    "Suboi",
+    "Hồ Trung Dũng",
+    "Phạm Bình Minh",
+    "Phạm Việt Anh Khoa",
+    "Vũ Đức Trung",
+    "CK Hutchison Holdings",
+    "Đặng Thị Ngọc Thịnh",
+    "Trần Văn Hữu",
+    "Nguyễn Phan Long",
+    "Trần Minh Nhật",
+    "Henry Nguyen",
+    "Phạm Đoan Trang",
+    "CJ ENM",
+    "Lê Đình Lượng",
+    "Phan Văn Giang",
+    "Đỗ Bá Tỵ"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T14:50:32.687559+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T14:50:32.750878+00:00"
+}

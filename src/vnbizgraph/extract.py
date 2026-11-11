@@ -285,7 +285,7 @@ class Extractor:
         return False
 
     def run(self,pages,persist=True):
-        source_contexts=[]
+        source_contexts=set()
         for pi,page in enumerate(pages):
             if persist and pi and pi%1000==0:print(f'Processed {pi}/{len(pages)} pages; {len(self.edges)} pre-identity edges',flush=True)
             eid=self.index.page_entity.get((page['language'],page['page_id']))
@@ -295,11 +295,11 @@ class Extractor:
             if not eid and norm(page['title']).startswith(('list of ','danh sách ')) and re.search(r'Vietnam|Việt Nam',page['title'],re.I):
                 eid=f'context:{page["language"]}:{page["page_id"]}'
                 self.index.entities[eid]={'id':eid,'type':'SourceContext','name':page['title'],'in_vietnam_scope':True,'pages':[],'aliases':[]}
-                source_contexts.append(eid);source_mode='vietnam_list'
+                source_contexts.add(eid);source_mode='vietnam_list'
             if not eid and self.has_business_context(page):
                 eid=f'context:{page["language"]}:{page["page_id"]}'
                 self.index.entities[eid]={'id':eid,'type':'SourceContext','name':page['title'],'in_vietnam_scope':False,'pages':[],'aliases':[]}
-                source_contexts.append(eid);source_mode='explicit_vietnam_business_context'
+                source_contexts.add(eid);source_mode='explicit_vietnam_business_context'
             if eid and not source_mode:
                 # Foreign sources are useful only when they explicitly link a
                 # Vietnam-scoped entity; every accepted edge still needs such an endpoint.

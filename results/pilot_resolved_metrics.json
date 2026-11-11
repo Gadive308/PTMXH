@@ -1,31 +1,32 @@
 {
-  "generated_at": "2026-11-11T09:45:04.435669+00:00",
+  "generated_at": "2026-11-11T15:06:57.904239+00:00",
   "pages": 100,
   "pages_by_language": {
     "en": 72,
     "vi": 28
   },
   "source_revisions": 100,
-  "typed_entities_before_edge_filter": 3078,
-  "cross_language_merges": 335,
+  "typed_entities_before_edge_filter": 3109,
+  "cross_language_merges": 381,
   "source_modes": {
     "vietnam_entity": 74,
     "vietnam_list": 6,
     "explicit_vietnam_business_context": 4
   },
-  "accepted_nodes": 175,
+  "accepted_nodes": 195,
   "nodes_by_type": {
     "Person": 54,
-    "Organization": 121
+    "Organization": 141
   },
-  "accepted_edges": 168,
-  "relation_types": 12,
+  "accepted_edges": 189,
+  "relation_types": 13,
   "edges_by_type": {
     "CHAIRPERSON_OF": 37,
     "SUBSIDIARY_OF": 55,
     "OWNS": 22,
     "CEO_OF": 26,
-    "ACQUIRED_STAKE_IN": 2,
+    "ACQUIRED_STAKE_IN": 3,
+    "CODESHARES_WITH": 20,
     "BOARD_MEMBER_OF": 2,
     "FOUNDED": 16,
     "CFO_OF": 1,
@@ -34,13 +35,13 @@
     "VICE_CHAIRPERSON_OF": 2,
     "DEPUTY_CEO_OF": 1
   },
-  "edges_with_text_evidence": 50,
+  "edges_with_text_evidence": 51,
   "edges_with_table_evidence": 21,
-  "edges_with_list_evidence": 34,
+  "edges_with_list_evidence": 54,
   "nodes_without_own_article": 96,
   "mention_identity_merges": 1,
   "identity_quarantined_edges": 0,
-  "candidate_observations": 247,
+  "candidate_observations": 268,
   "review_observations": 22,
   "review_reasons": {
     "outside_vietnam_one_hop_scope": 3,
@@ -52,8 +53,8 @@
     "negated_or_proposed_or_future": 1,
     "unparsed_role_clause": 1
   },
-  "evidence_records": 240,
-  "development_edges": 168,
+  "evidence_records": 261,
+  "development_edges": 189,
   "evaluation_edges": 0,
   "precision_independent": null,
   "precision_status": "chưa xác nhận Precision độc lập",
@@ -63,5 +64,5 @@
     "types_10": true,
     "precision_gt_90": null
   },
-  "resolver_pages": 9360
+  "resolver_pages": 9441
 }

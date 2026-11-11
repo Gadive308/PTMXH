@@ -41,6 +41,8 @@ def clean_name(raw):
 
 def valid_name(name,expected,typed_slot=False):
     if not 3<=len(name)<=180 or BAD_NAMES.fullmatch(name):return False
+    if '[' in name or ']' in name:return False
+    if expected=='Organization' and re.match(r'^\d+\s+(?:công ty|doanh nghiệp|subsidiaries|companies)\b',name,re.I):return False
     if name.count('(')!=name.count(')'):return False
     if re.search(r'ENTITYwpZ|UNKNOWNLINK|context:|mention:',name):return False
     if re.search(r'https?://|[{}<>\n;=|]|\b(?:và|and|hoặc|or|là|was|is|đã|được|sở hữu|thành lập|kiêm|gồm|bao gồm|hoạt động|theo mô hình|từ cuối|đến đầu)\b',name,re.I):return False

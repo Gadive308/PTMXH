@@ -175,6 +175,7 @@ def extract_lists(ex,page,subject,raw):
     """Lists in explicit leadership/subsidiary sections, with heading context."""
     from .extract import roles,clear_role_context,ROLE_REJECT
     if ex.index.entities[subject]['type']!='Organization':return
+    extract_codeshares(ex,page,subject)
     hierarchy={}
     role_lists={}
     for li,line in enumerate(raw.splitlines()):
@@ -204,8 +205,11 @@ def extract_lists(ex,page,subject,raw):
         if len(marker)==1 and subsidiary_heading and not re.search(r'liên kết|liên doanh|joint.venture|associat|gián tiếp|indirect|non.profit|dưới 50|under 50|founder of',section,re.I):
             # Only a name, optional explanatory tail after a colon/dash/comma.
             name=re.split(r'\s*[:;]|\s+[–—]\s+',value,maxsplit=1)[0]
-            org=resolve_mention(ex.index,page,name,'Organization',subject,loc,typed_slot=True,scope=ex.index.entities[subject]['in_vietnam_scope'])
-            ex.propose(page,org,'SUBSIDIARY_OF',subject,'Section: '+section+'\n'+line,'section_list',loc)
+            if not re.search(r'\b(?:joint venture|associate company|minority stake|liên doanh|công ty liên kết)\b',text,re.I):
+                legal=re.match(r'(.+?\b(?:Co\.,?\s*Ltd|Ltd|Limited|Corporation|Inc|Sp\.\s*z\s+o\.\s*o))\b\.?\s*(?:,\s+|\s+in\s+|\.\s+[A-Z])',plain(name),re.I)
+                if legal:name=legal[1]
+                org=resolve_mention(ex.index,page,name,'Organization',subject,loc,typed_slot=True,scope=ex.index.entities[subject]['in_vietnam_scope'])
+                ex.propose(page,org,'SUBSIDIARY_OF',subject,'Section: '+section+'\n'+line,'section_list',loc)
         if not re.search(r'lãnh đạo|quản trị|giám đốc|chair|board|management|leadership|executive|president|\b(?:CEO|CFO|COO)\b',section,re.I):continue
         if ':' in text:
             first,last=value.split(':',1)
@@ -227,3 +231,29 @@ def extract_lists(ex,page,subject,raw):
             extra={'role_text':role_text,'section_context':section}
             if historical:extra['temporal_status']='historical'
             ex.propose(page,person,rel,subject,'Section: '+section+'\n'+line,'section_list',loc,extra=extra)
+
+def extract_codeshares(ex,page,subject):
+    """A carrier's explicit agreement list, anchored to its own named declaration."""
+    if 'codeshare' not in page['wikitext'].lower():return
+    active=False
+    declaration=''
+    for number,line in enumerate(strip_refs(page['wikitext']).splitlines()):
+        heading=re.fullmatch(r'(={2,6})\s*(.+?)\s*\1',line.strip())
+        if heading:
+            active=norm(plain(heading[2]))=='codeshare agreements'
+            declaration=''
+            continue
+        if not active:continue
+        if not declaration:
+            label=plain(line)
+            match=re.fullmatch(r'(.+?) (?:codeshares|has (?:a )?codeshare agreements?) with the following airlines\s*:',label,re.I)
+            if match and ex.index.resolve(page['language'],match[1])==subject:declaration=line
+            continue
+        link=re.fullmatch(r'\s*\*\s*\[\[([^|\]:]+)(?:\|[^\]]+)?\]\]\s*',line)
+        if not link:
+            if re.match(r'^\s*(?:[A-Z]|\*\*)',line):declaration=''
+            continue
+        target=ex.index.resolve_link(page['language'],link[1])
+        if not target or ex.index.entities[target]['type']!='Organization':continue
+        a,b=sorted((subject,target))
+        ex.propose(page,a,'CODESHARES_WITH',b,'Section: Codeshare agreements\n'+declaration+'\n'+line,'section_list',f'codeshare.line.{number}',extra={'section_context':'Codeshare agreements'})

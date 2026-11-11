@@ -21,13 +21,15 @@ def main():
     history=load_snapshot(ROOT/args.snapshot,'historical') if args.snapshot else []
     if args.historical:
         latest={(p['language'],p['page_id']):p for p in pages}
-        records=[r for filename in ('historical-development.json','historical-expanded.json','historical-people.json')
+        records=[r for filename in ('historical-development.json','historical-expanded.json','historical-people.json','historical-lists.json','historical-peer.json','historical-earlier.json')
                  for r in read_json(ROOT/'data/manifests'/filename,{}).get('records',{}).values()]
         editions={(r['language'],r['page_id'],r['revision_id']):r for r in records}
         history=[]
         for (lang,pid,rid),r in sorted(editions.items()):
             current=latest.get((lang,pid))
-            if not current or current['revision_id']==rid or current['title']!=r['title'] or index.types[lang,pid] not in ('Organization','Person'):continue
+            if not current or current['revision_id']==rid or current['title']!=r['title']:continue
+            eligible_list=current['title'].casefold().startswith(('list of ','danh sách ')) and any(country in current['title'].casefold() for country in ('vietnam','việt nam'))
+            if index.types[lang,pid] not in ('Organization','Person') and not eligible_list:continue
             page=read_json(ROOT/f'data/raw_revisions/{lang}/{pid}-{rid}.json')
             if hashlib.sha256(page['wikitext'].encode()).hexdigest()!=r['sha256']:raise ValueError('Historical revision content mismatch')
             if classify(page)==index.types[lang,pid]:history.append(page)

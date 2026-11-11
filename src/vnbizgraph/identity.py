@@ -90,6 +90,7 @@ def reconcile(ex):
     new_edges={};dropped=0
     for edge in ex.edges.values():
         edge['source'],edge['target']=find(edge['source']),find(edge['target'])
+        if edge['type']=='CODESHARES_WITH':edge['source'],edge['target']=sorted((edge['source'],edge['target']))
         if edge['source'] in quarantine or edge['target'] in quarantine or edge['source']==edge['target']:
             dropped+=1;continue
         edge['id']='edge:'+digest('|'.join((edge['source'],edge['type'],edge['target'],edge['event_year'] or '')))[:24]
@@ -101,6 +102,7 @@ def reconcile(ex):
     for candidate in ex.candidates:
         for end in ('source','target'):
             if candidate[end] in parent:candidate[end]=find(candidate[end])
+        if candidate['type']=='CODESHARES_WITH':candidate['source'],candidate['target']=sorted((candidate['source'],candidate['target']))
         if candidate['source'] in quarantine or candidate['target'] in quarantine:
             candidate['status']='review';candidate['reason']='identity_same_name_without_corroboration'
         event=candidate['attributes'].get('event_year') if RELATIONS[candidate['type']]['kind']=='event' else ''

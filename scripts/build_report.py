@@ -47,7 +47,8 @@ def main():
     lines+=['','## Mạng lõi và quan hệ bổ trợ','',
             '| Phạm vi kinh doanh | Nút có cạnh | Cạnh trực tiếp | Loại |','|---|---:|---:|---:|']
     for label,group in [
-        ('Sáng lập, lãnh đạo, sở hữu, công ty con và giao dịch', [e for e in edges if e['type'] not in ('LISTED_ON','MEMBER_COMPANY_OF')]),
+        ('Sáng lập, lãnh đạo, sở hữu, công ty con và giao dịch', [e for e in edges if e['type'] not in ('LISTED_ON','MEMBER_COMPANY_OF','CODESHARES_WITH')]),
+        ('Thỏa thuận liên danh chuyến bay',[e for e in edges if e['type']=='CODESHARES_WITH']),
         ('Thành viên tập đoàn, chưa khẳng định quyền kiểm soát',[e for e in edges if e['type']=='MEMBER_COMPANY_OF']),
         ('Niêm yết trên sở giao dịch',[e for e in edges if e['type']=='LISTED_ON'])]:
         lines.append(f"| {label} | {len({e[k] for e in group for k in ('source','target')})} | {len(group)} | {len({e['type'] for e in group})} |")

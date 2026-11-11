@@ -1,0 +1,1428 @@
+{
+  "records": {
+    "en:1383542423": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 1383542423,
+      "sha256": "b0ab76c97ffcd5249dd509e0d8fb3c8447f571ace107e9bdb25a50b6781ac9e5"
+    },
+    "en:1384090769": {
+      "language": "en",
+      "page_id": 15269295,
+      "title": "Nguyễn Bá Thanh",
+      "revision_id": 1384090769,
+      "sha256": "86c5b8130130f5dc8f7c4c5182b3dcf4eeb752644abb976ff0406e6077496788"
+    },
+    "en:1353484904": {
+      "language": "en",
+      "page_id": 19947479,
+      "title": "Phạm Văn Phú",
+      "revision_id": 1353484904,
+      "sha256": "be92a734525c4c30c1e11a70903ba8d398029ac2112ed589550b3a5efaa9156f"
+    },
+    "en:1359782114": {
+      "language": "en",
+      "page_id": 27271927,
+      "title": "National Economics University",
+      "revision_id": 1359782114,
+      "sha256": "2e5e044228abf6d0a35c57305a3853b64883ca7b9b84e687f8a77f339af0a75a"
+    },
+    "en:1382841693": {
+      "language": "en",
+      "page_id": 35865445,
+      "title": "Republic of Vietnam Military Forces",
+      "revision_id": 1382841693,
+      "sha256": "9d5e033ea9c6a9ff3d199a810b391915e0e074bc92e3f731b44b9a77a8807639"
+    },
+    "en:1359502921": {
+      "language": "en",
+      "page_id": 50965028,
+      "title": "Emotiv",
+      "revision_id": 1359502921,
+      "sha256": "d7ad8e568ecbfe1a3bca0df0b95de9b3394bcb7aaf322eb1d7220552a8fe9dc1"
+    },
+    "en:1378661671": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 1378661671,
+      "sha256": "3fc8cf040819bbddf97297d513f52854deccc41fbd5721944e57c260f7829884"
+    },
+    "en:1302703376": {
+      "language": "en",
+      "page_id": 55257484,
+      "title": "Sai Gon Mechanical Engineering Corporation",
+      "revision_id": 1302703376,
+      "sha256": "8986fea132fa20017c2d3d3f5d8ac64bcd1ddef7d582d9d416e895f0aad4ce66"
+    },
+    "en:1384325576": {
+      "language": "en",
+      "page_id": 567672,
+      "title": "Diners Club International",
+      "revision_id": 1384325576,
+      "sha256": "b54a7b341035c671d1476ea0a923210e4cb1c803a3726197e45afe4ce31ffa59"
+    },
+    "en:1380710890": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 1380710890,
+      "sha256": "7d6360c82dd99fd9f40054930b82e8960936950d3a13c9970a9b46b06ebec3be"
+    },
+    "en:1381322909": {
+      "language": "en",
+      "page_id": 6596165,
+      "title": "Asia Commercial Bank",
+      "revision_id": 1381322909,
+      "sha256": "f34ffff529eda1a579af308c0c7689a38607f268c750f32d7a508989e9895a45"
+    },
+    "en:1359914320": {
+      "language": "en",
+      "page_id": 77014335,
+      "title": "Pizza 4P's",
+      "revision_id": 1359914320,
+      "sha256": "f6f2c39004efc54ed61fe1ddb3053ead06509f4032059e34cb3735b8a20e4189"
+    },
+    "en:1378445911": {
+      "language": "en",
+      "page_id": 78040793,
+      "title": "Vạn Thịnh Phát fraud case",
+      "revision_id": 1378445911,
+      "sha256": "43ad97c76eb0b2177b7378429a96eb88e4346d59604c9eca7eaf772f8726d566"
+    },
+    "vi:75710775": {
+      "language": "vi",
+      "page_id": 146031,
+      "title": "Nguyễn Bá Thanh",
+      "revision_id": 75710775,
+      "sha256": "d3bef82c180824d1dd2c4a54c493d04a72c31a4aaff75423870888e9a15464ae"
+    },
+    "vi:75040119": {
+      "language": "vi",
+      "page_id": 18971307,
+      "title": "CJ ENM",
+      "revision_id": 75040119,
+      "sha256": "c098a7bc88b4e6f5db5456de4fcb7321bfed5eeee702bd2b688036cf9d478038"
+    },
+    "vi:75510779": {
+      "language": "vi",
+      "page_id": 19490542,
+      "title": "VietnamPlus",
+      "revision_id": 75510779,
+      "sha256": "756f475507067c02b10557c4e8b52cac2d390e7e386cdd181c755f92ea4af1ae"
+    },
+    "vi:75666592": {
+      "language": "vi",
+      "page_id": 19514539,
+      "title": "JustaTee",
+      "revision_id": 75666592,
+      "sha256": "b1cac92752420a07291b033163c1c4b0b19da46b17010a13570796da95755d63"
+    },
+    "vi:74618062": {
+      "language": "vi",
+      "page_id": 19668102,
+      "title": "Tổng Công ty Khí Việt Nam",
+      "revision_id": 74618062,
+      "sha256": "1f59b16e3df900d5083892a2ebdacceee99ca1c4f80299ef815a9426b59bfed4"
+    },
+    "vi:75660395": {
+      "language": "vi",
+      "page_id": 19731960,
+      "title": "Tập đoàn BRG",
+      "revision_id": 75660395,
+      "sha256": "8d5ccc74e937408190d5f4460f1dd95503bfbd4f276cf90ee69faa67706a3466"
+    },
+    "vi:75150706": {
+      "language": "vi",
+      "page_id": 19872095,
+      "title": "Pizza 4P's",
+      "revision_id": 75150706,
+      "sha256": "06deb2c238261a744e20492813e5ea0a3506c0bb2c20817c2f0a658e5c6b9102"
+    },
+    "vi:74374440": {
+      "language": "vi",
+      "page_id": 19917878,
+      "title": "Suntory",
+      "revision_id": 74374440,
+      "sha256": "fcf4f3c40d24ec400b3885c3938d55b1a4f34608e704144dd48b5ba1e3a4aabc"
+    },
+    "vi:75408852": {
+      "language": "vi",
+      "page_id": 19944143,
+      "title": "CJ HK Entertainment",
+      "revision_id": 75408852,
+      "sha256": "75730fc87321f25d3d97eb0a693672b39750a0f0f1b95a6a0680e991a5b72042"
+    },
+    "vi:74562885": {
+      "language": "vi",
+      "page_id": 19962779,
+      "title": "Tổng Công ty Thương mại Sài Gòn",
+      "revision_id": 74562885,
+      "sha256": "4ddc41697bcac99e9461cc4ca044686833282a1232f682ff95b888002c061e7a"
+    },
+    "vi:75706596": {
+      "language": "vi",
+      "page_id": 20044334,
+      "title": "Mai Vũ Minh",
+      "revision_id": 75706596,
+      "sha256": "e31a9eb26ee17535b48b9b16d9c6082a770143081c45bf9f9825fd6e468abd29"
+    },
+    "vi:75675151": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 75675151,
+      "sha256": "d68808608080a4c8d0bdc006f71a230ff5684f5fe668249077ce33d5d8a1f4ff"
+    },
+    "vi:75650486": {
+      "language": "vi",
+      "page_id": 201355,
+      "title": "Nguyễn Anh Tuấn (nhà báo)",
+      "revision_id": 75650486,
+      "sha256": "87af16a7315bc3e9e6e38afec2f1d3aea26857024f8a23a43e8f87f2ddef43f2"
+    },
+    "vi:75265762": {
+      "language": "vi",
+      "page_id": 239291,
+      "title": "Cao Ngọc Oánh",
+      "revision_id": 75265762,
+      "sha256": "db4fb2bad132813f6d5d93897f7d808bc4ae909a870a49055e908653c8c11298"
+    },
+    "vi:75515538": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 75515538,
+      "sha256": "b7b0bf3338d7c8242a0c42cb1f0fdd50d8394b6ceeae37814f2efee78cf4984b"
+    },
+    "vi:75149101": {
+      "language": "vi",
+      "page_id": 2425504,
+      "title": "Vụ án Huỳnh Thị Huyền Như",
+      "revision_id": 75149101,
+      "sha256": "a83040aff2f33798995c381dde167e56c9981b89a59526397ac3f23214b6c6a3"
+    },
+    "vi:75563588": {
+      "language": "vi",
+      "page_id": 2436379,
+      "title": "Ngân hàng Thương mại Cổ phần Công Thương Việt Nam",
+      "revision_id": 75563588,
+      "sha256": "ee368bdfff9a5eacfab1fb0eec909197f24cadacbd81810974aa7c3e8a970d3c"
+    },
+    "vi:74531750": {
+      "language": "vi",
+      "page_id": 3135426,
+      "title": "Phạm Việt Anh Khoa",
+      "revision_id": 74531750,
+      "sha256": "e6241d43cdd0df22795dd5e8c57888988cc8dfff07c19003ad03686df3c52d80"
+    },
+    "vi:75680423": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 75680423,
+      "sha256": "f4554b63644ccd43666eb19d142aec75c53579907c6a3f04f8417ba5857fc4a7"
+    },
+    "vi:75196142": {
+      "language": "vi",
+      "page_id": 3147496,
+      "title": "Tổng Công ty 319, Bộ Quốc phòng",
+      "revision_id": 75196142,
+      "sha256": "fbb21bbe4552db8af4048a12f1a1690153d04c74e327bf1107b89ac4ef6732bb"
+    },
+    "vi:74546729": {
+      "language": "vi",
+      "page_id": 3165723,
+      "title": "Tổng công ty Thương mại Hà Nội",
+      "revision_id": 74546729,
+      "sha256": "bad94fe75525120a2d3e1bec5bec08a5775b3c71c28b315fb8ed9d3fbeadb4ed"
+    },
+    "vi:75634549": {
+      "language": "vi",
+      "page_id": 3197178,
+      "title": "Nhà xuất bản Giáo dục Việt Nam",
+      "revision_id": 75634549,
+      "sha256": "36216cbbc94d0780f9eb8e9bb737973b31f19274cf2ad634363381698368be35"
+    },
+    "vi:74495456": {
+      "language": "vi",
+      "page_id": 3214853,
+      "title": "Saiga Films",
+      "revision_id": 74495456,
+      "sha256": "328013210ecc3fc9efd3811c899a5ad100e2fba9615c75ef73a7169f725d0ffd"
+    },
+    "vi:75707883": {
+      "language": "vi",
+      "page_id": 35326,
+      "title": "Đại học Quốc gia Thành phố Hồ Chí Minh",
+      "revision_id": 75707883,
+      "sha256": "212f508b1bd9971fe81dee0e342abff6c0f8ab68e75366fb665751ea4ae330d7"
+    },
+    "vi:75470136": {
+      "language": "vi",
+      "page_id": 368792,
+      "title": "Thu Minh",
+      "revision_id": 75470136,
+      "sha256": "f5655ccab9c2b4af135484047d416ca4e11952de4d2ec45d72920fa4d4735a8d"
+    },
+    "vi:75539749": {
+      "language": "vi",
+      "page_id": 387780,
+      "title": "Beeline",
+      "revision_id": 75539749,
+      "sha256": "5e5c227d0c59288ceb4ae8566d23ce823c9abd2d1692075c25ccab4bfd36c010"
+    },
+    "vi:74618070": {
+      "language": "vi",
+      "page_id": 532315,
+      "title": "Tổng Công ty Thăm dò Khai thác Dầu khí",
+      "revision_id": 74618070,
+      "sha256": "b962e8969ee2c0c2dfaf198570746e854ee35644c3318b76b73b691aa46bead4"
+    },
+    "vi:75670868": {
+      "language": "vi",
+      "page_id": 611726,
+      "title": "Phạm Bình Minh",
+      "revision_id": 75670868,
+      "sha256": "9c02a864d3023bb15f75d79a1b587c372ae8d379f26057b7c478f8257d22971c"
+    },
+    "vi:74789397": {
+      "language": "vi",
+      "page_id": 76607,
+      "title": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+      "revision_id": 74789397,
+      "sha256": "3d4ea71ea6720cac0920a167c1dea4ae67908a09713cb8628fa8cbc9df91758b"
+    },
+    "vi:75660276": {
+      "language": "vi",
+      "page_id": 79580,
+      "title": "Sở Giao dịch Chứng khoán Hà Nội",
+      "revision_id": 75660276,
+      "sha256": "3f6526f9c27636a486d9acebb607b367c7b58f6e228c7a655d8537804e7b321d"
+    },
+    "vi:75165742": {
+      "language": "vi",
+      "page_id": 87136,
+      "title": "Trường Đại học Ngân hàng Thành phố Hồ Chí Minh",
+      "revision_id": 75165742,
+      "sha256": "63aac76049561e56da75728affd0c007228dad450e0954e74d13b64d9c89fde7"
+    },
+    "en:639809648": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 639809648,
+      "sha256": "39fecea446531dd44eb96902131c4209db5f82e72efde632113b2b5f0ab4fe55"
+    },
+    "en:933365454": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 933365454,
+      "sha256": "0913604abadcbe37b16b5fdff9c5aa80d900f82154c61b3348e2cab137c2a658"
+    },
+    "en:867577138": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 867577138,
+      "sha256": "6e059c5dcf201e46ae44346ef9ae9b7acb861c7fd15a0a06adf4d69a2bbfe323"
+    },
+    "en:997442268": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 997442268,
+      "sha256": "005eb4452f98063d1957e2a732c44d0dfe0259bf726c4b5b617257c49117009c"
+    },
+    "en:1125092803": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 1125092803,
+      "sha256": "0d2a70af2f4fb133bf88f71e25315f874c223105c8432e5f4e3f6477f1518c4c"
+    },
+    "en:1263204376": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 1263204376,
+      "sha256": "13be0567132aaed65d2f40aa3e42878cf012637e80f99ffd714f9f4b2bdd666a"
+    },
+    "en:1317933046": {
+      "language": "en",
+      "page_id": 5248736,
+      "title": "Big C",
+      "revision_id": 1317933046,
+      "sha256": "778d4349e9e8d84176112290c365da07749eb9cb88b7685c2776a614914adfec"
+    },
+    "en:515755401": {
+      "language": "en",
+      "page_id": 5725878,
+      "title": "Nguyễn Minh Triết",
+      "revision_id": 515755401,
+      "sha256": "53d225994a01df00e348f66aaf024caca949bb5c9f74ae55786eb5de36774f33"
+    },
+    "en:635754027": {
+      "language": "en",
+      "page_id": 5725878,
+      "title": "Nguyễn Minh Triết",
+      "revision_id": 635754027,
+      "sha256": "42646834a316581eff49a73e1050ad6a89883a2077af553adb6f6d2b432c2cdd"
+    },
+    "en:752723124": {
+      "language": "en",
+      "page_id": 5725878,
+      "title": "Nguyễn Minh Triết",
+      "revision_id": 752723124,
+      "sha256": "f9c7942b4920d0c35f9bcdbee2f762c3f7395ff63514694a1c7e86f949c46e9d"
+    },
+    "en:861390388": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 861390388,
+      "sha256": "f6d1402472384650ba3881c901e05077b0b36a4f3e0f17f66de074992b910e32"
+    },
+    "en:926374505": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 926374505,
+      "sha256": "8563f509334597ea05075b3e0944c99c362d4a87764330bb967f9d54e772a4bc"
+    },
+    "en:997227740": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 997227740,
+      "sha256": "8120c22a8efd681f65eb54c92b1b499fb715304a952fba076aa15ae527c84196"
+    },
+    "en:1127976185": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 1127976185,
+      "sha256": "ddd054ec286e24f40404192ab9913a201b1dd9471ecfb10f3f87e38e0c92070d"
+    },
+    "en:1177768629": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 1177768629,
+      "sha256": "079d256d9a284084fedd0e280511c54d628259501a897ea114ab7b43e152ff29"
+    },
+    "en:1256761267": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 1256761267,
+      "sha256": "7622af351823a738eefadf21eb68c7c9ebdcd6875b0f0e7eef85a100b043ebfb"
+    },
+    "en:1323481315": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 1323481315,
+      "sha256": "7417c4211fb080e7a2ea2908fe369bc021d929a89c8b426d769b487e75a03d60"
+    },
+    "en:1321416500": {
+      "language": "en",
+      "page_id": 15269295,
+      "title": "Nguyễn Bá Thanh",
+      "revision_id": 1321416500,
+      "sha256": "41e1a5c47880406eb52fb60f5aea4451baf8aa399782600456704edee7ea3f4e"
+    },
+    "en:869783155": {
+      "language": "en",
+      "page_id": 24895479,
+      "title": "Nguyen Xuan Minh",
+      "revision_id": 869783155,
+      "sha256": "1611767fab94ff30d8cb0e980731b1971e62d399b641e7aad5d63c66a8713446"
+    },
+    "en:982217489": {
+      "language": "en",
+      "page_id": 24895479,
+      "title": "Nguyen Xuan Minh",
+      "revision_id": 982217489,
+      "sha256": "146f595437df7ab00fda0361c82122635f708c0f2957024ea8032c645519dae3"
+    },
+    "en:721558315": {
+      "language": "en",
+      "page_id": 35572858,
+      "title": "Tô Linh Hương",
+      "revision_id": 721558315,
+      "sha256": "d5a2a55002aab06289b6571f3e764506af21af5a39e14ab848205205efaaf585"
+    },
+    "en:842391050": {
+      "language": "en",
+      "page_id": 35572858,
+      "title": "Tô Linh Hương",
+      "revision_id": 842391050,
+      "sha256": "fb2a1608d4e423e20df5669f1e676641010284eed18b7fd6b2144fcf60a4e2f9"
+    },
+    "en:981737701": {
+      "language": "en",
+      "page_id": 35572858,
+      "title": "Tô Linh Hương",
+      "revision_id": 981737701,
+      "sha256": "f40e2f584a1c3906fc2b4db395017014de4be1b75dbe8b1f2674a21830958512"
+    },
+    "en:1126161161": {
+      "language": "en",
+      "page_id": 35572858,
+      "title": "Tô Linh Hương",
+      "revision_id": 1126161161,
+      "sha256": "a56fa80630347d084f9353a4fe51e24f5bb41fe74da68d256f9771fc7520e649"
+    },
+    "en:1258736081": {
+      "language": "en",
+      "page_id": 35572858,
+      "title": "Tô Linh Hương",
+      "revision_id": 1258736081,
+      "sha256": "821ee9b31cd90e7687ebcb855f79fd99e730594b09dd6437fbd049b7990b87f0"
+    },
+    "en:1329523016": {
+      "language": "en",
+      "page_id": 35572858,
+      "title": "Tô Linh Hương",
+      "revision_id": 1329523016,
+      "sha256": "e97cec4c8e9af51f8b16a78a91f6443648da977214757a0445b069f550b4cddd"
+    },
+    "en:733563186": {
+      "language": "en",
+      "page_id": 48594413,
+      "title": "Vietcombank",
+      "revision_id": 733563186,
+      "sha256": "bb3333f1cbeac490ebe6e372c705e2a153a6b09a05c9bfb275774bbcdf0605be"
+    },
+    "en:863963298": {
+      "language": "en",
+      "page_id": 48594413,
+      "title": "Vietcombank",
+      "revision_id": 863963298,
+      "sha256": "26a3dfc16f2678b2a69c6ea10611fcb72b4c07b06b9cb8c4d8334b4869b7ff1d"
+    },
+    "en:986486567": {
+      "language": "en",
+      "page_id": 48594413,
+      "title": "Vietcombank",
+      "revision_id": 986486567,
+      "sha256": "e58a7be551988c1f942b568d086c4a3f6d6195ee0bd563737e8ff9b5f7b1c7eb"
+    },
+    "en:1102676314": {
+      "language": "en",
+      "page_id": 48594413,
+      "title": "Vietcombank",
+      "revision_id": 1102676314,
+      "sha256": "63ae53948a6877048f8833d9c34a24f0471cd3db3e74c61986efab7fa097146e"
+    },
+    "en:1256222234": {
+      "language": "en",
+      "page_id": 48594413,
+      "title": "Vietcombank",
+      "revision_id": 1256222234,
+      "sha256": "89ff0d9074a0e273797052b02c26d3d19c24a76ac525f9117abf2f90db86c3ef"
+    },
+    "en:1327020488": {
+      "language": "en",
+      "page_id": 48594413,
+      "title": "Vietcombank",
+      "revision_id": 1327020488,
+      "sha256": "b83255bba454cc21f1cbe94c523b112584a0c312409164851c38fb19781b9770"
+    },
+    "en:744316327": {
+      "language": "en",
+      "page_id": 48995515,
+      "title": "Dang Le Nguyen Vu",
+      "revision_id": 744316327,
+      "sha256": "941de5b51e5e0487d4cda512188a627453dfb088090e611d5f9a6af22e28ad99"
+    },
+    "en:846006249": {
+      "language": "en",
+      "page_id": 48995515,
+      "title": "Dang Le Nguyen Vu",
+      "revision_id": 846006249,
+      "sha256": "02f466d28713c11862b1ebb63f5efff359084b1eb17a2b9b0129de78e364cadf"
+    },
+    "en:991795171": {
+      "language": "en",
+      "page_id": 48995515,
+      "title": "Dang Le Nguyen Vu",
+      "revision_id": 991795171,
+      "sha256": "e3e06f9414df6606481016928162642065108ac0de878a630ea726ca98ff2ba7"
+    },
+    "en:870389089": {
+      "language": "en",
+      "page_id": 52772290,
+      "title": "Trinh Van Quyet",
+      "revision_id": 870389089,
+      "sha256": "333da0eaee36e214673f0a9e609152b137a02cf86f80becc37af25370ed8c296"
+    },
+    "en:931317711": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 931317711,
+      "sha256": "4bd3ad376b2a77f5f0843d3ea09fa8376715c24c1e80b5db4a81d1576d21bc4d"
+    },
+    "en:992470783": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 992470783,
+      "sha256": "095be6560d87d88fe123ca7868de89f066cd61246f9cca3ef8dfae1371e9f424"
+    },
+    "en:1124966992": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 1124966992,
+      "sha256": "6347bb67ba485bbe292e8f58ec650822671e57394ec55d098040d2749637cce5"
+    },
+    "en:1186104486": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 1186104486,
+      "sha256": "b1afd1a025e9bf4b4eb90c5652250a5cbd9f30bf5e62fd87c0949e2d4edef894"
+    },
+    "en:1260555288": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 1260555288,
+      "sha256": "681ea59903d4decb891a94a9f54a0f4a490595ceb02d3aa8796c9189f5175a1f"
+    },
+    "en:1327295312": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 1327295312,
+      "sha256": "b8e7cd2736bec5adab02428c72c1e1344405acfb49029ed7b25cc09c963e7fb6"
+    },
+    "en:1106085851": {
+      "language": "en",
+      "page_id": 67630733,
+      "title": "Le Hoang Diep Thao",
+      "revision_id": 1106085851,
+      "sha256": "b706a3720f338d351624a5f14357b053c5623647daf8b940774e1f19afeb6a97"
+    },
+    "en:1241502467": {
+      "language": "en",
+      "page_id": 67630733,
+      "title": "Le Hoang Diep Thao",
+      "revision_id": 1241502467,
+      "sha256": "532e6ed92f8331adc8587168b86522e8d7850a3ed62a3ad9734217d97fad2b84"
+    },
+    "en:1324697682": {
+      "language": "en",
+      "page_id": 67630733,
+      "title": "Le Hoang Diep Thao",
+      "revision_id": 1324697682,
+      "sha256": "172931f71774c30e6eb5accba79e33b6d472b9455726ea53ffa8f77a472e84fc"
+    },
+    "en:1106075758": {
+      "language": "en",
+      "page_id": 68971868,
+      "title": "Nguyễn Đình Trung",
+      "revision_id": 1106075758,
+      "sha256": "02dd2d2a4323d332f465bab49171b2f7c25f36283b389b603d62747f5b024f2c"
+    },
+    "en:1110589038": {
+      "language": "en",
+      "page_id": 71530915,
+      "title": "Lumitel",
+      "revision_id": 1110589038,
+      "sha256": "2eaf4f1f063e130ed5941eea66301040eeeb61c2436dc9802dd4dbda0fb17cff"
+    },
+    "en:1248424904": {
+      "language": "en",
+      "page_id": 71530915,
+      "title": "Lumitel",
+      "revision_id": 1248424904,
+      "sha256": "ed9637152b776b22a11c9b2a7f51702dad6e791214d706ed9124c5576aee0022"
+    },
+    "en:1266378366": {
+      "language": "en",
+      "page_id": 77014335,
+      "title": "Pizza 4P's",
+      "revision_id": 1266378366,
+      "sha256": "24d760df6f5cc2e7dcb315082938c6b824ef9f50201482d781a9f14a95972fed"
+    },
+    "en:1323382393": {
+      "language": "en",
+      "page_id": 77014335,
+      "title": "Pizza 4P's",
+      "revision_id": 1323382393,
+      "sha256": "7ffc566d5af573bf3359a511797c4611dd03508684c45f02b25bb44d83b7b179"
+    },
+    "en:1264898553": {
+      "language": "en",
+      "page_id": 78557595,
+      "title": "Mobile World Investment Corporation",
+      "revision_id": 1264898553,
+      "sha256": "f7996804639981b09898f1a95fdfe44a8a9e0a27d9747f5ad40e280d357e04a9"
+    },
+    "vi:44641324": {
+      "language": "vi",
+      "page_id": 29888,
+      "title": "Thông tấn xã Việt Nam",
+      "revision_id": 44641324,
+      "sha256": "755139347e2558dbcbc0121191d682f9be3d12475a8294f48e7160f37dbff42a"
+    },
+    "vi:64154338": {
+      "language": "vi",
+      "page_id": 29888,
+      "title": "Thông tấn xã Việt Nam",
+      "revision_id": 64154338,
+      "sha256": "065118466f52e1ad893170704ace9f1f23e96552cd3514594c91c5c960793f88"
+    },
+    "vi:69471242": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 69471242,
+      "sha256": "c52365e0d0bbee4c24f2fe96283ca4309e3cfe72e9632ec533c9fd1c134c7984"
+    },
+    "vi:71007956": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 71007956,
+      "sha256": "45acfb9a8f071394e9f08166eb6f64d8c03fbeb52bedd9a815524da2e4405d39"
+    },
+    "vi:72055448": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 72055448,
+      "sha256": "4a80a5dc64cf2855e6566893a9a7aca13d294a10fff11d6f21248a675099f55e"
+    },
+    "vi:74553966": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 74553966,
+      "sha256": "d6f4b058eb01239fb5312bc95330cdfe5ea579546864ef832c240d4db989f769"
+    },
+    "vi:74559946": {
+      "language": "vi",
+      "page_id": 76607,
+      "title": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+      "revision_id": 74559946,
+      "sha256": "7427c953976533e28f1419f947d5aa71d12cf09793338ea7ee59211060f3e2b6"
+    },
+    "vi:26028988": {
+      "language": "vi",
+      "page_id": 230234,
+      "title": "Đinh La Thăng",
+      "revision_id": 26028988,
+      "sha256": "4e94254fd6a4736c70b2b5583777d78112dc1796b3237bfbf3cb4872b5c82cf8"
+    },
+    "vi:41851209": {
+      "language": "vi",
+      "page_id": 239291,
+      "title": "Cao Ngọc Oánh",
+      "revision_id": 41851209,
+      "sha256": "e293c19ccdc6167a32726f1c748178ba534e21401c9ce1259c2b046e367af0b4"
+    },
+    "vi:63819859": {
+      "language": "vi",
+      "page_id": 239291,
+      "title": "Cao Ngọc Oánh",
+      "revision_id": 63819859,
+      "sha256": "a58e9d8cc95901dbc44e7bf0822a332734cceb8f5d59d8428c8d9e1ecf9e29b5"
+    },
+    "vi:69472445": {
+      "language": "vi",
+      "page_id": 239291,
+      "title": "Cao Ngọc Oánh",
+      "revision_id": 69472445,
+      "sha256": "a2e15da42818f7258fa54a3bb37610af1a1f8762c47860d27eaa6399890c0848"
+    },
+    "vi:71094724": {
+      "language": "vi",
+      "page_id": 239291,
+      "title": "Cao Ngọc Oánh",
+      "revision_id": 71094724,
+      "sha256": "172e0fe38a38142509c56508fe58ae8b9eaaf2c04daf8483dea0c532a3dcde49"
+    },
+    "vi:74305399": {
+      "language": "vi",
+      "page_id": 239291,
+      "title": "Cao Ngọc Oánh",
+      "revision_id": 74305399,
+      "sha256": "36083a08f93b7f9a03e8d4809e469bece93eccdc58dcea36cf71add640c49811"
+    },
+    "vi:20026898": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 20026898,
+      "sha256": "ec8f5ab74c6b48458a3148f2dcd4b8cf03c348230306feb26fa060c8f5b99e13"
+    },
+    "vi:24212184": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 24212184,
+      "sha256": "3ff2e27bdcd84148aa0271a40a66a75f2e3f5ea676b1ec0ce1723df711ae64cc"
+    },
+    "vi:37690883": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 37690883,
+      "sha256": "91aa1ccc228d6948e5027aef56ed5f7c057440029dbfc0a514dfb4df3d18b47d"
+    },
+    "vi:63886276": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 63886276,
+      "sha256": "66cae64dfda6cf9b03d0c6fffceab26dbc8f95975f5789c1215d4d8ecce442c6"
+    },
+    "vi:68655492": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 68655492,
+      "sha256": "623b4f8765eff616f0b35a1326f7b7204ddb09ed63ee93d2109c8dfe08057027"
+    },
+    "vi:71294088": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 71294088,
+      "sha256": "8fdeb36c416807efa2fe1b69292726d4161e67c377ce95284fc21c17eed36d66"
+    },
+    "vi:74530148": {
+      "language": "vi",
+      "page_id": 239897,
+      "title": "Tập đoàn Bảo Việt",
+      "revision_id": 74530148,
+      "sha256": "5f63a594fdceac777fd6f02941aa4e9af138a8a2f5fe547ba4f1620d7b6c8b32"
+    },
+    "vi:7991288": {
+      "language": "vi",
+      "page_id": 328182,
+      "title": "Tăng Minh Phụng",
+      "revision_id": 7991288,
+      "sha256": "ad120a3d35485e3b1a28a1df22a8457b9c017afd3ace67bc1c8d236aacb4b438"
+    },
+    "vi:19077362": {
+      "language": "vi",
+      "page_id": 328182,
+      "title": "Tăng Minh Phụng",
+      "revision_id": 19077362,
+      "sha256": "c81356d3bf55a5619a857b4e5ea7bd00abb7017889c8a798b2a2788417dda46b"
+    },
+    "vi:23897129": {
+      "language": "vi",
+      "page_id": 328182,
+      "title": "Tăng Minh Phụng",
+      "revision_id": 23897129,
+      "sha256": "b25a624f28145676603b3acd9da5dddf067ae71ee347fca86416eeca7c6f7d99"
+    },
+    "vi:40269580": {
+      "language": "vi",
+      "page_id": 328182,
+      "title": "Tăng Minh Phụng",
+      "revision_id": 40269580,
+      "sha256": "1a4e37dc4d344bd2dd4f2b3a723dbf2c75abdce721ec826b111354eca1799a0e"
+    },
+    "vi:64139684": {
+      "language": "vi",
+      "page_id": 328182,
+      "title": "Tăng Minh Phụng",
+      "revision_id": 64139684,
+      "sha256": "a792e704566b3ca47e2e5034f1038718e3599f83082c193c6293910fcd037a13"
+    },
+    "vi:72048395": {
+      "language": "vi",
+      "page_id": 368792,
+      "title": "Thu Minh",
+      "revision_id": 72048395,
+      "sha256": "a526eec048e859e50f8e9856efdd2d11dea882d41d22f1c1d6a2de3edfb7fb5b"
+    },
+    "vi:74502505": {
+      "language": "vi",
+      "page_id": 368792,
+      "title": "Thu Minh",
+      "revision_id": 74502505,
+      "sha256": "81eb6fc69501de5ac235f861597e73dc5ecad13d08ea9b49f58639c89b65fc6e"
+    },
+    "vi:69353495": {
+      "language": "vi",
+      "page_id": 405704,
+      "title": "Tổng công ty Thép Việt Nam",
+      "revision_id": 69353495,
+      "sha256": "4a474a91602636572268bde95989361f31e752072fa13f6edf8f77d3aa81dfb5"
+    },
+    "vi:18385549": {
+      "language": "vi",
+      "page_id": 532315,
+      "title": "Tổng Công ty Thăm dò Khai thác Dầu khí",
+      "revision_id": 18385549,
+      "sha256": "dfaefc993121059aba881422d2854842012180b2410fe834e36d12f40997ec31"
+    },
+    "vi:22799501": {
+      "language": "vi",
+      "page_id": 532315,
+      "title": "Tổng Công ty Thăm dò Khai thác Dầu khí",
+      "revision_id": 22799501,
+      "sha256": "18f9098a34fd5847cd54add21c6ff4b3afd96d7fc3982047e1556c72d7670318"
+    },
+    "vi:46582112": {
+      "language": "vi",
+      "page_id": 532315,
+      "title": "Tổng Công ty Thăm dò Khai thác Dầu khí",
+      "revision_id": 46582112,
+      "sha256": "4c235995da9752fcd5e6cd27cf0496e60275103a03c2c8648e4644f6b78857da"
+    },
+    "vi:69292297": {
+      "language": "vi",
+      "page_id": 532315,
+      "title": "Tổng Công ty Thăm dò Khai thác Dầu khí",
+      "revision_id": 69292297,
+      "sha256": "ee98fe2be572feac31069c734717fe55a9d705bb40ce04ddc85c155222bcf7ff"
+    },
+    "vi:72010965": {
+      "language": "vi",
+      "page_id": 532315,
+      "title": "Tổng Công ty Thăm dò Khai thác Dầu khí",
+      "revision_id": 72010965,
+      "sha256": "d5bad8e77cc1494349e8c8ae61729c0598bbb40e87bf589f95abea93dd63b69d"
+    },
+    "vi:74398035": {
+      "language": "vi",
+      "page_id": 611726,
+      "title": "Phạm Bình Minh",
+      "revision_id": 74398035,
+      "sha256": "443ae01d843579fc18efc943f812ec009d61ebba29e971aa36d08f7638252e7a"
+    },
+    "vi:26028979": {
+      "language": "vi",
+      "page_id": 642061,
+      "title": "Trần Thanh Mẫn",
+      "revision_id": 26028979,
+      "sha256": "e329f2f6e4ac5a59abe79b94288e189b473e2812e97cb30f70fc23a02925929e"
+    },
+    "vi:9245819": {
+      "language": "vi",
+      "page_id": 1181026,
+      "title": "Liên Khui Thìn",
+      "revision_id": 9245819,
+      "sha256": "c197e00bd75b7a6ea4fc9c84c84535261ce965d4da969d8edebd79f3c1c15d57"
+    },
+    "vi:19186183": {
+      "language": "vi",
+      "page_id": 1181026,
+      "title": "Liên Khui Thìn",
+      "revision_id": 19186183,
+      "sha256": "eba3a2cfc7d1a5640c19e0a6f8466edeb81d8990e88f4e3d83c625fa141df632"
+    },
+    "vi:24177661": {
+      "language": "vi",
+      "page_id": 1181026,
+      "title": "Liên Khui Thìn",
+      "revision_id": 24177661,
+      "sha256": "3ac35d70e062c9fb52218ef0cab558eec970de4884fae9ba11c221d5765f5efc"
+    },
+    "vi:26307847": {
+      "language": "vi",
+      "page_id": 1181026,
+      "title": "Liên Khui Thìn",
+      "revision_id": 26307847,
+      "sha256": "6642812651d8705a538ca0ce1aea0078a1fcc6cef7655a2955a48d4d97f0241b"
+    },
+    "vi:9551996": {
+      "language": "vi",
+      "page_id": 1408652,
+      "title": "Ngô Trần Ái",
+      "revision_id": 9551996,
+      "sha256": "2a6c14112fad22e37cc7b096abc247963face3d4ce3d5d4032741df2f7ec26e1"
+    },
+    "vi:18456555": {
+      "language": "vi",
+      "page_id": 1408652,
+      "title": "Ngô Trần Ái",
+      "revision_id": 18456555,
+      "sha256": "ce09724c73b004604c07fd726d7001ebda92d5ffc41f2ec045f78ac1ae8141f3"
+    },
+    "vi:25375359": {
+      "language": "vi",
+      "page_id": 1408652,
+      "title": "Ngô Trần Ái",
+      "revision_id": 25375359,
+      "sha256": "0a3652aff94ea409679e93ff9e64b872ba772f5c54a4b071ad22933e8948e7ae"
+    },
+    "vi:40361467": {
+      "language": "vi",
+      "page_id": 1408652,
+      "title": "Ngô Trần Ái",
+      "revision_id": 40361467,
+      "sha256": "7d78890c4e385e2be8eda5b4ddd22e7b3a0745bdba968062c6f62be9a53d8d7a"
+    },
+    "vi:64091647": {
+      "language": "vi",
+      "page_id": 1408652,
+      "title": "Ngô Trần Ái",
+      "revision_id": 64091647,
+      "sha256": "7f27a8ef6597bf99a21570c3c11aa5193539cb63581e925d5fe35484805c515d"
+    },
+    "vi:9365965": {
+      "language": "vi",
+      "page_id": 1429212,
+      "title": "Lê Phước Vũ",
+      "revision_id": 9365965,
+      "sha256": "e61e3f8c93a2f69d7cf141e7b3832532278413f2e2aa6759a539386132826bcd"
+    },
+    "vi:19909819": {
+      "language": "vi",
+      "page_id": 1429212,
+      "title": "Lê Phước Vũ",
+      "revision_id": 19909819,
+      "sha256": "8417a66ed87ffb7362b0c41807afe61d0f68a3c2a3b069d7a012089ff1eddeea"
+    },
+    "vi:25396125": {
+      "language": "vi",
+      "page_id": 1429212,
+      "title": "Lê Phước Vũ",
+      "revision_id": 25396125,
+      "sha256": "0a80b1cfaccdc163feafdb459f3f856f420f8ac244d206a06abde726b2fb26c9"
+    },
+    "vi:41389072": {
+      "language": "vi",
+      "page_id": 1429212,
+      "title": "Lê Phước Vũ",
+      "revision_id": 41389072,
+      "sha256": "304796aba6e0d7844a40df5d4496c6b0a6e842200eb75f9e3e7d4156f4f68a3d"
+    },
+    "vi:44807068": {
+      "language": "vi",
+      "page_id": 1463355,
+      "title": "Thân Đức Nam",
+      "revision_id": 44807068,
+      "sha256": "7fa0d69db49d35f54bfcd6534c00e7f506c0fa85a07cff6804e177e822b309ec"
+    },
+    "vi:64133612": {
+      "language": "vi",
+      "page_id": 1463355,
+      "title": "Thân Đức Nam",
+      "revision_id": 64133612,
+      "sha256": "573c29261aec09954ffd880e44b8e4d045bba3a9b755763a6fd34ee112aa13f8"
+    },
+    "vi:69475105": {
+      "language": "vi",
+      "page_id": 1463355,
+      "title": "Thân Đức Nam",
+      "revision_id": 69475105,
+      "sha256": "8bad9909fdd4f7c0bd8bf39d6aa7e6c57bb56c3c015ca2d427c4324d7c090e1e"
+    },
+    "vi:71621814": {
+      "language": "vi",
+      "page_id": 1463355,
+      "title": "Thân Đức Nam",
+      "revision_id": 71621814,
+      "sha256": "58ddf1c226cf42a2ad74bdbe61cbb17cbe6523ec20d8c25c59c28e991465b866"
+    },
+    "vi:74445891": {
+      "language": "vi",
+      "page_id": 1463355,
+      "title": "Thân Đức Nam",
+      "revision_id": 74445891,
+      "sha256": "5f1c81c366cf0f86a1c42392ac92bf7085008488e9de624faa7aca47c76c7819"
+    },
+    "vi:71187379": {
+      "language": "vi",
+      "page_id": 2361975,
+      "title": "Võ Quốc Thắng",
+      "revision_id": 71187379,
+      "sha256": "8abde0898a3a7c03af2d079fe6a41d7929afa5f67aa72462b8318c5498c26a2d"
+    },
+    "vi:74313201": {
+      "language": "vi",
+      "page_id": 2361975,
+      "title": "Võ Quốc Thắng",
+      "revision_id": 74313201,
+      "sha256": "4a2ae010b9f83ef33fa64fd01158d584f14ca4aabda49d5a1b925e8cdd8e4c02"
+    },
+    "vi:19998689": {
+      "language": "vi",
+      "page_id": 3165723,
+      "title": "Tổng công ty Thương mại Hà Nội",
+      "revision_id": 19998689,
+      "sha256": "d7248c24a8f7723348b28fd278342ce4bb3e0663158b602c5c64c26183ffc065"
+    },
+    "vi:25951125": {
+      "language": "vi",
+      "page_id": 3165723,
+      "title": "Tổng công ty Thương mại Hà Nội",
+      "revision_id": 25951125,
+      "sha256": "11ae155eac3cd6814fad846419743692eb76e7a672fcc5dded4b2e311d1d12b1"
+    },
+    "vi:68940496": {
+      "language": "vi",
+      "page_id": 3165723,
+      "title": "Tổng công ty Thương mại Hà Nội",
+      "revision_id": 68940496,
+      "sha256": "297a6b933053bbd0dcaf3b6b5ff923cef0c225192ba2d3e772b83df77254a7b6"
+    },
+    "vi:70815109": {
+      "language": "vi",
+      "page_id": 3165723,
+      "title": "Tổng công ty Thương mại Hà Nội",
+      "revision_id": 70815109,
+      "sha256": "f8c70f5d9076ad5cd1b04ef081a13a9c084880692f1a9f1abf3b5888e1c11110"
+    },
+    "vi:40361378": {
+      "language": "vi",
+      "page_id": 3171367,
+      "title": "Nguyễn Thị Nga (doanh nhân)",
+      "revision_id": 40361378,
+      "sha256": "3fa68c77d65610de61b13499e26960471f84ef586a5583933bbfbf5483529a8d"
+    },
+    "vi:64129975": {
+      "language": "vi",
+      "page_id": 3171367,
+      "title": "Nguyễn Thị Nga (doanh nhân)",
+      "revision_id": 64129975,
+      "sha256": "c2bf88ad5c2b1c35e4f3f2a928d8709a64a676908253aac3e39cdb5c5fbad4fd"
+    },
+    "vi:69448056": {
+      "language": "vi",
+      "page_id": 3171367,
+      "title": "Nguyễn Thị Nga (doanh nhân)",
+      "revision_id": 69448056,
+      "sha256": "6db33a4973021a8b1a8eaeb1a8d5f777b8b0f63020d9c63c7359c541ab7a89eb"
+    },
+    "vi:46530592": {
+      "language": "vi",
+      "page_id": 3171950,
+      "title": "Nguyễn Mạnh Hùng (thiếu tướng)",
+      "revision_id": 46530592,
+      "sha256": "d991a5319973bb0427c82690ecbd94de21d763ddf5a50457ccd2a0670c9928b6"
+    },
+    "vi:64201207": {
+      "language": "vi",
+      "page_id": 3171950,
+      "title": "Nguyễn Mạnh Hùng (thiếu tướng)",
+      "revision_id": 64201207,
+      "sha256": "da73a07638678686115253063ca3c3bae10b04770291cebbb70cdb313e453810"
+    },
+    "vi:23883839": {
+      "language": "vi",
+      "page_id": 3197178,
+      "title": "Nhà xuất bản Giáo dục Việt Nam",
+      "revision_id": 23883839,
+      "sha256": "cdc543f09657f81c31945729b2856416f6dab370a61b43b204f14770507911c1"
+    },
+    "vi:26343720": {
+      "language": "vi",
+      "page_id": 3197178,
+      "title": "Nhà xuất bản Giáo dục Việt Nam",
+      "revision_id": 26343720,
+      "sha256": "7808c08c9906ec8c8eb7b5810873d54c522bfad02136ad7cdb293cf6c8d74374"
+    },
+    "vi:63049338": {
+      "language": "vi",
+      "page_id": 3197178,
+      "title": "Nhà xuất bản Giáo dục Việt Nam",
+      "revision_id": 63049338,
+      "sha256": "8d8d2669c3ac2f19eec0eeff63578f18c578965987e96c8cffd496e8608dca78"
+    },
+    "vi:69482574": {
+      "language": "vi",
+      "page_id": 3197178,
+      "title": "Nhà xuất bản Giáo dục Việt Nam",
+      "revision_id": 69482574,
+      "sha256": "35cecab72c02a9e63c160ea9881facfe6706132499f11b661a16db87e940f4e3"
+    },
+    "vi:71833496": {
+      "language": "vi",
+      "page_id": 3197178,
+      "title": "Nhà xuất bản Giáo dục Việt Nam",
+      "revision_id": 71833496,
+      "sha256": "666e456b826023ec777630d993f3bc83539010902869c064e80f0500ba23617b"
+    },
+    "vi:74605651": {
+      "language": "vi",
+      "page_id": 3197178,
+      "title": "Nhà xuất bản Giáo dục Việt Nam",
+      "revision_id": 74605651,
+      "sha256": "eeec3d74ffeec878b523ade5369a164950d41556d6ee215333e86eb424a87f78"
+    },
+    "vi:69219272": {
+      "language": "vi",
+      "page_id": 3252646,
+      "title": "Đỗ Quang Hiển",
+      "revision_id": 69219272,
+      "sha256": "5addd0e02a5af19f6f7f6c0667320e3da654c8300f37ec638f6165fd45a6e564"
+    },
+    "vi:71818096": {
+      "language": "vi",
+      "page_id": 3252646,
+      "title": "Đỗ Quang Hiển",
+      "revision_id": 71818096,
+      "sha256": "09cda9f1a6b734adadcf962a425bb6b0bdc632299b03324bfb8c24dcd5d77f32"
+    },
+    "vi:43071773": {
+      "language": "vi",
+      "page_id": 3346360,
+      "title": "Hoàng Khải",
+      "revision_id": 43071773,
+      "sha256": "cb4b348c8d3d9e642cd1d59bf082bd0094c0847e669d80aff001cdccd710933e"
+    },
+    "vi:40142447": {
+      "language": "vi",
+      "page_id": 3688210,
+      "title": "Trần Bá Dương",
+      "revision_id": 40142447,
+      "sha256": "50f39131b4707082ce11b14b40c8308f22b1c2d68dadeb1a134a368efae47aa3"
+    },
+    "vi:64075927": {
+      "language": "vi",
+      "page_id": 3688210,
+      "title": "Trần Bá Dương",
+      "revision_id": 64075927,
+      "sha256": "1c0ec5f565617697fe91860ab96352f1ff2efc3a8ae18ad21a45346fdc2f8ede"
+    },
+    "vi:69474813": {
+      "language": "vi",
+      "page_id": 3719474,
+      "title": "Nguyễn Văn Thắng (chính khách)",
+      "revision_id": 69474813,
+      "sha256": "9b7dd933e001cc19db1ed6d3aac807df9464dd5f2a1b4d55e7ee358c0683b5c2"
+    },
+    "vi:46676995": {
+      "language": "vi",
+      "page_id": 11100601,
+      "title": "Trần Bắc Hà",
+      "revision_id": 46676995,
+      "sha256": "060130425fd700c8464b7bcdf943c3168565563fe58705a7145bee6a2e7b6d5a"
+    },
+    "vi:63980672": {
+      "language": "vi",
+      "page_id": 11100601,
+      "title": "Trần Bắc Hà",
+      "revision_id": 63980672,
+      "sha256": "b6b2883784a8d6628aa33607588077aed7415fcf437958e331d6eda1dbea1432"
+    },
+    "vi:46536401": {
+      "language": "vi",
+      "page_id": 11338457,
+      "title": "Trương Mỹ Lan",
+      "revision_id": 46536401,
+      "sha256": "1136e8366cc0685d85932e6148c11d846e033fd847185a3aadd1cec56e8341b0"
+    },
+    "vi:63883385": {
+      "language": "vi",
+      "page_id": 11338457,
+      "title": "Trương Mỹ Lan",
+      "revision_id": 63883385,
+      "sha256": "1148402e4a816f8ae497bb0294ee2899df2ab613800f66ffaf0e06908987202e"
+    },
+    "vi:69488514": {
+      "language": "vi",
+      "page_id": 11338457,
+      "title": "Trương Mỹ Lan",
+      "revision_id": 69488514,
+      "sha256": "21ec959f51669b98608fd4d18fbf50cf0aa5ae05ff0e41522598f349cbffd1c6"
+    },
+    "vi:72060498": {
+      "language": "vi",
+      "page_id": 11338457,
+      "title": "Trương Mỹ Lan",
+      "revision_id": 72060498,
+      "sha256": "604353fdaa08956bd5e9c990434515874ff2d8e67c1ccc738d9de8d1d3510d59"
+    },
+    "vi:71686597": {
+      "language": "vi",
+      "page_id": 13260550,
+      "title": "Lê Hoàng Diệp Thảo",
+      "revision_id": 71686597,
+      "sha256": "94374d8a019d2505f21040d0d4fee9c1baa38a5b016a48f61031d804d6108356"
+    },
+    "vi:74584943": {
+      "language": "vi",
+      "page_id": 13260550,
+      "title": "Lê Hoàng Diệp Thảo",
+      "revision_id": 74584943,
+      "sha256": "1984e3aa27e8bf593bbf999f1cc4d761e8f85fb50b6128d2c8b615fba867f591"
+    },
+    "vi:45679980": {
+      "language": "vi",
+      "page_id": 13481072,
+      "title": "Nguyễn Thành Tài",
+      "revision_id": 45679980,
+      "sha256": "d0d6c8da265b3e34869e3c154f938bbc375032976efbcfd511523de430771ab4"
+    },
+    "vi:45830387": {
+      "language": "vi",
+      "page_id": 14337724,
+      "title": "Ngân hàng Thương mại cổ phần Sài Gòn",
+      "revision_id": 45830387,
+      "sha256": "8a48184bfbeb7755a803f9caa99b5cb347fd856cdd9f65ebd82333f1a3a98fb9"
+    },
+    "vi:64209508": {
+      "language": "vi",
+      "page_id": 14705088,
+      "title": "Hồ Hùng Anh",
+      "revision_id": 64209508,
+      "sha256": "62a000c59c573db900c0e0e4bcb52269260d85da85fb0225606fbf00a28b18ac"
+    },
+    "vi:64158187": {
+      "language": "vi",
+      "page_id": 16453467,
+      "title": "Vũ Thanh Chương",
+      "revision_id": 64158187,
+      "sha256": "e0f7ebd8dd5df1905c8a2d4f5838d300d8f48d62dee75f554f01d3edc0baf96b"
+    },
+    "vi:69150432": {
+      "language": "vi",
+      "page_id": 16453467,
+      "title": "Vũ Thanh Chương",
+      "revision_id": 69150432,
+      "sha256": "0e7fc95703450cf978a84b0d4d0e8b562866893801c59f2d684859d44ade6a0f"
+    },
+    "vi:72015035": {
+      "language": "vi",
+      "page_id": 16453467,
+      "title": "Vũ Thanh Chương",
+      "revision_id": 72015035,
+      "sha256": "7ed5da966156de9d02e2bde8a00f95c5ae2d49becd875fd4b5ff3c2b91ec2f71"
+    },
+    "vi:74509065": {
+      "language": "vi",
+      "page_id": 16453467,
+      "title": "Vũ Thanh Chương",
+      "revision_id": 74509065,
+      "sha256": "fd6ffc2d0e1e5262dd297efa183337845e006a54428d0bfa9275f5761441b94a"
+    },
+    "vi:64128239": {
+      "language": "vi",
+      "page_id": 19333610,
+      "title": "Khuất Việt Hùng",
+      "revision_id": 64128239,
+      "sha256": "17d6dea5b6a53cf91621e9481f077a4c76154fbd6ee9bca7d7f799e8845a5d83"
+    },
+    "vi:69166255": {
+      "language": "vi",
+      "page_id": 19333610,
+      "title": "Khuất Việt Hùng",
+      "revision_id": 69166255,
+      "sha256": "d38b6057f4fa54a54f7ddf501078d73c2dc5b34e3ab7cbd90fb5e340cd89a10a"
+    },
+    "vi:71266282": {
+      "language": "vi",
+      "page_id": 19333610,
+      "title": "Khuất Việt Hùng",
+      "revision_id": 71266282,
+      "sha256": "73a55bb54f0af5d4f55423e2c2c19b54b474f7c498f1d0e116ff45ad611adbcb"
+    },
+    "vi:74251746": {
+      "language": "vi",
+      "page_id": 19333610,
+      "title": "Khuất Việt Hùng",
+      "revision_id": 74251746,
+      "sha256": "698051baf746496b2c6eda173d3c49c5dc14d2d07a0323e0db5fafce7c82f7cc"
+    },
+    "vi:74639710": {
+      "language": "vi",
+      "page_id": 19514539,
+      "title": "JustaTee",
+      "revision_id": 74639710,
+      "sha256": "761343042f8c17b310b9380cb3b6078d7a0f0aa4e08112d395ff1f0311fce849"
+    },
+    "vi:69448417": {
+      "language": "vi",
+      "page_id": 19623247,
+      "title": "Hồ Xuân Năng",
+      "revision_id": 69448417,
+      "sha256": "2f55569756458430117ba85b5d7544e6ba18d520c0521d3f0334bc2580af869e"
+    },
+    "vi:70609525": {
+      "language": "vi",
+      "page_id": 19623247,
+      "title": "Hồ Xuân Năng",
+      "revision_id": 70609525,
+      "sha256": "6dd3988d051d0d6ed50d5ada21e9998db033213fa52e4a0a91595b5058106863"
+    },
+    "vi:74473116": {
+      "language": "vi",
+      "page_id": 19623247,
+      "title": "Hồ Xuân Năng",
+      "revision_id": 74473116,
+      "sha256": "40ee02bd5a44072e2c811c69a98797e12bf1c32828cd114d6b0a63f9cb365ffa"
+    },
+    "vi:70585248": {
+      "language": "vi",
+      "page_id": 19668102,
+      "title": "Tổng Công ty Khí Việt Nam",
+      "revision_id": 70585248,
+      "sha256": "35811bb570a646dcc8ad93dd5bdb17f15f8589049a26eabb4b137d462a7bd93b"
+    },
+    "vi:69348797": {
+      "language": "vi",
+      "page_id": 19724076,
+      "title": "Nguyễn Thị Thanh Nhàn",
+      "revision_id": 69348797,
+      "sha256": "b129085abd52ec6e0e0d525b2723684e66640a8e1f3a0c44c21447fe21103606"
+    },
+    "vi:71972961": {
+      "language": "vi",
+      "page_id": 19724076,
+      "title": "Nguyễn Thị Thanh Nhàn",
+      "revision_id": 71972961,
+      "sha256": "a0f9059706c64ab5f739929d2b489b980df8643ac0d47b8c31d8f30b8fe9ee40"
+    },
+    "vi:74242793": {
+      "language": "vi",
+      "page_id": 19731960,
+      "title": "Tập đoàn BRG",
+      "revision_id": 74242793,
+      "sha256": "c96bda6a6442b11a096d67acf964369da2e8c165f8e00a22019d40158e3867e7"
+    },
+    "vi:70122647": {
+      "language": "vi",
+      "page_id": 19807838,
+      "title": "Trần Thị Thu Đông",
+      "revision_id": 70122647,
+      "sha256": "71baec8d42a029ee47c89375533f3227894e22b9671ae5342f7af1648bee5cd2"
+    },
+    "vi:74605581": {
+      "language": "vi",
+      "page_id": 19807838,
+      "title": "Trần Thị Thu Đông",
+      "revision_id": 74605581,
+      "sha256": "917f761b3b6bea783fd1815abe3c2aa8ea808c9ceb1a96cdf2ad2be534e68e26"
+    },
+    "vi:74581758": {
+      "language": "vi",
+      "page_id": 19943086,
+      "title": "Hoàng Nam Tiến",
+      "revision_id": 74581758,
+      "sha256": "2d59074a7d98df23ba265dd9b6f24133efc236e959ccb5b44c5ed19237468065"
+    },
+    "vi:74339859": {
+      "language": "vi",
+      "page_id": 19944143,
+      "title": "CJ HK Entertainment",
+      "revision_id": 74339859,
+      "sha256": "0fce435567485ccf300cbab7b38940fe3a3880c38cc5b729c1c7fa9f04dad528"
+    },
+    "vi:74546856": {
+      "language": "vi",
+      "page_id": 19956569,
+      "title": "Lê Tự Minh",
+      "revision_id": 74546856,
+      "sha256": "4eadf27cbe33cd266a89a00e5199720e2b86561edccb82c44d27f675d0d7962f"
+    }
+  },
+  "requested": 203,
+  "peer_commit": "c02222aec7f5ac816f6bca573d52b58043e5b2c9",
+  "retrieved_at": "2026-11-11T14:48:16.081601+00:00"
+}

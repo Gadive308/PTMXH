@@ -1,0 +1,26 @@
+{
+  "peer_commit": "c02222aec7f5ac816f6bca573d52b58043e5b2c9",
+  "local_edges": 2647,
+  "peer_edges": 2479,
+  "overlap_ids": 2366,
+  "peer_only_by_type": {
+    "CHAIRPERSON_OF": 36,
+    "SUBSIDIARY_OF": 17,
+    "CEO_OF": 13,
+    "VICE_CHAIRPERSON_OF": 9,
+    "DIRECTOR_OF": 11,
+    "FOUNDED": 5,
+    "INVESTED_IN": 1,
+    "PARTNERED_WITH": 3,
+    "ACQUIRED_STAKE_IN": 1,
+    "PRESIDENT_OF": 5,
+    "MEMBER_COMPANY_OF": 3,
+    "DEPUTY_CEO_OF": 4,
+    "OWNS": 4,
+    "BOARD_MEMBER_OF": 1
+  },
+  "peer_source_revisions_requested": 203,
+  "peer_source_revisions_cached": 203,
+  "new_pages_with_nonempty_edge_ids": 10,
+  "resolver_pages_added": 71
+}
