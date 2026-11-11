@@ -1,0 +1,13 @@
+{
+  "reviewed_at": "2026-11-11T04:35:00.752712+00:00",
+  "input_sentences": 24,
+  "source_bound_proposals": 20,
+  "provisionally_supported_business_triples": 2,
+  "supported_sentence_indices": [
+    8,
+    14
+  ],
+  "accepted_into_graph": 0,
+  "independent": false,
+  "decision": "Do not use this model configuration for automatic admission; wrong direction, out-of-scope organizations, nonentities and incorrect predicates persist despite verbatim spans."
+}

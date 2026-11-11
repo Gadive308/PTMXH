@@ -106,6 +106,12 @@ def reconcile(ex):
         event=candidate['attributes'].get('event_year') if RELATIONS[candidate['type']]['kind']=='event' else ''
         candidate['id']='edge:'+digest('|'.join((candidate['source'],candidate['type'],candidate['target'],event or '')))[:24]
     ex.edges=new_edges
+    subsidiaries={(e['source'],e['target']) for e in new_edges.values() if e['type']=='SUBSIDIARY_OF'}
+    redundant={k for k,e in new_edges.items() if e['type']=='MEMBER_COMPANY_OF' and (e['source'],e['target']) in subsidiaries}
+    for key in redundant:del new_edges[key]
+    for candidate in ex.candidates:
+        if candidate['id'] in redundant and candidate['status']=='accepted_rule':
+            candidate.update(status='review',reason='group_membership_already_represented_by_subsidiary')
     # One explicit appointment predicate is counted as an event. Do not also
     # count its paraphrase as a role state; independent role evidence survives.
     from .extract import roles

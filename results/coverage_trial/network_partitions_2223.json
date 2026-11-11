@@ -1,0 +1,17 @@
+{
+  "core": {
+    "edges": 1412,
+    "nodes": 1506,
+    "types": 16
+  },
+  "MEMBER_COMPANY_OF": {
+    "edges": 35,
+    "nodes": 42,
+    "types": 1
+  },
+  "LISTED_ON": {
+    "edges": 776,
+    "nodes": 766,
+    "types": 1
+  }
+}

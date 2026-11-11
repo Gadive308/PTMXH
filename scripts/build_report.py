@@ -8,7 +8,8 @@ def main():
     m=read_json(ROOT/'results/metrics.json'); db=read_json(ROOT/'results/neo4j_verification.json',{})
     a=read_json(ROOT/'results/network_analysis.json',{}); sample=read_json(ROOT/'data/evaluation/sample_manifest.json',{})
     audit=read_json(ROOT/'results/data_audit.json',{})
-    accepted_evidence={eid for edge in read_jsonl(ROOT/'data/processed/edges.jsonl') for eid in edge['evidence_ids']}
+    edges=read_jsonl(ROOT/'data/processed/edges.jsonl')
+    accepted_evidence={eid for edge in edges for eid in edge['evidence_ids']}
     source_pages={(r['language'],r['page_id']) for r in read_jsonl(ROOT/'data/processed/evidence.jsonl') if r['id'] in accepted_evidence}
     replay=read_json(ROOT/'results/replay_verification.json',{})
     expected=(m['accepted_nodes'],m['accepted_edges'])
@@ -43,6 +44,14 @@ def main():
     lines.append(f'- Audit kiểm tra hàm băm của {audit.get("raw_hashes_verified",0)} phiên bản. Hai lần nhập Neo4j cho cùng số lượng, loại và đầu mút đã đối chiếu với dữ liệu xuất.' if db.get('exact_readback_verified') else f'- Audit kiểm tra hàm băm của {audit.get("raw_hashes_verified",0)} phiên bản.')
     if replay.get('passed') and replay.get('after',{}).get('metrics')=={k:v for k,v in m.items() if k!='generated_at'}:
         lines.append('- Đã trích xuất lại trên cùng máy với cùng phiên bản Wikipedia và seed băm Python khác. Hai lần chạy khớp nội dung nút, cạnh, bằng chứng, ứng viên và khảo sát từng trang. Xem `replay_verification.json`.')
+    lines+=['','## Mạng lõi và quan hệ bổ trợ','',
+            '| Phạm vi kinh doanh | Nút có cạnh | Cạnh trực tiếp | Loại |','|---|---:|---:|---:|']
+    for label,group in [
+        ('Sáng lập, lãnh đạo, sở hữu, công ty con và giao dịch', [e for e in edges if e['type'] not in ('LISTED_ON','MEMBER_COMPANY_OF')]),
+        ('Thành viên tập đoàn, chưa khẳng định quyền kiểm soát',[e for e in edges if e['type']=='MEMBER_COMPANY_OF']),
+        ('Niêm yết trên sở giao dịch',[e for e in edges if e['type']=='LISTED_ON'])]:
+        lines.append(f"| {label} | {len({e[k] for e in group for k in ('source','target')})} | {len(group)} | {len({e['type'] for e in group})} |")
+    lines+=['','Một nút có thể góp mặt trong nhiều dòng. Số nút toàn mạng là số định danh duy nhất trong hợp của các dòng.','']
     for lang,d in discoveries.items():
         lines.append(f'- {lang}: {len(d.get("titles",[]))} tiêu đề trong manifest; {len({r["category"] for r in d.get("trace",[])})} thể loại đã duyệt; độ sâu {d.get("depth")}; hàng đợi còn {d.get("queue_remaining")}.')
     lines.append(f'- 100 trang thô ban đầu có phân bố loại {survey.get("pilot_types")}; không coi trang loại None là thực thể. Khảo sát cấu trúc ghi {survey.get("pilot_tables")} bảng, {survey.get("pilot_table_rows")} dấu phân cách dòng bảng; phần lớn dòng không thể coi là quan hệ kinh doanh.')

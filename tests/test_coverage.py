@@ -9,6 +9,48 @@ def run(body,pages=None):
     ex=Extractor(EntityIndex(pages));ex.prose(pages[0],'wp:en:1')
     return ex
 
+def test_listing_table_requires_an_identified_exchange_and_consistent_issuer():
+    exchange=page('Sở Giao dịch Alpha',2,"Sở Giao dịch Alpha (AXX) là sàn giao dịch. AXX là công ty con của Alpha Group.",'exchange','vi')
+    exchange['categories']=['Thể loại:Công ty Việt Nam']
+    listing=page('Danh sách công ty Việt Nam',1,'Niêm yết tại [[Sở Giao dịch Alpha]].\n{|\n!Mã!!Tên công ty!!Sàn\n|-\n|AAA||Công ty Cổ phần Gỗ và Giấy Bắc Nam||AXX\n|-\n|BBB||Công ty Beta||UPCoM\n|-\n|CCC||Công ty Gamma||AXX\n|-\n|CCC||Công ty Delta||AXX\n|}',lang='vi')
+    ex=Extractor(EntityIndex([listing,exchange]));ex.run([listing],persist=False)
+    edges=list(ex.edges.values())
+    assert len(edges)==1 and edges[0]['type']=='LISTED_ON'
+    assert ex.evidence[edges[0]['evidence_ids'][0]]['attributes']['ticker']=='AAA'
+
+def test_historical_role_cell_uses_named_employer_only():
+    body='== Năm 2018 ==\n{|\n!Họ và tên!!Chức danh!!Nguồn tài sản\n|-\n|Nguyễn Minh An||Chủ tịch HĐQT Công ty Beta||Công ty Gamma\n|}'
+    listing=page('Danh sách doanh nhân Việt Nam',1,body,lang='vi')
+    company=page('Công ty Beta',2,'',lang='vi')
+    ex=Extractor(EntityIndex([listing,company]));ex.run([listing],persist=False)
+    edge,=ex.edges.values()
+    assert (edge['target'],edge['type'])==('wp:vi:2','CHAIRPERSON_OF')
+    assert ex.evidence[edge['evidence_ids'][0]]['attributes']['as_reported_in_year']=='2018'
+
+def test_event_article_can_supply_but_not_become_corporate_endpoint():
+    reference=page('Annual meeting',1,'')
+    reference.update(wikitext='[[Jane Smith]] is CEO of [[Beta]]. The founder attended.',categories=[])
+    firm=page('Beta',2,'');person=page('Jane Smith',3,'','person')
+    ex=Extractor(EntityIndex([reference,firm,person]))
+    reference['wikitext']='[[Jane Smith]] is chief executive officer of [[Beta]].'
+    ex.run([reference],persist=False)
+    edge,=ex.edges.values()
+    assert (edge['source'],edge['type'],edge['target'])==('wp:en:3','CEO_OF','wp:en:2')
+
+def test_old_and_new_corporate_disclosures_share_an_edge_but_keep_observation_time():
+    bank=page('Alpha Bank',1,'')
+    bank['wikitext']='{{Infobox company|key_people=Jane Smith (CEO)}}'
+    older=dict(bank,revision_id=77,revision_timestamp='2014-10-03T00:00:00Z',historical_observation=True,
+               revision_url='https://en.wikipedia.org/w/index.php?oldid=77')
+    ex=Extractor(EntityIndex([bank]));stats=ex.run([bank,older],persist=False)
+    assert stats['pages']==1 and stats['source_revisions']==2
+    edge,=ex.edges.values()
+    assert {ex.evidence[k]['revision_id'] for k in edge['evidence_ids']}=={77,100}
+    archived=next(ex.evidence[k] for k in edge['evidence_ids'] if ex.evidence[k]['revision_id']==77)
+    assert archived['attributes']['as_of_revision_timestamp']==older['revision_timestamp']
+    assert archived['attributes']['temporal_status']=='reported_in_archived_revision'
+    assert edge['event_year'] is None
+
 def test_table_rowspan_keeps_role_column_alignment():
     table='{|\n|+\n!Company!!Chairman!!CEO\n|-\n|Beta||rowspan="2"|Alex Nguyen||John Smith\n|-\n|Gamma||Alice Smith\n|}'
     rows=table_rows(table)
@@ -18,6 +60,17 @@ def test_table_rowspan_keeps_role_column_alignment():
     assert sum(e['type']=='CHAIRPERSON_OF' for e in edges)==2
     assert sum(e['type']=='CEO_OF' for e in edges)==2
     assert sum(e['type']=='SUBSIDIARY_OF' for e in edges)==2
+
+def test_company_type_and_group_equity_are_specific_to_each_row():
+    ex=run("== Group companies ==\n{|\n!Company!!Type!!Group's equity<br />shareholding\n"
+           "|-\n|Beta Limited||Subsidiary||100%\n|-\n|Gamma Limited||Associate||20%\n|}")
+    assert sorted(e['type'] for e in ex.edges.values())==['OWNS','OWNS','SUBSIDIARY_OF']
+
+def test_subsidiary_name_column_belongs_to_its_row_parent():
+    ex=run('== Cơ cấu ==\n{|\n!Tên công ty!!Tên công ty con\n|-\n|Alpha||Gamma Limited\n|}')
+    edge,=ex.edges.values()
+    assert ex.index.entities[edge['target']]['name']=='Alpha'
+    assert ex.index.entities[edge['source']]['name']=='Gamma Limited'
 
 def test_nested_subsidiary_list_attaches_to_row_parent():
     ex=run('== Subsidiaries ==\n{|\n!Company!!Subsidiaries\n|-\n|Beta||\n#Gamma Limited\n#Delta Limited\n|}')
@@ -82,6 +135,12 @@ def test_self_closing_reference_does_not_erase_prose_or_heading():
 def test_minority_subsection_does_not_mean_subsidiary():
     ex=run('== Công ty con ==\n=== Các công ty sở hữu dưới 50% vốn điều lệ ===\n* Công ty TNHH Beta\n')
     assert not ex.edges
+
+def test_mixed_facilities_and_subsidiaries_need_explicit_subheading():
+    ex=run('== Factories and subsidiaries ==\n* Central Dairy Factory: District 7\n'
+           '=== Major brands ===\n* Drinking yogurt: Fresh Day\n'
+           '=== Subsidiaries ===\n* Beta Limited\n** Delta Limited\n')
+    assert [ex.index.entities[e['source']]['name'] for e in ex.edges.values()]==['Beta Limited']
 
 def test_school_is_not_company_from_subsidiaries_field():
     from vnbizgraph.mentions import valid_name

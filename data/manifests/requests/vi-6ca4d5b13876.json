@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Kix (kênh truyền hình châu Á)",
+    "Nguyễn Bá Tòng (thiếu tướng)",
+    "Honor (thương hiệu)",
+    "Fox (Châu Á)",
+    "Nexttel",
+    "Cơ quan tín dụng xuất khẩu",
+    "26 tháng 1",
+    "Trần Đăng Khoa",
+    "Arsenal F.C.",
+    "Melinda Gates",
+    "Michael Dell",
+    "KFC",
+    "Paul Allen",
+    "Luật Doanh nghiệp 2014",
+    "Firenze",
+    "Cher",
+    "Kia Motors",
+    "Sergey Brin",
+    "Toyoda Kiichirō",
+    "Morita Akio"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:24:08.921103+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:24:08.980065+00:00"
+}

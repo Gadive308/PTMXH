@@ -70,6 +70,14 @@ kiểm tra độc lập trên máy khác. Sau đó chạy lại audit/import/ana
 
 ## Thu thập mới từ đầu
 
+Đợt mở rộng độ phủ có panel phát triển 160 trang tại
+`data/manifests/coverage-trial.json` và kết quả trước/sau trong
+`results/coverage_trial/`. Có thể thu thêm các phiên bản Wikipedia cũ bằng
+`scripts/historical_expand.py --limit 120` từ môi trường Python của dự án.
+Sau khi thu xong, thêm `--historical` vào lệnh `scripts/finalize_dataset.py`
+để gộp bằng chứng theo phiên bản. Snapshot xuất ra lưu danh sách phiên bản
+đã dùng. Khi tái chạy chính snapshot ấy, chỉ cần `--snapshot`.
+
 ```powershell
 .\.venv\Scripts\python.exe -m vnbizgraph.collect pilot
 .\.venv\Scripts\python.exe -m vnbizgraph.extract --pilot

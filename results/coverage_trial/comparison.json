@@ -1,0 +1,92 @@
+{
+  "panel_pages": 160,
+  "resolver_pages": 8809,
+  "observed_with_full_baseline_graph": 544,
+  "before_panel_only": {
+    "nodes": 552,
+    "edges": 548
+  },
+  "after_panel_only": {
+    "nodes": 1291,
+    "edges": 1326
+  },
+  "delta_by_type": {
+    "CHAIRPERSON_OF": 1,
+    "LISTED_ON": 776,
+    "CEO_OF": 1
+  },
+  "verified_development_examples": [
+    {
+      "issuer": "Công ty Cổ phần Bông Bạch Tuyết",
+      "exchange": "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "evidence": {
+        "id": "ev:e13444c9478150b2f87ea6e4",
+        "page_id": 66053,
+        "language": "vi",
+        "title": "Danh sách công ty trên sàn giao dịch chứng khoán Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_c%C3%B4ng_ty_tr%C3%AAn_s%C3%A0n_giao_d%E1%BB%8Bch_ch%E1%BB%A9ng_kho%C3%A1n_Vi%E1%BB%87t_Nam",
+        "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74368964",
+        "revision_id": 74368964,
+        "retrieved_at": "2026-11-09T21:54:59.783920+00:00",
+        "locator": "table.0.row.4",
+        "raw_excerpt": "Mã: BBT\nTên công ty: [[Công ty Cổ phần Bông Bạch Tuyết]]\nSàn: HOSE\nNgày tham gia: 15 tháng 3 năm 2004",
+        "text": "Mã: BBT Tên công ty: Công ty Cổ phần Bông Bạch Tuyết Sàn: HOSE Ngày tham gia: 15 tháng 3 năm 2004",
+        "method": "table_header",
+        "attributes": {
+          "temporal_status": "unspecified_at_revision",
+          "event_year": null,
+          "mentioned_years": [
+            "2004"
+          ],
+          "date_mentions": [],
+          "ownership_percent": null,
+          "ticker": "BBT",
+          "exchange_code": "HOSE",
+          "exchange_revision": "https://vi.wikipedia.org/w/index.php?oldid=75613695",
+          "listing_date_text": "15 tháng 3 năm 2004"
+        }
+      }
+    },
+    {
+      "issuer": "Công ty Cổ phần Xi măng Bỉm Sơn",
+      "exchange": "Sở Giao dịch Chứng khoán Hà Nội",
+      "evidence": {
+        "id": "ev:116e855d161c8440fec94c38",
+        "page_id": 66053,
+        "language": "vi",
+        "title": "Danh sách công ty trên sàn giao dịch chứng khoán Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_c%C3%B4ng_ty_tr%C3%AAn_s%C3%A0n_giao_d%E1%BB%8Bch_ch%E1%BB%A9ng_kho%C3%A1n_Vi%E1%BB%87t_Nam",
+        "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74368964",
+        "revision_id": 74368964,
+        "retrieved_at": "2026-11-09T21:54:59.783920+00:00",
+        "locator": "table.0.row.5",
+        "raw_excerpt": "Mã: BCC\nTên công ty: [[Công ty Cổ phần Xi măng Bỉm Sơn]]\nSàn: HNX\nNgày tham gia: 24 tháng 11 năm 2006",
+        "text": "Mã: BCC Tên công ty: Công ty Cổ phần Xi măng Bỉm Sơn Sàn: HNX Ngày tham gia: 24 tháng 11 năm 2006",
+        "method": "table_header",
+        "attributes": {
+          "temporal_status": "unspecified_at_revision",
+          "event_year": null,
+          "mentioned_years": [
+            "2006"
+          ],
+          "date_mentions": [],
+          "ownership_percent": null,
+          "ticker": "BCC",
+          "exchange_code": "HNX",
+          "exchange_revision": "https://vi.wikipedia.org/w/index.php?oldid=75660276",
+          "listing_date_text": "24 tháng 11 năm 2006"
+        }
+      }
+    }
+  ],
+  "selection": "Development panel; not an independent recall or precision estimate. Full graph and panel-only identity resolution can differ.",
+  "issuer_title_probe": {
+    "attempted": 80,
+    "new_pages": 0
+  },
+  "markets_excluded": [
+    "UPCoM",
+    "OTC"
+  ],
+  "multiple_issuer_names_at_same_venue_and_ticker_excluded": 29
+}

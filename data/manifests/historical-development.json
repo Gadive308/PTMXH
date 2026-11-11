@@ -1,0 +1,471 @@
+{
+  "records": {
+    "vi:2417064:2014": {
+      "language": "vi",
+      "page_id": 2417064,
+      "title": "Công ty cổ phần Tập đoàn Trường Hải",
+      "revision_id": 14592609,
+      "revision_timestamp": "2013-12-01T01:04:07Z",
+      "sha256": "b4082da6bd4d3b6cb7fc989ce5a96829c71197f43242226b279fb7683e76d2e1"
+    },
+    "vi:2417064:2019": {
+      "language": "vi",
+      "page_id": 2417064,
+      "title": "Công ty cổ phần Tập đoàn Trường Hải",
+      "revision_id": 55929952,
+      "revision_timestamp": "2019-10-22T11:19:49Z",
+      "sha256": "31095da84fa1e9bb9539c7c6a3a959ae0acbcc3eafb817d71f506039e8a02936"
+    },
+    "vi:2417064:2023": {
+      "language": "vi",
+      "page_id": 2417064,
+      "title": "Công ty cổ phần Tập đoàn Trường Hải",
+      "revision_id": 70994495,
+      "revision_timestamp": "2023-12-25T02:11:33Z",
+      "sha256": "21368e2e715475c61b33357c00c778d81e04a1704ed752c7cd88e33454852613"
+    },
+    "vi:200476:2014": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 19933277,
+      "revision_timestamp": "2014-10-30T23:42:37Z",
+      "sha256": "ef51c72d7fdddee6586186277c17ebb33e8079e392ec4316697dcacbc18f0ce8"
+    },
+    "vi:200476:2019": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 57345646,
+      "revision_timestamp": "2019-12-29T07:11:23Z",
+      "sha256": "f5e6c6ae059c4fd97a01feadf9dfdfd1f8992d445f679ef4c467f2317ad413b3"
+    },
+    "vi:200476:2023": {
+      "language": "vi",
+      "page_id": 200476,
+      "title": "VietJet Air",
+      "revision_id": 71001348,
+      "revision_timestamp": "2023-12-27T22:30:30Z",
+      "sha256": "2499e3251afb6750774824b601d0d573b9b1445a261d722427f262a6956a3db5"
+    },
+    "vi:31414:2014": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 20102376,
+      "revision_timestamp": "2014-12-29T01:08:30Z",
+      "sha256": "e2e0a6a06d22baa2873c3bb8d8da150c5009618e624cccfaa3afe08f5bdf836d"
+    },
+    "vi:31414:2019": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 57402381,
+      "revision_timestamp": "2019-12-31T15:32:56Z",
+      "sha256": "fc07f8c053755704f50edf0bc288cc9f6c13e59a9e921f62efe294fb9588df34"
+    },
+    "vi:31414:2023": {
+      "language": "vi",
+      "page_id": 31414,
+      "title": "Vietnam Airlines",
+      "revision_id": 71007956,
+      "revision_timestamp": "2023-12-30T09:56:32Z",
+      "sha256": "45acfb9a8f071394e9f08166eb6f64d8c03fbeb52bedd9a815524da2e4405d39"
+    },
+    "vi:37238:2014": {
+      "language": "vi",
+      "page_id": 37238,
+      "title": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+      "revision_id": 19876495,
+      "revision_timestamp": "2014-10-21T04:58:29Z",
+      "sha256": "f87f4c8086ee1f2cc75f5b7e0aa239a2648a164f363ce9a7a6b2fb7a9d4c10ac"
+    },
+    "vi:37238:2019": {
+      "language": "vi",
+      "page_id": 37238,
+      "title": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+      "revision_id": 57205050,
+      "revision_timestamp": "2019-12-23T05:40:45Z",
+      "sha256": "cb9f13a0f39f25122da5ffde97cf19cd35ac5af51e1f50df8c92173b9df2957c"
+    },
+    "vi:37238:2023": {
+      "language": "vi",
+      "page_id": 37238,
+      "title": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+      "revision_id": 71002370,
+      "revision_timestamp": "2023-12-28T08:43:35Z",
+      "sha256": "7d202e91232afe80bd35251aebba3705b6af52abced44684e68d5659b46cb641"
+    },
+    "en:375019:2014": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 639809648,
+      "revision_timestamp": "2014-12-27T13:53:38Z",
+      "sha256": "39fecea446531dd44eb96902131c4209db5f82e72efde632113b2b5f0ab4fe55"
+    },
+    "en:375019:2019": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 933365454,
+      "revision_timestamp": "2019-12-31T13:57:40Z",
+      "sha256": "0913604abadcbe37b16b5fdff9c5aa80d900f82154c61b3348e2cab137c2a658"
+    },
+    "en:375019:2023": {
+      "language": "en",
+      "page_id": 375019,
+      "title": "Vietnam Airlines",
+      "revision_id": 1191598374,
+      "revision_timestamp": "2023-12-24T14:04:44Z",
+      "sha256": "ae1cb6caf7026d970c0254a3c7a5bc870bb74633dcbe259c1ce764e7a1c9aa14"
+    },
+    "en:57374624:2019": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 931317711,
+      "revision_timestamp": "2019-12-18T06:40:26Z",
+      "sha256": "4bd3ad376b2a77f5f0843d3ea09fa8376715c24c1e80b5db4a81d1576d21bc4d"
+    },
+    "en:57374624:2023": {
+      "language": "en",
+      "page_id": 57374624,
+      "title": "Vingroup",
+      "revision_id": 1186104486,
+      "revision_timestamp": "2023-11-20T23:25:46Z",
+      "sha256": "b1afd1a025e9bf4b4eb90c5652250a5cbd9f30bf5e62fd87c0949e2d4edef894"
+    },
+    "vi:213110:2014": {
+      "language": "vi",
+      "page_id": 213110,
+      "title": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "revision_id": 20012104,
+      "revision_timestamp": "2014-11-27T16:00:43Z",
+      "sha256": "a2254ef49e71c11846f323fca3886a32d02f46ac0a9f34f0a505dc5a8dad1798"
+    },
+    "vi:213110:2019": {
+      "language": "vi",
+      "page_id": 213110,
+      "title": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "revision_id": 57156906,
+      "revision_timestamp": "2019-12-20T17:00:09Z",
+      "sha256": "62289a51e22bf942fe45f403f0a8926289e675cc94d8526c47b8c7445575f9fa"
+    },
+    "vi:213110:2023": {
+      "language": "vi",
+      "page_id": 213110,
+      "title": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "revision_id": 70972709,
+      "revision_timestamp": "2023-12-16T01:35:34Z",
+      "sha256": "6f591ea385cb63608129615be04f4a5b3d69e7558f83273d05b02bc793e6e1df"
+    },
+    "en:10079515:2014": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 599493359,
+      "revision_timestamp": "2014-03-13T21:40:04Z",
+      "sha256": "f22885daec78a9e67c6edb2d77df2d2bc3e0dab3749f63fb2d9ddffb11b69fba"
+    },
+    "en:10079515:2019": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 926374505,
+      "revision_timestamp": "2019-11-15T23:12:06Z",
+      "sha256": "8563f509334597ea05075b3e0944c99c362d4a87764330bb967f9d54e772a4bc"
+    },
+    "en:10079515:2023": {
+      "language": "en",
+      "page_id": 10079515,
+      "title": "Vinamilk",
+      "revision_id": 1177768629,
+      "revision_timestamp": "2023-09-29T13:28:05Z",
+      "sha256": "079d256d9a284084fedd0e280511c54d628259501a897ea114ab7b43e152ff29"
+    },
+    "en:71870299:2023": {
+      "language": "en",
+      "page_id": 71870299,
+      "title": "Khai Hoan Land",
+      "revision_id": 1166408966,
+      "revision_timestamp": "2023-07-21T10:23:50Z",
+      "sha256": "1929400249c67ba09ecbcc02be35f566b22ea906b38559418bf30d2b53dc3ea6"
+    },
+    "vi:52742:2014": {
+      "language": "vi",
+      "page_id": 52742,
+      "title": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+      "revision_id": 19589610,
+      "revision_timestamp": "2014-09-15T10:13:58Z",
+      "sha256": "b1a81bede595d165eb34504911e937ebaa81dd87698034de3c6dd3a975551da5"
+    },
+    "vi:52742:2019": {
+      "language": "vi",
+      "page_id": 52742,
+      "title": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+      "revision_id": 57389694,
+      "revision_timestamp": "2019-12-31T02:54:54Z",
+      "sha256": "51fe812f99bef45acc3ee87d4a099aec58dd9542f099ba322d35a8c7edab1d7c"
+    },
+    "vi:52742:2023": {
+      "language": "vi",
+      "page_id": 52742,
+      "title": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+      "revision_id": 70850606,
+      "revision_timestamp": "2023-11-02T13:04:17Z",
+      "sha256": "1b0f708cd088ae57e58b5274ed48d58dfedb062af2a2467a1b2b643a900b89d7"
+    },
+    "vi:25496:2014": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 20106381,
+      "revision_timestamp": "2014-12-30T00:45:31Z",
+      "sha256": "c628fc5c1caf34f8a07ccfb85bd82d5af321a63d5534076afe83bcdff061cf24"
+    },
+    "vi:25496:2019": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 57389692,
+      "revision_timestamp": "2019-12-31T02:54:51Z",
+      "sha256": "5bc81658c250b534a93c66a9c205ac6e77c329e5a43ef6ff3d5422d33256520a"
+    },
+    "vi:25496:2023": {
+      "language": "vi",
+      "page_id": 25496,
+      "title": "Tập đoàn FPT",
+      "revision_id": 70985799,
+      "revision_timestamp": "2023-12-21T10:38:15Z",
+      "sha256": "30342fd0c4d78d35359265b8214745fcfb39649e9ad0738dbb04bf3b6e2bc0ba"
+    },
+    "vi:19793130:2023": {
+      "language": "vi",
+      "page_id": 19793130,
+      "title": "Tập đoàn Vàng bạc Đá quý DOJI",
+      "revision_id": 70930669,
+      "revision_timestamp": "2023-12-01T04:48:50Z",
+      "sha256": "d6ec5a0c6e5b4094f6a10a70c67f1a4ad1b95abaec262777fd0cacf4f06f53f7"
+    },
+    "en:58580928:2019": {
+      "language": "en",
+      "page_id": 58580928,
+      "title": "VinFast",
+      "revision_id": 930970981,
+      "revision_timestamp": "2019-12-16T04:15:17Z",
+      "sha256": "e9658e6195d33f59a5a06770e2c052b8b66f4f9775bf83abca400951bc4ec141"
+    },
+    "en:58580928:2023": {
+      "language": "en",
+      "page_id": 58580928,
+      "title": "VinFast",
+      "revision_id": 1192295993,
+      "revision_timestamp": "2023-12-28T16:59:14Z",
+      "sha256": "176cd6cd49fad7a9824836b7a148d70e9ebaa826320fc9cd4123420405e309b9"
+    },
+    "vi:13911722:2019": {
+      "language": "vi",
+      "page_id": 13911722,
+      "title": "VinFast",
+      "revision_id": 57318309,
+      "revision_timestamp": "2019-12-28T03:55:20Z",
+      "sha256": "bfd7ecf0ccc868b6cd2ae6dcd258dad4de098e1e9f43914673c1048ff88c78a0"
+    },
+    "vi:13911722:2023": {
+      "language": "vi",
+      "page_id": 13911722,
+      "title": "VinFast",
+      "revision_id": 70991542,
+      "revision_timestamp": "2023-12-24T01:00:48Z",
+      "sha256": "8409a1fb69ffd45f8e97d9faf0c8b8ba12b8521bb12aab00ec405032755ff031"
+    },
+    "en:21232586:2014": {
+      "language": "en",
+      "page_id": 21232586,
+      "title": "Petrolimex",
+      "revision_id": 557394450,
+      "revision_timestamp": "2013-05-29T19:14:42Z",
+      "sha256": "4ef0ac557697b9181b5240361fc503ea9e82a02c96e7ab656c1e40ba5dc35d26"
+    },
+    "en:21232586:2019": {
+      "language": "en",
+      "page_id": 21232586,
+      "title": "Petrolimex",
+      "revision_id": 906730622,
+      "revision_timestamp": "2019-07-17T20:53:18Z",
+      "sha256": "77d534ec25095c289a17883840ff68ea4cd4b0ae0d7fcc98ed4f2ae750bbd59f"
+    },
+    "en:21232586:2023": {
+      "language": "en",
+      "page_id": 21232586,
+      "title": "Petrolimex",
+      "revision_id": 1184714542,
+      "revision_timestamp": "2023-11-12T04:39:58Z",
+      "sha256": "6a2c83676ddef0115a385488c4384e85edbbaded9692668023fe3a509f6b8fce"
+    },
+    "vi:19731960:2023": {
+      "language": "vi",
+      "page_id": 19731960,
+      "title": "Tập đoàn BRG",
+      "revision_id": 69806559,
+      "revision_timestamp": "2023-03-23T02:29:19Z",
+      "sha256": "58c27472af3df2c728e4297c1a345abd1d4eb19c4e19385ebb860fbb876fce47"
+    },
+    "en:49637952:2019": {
+      "language": "en",
+      "page_id": 49637952,
+      "title": "Truong Hai Group",
+      "revision_id": 925433433,
+      "revision_timestamp": "2019-11-10T02:42:30Z",
+      "sha256": "80358c45c3edc01b8778d592d9ed5985836bdfcd1f6ca6afa4431dd816801c6f"
+    },
+    "en:49637952:2023": {
+      "language": "en",
+      "page_id": 49637952,
+      "title": "Truong Hai Group",
+      "revision_id": 1183100782,
+      "revision_timestamp": "2023-11-02T04:53:50Z",
+      "sha256": "7382a9dee448489c791d1d84badcfc7944aec5166e789d9df13b2b896fa980fd"
+    },
+    "en:34553155:2014": {
+      "language": "en",
+      "page_id": 34553155,
+      "title": "Masan Group",
+      "revision_id": 636273373,
+      "revision_timestamp": "2014-12-02T05:19:21Z",
+      "sha256": "7a285caa36437fb0b9288d5f736cfd485a72df9c4116f18613cc8072c62412aa"
+    },
+    "en:34553155:2019": {
+      "language": "en",
+      "page_id": 34553155,
+      "title": "Masan Group",
+      "revision_id": 931317584,
+      "revision_timestamp": "2019-12-18T06:38:55Z",
+      "sha256": "e72188087249dfd86a5cdfee1fb217958467edce4c8afe9aba289bd98ba1574b"
+    },
+    "en:34553155:2023": {
+      "language": "en",
+      "page_id": 34553155,
+      "title": "Masan Group",
+      "revision_id": 1176808191,
+      "revision_timestamp": "2023-09-24T03:28:55Z",
+      "sha256": "981e78c104b3d6255bd165e9107d1d2a144232783f6e838ec1292bec43c531c1"
+    },
+    "en:19998253:2014": {
+      "language": "en",
+      "page_id": 19998253,
+      "title": "Vietnam Electricity",
+      "revision_id": 578451755,
+      "revision_timestamp": "2013-10-23T20:21:47Z",
+      "sha256": "335c5363463335b2e44c03ed6cd14dceaa476710ee0dcee2311b9208c6d666ef"
+    },
+    "en:19998253:2019": {
+      "language": "en",
+      "page_id": 19998253,
+      "title": "Vietnam Electricity",
+      "revision_id": 914504266,
+      "revision_timestamp": "2019-09-07T20:48:09Z",
+      "sha256": "0e9cb405f8561b2491fa483c313af48463ef3b45001984c1c1ce9c72283cba88"
+    },
+    "en:19998253:2023": {
+      "language": "en",
+      "page_id": 19998253,
+      "title": "Vietnam Electricity",
+      "revision_id": 1184885828,
+      "revision_timestamp": "2023-11-13T06:51:07Z",
+      "sha256": "94fccebb5d24463013acff2d5dbe67dd273e2a8b246c88748106d1753cdbd701"
+    },
+    "vi:286324:2014": {
+      "language": "vi",
+      "page_id": 286324,
+      "title": "Tổng công ty Công nghiệp Tàu thủy",
+      "revision_id": 19640208,
+      "revision_timestamp": "2014-09-23T10:09:39Z",
+      "sha256": "5c6ed97723de698f755a111f54f3a68ace33986fbc062887c142d710f328263b"
+    },
+    "vi:286324:2019": {
+      "language": "vi",
+      "page_id": 286324,
+      "title": "Tổng công ty Công nghiệp Tàu thủy",
+      "revision_id": 53978855,
+      "revision_timestamp": "2019-06-12T03:25:52Z",
+      "sha256": "6eacea85239842753d0c284d65e70d589a9b06b89b0290f9db5925159bb10e92"
+    },
+    "vi:286324:2023": {
+      "language": "vi",
+      "page_id": 286324,
+      "title": "Tổng công ty Công nghiệp Tàu thủy",
+      "revision_id": 71005722,
+      "revision_timestamp": "2023-12-29T12:45:44Z",
+      "sha256": "95827b1eb01404f37815d2a17b99a3c5f85eb1d59a1b874901d2adb1840f7ca0"
+    },
+    "vi:789371:2014": {
+      "language": "vi",
+      "page_id": 789371,
+      "title": "HSBC (Việt Nam)",
+      "revision_id": 15800208,
+      "revision_timestamp": "2014-03-07T09:16:25Z",
+      "sha256": "24524f5edd5aa1ce58928b3b45623d0395a0c665a083325d000ec871e171c391"
+    },
+    "vi:789371:2019": {
+      "language": "vi",
+      "page_id": 789371,
+      "title": "HSBC (Việt Nam)",
+      "revision_id": 54467139,
+      "revision_timestamp": "2019-07-04T00:10:04Z",
+      "sha256": "e67e4e4755808118e255ff1c6c5eb27ea7769c8e4373506f3ad0fdb4af3faf69"
+    },
+    "vi:789371:2023": {
+      "language": "vi",
+      "page_id": 789371,
+      "title": "HSBC (Việt Nam)",
+      "revision_id": 70836150,
+      "revision_timestamp": "2023-10-29T07:49:51Z",
+      "sha256": "81594e135a4054003ddd94d6b2aad237ac05104feddf59d131e09fc2f8202c9f"
+    },
+    "en:47365548:2014": {
+      "language": "en",
+      "page_id": 47365548,
+      "title": "FPT Corporation",
+      "revision_id": 629394709,
+      "revision_timestamp": "2014-10-13T04:48:46Z",
+      "sha256": "1a27ae9948b5a0d01e443553e6b127b66a0e9d953f4fff2ad94c63a59b61e3b3"
+    },
+    "en:47365548:2019": {
+      "language": "en",
+      "page_id": 47365548,
+      "title": "FPT Corporation",
+      "revision_id": 930593385,
+      "revision_timestamp": "2019-12-13T15:13:43Z",
+      "sha256": "1fc156175e3a02a56e986f3fd51975c513bb61e00895d4906d0bcbb15c344025"
+    },
+    "en:47365548:2023": {
+      "language": "en",
+      "page_id": 47365548,
+      "title": "FPT Corporation",
+      "revision_id": 1188691011,
+      "revision_timestamp": "2023-12-07T01:51:12Z",
+      "sha256": "39c64c242f95753e5a723683f928b984797d848825549e9c95436a21672b43b4"
+    }
+  },
+  "absent": [
+    "en:57374624:2014",
+    "en:71870299:2014",
+    "en:71870299:2019",
+    "vi:19984754:2014",
+    "vi:19984754:2019",
+    "vi:19984754:2023",
+    "vi:19793130:2014",
+    "vi:19793130:2019",
+    "en:58580928:2014",
+    "vi:19985232:2014",
+    "vi:19985232:2019",
+    "vi:19985232:2023",
+    "vi:13911722:2014",
+    "vi:19731960:2014",
+    "vi:19731960:2019",
+    "en:49637952:2014"
+  ],
+  "created_at": "2026-11-11T04:36:47.343174+00:00"
+}

@@ -1,0 +1,69 @@
+{
+  "templates": [
+    {
+      "language": "vi",
+      "title": "Vietnam Airlines",
+      "article_count": 3
+    },
+    {
+      "language": "vi",
+      "title": "THACO Group",
+      "article_count": 3
+    },
+    {
+      "language": "en",
+      "title": "Vietnam Airlines",
+      "article_count": 2
+    },
+    {
+      "language": "vi",
+      "title": "Công ty thành viên Viettel",
+      "article_count": 2
+    },
+    {
+      "language": "en",
+      "title": "DEFAULTSORT:Vietnam Posts And Telecommunications Group",
+      "article_count": 1
+    },
+    {
+      "language": "vi",
+      "title": "DEFAULTSORT:Tập đoàn Vàng bạc Đá quý DOJI",
+      "article_count": 1
+    },
+    {
+      "language": "vi",
+      "title": "Tập đoàn Hoàng Anh Gia Lai",
+      "article_count": 1
+    },
+    {
+      "language": "en",
+      "title": "VNG Corporation",
+      "article_count": 1
+    },
+    {
+      "language": "vi",
+      "title": "FPT",
+      "article_count": 1
+    },
+    {
+      "language": "vi",
+      "title": "DEFAULTSORT:FPT",
+      "article_count": 1
+    },
+    {
+      "language": "vi",
+      "title": "Công ty con của Tập đoàn Viễn thông Quân đội",
+      "article_count": 1
+    },
+    {
+      "language": "vi",
+      "title": "Hệ thống tổng đài Viettel",
+      "article_count": 1
+    },
+    {
+      "language": "vi",
+      "title": "Alibaba Group",
+      "article_count": 1
+    }
+  ]
+}

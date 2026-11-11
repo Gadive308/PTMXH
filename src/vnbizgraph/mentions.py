@@ -16,6 +16,12 @@ BAD_ORG=re.compile(r'^(?:bộ |ủy ban|uỷ ban|UBND\b|HĐND\b|HDND\b|quốc h�
 def name_key(name):
     # Punctuation/case and legal-form spelling, never accents or token order.
     name=norm(name).replace('–','-').replace('—','-')
+    # Equivalent Vietnamese tone placement, preserving the tone and vowel
+    # sequence (Thủy/Thuỷ, Hòa/Hoà). Never strip diacritics.
+    for earlier,later in (('óa','oá'),('òa','oà'),('ỏa','oả'),('õa','oã'),('ọa','oạ'),
+                          ('óe','oé'),('òe','oè'),('ỏe','oẻ'),('õe','oẽ'),('ọe','oẹ'),
+                          ('úy','uý'),('ùy','uỳ'),('ủy','uỷ'),('ũy','uỹ'),('ụy','uỵ')):
+        name=re.sub(re.escape(later)+r'\b',earlier,name)
     name=re.sub(r'\btrách nhiệm hữu hạn\b','tnhh',name)
     name=re.sub(r'\bcổ phần\b','cp',name)
     name=re.sub(r'\btmcp\b','thương mại cp',name)

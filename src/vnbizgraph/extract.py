@@ -66,7 +66,13 @@ class Extractor:
         attrs=attributes(text,schema['kind'])
         if rel not in ('OWNS','ACQUIRED_STAKE_IN'): attrs['ownership_percent']=None
         if extra: attrs.update(extra)
+        if page.get('historical_observation'):
+            attrs['as_of_revision_timestamp']=page['revision_timestamp']
+            if attrs['temporal_status']!='historical':attrs['temporal_status']='reported_in_archived_revision'
         reason=reject
+        if page.get('historical_observation') and method=='section_list' and rel in ('SUBSIDIARY_OF','MEMBER_COMPANY_OF'):
+            if not source['pages'] and not re.search(r'\b(?:công ty|ngân hàng|tổng công ty|tập đoàn|CTCP|TNHH|JSC|company|corporation|limited|ltd|bank|airlines?)\b',source['name'],re.I):
+                reason='archived_list_name_needs_corporate_identity'
         if not text: reason='empty_visible_evidence'
         if not (source['in_vietnam_scope'] or target['in_vietnam_scope']): reason='outside_vietnam_one_hop_scope'
         if BLOCK.search(text): reason='negated_or_proposed_or_future'
@@ -267,6 +273,17 @@ class Extractor:
                             self.propose(page,a,rel,b,sentence,'text_pattern',loc,extra=dict(event_attrs,role_text=role_clause),reject=None if valid_role else 'ambiguous_event_role')
         return len(sentences),relevant,len(tables)
 
+    def has_business_context(self,page):
+        # An article about a project, event or office can document a direct
+        # business relationship. Keep the article itself outside the graph.
+        trigger=re.compile(r'chủ tịch|giám đốc|hội đồng quản trị|sáng lập|cổ đông|cổ phần|công ty con|chairman|chief executive|founder|subsidiary|shareholder',re.I)
+        for line in page['wikitext'].splitlines():
+            if not trigger.search(line) or '[[' not in line:continue
+            for title in re.findall(r'\[\[([^]|#:\n]{2,120})[|\]#]',strip_refs(line)):
+                entity=self.index.resolve_link(page['language'],title)
+                if entity and self.index.entities[entity]['in_vietnam_scope']:return True
+        return False
+
     def run(self,pages,persist=True):
         source_contexts=[]
         for pi,page in enumerate(pages):
@@ -279,6 +296,10 @@ class Extractor:
                 eid=f'context:{page["language"]}:{page["page_id"]}'
                 self.index.entities[eid]={'id':eid,'type':'SourceContext','name':page['title'],'in_vietnam_scope':True,'pages':[],'aliases':[]}
                 source_contexts.append(eid);source_mode='vietnam_list'
+            if not eid and self.has_business_context(page):
+                eid=f'context:{page["language"]}:{page["page_id"]}'
+                self.index.entities[eid]={'id':eid,'type':'SourceContext','name':page['title'],'in_vietnam_scope':False,'pages':[],'aliases':[]}
+                source_contexts.append(eid);source_mode='explicit_vietnam_business_context'
             if eid and not source_mode:
                 # Foreign sources are useful only when they explicitly link a
                 # Vietnam-scoped entity; every accepted edge still needs such an endpoint.
@@ -305,13 +326,15 @@ class Extractor:
                 revision=ROOT/'data/raw_revisions'/page['language']/f'{page["page_id"]}-{page["revision_id"]}.json'
                 if not revision.exists():save_json(revision,page)
                 inputs.append({k:page[k] for k in ('language','page_id','title','revision_id','sha256')})
-            save_json(folder/'input_snapshot.json',{'created_at':now(),'pages':inputs,'purpose':'Exact resolver/source revisions for replay and audit while collection continues'})
+            historical=[{k:p[k] for k in ('language','page_id','title','revision_id','sha256')} for p in pages if p.get('historical_observation')]
+            save_json(folder/'input_snapshot.json',{'created_at':now(),'pages':inputs,'historical':historical,'purpose':'Resolver editions and separately dated historical observations'})
             for name,rows in [('nodes',nodes),('edges',edges),('evidence',list(self.evidence.values())),('candidates',self.candidates),('page_survey',self.survey)]: write_jsonl(folder/f'{name}.jsonl',rows)
             save_json(folder/'neighbor_requests.json',{k:sorted(v) for k,v in self.neighbors.items()})
             save_json(folder/'entity_merges.json',self.index.merge_log)
             save_json(folder/'mention_identity_audit.json',identity)
             save_json(folder/'schema.json',RELATIONS)
-        stats={'generated_at':now(),'pages':len(pages),'pages_by_language':dict(Counter(p['language'] for p in pages)),
+        distinct_pages={(p['language'],p['page_id']) for p in pages}
+        stats={'generated_at':now(),'pages':len(distinct_pages),'pages_by_language':dict(Counter(lang for lang,pid in distinct_pages)),'source_revisions':len(pages),
                'typed_entities_before_edge_filter':len(self.index.entities),'cross_language_merges':len(self.index.merge_log),
                'source_modes':dict(Counter(s['source_mode'] for s in self.survey if s['source_mode'])),
                'accepted_nodes':len(nodes),'nodes_by_type':dict(Counter(n['type'] for n in nodes)),

@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Lang Van",
+    "Automotive industry in Vietnam",
+    "Gallantry Cross (South Vietnam)",
+    "KJLA",
+    "Bantam Books",
+    "Medium (website)",
+    "POSCO",
+    "GS Yuasa",
+    "Canal+ S.A.",
+    "Richard Chandler (businessman)",
+    "Lazada",
+    "Krafton",
+    "Canon Inc.",
+    "Illy",
+    "Zhao (surname)",
+    "Eiji Toyoda",
+    "Pyeonghwa Motors",
+    "TOA Corporation",
+    "SAIC-GM",
+    "SIA Engineering Company"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:27:02.203649+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:27:02.257909+00:00"
+}

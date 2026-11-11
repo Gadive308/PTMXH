@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Matsushita Kōnosuke",
+    "Nhã Nam (công ty)",
+    "Quản trị công ty",
+    "Tyra Banks",
+    "Drew Barrymore",
+    "Chi Bảo",
+    "Thanh Thảo (ca sĩ)",
+    "Metro-Goldwyn-Mayer",
+    "Người Việt (báo)",
+    "Allianz",
+    "Lee Soo-man",
+    "Jessica Jung",
+    "Guccio Gucci",
+    "John Houlding",
+    "Cao Văn Phường",
+    "Ludacris",
+    "Motorola",
+    "Jawed Karim",
+    "Randi Zuckerberg",
+    "Trip Hawkins"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:24:16.507893+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:24:16.554560+00:00"
+}

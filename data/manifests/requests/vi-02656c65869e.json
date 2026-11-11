@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Tổng Công ty Xây dựng Trung Quốc",
+    "Vikrom Kromadit",
+    "Stephen Covey",
+    "Peter R. Kann",
+    "Lữ Ngọc Cư",
+    "Trần Xuân Giá",
+    "Nguyễn Ngọc Minh",
+    "RAI",
+    "Trần Ngọc Hùng",
+    "Violympic",
+    "Cube Entertainment",
+    "FamilyMart",
+    "Thiệu Dật Phu",
+    "Bloomberg",
+    "Martine Rothblatt",
+    "Hồ Tế",
+    "George Parker",
+    "Perfect World (công ty)",
+    "Đại án tham nhũng Phương Nam",
+    "Star Wars: Thần lực thức tỉnh"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:24:54.692488+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:24:54.756410+00:00"
+}

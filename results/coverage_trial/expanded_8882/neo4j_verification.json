@@ -1,0 +1,84 @@
+{
+  "checked_at": "2026-11-11T04:25:51.024618+00:00",
+  "snapshot": "2f826c1e9e949be7075cfd95f2c015036f4ee3405b9422bb6fffe8538df36d52",
+  "expected": {
+    "nodes": 2108,
+    "edges": 2086,
+    "types": {
+      "CHAIRPERSON_OF": 196,
+      "LISTED_ON": 776,
+      "FOUNDED": 161,
+      "SUBSIDIARY_OF": 435,
+      "CEO_OF": 187,
+      "BOARD_MEMBER_OF": 33,
+      "DEPUTY_CEO_OF": 95,
+      "DIRECTOR_OF": 46,
+      "OWNS": 65,
+      "MERGED_INTO": 1,
+      "ACQUIRED_STAKE_IN": 3,
+      "MEMBER_COMPANY_OF": 35,
+      "VICE_CHAIRPERSON_OF": 42,
+      "CFO_OF": 2,
+      "PRESIDENT_OF": 6,
+      "APPOINTED": 1,
+      "DIVESTED": 2
+    }
+  },
+  "first_import": {
+    "nodes": 2108,
+    "edges": 2086,
+    "types": {
+      "FOUNDED": 161,
+      "CHAIRPERSON_OF": 196,
+      "CEO_OF": 187,
+      "OWNS": 65,
+      "SUBSIDIARY_OF": 435,
+      "MEMBER_COMPANY_OF": 35,
+      "DIVESTED": 2,
+      "ACQUIRED_STAKE_IN": 3,
+      "LISTED_ON": 776,
+      "BOARD_MEMBER_OF": 33,
+      "MERGED_INTO": 1,
+      "PRESIDENT_OF": 6,
+      "APPOINTED": 1,
+      "VICE_CHAIRPERSON_OF": 42,
+      "DEPUTY_CEO_OF": 95,
+      "DIRECTOR_OF": 46,
+      "CFO_OF": 2
+    }
+  },
+  "second_import": {
+    "nodes": 2108,
+    "edges": 2086,
+    "types": {
+      "FOUNDED": 161,
+      "CHAIRPERSON_OF": 196,
+      "CEO_OF": 187,
+      "OWNS": 65,
+      "SUBSIDIARY_OF": 435,
+      "MEMBER_COMPANY_OF": 35,
+      "DIVESTED": 2,
+      "ACQUIRED_STAKE_IN": 3,
+      "LISTED_ON": 776,
+      "BOARD_MEMBER_OF": 33,
+      "MERGED_INTO": 1,
+      "PRESIDENT_OF": 6,
+      "APPOINTED": 1,
+      "VICE_CHAIRPERSON_OF": 42,
+      "DEPUTY_CEO_OF": 95,
+      "DIRECTOR_OF": 46,
+      "CFO_OF": 2
+    }
+  },
+  "idempotent": true,
+  "exact_readback_verified": true,
+  "server": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.33"
+      ],
+      "edition": "community"
+    }
+  ]
+}

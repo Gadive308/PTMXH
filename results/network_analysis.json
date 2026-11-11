@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-10T22:23:47.778507+00:00",
-  "snapshot": "948186ce7bf5f92b3d7745f12f2c88f46e30d10e23022a95e2ca4dc1c4cc4e3b",
+  "generated_at": "2026-11-11T09:31:30.109402+00:00",
+  "snapshot": "a7c86194a6f1f5e7279ceea5b3f7496ff5943f3c80703616ff012659b786c5e8",
   "source": "read back from running Neo4j",
   "projection": {
     "edges": "all accepted relation types",
@@ -9,51 +9,34 @@
     "pagerank": "directed according to stored relation direction, unweighted; not interpreted as economic power",
     "derived_edges_counted_in_dataset": false
   },
-  "nodes": 1305,
-  "edges": 1224,
-  "simple_directed_edges": 1129,
-  "undirected_adjacencies": 1104,
-  "components": 222,
+  "nodes": 2357,
+  "edges": 2346,
+  "simple_directed_edges": 2221,
+  "undirected_adjacencies": 2195,
+  "components": 219,
   "component_sizes": [
-    135,
-    71,
-    64,
-    57,
-    35,
-    29,
-    24,
-    24,
-    24,
-    19,
-    18,
+    1449,
+    137,
+    25,
     16,
-    15,
-    14,
     13,
     13,
-    12,
+    13,
+    13,
     11,
     11,
     11,
-    11,
-    11,
-    10,
     9,
     9,
     9,
     9,
     9,
+    9,
+    9,
+    9,
     8,
     8,
     8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    7,
     7,
     7,
     7,
@@ -64,16 +47,12 @@
     6,
     6,
     6,
-    6,
-    6,
     5,
     5,
     5,
     5,
     5,
     5,
-    5,
-    5,
     4,
     4,
     4,
@@ -90,6 +69,8 @@
     4,
     4,
     4,
+    4,
+    4,
     3,
     3,
     3,
@@ -141,6 +122,22 @@
     3,
     3,
     3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
     2,
     2,
     2,
@@ -238,44 +235,47 @@
     2,
     2
   ],
-  "communities": 224,
+  "communities": 248,
   "community_sizes": [
-    71,
+    412,
+    328,
+    103,
+    79,
     70,
-    65,
-    57,
-    41,
-    35,
-    29,
-    24,
-    24,
-    24,
-    23,
-    19,
-    18,
+    67,
+    66,
+    55,
+    51,
+    45,
+    36,
+    34,
+    34,
+    32,
+    26,
+    25,
+    22,
     16,
+    15,
     15,
     14,
     13,
     13,
-    12,
+    13,
+    13,
+    13,
     11,
     11,
     11,
     11,
-    11,
-    10,
     9,
     9,
     9,
     9,
     9,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
+    9,
+    9,
+    9,
+    9,
     8,
     8,
     8,
@@ -285,8 +285,7 @@
     7,
     7,
     7,
-    6,
-    6,
+    7,
     6,
     6,
     6,
@@ -301,6 +300,7 @@
     5,
     5,
     5,
+    5,
     4,
     4,
     4,
@@ -317,6 +317,11 @@
     4,
     4,
     4,
+    4,
+    4,
+    4,
+    4,
+    4,
     3,
     3,
     3,
@@ -368,6 +373,22 @@
     3,
     3,
     3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
     2,
     2,
     2,
@@ -467,34 +488,54 @@
   ],
   "top_degree_neo4j": [
     {
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "degree": 430
+    },
+    {
+      "id": "wp:vi:79577",
+      "name": "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "degree": 349
+    },
+    {
       "id": "mention:0de1339ab53cf69dfde58b98",
       "name": "Công ty Trách nhiệm hữu hạn THACO AUTO",
       "degree": 71
     },
     {
-      "id": "wp:en:57374624",
-      "name": "Tập đoàn Vingroup",
-      "degree": 39
-    },
-    {
       "id": "wp:en:375019",
       "name": "Vietnam Airlines",
-      "degree": 35
+      "degree": 69
     },
     {
-      "id": "wp:en:14551237",
-      "name": "VietJet Air",
-      "degree": 32
+      "id": "wp:en:57374624",
+      "name": "Tập đoàn Vingroup",
+      "degree": 65
+    },
+    {
+      "id": "wp:en:25568858",
+      "name": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "degree": 49
     },
     {
       "id": "wp:en:2790846",
       "name": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
-      "degree": 30
+      "degree": 48
+    },
+    {
+      "id": "wp:en:14551237",
+      "name": "VietJet Air",
+      "degree": 46
+    },
+    {
+      "id": "wp:en:10079515",
+      "name": "Vinamilk",
+      "degree": 34
     },
     {
       "id": "wp:en:27338840",
       "name": "Tập đoàn Bưu chính Viễn thông Việt Nam",
-      "degree": 24
+      "degree": 26
     },
     {
       "id": "mention:54f8f5484543303a52bb4ae9",
@@ -502,9 +543,24 @@
       "degree": 23
     },
     {
-      "id": "wp:en:10079515",
-      "name": "Vinamilk",
+      "id": "wp:en:19998253",
+      "name": "Tập đoàn Điện lực Việt Nam",
       "degree": 23
+    },
+    {
+      "id": "wp:en:47365548",
+      "name": "Tập đoàn FPT",
+      "degree": 21
+    },
+    {
+      "id": "wp:en:48594413",
+      "name": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+      "degree": 20
+    },
+    {
+      "id": "wp:en:49637952",
+      "name": "Công ty cổ phần Tập đoàn Trường Hải",
+      "degree": 19
     },
     {
       "id": "mention:73ea681e673e39463e7b4197",
@@ -512,23 +568,13 @@
       "degree": 19
     },
     {
-      "id": "wp:en:49637952",
-      "name": "Công ty cổ phần Tập đoàn Trường Hải",
-      "degree": 18
-    },
-    {
-      "id": "wp:en:47365548",
-      "name": "Tập đoàn FPT",
-      "degree": 17
-    },
-    {
       "id": "wp:vi:19793122",
       "name": "Hãng phim Giải Phóng",
       "degree": 16
     },
     {
-      "id": "wp:en:19998253",
-      "name": "Tập đoàn Điện lực Việt Nam",
+      "id": "wp:en:38038817",
+      "name": "Ngân hàng Thương mại Cổ phần Công Thương Việt Nam",
       "degree": 15
     },
     {
@@ -537,173 +583,166 @@
       "degree": 15
     },
     {
-      "id": "wp:en:25568858",
-      "name": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
-      "degree": 14
-    },
-    {
       "id": "wp:vi:19984754",
       "name": "Tập đoàn Hóa chất Đức Giang",
       "degree": 14
-    },
-    {
-      "id": "wp:vi:3165723",
-      "name": "Tổng công ty Thương mại Hà Nội",
-      "degree": 14
-    },
-    {
-      "id": "wp:en:38038817",
-      "name": "Ngân hàng Thương mại Cổ phần Công Thương Việt Nam",
-      "degree": 12
-    },
-    {
-      "id": "wp:vi:19681524",
-      "name": "Tập đoàn T&T Group",
-      "degree": 12
-    },
-    {
-      "id": "wp:vi:19668435",
-      "name": "Tổng công ty Cổ phần Dịch vụ Kỹ thuật Dầu khí Việt Nam",
-      "degree": 11
     }
   ],
   "top_pagerank": [
     {
-      "id": "wp:en:49637952",
-      "name": "Công ty cổ phần Tập đoàn Trường Hải",
-      "pagerank": 0.03163864174150688,
-      "neighbors": 16
+      "id": "wp:vi:79577",
+      "name": "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "pagerank": 0.080296898978737,
+      "neighbors": 349
     },
     {
-      "id": "wp:en:27338840",
-      "name": "Tập đoàn Bưu chính Viễn thông Việt Nam",
-      "pagerank": 0.02407311219272311,
-      "neighbors": 22
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "pagerank": 0.07461419734904454,
+      "neighbors": 430
     },
     {
       "id": "wp:en:57374624",
       "name": "Tập đoàn Vingroup",
-      "pagerank": 0.021436139566462238,
-      "neighbors": 33
+      "pagerank": 0.021536208249872544,
+      "neighbors": 57
     },
     {
-      "id": "mention:0de1339ab53cf69dfde58b98",
-      "name": "Công ty Trách nhiệm hữu hạn THACO AUTO",
-      "pagerank": 0.020803382036698948,
-      "neighbors": 71
+      "id": "wp:en:49637952",
+      "name": "Công ty cổ phần Tập đoàn Trường Hải",
+      "pagerank": 0.01786438351311632,
+      "neighbors": 17
+    },
+    {
+      "id": "wp:en:27338840",
+      "name": "Tập đoàn Bưu chính Viễn thông Việt Nam",
+      "pagerank": 0.01394916012519785,
+      "neighbors": 24
     },
     {
       "id": "wp:en:18020087",
       "name": "VinaPhone",
-      "pagerank": 0.02052749713885636,
+      "pagerank": 0.012405991999068517,
       "neighbors": 1
+    },
+    {
+      "id": "mention:0de1339ab53cf69dfde58b98",
+      "name": "Công ty Trách nhiệm hữu hạn THACO AUTO",
+      "pagerank": 0.01174559458879005,
+      "neighbors": 71
     },
     {
       "id": "wp:en:2790846",
       "name": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
-      "pagerank": 0.011153066589109582,
-      "neighbors": 29
-    },
-    {
-      "id": "wp:en:21232586",
-      "name": "Tập đoàn Xăng dầu Việt Nam",
-      "pagerank": 0.010796337287494604,
-      "neighbors": 9
-    },
-    {
-      "id": "wp:en:14551237",
-      "name": "VietJet Air",
-      "pagerank": 0.010142978577782746,
-      "neighbors": 20
+      "pagerank": 0.009868131429041823,
+      "neighbors": 45
     },
     {
       "id": "wp:en:37983022",
       "name": "PetroVietnam Insurance",
-      "pagerank": 0.00983006928966209,
+      "pagerank": 0.00858748835060257,
       "neighbors": 1
-    },
-    {
-      "id": "mention:817cf673fc22286e1068d51b",
-      "name": "Petrolimex Group Commercial Joint Stock Bank",
-      "pagerank": 0.009412682632327092,
-      "neighbors": 1
-    },
-    {
-      "id": "wp:en:81376107",
-      "name": "Ngân hàng Thương mại cổ phần Việt Nam Thịnh Vượng",
-      "pagerank": 0.007263997646447888,
-      "neighbors": 4
-    },
-    {
-      "id": "wp:en:10079515",
-      "name": "Vinamilk",
-      "pagerank": 0.007149946682257829,
-      "neighbors": 23
-    },
-    {
-      "id": "wp:vi:15514662",
-      "name": "FE Credit",
-      "pagerank": 0.007091040814551947,
-      "neighbors": 3
-    },
-    {
-      "id": "mention:54f8f5484543303a52bb4ae9",
-      "name": "Công ty TNHH Tập đoàn Công nghiệp Trường Hải",
-      "pagerank": 0.006607752498507462,
-      "neighbors": 23
-    },
-    {
-      "id": "wp:en:37730405",
-      "name": "Tổng công ty Cổ phần Bia - Rượu - Nước giải khát Sài Gòn",
-      "pagerank": 0.005485627325403204,
-      "neighbors": 4
-    },
-    {
-      "id": "mention:73ea681e673e39463e7b4197",
-      "name": "THACO AGRI",
-      "pagerank": 0.005424783370324838,
-      "neighbors": 19
-    },
-    {
-      "id": "wp:vi:19731960",
-      "name": "Tập đoàn BRG",
-      "pagerank": 0.0053674991050816955,
-      "neighbors": 4
-    },
-    {
-      "id": "wp:en:58703566",
-      "name": "Sun Group",
-      "pagerank": 0.0050739277172984635,
-      "neighbors": 4
-    },
-    {
-      "id": "wp:en:77500742",
-      "name": "Green SM",
-      "pagerank": 0.005070470990728485,
-      "neighbors": 6
     },
     {
       "id": "wp:en:375019",
       "name": "Vietnam Airlines",
-      "pagerank": 0.0050425322224137165,
-      "neighbors": 32
+      "pagerank": 0.008253742485419522,
+      "neighbors": 63
+    },
+    {
+      "id": "wp:en:21232586",
+      "name": "Tập đoàn Xăng dầu Việt Nam",
+      "pagerank": 0.007613650050535329,
+      "neighbors": 12
+    },
+    {
+      "id": "wp:en:25568858",
+      "name": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "pagerank": 0.0075058394428756305,
+      "neighbors": 47
+    },
+    {
+      "id": "wp:en:14551237",
+      "name": "VietJet Air",
+      "pagerank": 0.007181572267724222,
+      "neighbors": 30
+    },
+    {
+      "id": "mention:817cf673fc22286e1068d51b",
+      "name": "Petrolimex Group Commercial Joint Stock Bank",
+      "pagerank": 0.00684206598747067,
+      "neighbors": 1
+    },
+    {
+      "id": "wp:en:10079515",
+      "name": "Vinamilk",
+      "pagerank": 0.00570660405390463,
+      "neighbors": 34
+    },
+    {
+      "id": "wp:en:81376107",
+      "name": "Ngân hàng Thương mại cổ phần Việt Nam Thịnh Vượng",
+      "pagerank": 0.005169540193737203,
+      "neighbors": 6
+    },
+    {
+      "id": "wp:vi:15514662",
+      "name": "FE Credit",
+      "pagerank": 0.004959108176537748,
+      "neighbors": 3
+    },
+    {
+      "id": "wp:en:19998253",
+      "name": "Tập đoàn Điện lực Việt Nam",
+      "pagerank": 0.004215109511049541,
+      "neighbors": 23
+    },
+    {
+      "id": "wp:en:77500742",
+      "name": "Green SM",
+      "pagerank": 0.0038524434661161423,
+      "neighbors": 6
+    },
+    {
+      "id": "mention:917031f4b718a516b58da78b",
+      "name": "Tổng Công ty Điện lực miền Bắc",
+      "pagerank": 0.0037803853871226354,
+      "neighbors": 1
     }
   ],
   "example_path": [
-    "Công ty TNHH THACO AUTO Hoà Bình",
-    "Công ty Trách nhiệm hữu hạn THACO AUTO",
-    "Công ty cổ phần Tập đoàn Trường Hải",
-    "Công ty TNHH Giao nhận vận chuyển Quốc tế Trường Hải",
-    "Công ty TNHH Liên vận Đông Dương THILOGI"
+    "Phan Truong Son",
+    "Lumitel",
+    "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+    "EVNTelecom",
+    "Tập đoàn Điện lực Việt Nam",
+    "Nguyễn Anh Tuấn (chính khách)",
+    "VietJet Air",
+    "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+    "Công ty Cổ phần Thủy điện Thác Bà",
+    "Sở Giao dịch Chứng khoán Hà Nội",
+    "Công ty Cổ phần Thiết bị Bưu điện",
+    "Tập đoàn Bưu chính Viễn thông Việt Nam",
+    "Lương Hồng Khanh",
+    "VNPT VinaPhone"
   ],
   "neo4j_shortest_path": {
     "names": [
-      "Công ty TNHH THACO AUTO Hoà Bình",
-      "Công ty Trách nhiệm hữu hạn THACO AUTO",
-      "Công ty cổ phần Tập đoàn Trường Hải",
-      "Công ty TNHH Giao nhận vận chuyển Quốc tế Trường Hải",
-      "Công ty TNHH Liên vận Đông Dương THILOGI"
+      "Phan Truong Son",
+      "Lumitel",
+      "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "EVNTelecom",
+      "Tập đoàn Điện lực Việt Nam",
+      "Nguyễn Anh Tuấn (chính khách)",
+      "Tập đoàn T&T Group",
+      "Đỗ Quang Hiển",
+      "Công ty CP Chứng khoán Sài Gòn - Hà Nội",
+      "Sở Giao dịch Chứng khoán Hà Nội",
+      "Công ty Cổ phần Thiết bị Bưu điện",
+      "Tập đoàn Bưu chính Viễn thông Việt Nam",
+      "Lương Hồng Khanh",
+      "VNPT VinaPhone"
     ],
-    "hops": 4
+    "hops": 13
   }
 }

@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Chupa Chups",
+    "Phạm Ngọc Tuyển",
+    "PA Media",
+    "Chủ nghĩa gia đình trị",
+    "China Zhongwang",
+    "Jared Kushner",
+    "Namba Tomoko",
+    "Phạm Đông Hồng",
+    "Vương Nghị (định hướng)",
+    "Topmodell (chương trình truyền hình Hungary)",
+    "Kao Corporation",
+    "Tống Viết Trung",
+    "David Karp",
+    "The Mercury News",
+    "Nintendo Switch",
+    "Lotte Confectionery",
+    "Doris F. Fisher",
+    "Arthur Davidson (xe máy)",
+    "V Live",
+    "Scooter Braun"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:25:02.544117+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:25:02.603958+00:00"
+}

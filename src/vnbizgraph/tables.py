@@ -55,6 +55,12 @@ def extract_table(ex,page,subject,table,ti,section):
     from .extract import roles, ROLE_REJECT, clear_role_context
     rows=table_rows(table)
     headers=None;group=''; subject_type=ex.index.entities[subject]['type']
+    caption_match=re.search(r'^\|\+\s*([^\n]+)',table,re.M)
+    caption=plain(caption_match[1]) if caption_match else ''
+    office=re.fullmatch(r'(Chief executives?|Chief executive officers?|CEOs?|Chairpersons?|Chairmen) of (.+)',caption,re.I)
+    caption_role=None
+    if office and subject_type=='Organization' and ex.index.resolve(page['language'],office[2])==subject:
+        caption_role='CHAIRPERSON_OF' if office[1].lower().startswith('chair') else 'CEO_OF'
     for ri,row in enumerate(rows):
         if all(c.header for c in row):
             headers=[plain(c.raw) for c in row];continue
@@ -69,8 +75,40 @@ def extract_table(ex,page,subject,table,ti,section):
             # headcount forecast in an unrelated column must not negate a role.
             override=override or {}
             return 'Section: '+section+'\nGroup: '+group+'\n'+ '\n'.join(f'{headers[i]} = {override.get(i,row[i].raw)}' for i in sorted(set(columns)))
+        if caption_role and hdr.count('name')==hdr.count('term')==1:
+            nc,tc=hdr.index('name'),hdr.index('term')
+            term=plain(row[tc].raw)
+            years=re.fullmatch(r'((?:19|20)\d{2})\s*[-–—]\s*((?:19|20)\d{2}|present)',term,re.I)
+            if years and (years[2].lower()=='present' or int(years[2])>=int(years[1])):
+                name=re.sub(r'\s*\(interim\)\s*$','',row[nc].raw,flags=re.I)
+                person=resolve_mention(ex.index,page,name,'Person',subject,loc,typed_slot=True)
+                extra={'role_text':office[1],'term_text':term,'temporal_status':'current_as_reported' if years[2].lower()=='present' else 'historical'}
+                ex.propose(page,person,caption_role,subject,'Caption: '+caption+'\n'+evidence_for([nc,tc]),'table_header',loc,extra=extra)
+        # A role cell can name its own company even when the article is a
+        # ranking of people. Adjacent wealth/investment cells aren't employers.
+        if subject_type=='SourceContext':
+            nc=[i for i,h in enumerate(hdr) if h in ('họ và tên','họ tên','name')]
+            pc=[i for i,h in enumerate(hdr) if h in ('chức danh','chức vụ','position','role')]
+            if len(nc)==len(pc)==1:
+                person=resolve_mention(ex.index,page,row[nc[0]].raw,'Person',subject,loc,typed_slot=True)
+                for item in split_names(row[pc[0]].raw) if person else []:
+                    role=plain(item)
+                    company=re.search(r'\b(?:tổng công ty|công ty|CTCP|ngân hàng|tập đoàn)\s+\S',role,re.I)
+                    if not company:continue
+                    prefix=role[:company.start()].strip().replace('HĐQT','hội đồng quản trị')
+                    if not clear_role_context(prefix):continue
+                    target=resolve_mention(ex.index,page,role[company.start():],'Organization',subject,loc,typed_slot=True)
+                    extra={'role_text':role[:company.start()].strip(),'section_context':section}
+                    year=re.fullmatch(r'(?:Năm |Year )?((?:19|20)\d{2})',section.split(' / ')[-1],re.I)
+                    if year:extra['as_reported_in_year']=year[1]
+                    for rel in roles(prefix):
+                        ex.propose(page,person,rel,target,evidence_for([nc[0],pc[0]],{pc[0]:item}),'table_header',loc,extra=extra)
         org_cols=[i for i,h in enumerate(hdr) if re.fullmatch(r'(?:tên )?(?:doanh nghiệp|công ty|tập đoàn|pháp nhân|ngân hàng)|company(?: name)?|bank(?: name)?|subsidiar(?:y|ies)|name of (?:company|bank)|tên đơn vị|đơn vị thành viên',h)]
         # Prefer the legal name when the table has both abbreviated and full names.
+        type_cols=[i for i,h in enumerate(hdr) if h in ('type','phân loại','loại hình')]
+        equity_cols=[i for i,h in enumerate(hdr) if re.fullmatch(r"tỷ lệ sở hữu|tỉ lệ sở hữu|tỷ lệ vốn góp|ownership|shareholding|stake|ownership percentage|group's equity\s*shareholding",h)]
+        if not org_cols and len(equity_cols)==1 and re.search(r'member companies|subsidiaries|công ty thành viên|công ty con',context,re.I):
+            org_cols=[i for i,h in enumerate(hdr) if h in ('name','tên')]
         if len(org_cols)>1:
             legal=[i for i in org_cols if 'pháp nhân' in hdr[i]]
             org_cols=legal or org_cols[:1]
@@ -79,6 +117,8 @@ def extract_table(ex,page,subject,table,ti,section):
             oc=org_cols[0]
             group_context=group or section
             group_member=bool(re.search(r'công ty con|subsidiar',group_context,re.I)) and not re.search(r'liên kết|liên doanh|associat|joint.venture|dưới 50|under 50',group_context,re.I)
+            if len(type_cols)==1:
+                group_member=norm(plain(row[type_cols[0]].raw)) in ('subsidiary','công ty con')
             # Explicit corporate-group membership establishes relevance to the
             # Vietnamese group, but does not by itself establish control.
             scope_member=group_member or bool(re.search(r'tập đoàn thành viên|công ty thành viên',group_context,re.I))
@@ -97,7 +137,7 @@ def extract_table(ex,page,subject,table,ti,section):
                                 ex.index.explicit_identity_pairs.append({'a':previous,'b':org,'revision_url':page['revision_url'],'locator':loc})
                             ex.index.mention_lookup[('Organization','exact_corporate_name',name_key(alias))]=org
                 if group_member and subject_type=='Organization' and not re.search(r'gián tiếp|indirect',context,re.I):
-                    ex.propose(page,org,'SUBSIDIARY_OF',subject,evidence_for([oc]),'table_header',loc,extra={'table_context':context,'ownership_percent':None})
+                    ex.propose(page,org,'SUBSIDIARY_OF',subject,evidence_for([oc]+type_cols),'table_header',loc,extra={'table_context':context,'ownership_percent':None})
         # Role columns relate to the row's organization, otherwise the article.
         target=org or (subject if subject_type=='Organization' else None)
         if target:
@@ -121,30 +161,47 @@ def extract_table(ex,page,subject,table,ti,section):
         # Subsidiary list cell belongs to its ROW parent, not the article parent.
         if org:
             for ci,head in enumerate(headers):
-                if re.fullmatch(r'(?:các )?công ty con|subsidiaries',norm(head)):
+                if ci!=oc and re.fullmatch(r'(?:(?:tên|các) )?công ty con|subsidiaries',norm(head)):
                     for name in split_names(row[ci].raw):
                         child=resolve_mention(ex.index,page,name,'Organization',subject,loc+f'.col.{ci}',typed_slot=True,scope=ex.index.entities[org]['in_vietnam_scope'])
                         ex.propose(page,child,'SUBSIDIARY_OF',org,evidence_for([oc,ci],{ci:name}),'table_header',loc,extra={'table_context':context,'ownership_percent':None})
             # Direct shareholding needs a dedicated percentage column.
-            pct_cols=[i for i,h in enumerate(hdr) if re.fullmatch(r'tỷ lệ sở hữu|tỉ lệ sở hữu|tỷ lệ vốn góp|ownership|shareholding|stake|ownership percentage',h)]
-            if len(pct_cols)==1 and subject_type=='Organization' and not re.search(r'gián tiếp|indirect',context,re.I):
-                pct=plain(row[pct_cols[0]].raw)
-                if re.fullmatch(r'\d+(?:[.,]\d+)?\s*%',pct):
-                    ex.propose(page,subject,'OWNS',org,evidence_for([oc,pct_cols[0]]),'table_header',loc,extra={'ownership_percent':pct.replace(',','.'),'table_context':context})
+            if len(equity_cols)==1 and subject_type=='Organization' and not re.search(r'gián tiếp|indirect|cổ đông|shareholders?',context,re.I):
+                pct=plain(row[equity_cols[0]].raw)
+                if re.fullmatch(r'\d+(?:[.,]\d+)?\s*%',pct) and 0<float(pct[:-1].replace(',','.'))<=100:
+                    ex.propose(page,subject,'OWNS',org,evidence_for([oc,equity_cols[0]]),'table_header',loc,extra={'ownership_percent':pct.replace(',','.'),'table_context':context})
 
 def extract_lists(ex,page,subject,raw):
     """Lists in explicit leadership/subsidiary sections, with heading context."""
     from .extract import roles,clear_role_context,ROLE_REJECT
     if ex.index.entities[subject]['type']!='Organization':return
     hierarchy={}
+    role_lists={}
     for li,line in enumerate(raw.splitlines()):
         heading=re.match(r'^(={2,6})\s*(.*?)\s*\1\s*$',line)
         if heading:
+            role_lists.clear()
             level=len(heading[1]);hierarchy={k:v for k,v in hierarchy.items() if k<level};hierarchy[level]=plain(heading[2]);continue
         if not re.match(r'^\s*[*#]',line):continue
         section=' / '.join(hierarchy.values());value=re.sub(r'^\s*[*#]+\s*','',line)
         text=plain(value);loc=f'list.line.{li}'
-        if re.search(r'công ty con|subsidiaries',section,re.I) and not re.search(r'liên kết|liên doanh|joint.venture|associat|gián tiếp|indirect|non.profit|dưới 50|under 50|founder of',section,re.I):
+        marker=re.match(r'^\s*([*#]+)',line)[1]
+        role_lists={k:v for k,v in role_lists.items() if marker.startswith(k) and len(k)<len(marker)}
+        leaf=next(reversed(hierarchy.values()),'')
+        if len(marker)==1 and re.fullmatch(r'(?:các )?công ty thành viên|member companies',leaf,re.I):
+            if re.match(r'^(?:tổng công ty|công ty|ngân hàng|tập đoàn|CTCP)\b',text,re.I):
+                org=resolve_mention(ex.index,page,value,'Organization',subject,loc,typed_slot=True)
+                ex.propose(page,org,'MEMBER_COMPANY_OF',subject,'Section: '+section+'\n'+line,'section_list',loc,extra={'section_context':section})
+        if text.endswith(':'):
+            label=re.sub(r'^(?:các|những)\s+','',text[:-1].strip(),flags=re.I)
+            if re.fullmatch(r'thành viên|members',label,re.I) and re.search(r'hội đồng quản trị|board of directors',leaf,re.I):label=leaf+' '+label if page['language']=='en' else 'thành viên hội đồng quản trị'
+            if roles(label) and clear_role_context(label):role_lists[marker]=(label,line)
+        elif role_lists:
+            label,parent=role_lists[max(role_lists,key=len)]
+            person=resolve_mention(ex.index,page,value,'Person',subject,loc,typed_slot=True)
+            for rel in roles(label):ex.propose(page,person,rel,subject,'Section: '+section+'\n'+parent+'\n'+line,'section_list',loc,extra={'role_text':label,'section_context':section})
+        subsidiary_heading=re.fullmatch(r'(?:các |danh sách (?:các )?)?công ty con(?: trực thuộc)?|(?:major |principal |direct |wholly.owned )?subsidiaries',leaf,re.I)
+        if len(marker)==1 and subsidiary_heading and not re.search(r'liên kết|liên doanh|joint.venture|associat|gián tiếp|indirect|non.profit|dưới 50|under 50|founder of',section,re.I):
             # Only a name, optional explanatory tail after a colon/dash/comma.
             name=re.split(r'\s*[:;]|\s+[–—]\s+',value,maxsplit=1)[0]
             org=resolve_mention(ex.index,page,name,'Organization',subject,loc,typed_slot=True,scope=ex.index.entities[subject]['in_vietnam_scope'])

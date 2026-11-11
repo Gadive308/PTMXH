@@ -1,5 +1,6 @@
 """No inverse types; events require explicit dated event evidence."""
 RELATIONS = {
+ 'MEMBER_COMPANY_OF': {'source':['Organization'],'target':['Organization'],'kind':'state','meaning':'Công ty được nêu đích danh là thành viên của tập đoàn doanh nghiệp'},
  'LISTED_ON': {'source':['Organization'],'target':['Organization'],'kind':'state','meaning':'Công ty được nguồn ghi nhận niêm yết tại sở giao dịch là doanh nghiệp'},
  'FOUNDED': {'source':['Person','Organization'],'target':['Organization'],'kind':'fact','meaning':'Thực thể nguồn trực tiếp sáng lập tổ chức đích'},
  'CHAIRPERSON_OF': {'source':['Person'],'target':['Organization'],'kind':'state','meaning':'Chủ tịch HĐQT/hội đồng thành viên; không nhận phó chủ tịch'},
@@ -23,6 +24,7 @@ RELATIONS = {
 }
 
 RULE_DETAILS = {
+ 'MEMBER_COMPANY_OF': ('Mục công ty thành viên, dòng cấp đầu nêu một doanh nghiệp', 'Chi nhánh, đơn vị nhà nước, thành viên gián tiếp, hoặc cặp đã có SUBSIDIARY_OF', 'section_context, temporal_status'),
  'LISTED_ON': ('Bảng niêm yết ghi rõ công ty, mã và sở giao dịch đã định danh', 'Chứng chỉ quỹ, thị trường OTC/UPCoM, mã trùng nhiều tên chưa phân giải', 'ticker, exchange_code, exchange_revision, listing_date_text'),
  'FOUNDED': ('Trường founder hoặc mệnh đề founded by/sáng lập có chủ thể xác định', 'Chỉ có năm thành lập; người tài trợ; đổi tên hoặc kế thừa không phải sáng lập', 'mentioned_years, date_mentions, foundation_date_text nếu trường Infobox cung cấp'),
  'CHAIRPERSON_OF': ('Chức danh chairman/chairperson/chủ tịch gắn rõ doanh nghiệp', 'Phó chủ tịch; chủ tịch nước/tỉnh; chức danh của công ty khác; ngữ cảnh chưa phân giải', 'role_text, temporal_status, mentioned_years, date_mentions'),

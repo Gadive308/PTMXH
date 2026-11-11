@@ -14,9 +14,9 @@ def main():
     entities={n['id']:n for n in nodes}; evs={e['id']:e for e in evidence}
     snapshot=read_json(ROOT/'data/processed/input_snapshot.json')
     if snapshot:
-        pages=load_snapshot(ROOT/'data/processed/input_snapshot.json')
+        pages=load_snapshot(ROOT/'data/processed/input_snapshot.json')+load_snapshot(ROOT/'data/processed/input_snapshot.json','historical')
     else:pages=load_pages()
-    raw={(p['language'],p['page_id']):p for p in pages}
+    raw={(p['language'],p['page_id'],p['revision_id']):p for p in pages}
     errors=[]
     visible_source={}
     naming_gaps=[]
@@ -27,10 +27,10 @@ def main():
         if not entity['pages']:
             if not entity.get('mentions'):errors.append('source-only entity has no naming evidence')
             for mention in entity.get('mentions',[]):
-                page=raw.get((mention['language'],mention['page_id']))
+                page=raw.get((mention['language'],mention['page_id'],mention['revision_id']))
                 if not page or mention['revision_id']!=page['revision_id']:errors.append('entity mention revision mismatch')
                 if not mention['name_in_source'].strip() or not mention['type_basis']:errors.append('empty typed name evidence')
-                key=(mention['language'],mention['page_id'])
+                key=(mention['language'],mention['page_id'],mention['revision_id'])
                 if page and key not in visible_source:
                     # strip_code omits template bodies; Infobox values are also
                     # visible source text and must be checked explicitly.
@@ -53,7 +53,7 @@ def main():
         for eid in edge['evidence_ids']:
             ev=evs[eid]
             if any(urlparse(ev[k]).hostname not in ('vi.wikipedia.org','en.wikipedia.org') for k in ('url','revision_url')): errors.append('forbidden data source')
-            page=raw[(ev['language'],ev['page_id'])]
+            page=raw[(ev['language'],ev['page_id'],ev['revision_id'])]
             if ev['revision_id']!=page['revision_id']: errors.append('revision mismatch')
             if not ev['text'].strip(): errors.append('empty evidence text')
     for page in pages:
@@ -64,7 +64,7 @@ def main():
         save_json(ROOT/'results/naming_evidence_gaps.json',naming_gaps)
         save_json(ROOT/'results/data_audit.json',{'checked_at':now(),'passed':False,'nodes':len(nodes),'edges':len(edges),'errors':dict(Counter(errors))})
         raise AssertionError(Counter(errors))
-    result={'checked_at':now(),'passed':True,'nodes':len(nodes),'edges':len(edges),'raw_pages':len(pages),'raw_hashes_verified':len(pages),
+    result={'checked_at':now(),'passed':True,'nodes':len(nodes),'edges':len(edges),'raw_pages':len({(p['language'],p['page_id']) for p in pages}),'raw_hashes_verified':len(pages),
             'checks':['unique canonical IDs','unique semantic edges','typed endpoints and direction schema','no self edges','every counted node incident to accepted edge','source-only names have typed naming evidence and matching revision','every edge has a Vietnam-scoped endpoint','every accepted edge has nonempty evidence','only vi/en Wikipedia evidence URLs','revision IDs match cached pages','SHA256 raw page integrity'],
             'not_proven':['semantic truth','independent Precision','all homonyms and cross-language duplicates resolved']}
     save_json(ROOT/'results/data_audit.json',result)

@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Jennifer Lopez",
+    "Mariah Carey",
+    "Jimmy Wales",
+    "Vince McMahon",
+    "Paul McCartney",
+    "Altimo",
+    "Cảng Quy Nhơn",
+    "Jerry Yang",
+    "Steve Ballmer",
+    "Larry Page",
+    "Tommy Hilfiger",
+    "Larry Sanger",
+    "Mark Shuttleworth",
+    "Wakayama (thành phố)",
+    "Kurume",
+    "Northwest Airlines",
+    "Dr. Dre",
+    "Schindler's List",
+    "Mary Pickford",
+    "Andrew Carnegie"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:23:46.064987+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:23:46.118689+00:00"
+}

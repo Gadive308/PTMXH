@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Cổ đông",
+    "Banknetvn",
+    "HiPT",
+    "Ukraine International Airlines",
+    "Danh sách 10 người giàu nhất sàn chứng khoán Việt Nam",
+    "Emaar Properties",
+    "Nhóm lợi ích",
+    "Huỳnh Nhật Tân",
+    "Vốn sức lao động",
+    "Án lệ 78/2025/AL",
+    "Ngân hàng thanh toán",
+    "VMware",
+    "Thales Group",
+    "Qatar Investment Authority",
+    "True Corporation",
+    "Hisense",
+    "Activision Blizzard",
+    "Nissan",
+    "Quách Đài Minh",
+    "Seven & I Holdings Co."
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:13:19.428279+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:13:19.486353+00:00"
+}

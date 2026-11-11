@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Vụ án Louis Holdings thao túng thị trường chứng khoán",
+    "Lê Thụy",
+    "Lãnh đạo doanh nghiệp",
+    "Châu Thị Thu Nga",
+    "Hyundai Department Store Group",
+    "Hyundai Group",
+    "GS Group",
+    "Bwin",
+    "Daiwa (định hướng)",
+    "Star Movies",
+    "Deutsche Bahn",
+    "Evergreen Group",
+    "Tập đoàn Thép Bảo Vũ Trung Quốc",
+    "Standard Chartered",
+    "Louis Vuitton Foundation",
+    "Assicurazioni Generali",
+    "Gói ứng dụng Mozilla",
+    "Carl Zeiss AG",
+    "Hãng phim lớn",
+    "Koch Industries"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:13:04.222797+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:13:04.421452+00:00"
+}

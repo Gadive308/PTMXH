@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Trần Quân",
+    "Trần Văn Chơn",
+    "Trần Thanh Hải (Thiếu tướng)",
+    "Trần Thiện Khiêm",
+    "Nguyễn Hòa (Trần Doanh)",
+    "Trần Văn Đôn",
+    "Trần Hảo (diễn viên)",
+    "Trần Lệ Xuân",
+    "Trần Hiểu Húc",
+    "Trần Quang Vinh (Cao Đài)",
+    "Trần Lương Vũ",
+    "Lê Quốc Trung (chính khách)",
+    "Học viện Kỹ thuật Quân sự",
+    "Lê Ngọc Hoàn",
+    "Lê Công (tướng)",
+    "Lê Phong Lan",
+    "Lê (họ)",
+    "Lê Thanh Hải (chính khách)",
+    "Lê Hải",
+    "Trường Trung học phổ thông Lê Quý Đôn, Thành phố Hồ Chí Minh"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:30:35.890671+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:30:35.938621+00:00"
+}

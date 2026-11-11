@@ -80,9 +80,11 @@ def vietnam_scope(page,entity_type=None):
             if norm(str(p.name)) in ('hq location country','location country','country','trụ sở','trụ sở chính','hội sở','location','headquarters') and re.search(r'Vietnam|Việt Nam|\{\{\s*(?:VIE|VNM)\s*\}\}',str(p.value),re.I):
                 return True
             if entity_type=='Person' and norm(str(p.name)) in ('nationality','citizenship','quốc tịch') and re.search(r'Vietnamese|Vietnam|Việt Nam',plain(str(p.value)),re.I):return True
+            if entity_type=='Person' and norm(str(p.name)) in ('nationality','citizenship','quốc tịch') and re.fullmatch(r'\s*\{\{\s*(?:VNM|VIE)\s*\}\}\s*',str(p.value),re.I):return True
     # Limit this fallback to the article subject's first definition sentence.
     # A later reference to a Vietnamese partner does not change a foreign firm.
     lead=plain(page['wikitext'].split('\n==')[0]).split('. ')[0][:600]
+    if entity_type=='Person' and re.search(r'\blà\s+(?:(?:một|nam|nữ|cựu)\s+)*(?:doanh nhân|chính khách|chính trị gia|kỹ sư|nhà quản lý|luật sư|nhà kinh tế|nhà báo|sĩ quan|nhà ngoại giao)\s+(?:người\s+)?Việt Nam\b',lead,re.I):return True
     if entity_type=='Person' and re.search(r'\b(?:is|was) (?:a|an) Vietnamese\b|\blà\b[^.;]{0,100}\bngười Việt Nam\b',lead,re.I):return True
     if entity_type=='Organization' and re.search(r'\b(?:is|was) (?:a|an) Vietnamese\b[^.;]{0,70}\b(?:company|corporation|bank|airline)|\blà\b[^.;]{0,80}\b(?:công ty|doanh nghiệp|tập đoàn) (?:của )?Việt Nam\b',lead,re.I):return True
     return False
@@ -142,6 +144,13 @@ class EntityIndex:
                     try: intro.remove(template)
                     except ValueError: pass
                 introduction=str(intro).strip().split('\n\n')[0]
+                if e['type']=='Organization':
+                    opening=plain(introduction)[:400]
+                    alias=re.search(r'\(\s*(?:(?:hay |thường )?(?:còn )?(?:được )?gọi (?:tắt )?là|viết tắt (?:là )?|abbreviated as|also known as)\s+([\wÀ-ỹ -]{2,55})\s*[;),]',opening,re.I)
+                    if alias and alias[1].strip()[0].isupper():
+                        value=alias[1].strip()
+                        names.add(value)
+                        e.setdefault('alias_evidence',[]).append({'alias':value,'field':'lead','revision_url':p['revision_url'],'basis':'explicit parenthetical corporate alias'})
                 identity_prefix=re.split(r'\b(?:is|was|là)\b',introduction,maxsplit=1,flags=re.I)[0]
                 names.update(plain(n) for n in re.findall(r"'''(.*?)'''",identity_prefix) if 3<=len(plain(n))<=100)
                 for t in infoboxes(p):

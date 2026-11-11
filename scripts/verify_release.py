@@ -22,13 +22,13 @@ def main():
     with zipfile.ZipFile(folder/'wikipedia-data.zip') as archive:
         inputs=json.loads(archive.read('data/processed/input_snapshot.json'))
         names=set(archive.namelist())
-        for p in inputs['pages']:
+        for p in inputs['pages']+inputs.get('historical',[]):
             assert f'data/raw_revisions/{p["language"]}/{p["page_id"]}-{p["revision_id"]}.json' in names, 'Missing replay revision'
         data=[[json.loads(line) for line in archive.read(f'data/processed/{name}.jsonl').decode('utf-8').splitlines() if line.strip()] for name in ('nodes','edges','evidence')]
         fingerprint=digest(json.dumps(data,sort_keys=True,ensure_ascii=False))
         assert fingerprint==manifest['neo4j']['snapshot'], 'Packaged graph differs from imported graph'
         assert len(data[0])==manifest['metrics']['accepted_nodes'] and len(data[1])==manifest['metrics']['accepted_edges']
-    result={'checked_at':now(),'passed':True,'archives':checks,'snapshot':fingerprint,'replay_revisions_present':len(inputs['pages']),
+    result={'checked_at':now(),'passed':True,'archives':checks,'snapshot':fingerprint,'replay_revisions_present':len(inputs['pages'])+len(inputs.get('historical',[])),
             'packaged_source_matches_extraction':True,'packaged_graph_matches_neo4j':True}
     save_json(folder/'package_verification.json',result)
     print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)

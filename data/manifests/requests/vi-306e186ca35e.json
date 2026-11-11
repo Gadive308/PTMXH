@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Leonardo S.p.A.",
+    "WPP plc",
+    "Công ty Đường sắt Đông Nhật Bản",
+    "Sigma-Aldrich",
+    "Nongshim",
+    "Fox Action Movies",
+    "Asus",
+    "Tập đoàn Mozilla",
+    "Kadokawa",
+    "Fox Movies (Đông Nam Á)",
+    "Mã Hóa Đằng",
+    "Hansol",
+    "Quỹ Mozilla",
+    "Mạnh Vãn Chu",
+    "Trần Quốc Hải",
+    "Chu Dân",
+    "Phoeurng Sackona",
+    "Nguyễn Đức Phong",
+    "Vụ án Út Trọc",
+    "Cổ phần ưu đãi biểu quyết"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:13:11.951747+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:13:11.996158+00:00"
+}

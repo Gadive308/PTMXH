@@ -1,0 +1,20 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Danh sách Đại biểu Quốc hội Việt Nam khóa XII theo tỉnh thành",
+    "Danh sách Đại biểu Quốc hội Việt Nam khóa I",
+    "Lee Jae-yong (doanh nhân)",
+    "Ủy ban Doanh nghiệp nhỏ và Doanh nhân Thượng viện Hoa Kỳ",
+    "Nguyễn Ngọc Bảo (doanh nhân)",
+    "Trương Dũng (doanh nhân)",
+    "Trần Chí",
+    "Trung tâm Văn hóa Doanh nhân",
+    "Vụ sai phạm tại Tập đoàn Phúc Sơn"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:19:09.217941+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:19:09.242477+00:00"
+}

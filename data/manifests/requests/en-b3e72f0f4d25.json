@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Seven Stories Press",
+    "Ringier",
+    "Mỹ Thuận Bridge",
+    "Tuttle Publishing",
+    "Battle of Binh Gia",
+    "Capital punishment in Hong Kong",
+    "Punch Entertainment",
+    "Cẩm Phả (city)",
+    "V.League 1",
+    "SHB Da Nang",
+    "Jay Manalo",
+    "Sparx* Studios",
+    "Lee's Sandwiches",
+    "Bharat Electronics",
+    "South Vietnamese Regional Forces",
+    "Congregation of the Mother of the Redeemer",
+    "United Australian Automobile Industries",
+    "Annie Wu (businesswoman)",
+    "Nikko Hotels",
+    "Grainger plc"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:27:33.426191+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:27:33.472610+00:00"
+}

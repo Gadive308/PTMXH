@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-10T22:21:23.605433+00:00",
+  "generated_at": "2026-11-11T09:31:18.160155+00:00",
   "seed": 20261110,
   "development_exclusion": "Any edge with evidence from a pilot source entity or a source in development-additions.json (including linked other-language articles) is development. This is the remaining holdout after development, not a third-party blind benchmark.",
-  "evaluation_population": 601,
+  "evaluation_population": 751,
   "overall_sample": 450,
   "requested_sample": 450,
-  "rare_supplement": 0,
+  "rare_supplement": 4,
   "selection": "simple random sampling without replacement, only held-out edges",
   "independent_precision": null,
   "status": "chưa xác nhận Precision độc lập"

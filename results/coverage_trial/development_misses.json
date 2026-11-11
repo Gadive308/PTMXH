@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "category": "role connector and issuer-name boundary",
+      "source": "Hoàng Nam Tiến",
+      "relation": "CEO_OF",
+      "target": "Công ty TNHH Phân phối FPT",
+      "revision": "https://vi.wikipedia.org/w/index.php?oldid=75641176",
+      "excerpt": "Năm 2003, Hoàng Nam Tiến trở thành Tổng Giám đốc Công ty TNHH Phân phối FPT, góp phần đưa doanh thu FPT đạt mốc 1 tỉ USD vào năm 2008. Từ năm 2004, ông là một trong số các Ủy viên Hội đồng quản trị của Công ty cổ phần FPT và giữ vai trò này đến năm 2012. Từ năm 2007, Hoàng Nam Tiến kiêm nhiệm nhiều vai trò cấp cao trong tập đoàn bao gồm Ủy viên Hội đồng quản trị, Tổng Giám đốc Công ty Phát triển Khu Công nghệ cao Hòa Lạc FPT và Tổng Giám đốc Công ty TNHH Bất động sản FPT. Đến năm 2012, ông chính thức trở thành Chủ tịch Công ty TNHH Phần mềm FPT (). Trong suốt thời gian đảm nhiệm vai trò này, ông đã góp phần giúp FPT Software đạt tốc độ tăng trưởng trên 30% nhiều năm liên tiếp, trở thành một trong 500 công ty phần mềm lớn nhất trên thế giới và lọt vào Top 100 nhà cung cấp dịch vụ hàng đầu thế giới. Cũng trong năm 2012, Hoàng Nam Tiến lọt vào Danh sách 100 Gương mặt Trí thức tiêu biểu Việt Nam trên mặt trận Kinh tế. Ông cũng là đại diện duy nhất thuộc lĩnh vực phần mềm lọt vào danh sách này. Đến năm 2016, ông nhận được bằng khen của Bộ "
+    },
+    {
+      "category": "omitted or pronominal founder",
+      "source": "Phan Văn Anh Vũ",
+      "relation": "FOUNDED",
+      "target": "Công ty Trách nhiệm hữu hạn Xây dựng 79",
+      "revision": "https://vi.wikipedia.org/w/index.php?oldid=75669962",
+      "excerpt": "Năm 1997 ông thành lập Công ty Trách nhiệm hữu hạn Xây dựng 79. Đường kinh doanh của Vũ \"nhôm\" đa phần là các thương vụ thâu tóm, mua bán đất vàng. Ông Vũ được cho là có tham gia trực tiếp hoặc gián tiếp vào việc thao túng thị trường địa ốc Đà Nẵng và các khu đất vàng bằng cách chuyên lập ra các dự án và xin đất của Nhà nước (ngay từ thời ông Nguyễn Bá Thanh làm Bí thư Thành ủy và ông Trần Văn Minh làm chủ tịch Ủy ban Nhân dân thành phố Đà Nẵng), rồi bán lại cho người khác mang lại nguồn thu nhập hàng trăm, thậm chí hàng nghìn tỷ đồng. Cột mốc là Công ty Cổ phần Xây dựng 79 có trụ sở chính tại Đà Nẵng, được thành lập từ năm 2002, trong đó ông là Chủ tịch Hội đồng Quản trị và là người đại diện pháp luật của doanh nghiệp. Công ty CP Xây dựng 79 hoạt động kinh doanh đa ngành: xây dựng, bất động sản, khách sạn, nhà hàng... Ông Vũ \"nhôm\" từng là Chủ tịch Hội đồng Quản trị Công ty Cổ phần Nova Bắc Nam 79 (có trụ sở tại TP HCM). Ông cũng là người đại diện pháp luật của Công ty Cổ phần Xây dựng Bắc Nam 79 (TP Đà Nẵng) và có chân trong Công ty"
+    },
+    {
+      "category": "role inherited from board-member list",
+      "source": "Đỗ Việt Hùng",
+      "relation": "BOARD_MEMBER_OF",
+      "target": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+      "revision": "https://vi.wikipedia.org/w/index.php?oldid=75627658",
+      "excerpt": "Đỗ Việt Hùng"
+    }
+  ],
+  "scope": "Development diagnostic; checked against before-panel accepted triples, not a recall denominator or independent labels"
+}

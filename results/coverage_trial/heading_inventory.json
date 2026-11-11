@@ -1,0 +1,21 @@
+{
+  "True": {
+    "subsidiaries": 359,
+    "corporate_agreements": 149,
+    "sponsors": 0,
+    "capital_and_partners": 46,
+    "members": 238,
+    "executives": 280,
+    "customers": 53
+  },
+  "False": {
+    "corporate_agreements": 2083,
+    "subsidiaries": 1691,
+    "sponsors": 448,
+    "executives": 2207,
+    "capital_and_partners": 137,
+    "customers": 0,
+    "investment_portfolio": 0,
+    "members": 51
+  }
+}

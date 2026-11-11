@@ -139,8 +139,9 @@ def load_pages():
     # Parallel local reads preserve path order; network requests stay serial.
     with ThreadPoolExecutor(max_workers=8) as pool:return list(pool.map(read_json,paths))
 
-def load_snapshot(path):
-    records=read_json(path)['pages']
+def load_snapshot(path,section='pages'):
+    data=read_json(path)
+    records=data['pages'] if section=='pages' else data.get(section,[])
     paths=[]
     for p in records:
         if p['language'] not in ('vi','en') or not isinstance(p['page_id'],int) or not isinstance(p['revision_id'],int):

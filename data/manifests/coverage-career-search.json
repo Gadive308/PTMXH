@@ -1,0 +1,47 @@
+{
+  "queries": [
+    {
+      "query": "intitle:\"Danh sách đại biểu Quốc hội\"",
+      "hits": 7,
+      "new_titles": [
+        "Danh sách Đại biểu Quốc hội Việt Nam khóa XII theo tỉnh thành",
+        "Danh sách Đại biểu Quốc hội Việt Nam khóa I"
+      ]
+    },
+    {
+      "query": "intitle:\"doanh nhân\" \"chủ tịch\"",
+      "hits": 24,
+      "new_titles": [
+        "Lee Jae-yong (doanh nhân)",
+        "Ủy ban Doanh nghiệp nhỏ và Doanh nhân Thượng viện Hoa Kỳ",
+        "Nguyễn Ngọc Bảo (doanh nhân)",
+        "Trương Dũng (doanh nhân)",
+        "Trần Chí",
+        "Trung tâm Văn hóa Doanh nhân"
+      ]
+    },
+    {
+      "query": "intitle:\"giàu nhất\" \"chủ tịch\"",
+      "hits": 1,
+      "new_titles": []
+    },
+    {
+      "query": "intitle:\"tập đoàn\" \"công ty thành viên\" \"Việt Nam\"",
+      "hits": 19,
+      "new_titles": [
+        "Vụ sai phạm tại Tập đoàn Phúc Sơn"
+      ]
+    }
+  ],
+  "selected": {
+    "136050": "Danh sách Đại biểu Quốc hội Việt Nam khóa XII theo tỉnh thành",
+    "186069": "Danh sách Đại biểu Quốc hội Việt Nam khóa I",
+    "3654240": "Lee Jae-yong (doanh nhân)",
+    "19654401": "Ủy ban Doanh nghiệp nhỏ và Doanh nhân Thượng viện Hoa Kỳ",
+    "3698142": "Nguyễn Ngọc Bảo (doanh nhân)",
+    "13996220": "Trương Dũng (doanh nhân)",
+    "19956129": "Trần Chí",
+    "20011860": "Trung tâm Văn hóa Doanh nhân",
+    "19860014": "Vụ sai phạm tại Tập đoàn Phúc Sơn"
+  }
+}

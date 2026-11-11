@@ -1,0 +1,24 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Công nghiệp xe máy tại Việt Nam",
+    "Air Berlin",
+    "Sở hữu chéo",
+    "Airbus Helicopters",
+    "Warner Bros. Games",
+    "Bách Mạn Văn Hóa",
+    "Rheinmetall",
+    "Cargolux",
+    "Volga-Dnepr Airlines",
+    "Vốn đầu tư mạo hiểm của doanh nghiệp",
+    "Vụ án Vạn Thịnh Phát",
+    "IO Interactive",
+    "Hammarby Fotboll"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:13:27.437729+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:13:27.479128+00:00"
+}

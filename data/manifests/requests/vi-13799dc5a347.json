@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Motorola Mobility",
+    "Larry Ellison",
+    "Tatyana Rostislavovna Mitkova",
+    "Ronald Wayne",
+    "Lee Byung-chul",
+    "George Westinghouse",
+    "Pharrell Williams",
+    "Phan Văn Tiệm",
+    "Hội Tự động hóa Việt Nam",
+    "Shōgakukan-Shūeisha Productions",
+    "Yuehua Entertainment",
+    "Đoàn Văn Kiển",
+    "Gioan Đỗ Văn Ngân",
+    "Helena Rubinstein",
+    "Bobbi Brown",
+    "Lôi Quân",
+    "Boomerang (kênh truyền hình)",
+    "Avi Arad",
+    "Susan Wojcicki",
+    "Nguyễn Đình Khoa"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:24:00.936447+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:24:00.983209+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Bob Dylan",
+    "George Eastman",
+    "Đường sắt cao tốc Bắc – Nam",
+    "Mark Zuckerberg",
+    "Daihatsu",
+    "LOT Polish Airlines",
+    "Đặng (họ)",
+    "Cô gái xấu xí",
+    "Trịnh (họ)",
+    "Thái (họ)",
+    "Paul Newman",
+    "Thác Datanla",
+    "TV Asahi",
+    "Kẻ hủy diệt 2: Ngày phán xét",
+    "Korean Broadcasting System",
+    "Cù (họ)",
+    "Chad Hurley",
+    "Luật Thi đua, khen thưởng 2003",
+    "Jay Van Andel",
+    "S7 Airlines"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:24:46.842225+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:24:46.898850+00:00"
+}

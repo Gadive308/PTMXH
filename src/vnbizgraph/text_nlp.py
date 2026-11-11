@@ -12,7 +12,7 @@ CONNECTOR=r'(?:,|\(|\)|-|–|—|:|is|was|has been|became|là|hiện là|hiện|
 def role_connector(text):
     """A person-to-role connector; passive appointment supplies a state only."""
     from .extract import clear_role_context
-    text=re.sub(r'\b(?:was appointed(?: as)?|has been appointed(?: as)?|became|được bổ nhiệm(?: làm| giữ chức)?|giữ (?:vai trò|cương vị)(?: là)?|chính thức đảm nhiệm(?: vị trí| chức vụ)?)\b',' ',text,flags=re.I)
+    text=re.sub(r'\b(?:was appointed(?: as)?|has been appointed(?: as)?|became|(?:chính thức )?trở thành|được bổ nhiệm(?: làm| giữ chức)?|giữ (?:vai trò|cương vị)(?: là)?|chính thức đảm nhiệm(?: vị trí| chức vụ)?)\b',' ',text,flags=re.I)
     return clear_role_context(text)
 
 def career_prefix(text,section):
@@ -107,9 +107,30 @@ def extract_text(ex,page,subject,raw):
             if not text or len(text)>2300:continue
             loc=f'text_nlp.sentence.{si}'
             context={'section_context':section,'article_subject':subject}
+            if subject_type=='Organization':
+                # Reverse copular order in company descriptions: "The [role]
+                # is [person]". The role must occupy the entire subject slot.
+                visible=plain(sentence).strip().rstrip('.')
+                reverse=re.fullmatch(r'(.{2,85}?)\s+(?:(?:hiện nay|hiện tại|hiện|trước đây|currently|formerly)\s+)?(?:là|is|was)\s+(.{3,85})',visible,re.I)
+                if reverse:
+                    role_label=re.sub(r'^(?:the|our)\s+','',reverse[1],flags=re.I)
+                    if roles(role_label) and clear_role_context(role_label):
+                        named=resolve_mention(ex.index,page,reverse[2],'Person',subject,loc,typed_slot=True)
+                        for relation in roles(role_label):
+                            ex.propose(page,named,relation,subject,sentence,'text_role_copula',loc,extra=dict(context,role_text=role_label))
+                owned=re.fullmatch(r'(.{2,110}?)\s+(?:sở hữu|có)\s+(?:\d+\s+|các\s+)?công ty con\b([^:;.!?]{0,80}?)(?:bao gồm|gồm|:)\s*(.+)',visible,re.I)
+                if owned and not re.search(r'liên kết|liên doanh|gián tiếp',owned[2],re.I):
+                    parent=ex.index.resolve(page['language'],owned[1])
+                    if parent==subject:
+                        chunks=re.split(r'\s*[,;]\s*(?:và\s+)?|\s+và\s+(?=(?:công ty|ngân hàng|tổng công ty|CTCP|tập đoàn)\b)',owned[3],flags=re.I)
+                        for chunk in chunks:
+                            if not re.match(r'^(?:công ty|ngân hàng|tổng công ty|CTCP|tập đoàn)\b',chunk,re.I):continue
+                            child=resolve_mention(ex.index,page,chunk,'Organization',subject,loc,typed_slot=True)
+                            ex.propose(page,child,'SUBSIDIARY_OF',parent,sentence,'text_subsidiary_enumeration',loc,extra=dict(context,listed_name=chunk))
             # Resolve a sentence-initial personal/company pronoun only if the
             # previous sentence had one unambiguous entity of that type.
-            lead=re.match(r'^\s*[*#]*\s*(?:(?:In|On|Năm|Vào năm|Ngày|Tháng)\b[^,.:]{0,65}[:,]?\s*)?(ông|bà|he|she|công ty|tập đoàn|hãng|the company|the group|the airline)\b',text,re.I)
+            calendar=r'(?:\d{1,4}(?:st|nd|rd|th)?|tháng|năm|January|February|March|April|May|June|July|August|September|October|November|December)'
+            lead=re.match(r'^\s*[*#]*\s*(?:(?:In|On|Năm|Vào năm|Ngày|Tháng)\s+'+calendar+r'(?:[\s./-]+'+calendar+r'){0,5}\s*[:,]?\s*)?(ông|bà|he|she|công ty|tập đoàn|hãng|the company|the group|the airline)\b',text,re.I)
             if lead:
                 typ='Person' if lead[1].casefold() in ('ông','bà','he','she') else 'Organization'
                 eid=antecedent.get(typ)
@@ -162,6 +183,15 @@ def extract_text(ex,page,subject,raw):
                     first=after[0];gap=text[role.end():first[0]]
                     if len(gap)<100 and clear_role_context(gap):org=first[2];target_end=first[1]
                 tail=text[role.end():]
+                if not org and re.match(r'\s*(?:công ty (?:TNHH|cổ phần|trách nhiệm hữu hạn)|CTCP)\b',tail,re.I):
+                    # A short wiki alias can occupy part of a longer legal
+                    # name. Recover the full visible role complement.
+                    visible=plain(sentence)
+                    matches=list(re.finditer(re.escape(role[0]),visible,re.I))
+                    if len(matches)==1:
+                        complement=re.split(r'[,;.!?]|\s+(?:thuộc|từ|đến|vào|trong|với|kiêm|năm|do|có|đã)\b',visible[matches[0].end():],maxsplit=1,flags=re.I)[0].strip()
+                        if re.fullmatch(r'(?:công ty (?:TNHH|cổ phần|trách nhiệm hữu hạn)|CTCP)\s+[\w -]{2,90}',complement,re.I):
+                            org=resolve_mention(ex.index,page,complement,'Organization',subject,loc,typed_slot=True)
                 if not org:
                     tail_name=re.sub(r'^\s*(?:of|at|của|tại)\b\s*:?\s*','',tail,flags=re.I)
                     tail_name=re.split(r'[,;.!?]|\s+(?:từ|đến|hoạt động|toàn cầu|since|until|in|vào năm|năm)\b',tail_name)[0].strip()

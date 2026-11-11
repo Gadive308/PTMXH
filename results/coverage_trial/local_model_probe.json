@@ -1,0 +1,455 @@
+{
+  "started_at": "2026-11-11T04:33:48.893387+00:00",
+  "configuration": {
+    "build": "b12282",
+    "binary_sha256": "53e8a3c81ca08aec32253c6b5cb71e66a566b34c9a4466500bb04e234a7c9b53",
+    "model": "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+    "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+  },
+  "temperature": 0,
+  "seed": 114,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "edges": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string",
+              "enum": [
+                "MEMBER_COMPANY_OF",
+                "LISTED_ON",
+                "FOUNDED",
+                "CHAIRPERSON_OF",
+                "CEO_OF",
+                "BOARD_MEMBER_OF",
+                "OWNS",
+                "SUBSIDIARY_OF",
+                "ACQUIRED",
+                "MERGED_INTO",
+                "DIVESTED",
+                "APPOINTED",
+                "DISMISSED",
+                "ACQUIRED_STAKE_IN",
+                "RESIGNED_FROM",
+                "PRESIDENT_OF",
+                "VICE_CHAIRPERSON_OF",
+                "DEPUTY_CEO_OF",
+                "DIRECTOR_OF",
+                "CFO_OF",
+                "COO_OF"
+              ]
+            },
+            "target": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "relation",
+            "target",
+            "quote"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "edges"
+    ],
+    "additionalProperties": false
+  },
+  "system_prompt": "Extract only direct business relationships explicitly asserted by this Wikipedia sentence.\nUse verbatim names in the sentence, or the supplied article title only when the text clearly refers to that person/company.\nFor roles use person -> company, subsidiary -> parent, founder -> company, owner -> company. Use an empty array for unidentified endpoints, denials, intentions, and government or university roles.\nDo not infer ownership from founding, trade, leadership, or relatives. Include no outside knowledge. Copy a supporting quote exactly from the sentence.\nAllowed predicates: MEMBER_COMPANY_OF, LISTED_ON, FOUNDED, CHAIRPERSON_OF, CEO_OF, BOARD_MEMBER_OF, OWNS, SUBSIDIARY_OF, ACQUIRED, MERGED_INTO, DIVESTED, APPOINTED, DISMISSED, ACQUIRED_STAKE_IN, RESIGNED_FROM, PRESIDENT_OF, VICE_CHAIRPERSON_OF, DEPUTY_CEO_OF, DIRECTOR_OF, CFO_OF, COO_OF",
+  "independent": false,
+  "accepted_into_graph": false,
+  "items": [
+    {
+      "source_input": {
+        "page": "Vietnam Airlines",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75680423",
+        "text": "Hiện nay, Vietnam Airlines được tổ chức dưới hình thức Công ty Cổ phần, đặt dưới sự lãnh đạo của Hội Đồng Quản Trị gồm 7 người và Ban Giám đốc Công ty gồm 10 người (bao gồm 1 Tổng Giám đốc, 8 Phó Tổng Giám đốc và 1 Kế toán trưởng)."
+      },
+      "input_sha256": "beabd93f87396e943f23d5fe9f33572ec8edd8a9a5159b2b40548575f94703d9",
+      "raw_response": "{\n  \"edges\": [\n    {\n      \"source\": \"Vietnam Airlines\",\n      \"relation\": \"BOARD_MEMBER_OF\",\n      \"target\": \"Hội Đồng Quản Trị\",\n      \"quote\": \"Hiện nay, Vietnam Airlines được tổ chức dưới hình thức Công ty Cổ phần, đặt dưới sự lãnh đạo của Hội Đồng Quản Trị gồm 7 người\"\n    },\n    {\n      \"source\": \"Vietnam Airlines\",\n      \"relation\": \"CEO_OF\",\n      \"target\": \"1 Tổng Giám đốc\",\n      \"quote\": \"Hiện nay, Vietnam Airlines được tổ chức dưới hình thức Công ty Cổ phần, đặt dưới sự lãnh đạo của Hội Đồng Quản Trị gồm 7 người và Ban Giám đốc Công ty gồm 10 người (bao gồm 1 Tổng Giám đốc, 8 Phó Tổng Giám đốc và 1 Kế toán trưởng)\"\n    }\n  ]\n}",
+      "source_bound_candidates": [
+        {
+          "source": "Vietnam Airlines",
+          "relation": "BOARD_MEMBER_OF",
+          "target": "Hội Đồng Quản Trị",
+          "quote": "Hiện nay, Vietnam Airlines được tổ chức dưới hình thức Công ty Cổ phần, đặt dưới sự lãnh đạo của Hội Đồng Quản Trị gồm 7 người"
+        },
+        {
+          "source": "Vietnam Airlines",
+          "relation": "CEO_OF",
+          "target": "1 Tổng Giám đốc",
+          "quote": "Hiện nay, Vietnam Airlines được tổ chức dưới hình thức Công ty Cổ phần, đặt dưới sự lãnh đạo của Hội Đồng Quản Trị gồm 7 người và Ban Giám đốc Công ty gồm 10 người (bao gồm 1 Tổng Giám đốc, 8 Phó Tổng Giám đốc và 1 Kế toán trưởng)"
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Lê Trung Tuấn",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75610892",
+        "text": "Năm 2016, anh trở thành thành viên sáng lập Liên Hiệp Các Tổ chức Điều Trị Nghiện Thế giới ICARO với 48 quốc gia thành viên."
+      },
+      "input_sha256": "968f0957056f7d9ea395affbd5187c50de4aaa774539c31d10a709c3e4f419fc",
+      "raw_response": "{ \"edges\": [] }",
+      "source_bound_candidates": []
+    },
+    {
+      "source_input": {
+        "page": "Tổng công ty Công nghiệp Tàu thủy",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+        "text": "Trách nhiệm trực tiếp thuộc về Hội đồng Quản trị và Ban lãnh đạo Vinashin trong đó có Chủ tịch Hội đồng Quản trị Tập đoàn."
+      },
+      "input_sha256": "bc19378cbc3fca69bf2f4f7faa559273842c7c327a9a89200f6f14f572b734e2",
+      "raw_response": "{\"edges\": []}",
+      "source_bound_candidates": []
+    },
+    {
+      "source_input": {
+        "page": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75655573",
+        "text": "Viettel trở thành công ty Việt Nam đầu tiên cung cấp dịch vụ viễn thông chính thức cho đội tuyển bóng đá quốc gia Peru thông qua công ty con Bitel tại Giải vô địch bóng đá thế giới 2018, là công ty Việt Nam đầu tiên đạt được thành tích này."
+      },
+      "input_sha256": "54a8cd37235cfe95fb520a75b0789056ec3b2edd86f92bf0b88d99bde4ce62f9",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Viettel\", \"relation\": \"LISTED_ON\", \"target\": \"Vietnam\", \"quote\": \"Viettel trở thành công ty Việt Nam đầu tiên cung cấp dịch vụ viễn thông chính thức cho đội tuyển bóng đá quốc gia Peru thông qua công ty con Bitel tại Giải vô địch bóng đá thế giới 2018, là công ty Việt Nam đầu tiên đạt được thành tích này.\" } ] }",
+      "source_bound_candidates": []
+    },
+    {
+      "source_input": {
+        "page": "Bùi Thành Nhơn",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=74559974",
+        "text": "\"Vợ chồng chủ tịch Bùi Thành Nhơn không còn là cổ đông lớn của Novaland\" Theo CafeLand."
+      },
+      "input_sha256": "f73653da9382f5a6fd927dfb384a2ac15117e08f512416a97d3c11249999ca07",
+      "raw_response": "{\"edges\": [{\"source\": \"Bùi Thành Nhơn\", \"relation\": \"OWNS\", \"target\": \"Novaland\", \"quote\": \"Vợ chồng chủ tịch Bùi Thành Nhơn không còn là cổ đông lớn của Novaland\"}]}",
+      "source_bound_candidates": [
+        {
+          "source": "Bùi Thành Nhơn",
+          "relation": "OWNS",
+          "target": "Novaland",
+          "quote": "Vợ chồng chủ tịch Bùi Thành Nhơn không còn là cổ đông lớn của Novaland"
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Vietnam Airlines",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75680423",
+        "text": "Chủ tịch Hội đồng quản trị hiện nay là ông Đặng Ngọc Hòa."
+      },
+      "input_sha256": "05dfc2cb4eff6e0e527119b46211843af1f515c84390f0c0363d9f74e4a3ddc7",
+      "raw_response": "{\"edges\": [{\"source\": \"Đặng Ngọc Hòa\", \"relation\": \"CHAIRPERSON_OF\", \"target\": \"Vietnam Airlines集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司集团母公司集团子公司",
+      "source_bound_candidates": []
+    },
+    {
+      "source_input": {
+        "page": "Lê Viết Hải",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75277500",
+        "text": "Lê Viết Hải (sinh ngày 12 tháng 11 năm 1958 tại Huế) là một doanh nhân người Việt Nam, hiện là Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc Tập đoàn Xây dựng Hoà Bình."
+      },
+      "input_sha256": "cfa42d8a74c2d5ddd05dbe69fdfb673620960259fd22786ca1229d6b5eb72b76",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Lê Viết Hải\", \"relation\": \"CHAIRPERSON_OF\", \"target\": \"Hội đồng quản trị\", \"quote\": \"Lê Viết Hải (sinh ngày 12 tháng 11 năm 1958 tại Huế) là một doanh nhân người Việt Nam, hiện là Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc Tập đoàn Xây dựng Hoà Bình.\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Lê Viết Hải",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Hội đồng quản trị",
+          "quote": "Lê Viết Hải (sinh ngày 12 tháng 11 năm 1958 tại Huế) là một doanh nhân người Việt Nam, hiện là Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc Tập đoàn Xây dựng Hoà Bình."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Tổng công ty Hàng không Việt Nam",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75609478",
+        "text": "Khối cơ quan Tổng công ty: Gồm các Ban chức năng giúp việc cho Tổng giám đốc điều hành các hoạt động sản xuất kinh doanh của Tổng công ty."
+      },
+      "input_sha256": "c1ec7282a04fa1373d2f4aa00440ff5d30d0d758fa375141c018bbbd8c472d9c",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Tổng công ty Hàng không Việt Nam\", \"relation\": \"MEMBER_COMPANY_OF\", \"target\": \"Khối cơ quan Tổng công ty\", \"quote\": \"Khối cơ quan Tổng công ty: Gồm các Ban chức năng giúp việc cho Tổng giám đốc điều hành các hoạt động sản xuất kinh doanh của Tổng công ty.\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Tổng công ty Hàng không Việt Nam",
+          "relation": "MEMBER_COMPANY_OF",
+          "target": "Khối cơ quan Tổng công ty",
+          "quote": "Khối cơ quan Tổng công ty: Gồm các Ban chức năng giúp việc cho Tổng giám đốc điều hành các hoạt động sản xuất kinh doanh của Tổng công ty."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Phan Văn Anh Vũ",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75669962",
+        "text": "Ông Vũ \"nhôm\" từng là Chủ tịch Hội đồng Quản trị Công ty Cổ phần Nova Bắc Nam 79 (có trụ sở tại TP HCM)."
+      },
+      "input_sha256": "2c2a597d5bed84fd0ca185b431b4423e9c6255f9152ed2e26461288ba8e53861",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Phan Văn Anh Vũ\", \"relation\": \"CHAIRPERSON_OF\", \"target\": \"Công ty Cổ phần Nova Bắc Nam 79\", \"quote\": \"Ông Vũ \\\"nhôm\\\" từng là Chủ tịch Hội đồng Quản trị Công ty Cổ phần Nova Bắc Nam 79\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Phan Văn Anh Vũ",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Công ty Cổ phần Nova Bắc Nam 79",
+          "quote": "Ông Vũ \"nhôm\" từng là Chủ tịch Hội đồng Quản trị Công ty Cổ phần Nova Bắc Nam 79"
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "VinFast",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75673479",
+        "text": "VinFast là một thành viên của tập đoàn Vingroup do ông Phạm Nhật Vượng sáng lập."
+      },
+      "input_sha256": "1a9bcd14ee0b7db276a5460acd3ba9661ad4fdb5b4b85d08322c890f5bb271a8",
+      "raw_response": "{ \"edges\": [ { \"source\": \"VinFast\", \"relation\": \"FOUNDED\", \"target\": \"Vingroup\", \"quote\": \"VinFast là một thành viên của tập đoàn Vingroup do ông Phạm Nhật Vượng sáng lập.\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "VinFast",
+          "relation": "FOUNDED",
+          "target": "Vingroup",
+          "quote": "VinFast là một thành viên của tập đoàn Vingroup do ông Phạm Nhật Vượng sáng lập."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Nguyễn Thành Nam (doanh nhân)",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75659395",
+        "text": "Sau khi rời vị trí Tổng giám đốc FPT năm 2011, Nguyễn Thành Nam chuyển hướng sang lĩnh vực giáo dục, khởi đầu với chức vụ Phó Chủ tịch Hội đồng quản trị Trường Đại học FPT."
+      },
+      "input_sha256": "dcfb6fc37eae1638fac3b676851dd48d963a42a3aa014799a68f27c2c17e726d",
+      "raw_response": "{\"edges\": [{\"source\": \"Nguyễn Thành Nam\", \"relation\": \"CHAIRPERSON_OF\", \"target\": \"Hội đồng quản trị Trường Đại học FPT\", \"quote\": \"Sau khi rời vị trí Tổng giám đốc FPT năm 2011, Nguyễn Thành Nam chuyển hướng sang lĩnh vực giáo dục, khởi đầu với chức vụ Phó Chủ tịch Hội đồng quản trị Trường Đại học FPT.\"}]}",
+      "source_bound_candidates": [
+        {
+          "source": "Nguyễn Thành Nam",
+          "relation": "CHAIRPERSON_OF",
+          "target": "Hội đồng quản trị Trường Đại học FPT",
+          "quote": "Sau khi rời vị trí Tổng giám đốc FPT năm 2011, Nguyễn Thành Nam chuyển hướng sang lĩnh vực giáo dục, khởi đầu với chức vụ Phó Chủ tịch Hội đồng quản trị Trường Đại học FPT."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Đặng Thị Hoàng Yến",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75393805",
+        "text": "Ngoài ra, bà đã tài trợ và sáng lập Trường Đại học Tân Tạo, trường đại học được xây dựng theo tiêu chuẩn Hoa Kỳ."
+      },
+      "input_sha256": "2300df674e0b282be0a61133252d33247ebbe1ca16e131d9bcf803a0d047e80a",
+      "raw_response": "{\"edges\": [{\"source\": \"Đặng Thị Hoàng Yến\", \"relation\": \"FOUNDED\", \"target\": \"Trường Đại học Tân Tạo\", \"quote\": \"Ngoài ra, bà đã tài trợ và sáng lập Trường Đại học Tân Tạo, trường đại học được xây dựng theo tiêu chuẩn Hoa Kỳ.\"}]}",
+      "source_bound_candidates": [
+        {
+          "source": "Đặng Thị Hoàng Yến",
+          "relation": "FOUNDED",
+          "target": "Trường Đại học Tân Tạo",
+          "quote": "Ngoài ra, bà đã tài trợ và sáng lập Trường Đại học Tân Tạo, trường đại học được xây dựng theo tiêu chuẩn Hoa Kỳ."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Johnathan Hạnh Nguyễn",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75020104",
+        "text": "Sau khi lập gia đình, bà Thủy Tiên rút lui khỏi màn ảnh và trở thành Tổng giám đốc Công ty IPP."
+      },
+      "input_sha256": "0ada70c5553e830892c292f5971c8a3a5a370b3480a3841b5107bce4d43213fb",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Thủy Tiên\", \"relation\": \"MEMBER_COMPANY_OF\", \"target\": \"IPP\", \"quote\": \"Sau khi lập gia đình, bà Thủy Tiên rút lui khỏi màn ảnh và trở thành Tổng giám đốc Công ty IPP.\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Thủy Tiên",
+          "relation": "MEMBER_COMPANY_OF",
+          "target": "IPP",
+          "quote": "Sau khi lập gia đình, bà Thủy Tiên rút lui khỏi màn ảnh và trở thành Tổng giám đốc Công ty IPP."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Ngô Minh Hiếu",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75396506",
+        "text": "Ngoài ra, anh còn lấy dữ liệu từ Court Ventures – một công ty con của Experian, tập đoàn cung cấp dịch vụ tín dụng lớn – bằng cách \"đóng giả là một điều tra viên tư nhân hoạt động bên ngoài Singapore\"."
+      },
+      "input_sha256": "7fc5c78c74602489d1a5c8daf563d3379e5462c46b38b3b980fbdf2ff501bbed",
+      "raw_response": "{\"edges\": [{\"source\": \"Nguyễn Minh Hiếu\", \"relation\": \"MEMBER_COMPANY_OF\", \"target\": \"Court Ventures\", \"quote\": \"\\\"đóng giả là một điều tra viên tư nhân hoạt động bên ngoài Singapore\\\".\"}]}",
+      "source_bound_candidates": []
+    },
+    {
+      "source_input": {
+        "page": "Trương Văn Phước",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75362098",
+        "text": "Từ tháng 04/2008 đến 8/2013, ông là Tổng Giám đốc Ngân hàng thương mại cổ phần Xuất Nhập khẩu Việt Nam."
+      },
+      "input_sha256": "b87e26cb64f49d16f784492060be19799e2db62d9b3fc8ed4680a8b86747d69c",
+      "raw_response": "{\"edges\": [{\"source\": \"Trương Văn Phước\", \"relation\": \"CEO_OF\", \"target\": \"Ngân hàng thương mại cổ phần Xuất Nhập khẩu Việt Nam\", \"quote\": \"Từ tháng 04/2008 đến 8/2013, ông là Tổng Giám đốc Ngân hàng thương mại cổ phần Xuất Nhập khẩu Việt Nam.\"}]}",
+      "source_bound_candidates": [
+        {
+          "source": "Trương Văn Phước",
+          "relation": "CEO_OF",
+          "target": "Ngân hàng thương mại cổ phần Xuất Nhập khẩu Việt Nam",
+          "quote": "Từ tháng 04/2008 đến 8/2013, ông là Tổng Giám đốc Ngân hàng thương mại cổ phần Xuất Nhập khẩu Việt Nam."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Phan Văn Anh Vũ",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75669962",
+        "text": "Nguyễn Thị Kim Xuyến (Phó Tổng Giám đốc DAB) có vai trò giúp sức tích cực cho Bình dẫn đến thiệt hại 1.574 tỷ đồng và chiếm đoạt 40 tỷ đồng của ngân hàng, Nguyễn Thị Kim Xuyến phải nhận 18 và 20 năm tù lần lượt về các tội danh như ông Bình."
+      },
+      "input_sha256": "60da296c4b25382c3a49159fa741626b8da5d50a8460f509ed8dd54e06562310",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Nguyễn Thị Kim Xuyến\", \"relation\": \"FOUNDED\", \"target\": \"DAB\", \"quote\": \"Nguyễn Thị Kim Xuyến (Phó Tổng Giám đốc DAB) có vai trò giúp sức tích cực cho Bình dẫn đến thiệt hại 1.574 tỷ đồng và chiếm đoạt 40 tỷ đồng của ngân hàng\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Nguyễn Thị Kim Xuyến",
+          "relation": "FOUNDED",
+          "target": "DAB",
+          "quote": "Nguyễn Thị Kim Xuyến (Phó Tổng Giám đốc DAB) có vai trò giúp sức tích cực cho Bình dẫn đến thiệt hại 1.574 tỷ đồng và chiếm đoạt 40 tỷ đồng của ngân hàng"
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Hoàng Nam Tiến",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75641176",
+        "text": "Năm 2003, Hoàng Nam Tiến trở thành Tổng Giám đốc Công ty TNHH Phân phối FPT, góp phần đưa doanh thu FPT đạt mốc 1 tỉ USD vào năm 2008."
+      },
+      "input_sha256": "376f7e0cf3b2743c2660c9622549fe37527b867a01c46f463dee8e60fb3deea5",
+      "raw_response": "{\"edges\": [{\"source\": \"Hoàng NamTiến\", \"relation\": \"CHAIRPERSON_OF\", \"target\": \"Công ty TNHH Phân phối FPT\", \"quote\": \"Năm 2003, Hoàng Nam Tiến trở thành Tổng Giám đốc Công ty TNHH Phân phối FPT, góp phần đưa doanh thu FPT đạt mốc 1 tỉ USD vào năm 2008.\"}]}",
+      "source_bound_candidates": []
+    },
+    {
+      "source_input": {
+        "page": "Tổng công ty Viễn thông MobiFone",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75570146",
+        "text": "Ngày 13 tháng 8 năm 2014, ông Lê Nam Trà được bổ nhiệm chức vụ Tổng Giám đốc Công ty Thông tin di động."
+      },
+      "input_sha256": "1c3e0f748b9de2b9fad49079f6f2f818a20c2782718a2772e441547026dcb52c",
+      "raw_response": "{\"edges\": [{\"source\": \"Ngày 13 tháng 8 năm 2014\", \"relation\": \"APPOINTED\", \"target\": \"Lê Nam Trà\", \"quote\": \"Ngày 13 tháng 8 năm 2014, ông Lê Nam Trà được bổ nhiệm chức vụ Tổng Giám đốc Công ty Thông tin di động.\"}]}",
+      "source_bound_candidates": [
+        {
+          "source": "Ngày 13 tháng 8 năm 2014",
+          "relation": "APPOINTED",
+          "target": "Lê Nam Trà",
+          "quote": "Ngày 13 tháng 8 năm 2014, ông Lê Nam Trà được bổ nhiệm chức vụ Tổng Giám đốc Công ty Thông tin di động."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75701889",
+        "text": "Techcombank sở hữu 3 công ty con phụ trách các nhiệm vụ khác nhau bao gồm Công ty cổ phần Chứng khoán Kỹ thương, Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ, và Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương."
+      },
+      "input_sha256": "ec6ed3271c7ff3fd13ff6c4e4848cff26dcfd2e5b8759e7ac1cbe1588a7bd56c",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Techcombank\", \"relation\": \"MEMBER_COMPANY_OF\", \"target\": \"Công ty cổ phần Chứng khoán Kỹ thương\", \"quote\": \"Techcombank sở hữu 3 công ty con phụ trách các nhiệm vụ khác nhau bao gồm Công ty cổ phần Chứng khoán Kỹ thương, Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ, và Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương.\" }, { \"source\": \"Techcombank\", \"relation\": \"MEMBER_COMPANY_OF\", \"target\": \"Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ\", \"quote\": \"Techcombank sở hữu 3 công ty con phụ trách các nhiệm vụ khác nhau bao gồm Công ty cổ phần Chứng khoán Kỹ thương, Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ, và Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương.\" }, { \"source\": \"Techcombank\", \"relation\": \"MEMBER_COMPANY_OF\", \"target\": \"Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương\", \"quote\": \"Techcombank sở hữu 3 công ty con phụ trách các nhiệm vụ khác nhau bao gồm Công ty cổ phần Chứng khoán Kỹ thương, Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ, và Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương.\" } ]}",
+      "source_bound_candidates": [
+        {
+          "source": "Techcombank",
+          "relation": "MEMBER_COMPANY_OF",
+          "target": "Công ty cổ phần Chứng khoán Kỹ thương",
+          "quote": "Techcombank sở hữu 3 công ty con phụ trách các nhiệm vụ khác nhau bao gồm Công ty cổ phần Chứng khoán Kỹ thương, Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ, và Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương."
+        },
+        {
+          "source": "Techcombank",
+          "relation": "MEMBER_COMPANY_OF",
+          "target": "Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ",
+          "quote": "Techcombank sở hữu 3 công ty con phụ trách các nhiệm vụ khác nhau bao gồm Công ty cổ phần Chứng khoán Kỹ thương, Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ, và Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương."
+        },
+        {
+          "source": "Techcombank",
+          "relation": "MEMBER_COMPANY_OF",
+          "target": "Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương",
+          "quote": "Techcombank sở hữu 3 công ty con phụ trách các nhiệm vụ khác nhau bao gồm Công ty cổ phần Chứng khoán Kỹ thương, Công ty Trách nhiệm hữu hạn một thành viên Quản lý nợ, và Công ty Trách nhiệm hữu hạn Quản lý quỹ Kỹ thương."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Tổng công ty Công nghiệp Tàu thủy",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+        "text": "Vinashin chỉ giữ lại các công ty con thuộc 3 lĩnh vực chính gồm công nghiệp đóng và sửa chữa tàu biển; công nghiệp phụ trợ phục vụ cho việc đóng và sửa chữa tàu biển; đào tạo nâng cao tay nghề cho cán bộ, công nhân công nghiệp tàu biển."
+      },
+      "input_sha256": "dfd22884044fa301128ee9e8ff962a707f5fb387550528511163dd5e59b5aabd",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Vinashin\", \"relation\": \"MEMBER_COMPANY_OF\", \"target\": \"Tổng công ty Công nghiệp Tàu thủy\", \"quote\": \"Vinashin chỉ giữ lại các công ty con thuộc 3 lĩnh vực chính\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Vinashin",
+          "relation": "MEMBER_COMPANY_OF",
+          "target": "Tổng công ty Công nghiệp Tàu thủy",
+          "quote": "Vinashin chỉ giữ lại các công ty con thuộc 3 lĩnh vực chính"
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Tổng công ty Công nghiệp Tàu thủy",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+        "text": "Bản án xác định, ông Liêm là tổng giám đốc, điều hành toàn bộ công ty, phân công cho Đạt đàm phán giá hoa hồng mua ba con tàu và báo cáo trực tiếp cho mình."
+      },
+      "input_sha256": "f5fa24350740db1c851c6dddc6bd34b12aab8440fcf17903f5d7f9fcfb4c7cf0",
+      "raw_response": "{\"edges\": []}",
+      "source_bound_candidates": []
+    },
+    {
+      "source_input": {
+        "page": "Tổng công ty Sông Thu",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=74987916",
+        "text": "Hệ thống tổ chức của tổng công ty bao gồm các xí nghiệp sản xuất trực tiếp, các công ty con, chi nhánh và các trung tâm chuyên trách:"
+      },
+      "input_sha256": "aaeaff028006896df3626587173beac0712f63326a4670a67926ad34ce5589eb",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Tổng công ty Sông Thu\", \"relation\": \"SUBSIDIARY_OF\", \"target\": \"các xí nghiệp sản xuất trực tiếp\", \"quote\": \"Hệ thống tổ chức của tổng công ty bao gồm các xí nghiệp sản xuất trực tiếp, các công ty con, chi nhánh và các trung tâm chuyên trách:\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Tổng công ty Sông Thu",
+          "relation": "SUBSIDIARY_OF",
+          "target": "các xí nghiệp sản xuất trực tiếp",
+          "quote": "Hệ thống tổ chức của tổng công ty bao gồm các xí nghiệp sản xuất trực tiếp, các công ty con, chi nhánh và các trung tâm chuyên trách:"
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Thân Đức Nam",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75501027",
+        "text": "Ông Phạm Tuân - Tổng Giám đốc Tổng Công ty Xây dựng Công trình giao thông 5 (1996 - 2002) biết ông là người có tài năng thực sự nên đã mời ông về làm Giám đốc Xí nghiệp 545 (thuộc CIENCO 5) tại Quảng Ninh vào tháng 9 năm 2000."
+      },
+      "input_sha256": "09b7a747e46c968f86275d249fbf6b8f36bc00befe4c83a71a16109e50fd7411",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Thân Đức Nam\", \"relation\": \"CEO_OF\", \"target\": \"Xí nghiệp 545\", \"quote\": \"Ông Phạm Tuân - Tổng Giám đốc Tổng Công ty Xây dựng Công trình giao thông 5 (1996 - 2002) biết ông là người có tài năng thực sự nên đã mời ông về làm Giám đốc Xí nghiệp 545 (thuộc CIENCO 5) tại Quảng Ninh vào tháng 9 năm 2000.\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Thân Đức Nam",
+          "relation": "CEO_OF",
+          "target": "Xí nghiệp 545",
+          "quote": "Ông Phạm Tuân - Tổng Giám đốc Tổng Công ty Xây dựng Công trình giao thông 5 (1996 - 2002) biết ông là người có tài năng thực sự nên đã mời ông về làm Giám đốc Xí nghiệp 545 (thuộc CIENCO 5) tại Quảng Ninh vào tháng 9 năm 2000."
+        }
+      ]
+    },
+    {
+      "source_input": {
+        "page": "Tổng công ty Công nghiệp Tàu thủy",
+        "revision": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+        "text": "Tổng Công ty Hàng hải Việt Nam Vinalines nói rằng không thể tiếp nhận 12 công ty con của Vinashin theo yêu cầu của Chính phủ."
+      },
+      "input_sha256": "154b5d59590e3f7905d05f122349e7de87cbc9979675ad54ecc444cc55d72476",
+      "raw_response": "{ \"edges\": [ { \"source\": \"Tổng Công ty Hàng hải Việt Nam Vinalines\", \"relation\": \"LISTED_ON\", \"target\": \"Tổng công ty Công nghiệp Tàu thủy\", \"quote\": \"Tổng Công ty Hàng hải Việt Nam Vinalines nói rằng không thể tiếp nhận 12 công ty con của Vinashin theo yêu cầu của Chính phủ.\" } ] }",
+      "source_bound_candidates": [
+        {
+          "source": "Tổng Công ty Hàng hải Việt Nam Vinalines",
+          "relation": "LISTED_ON",
+          "target": "Tổng công ty Công nghiệp Tàu thủy",
+          "quote": "Tổng Công ty Hàng hải Việt Nam Vinalines nói rằng không thể tiếp nhận 12 công ty con của Vinashin theo yêu cầu của Chính phủ."
+        }
+      ]
+    }
+  ],
+  "completed_at": "2026-11-11T04:34:40.156903+00:00"
+}

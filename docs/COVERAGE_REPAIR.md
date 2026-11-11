@@ -48,6 +48,34 @@ Kết quả được ghi vào `precision.json` cạnh mẫu cố định; không
 
 ## Kiểm tra phát triển sau checkpoint
 
+### Đợt thử 160 trang sau bản 1.305 nút
+
+Hai lần chạy cùng 160 nguồn và cùng 8.809 trang phục vụ định danh cho 552 rồi
+1.291 nút, 548 rồi 1.326 cạnh. Phần tăng gồm 776 cạnh niêm yết, một cạnh chủ tịch
+và một cạnh tổng giám đốc. Khi lọc từ toàn đồ thị cũ theo trang bằng chứng,
+chỉ có 544 cạnh của 160 trang, vì bước phân giải đồng danh sử dụng đồ thị đầy đủ.
+Mã phiên bản, đầu vào và ví dụ cụ thể nằm trong `results/coverage_trial/`.
+
+Bảng tại phiên bản vi:66053/74368964 ghi mã BBT của Công ty Cổ phần Bông Bạch
+Tuyết tại HOSE và BCC của Công ty Cổ phần Xi măng Bỉm Sơn tại HNX. Bộ đọc
+kiểm tra doanh nghiệp đứng tên, tiêu đề cột, ký hiệu và bài của sở giao dịch.
+Nó loại chứng chỉ quỹ, OTC và UPCoM. Các dòng cùng mã và sở nhưng có tên
+pháp nhân chưa thống nhất được giữ ngoài kết quả. Thời điểm niêm yết trong
+dòng nguồn chỉ là ghi nhận lịch sử.
+
+Đọc mục công ty thành viên qua danh sách cấp đầu giữ riêng quan hệ thành viên.
+Nếu cùng cặp đã có quan hệ công ty con thì bỏ cạnh thành viên yếu hơn.
+Danh sách chức vụ lồng nhau dùng nhãn mục cha và ngữ cảnh hội đồng quản trị.
+Trên toàn bộ 8.809 trang, các sửa đổi này cùng bộ đọc bảng cho 2.090 nút và
+2.064 cạnh, 17 loại. Audit cấu trúc đạt. Tất cả cạnh niêm yết ở mốc này
+cùng đến từ một nguồn phát triển, nằm ngoài mẫu holdout dùng để chấm.
+
+Thử tải 80 tên pháp nhân mới theo đúng tiêu đề không thu được bài tiếng Việt.
+Năm truy vấn theo quan hệ tìm được 73 bài mới. Ở mốc 8.882 trang, bộ đọc
+chức danh kèm tên doanh nghiệp trong cùng ô cho kết quả chung 2.108 nút,
+2.086 cạnh. Bảng tài sản chỉ hỗ trợ chức vụ nếu ô chức danh nêu doanh nghiệp.
+Việc xuất hiện ở cột nguồn tài sản không tự tạo cạnh sở hữu.
+
 Sau checkpoint, trợ lý kiểm tra 20 cạnh có bằng chứng văn xuôi được chọn ngẫu nhiên trong **tập phát triển** (seed `2026111017`). Có 11 cạnh được đánh dấu đúng sơ bộ và 9 cạnh có ít nhất một lỗi. Đây không phải Precision tổng thể, không phải tập holdout và không phải kiểm chứng độc lập. Chi tiết nằm trong `results/development_text_sample.json` và `results/development_text_sample_review.json`.
 
 Các lỗi gồm tên doanh nghiệp bị kéo dài sang mệnh đề thời gian, bí danh ngắn khớp nhầm đầu tên dài hơn, chủ tịch hội đồng sáng lập bị đồng nhất với chủ tịch HĐQT, thời gian bị lấy từ mệnh đề khác, và thuộc tính của hai người trong một câu ghi đè cùng bản ghi bằng chứng. Các lỗi này đã có sửa mã và kiểm thử hồi quy. Mẫu kiểm duyệt 16:55 vẫn là bản đóng băng trước các sửa này; không dùng nhãn của nó để tuyên bố chất lượng bản mới.

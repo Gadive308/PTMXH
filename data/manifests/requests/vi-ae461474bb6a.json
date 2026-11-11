@@ -1,0 +1,31 @@
+{
+  "language": "vi",
+  "requested_titles": [
+    "Levi Strauss",
+    "John de Mol",
+    "Hasso Plattner",
+    "POSCO",
+    "Giám đốc công nghệ thông tin",
+    "Lý Khai Phục",
+    "CJ CGV",
+    "Oppo",
+    "Cinemax",
+    "Jeff Bezos",
+    "Võ Văn Trác",
+    "Ted Turner",
+    "Vivo",
+    "Đoàn Ngọc Hải",
+    "Lạc Thị ảnh nghiệp",
+    "Tập đoàn điện ảnh Trung Quốc",
+    "Rick Rubin",
+    "Amancio Ortega",
+    "Nguyễn Quang Dũng",
+    "Ngân hàng Tái thiết Đức"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:24:23.432741+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:24:23.477384+00:00"
+}

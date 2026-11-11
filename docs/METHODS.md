@@ -137,6 +137,22 @@ collector mới với giới hạn khác không bảo đảm cùng số trang ho
 
 ## Phân tích mạng
 
+Các bảng đối chiếu tách mạng sáng lập, lãnh đạo, sở hữu, công ty con và giao
+dịch khỏi thành viên tập đoàn và niêm yết. Số nút trong các nhóm có thể giao
+nhau. Mỗi lần nhắc cùng một quan hệ chỉ thêm bằng chứng.
+
+Phiên bản cũ của một bài doanh nghiệp dùng cùng mã trang trong bộ định danh.
+Manifest giữ riêng danh sách phiên bản quan sát và phiên bản dùng để định
+danh. Mỗi bằng chứng lưu `revision_id` cùng `as_of_revision_timestamp` đối
+với quan sát lưu trữ. Chức vụ ghi ở bản cũ là chức vụ được bài ghi nhận vào
+thời điểm đó. Ngày của phiên bản không tự trở thành ngày bổ nhiệm hoặc miễn
+nhiệm. Audit đối chiếu cả mã trang và mã phiên bản cho tên và quan hệ.
+
+Phép thử mô hình Qwen chạy cục bộ dùng 24 câu trong tập phát triển, lưu cấu
+hình, prompt, đầu ra thô và đoạn nguồn tại `results/coverage_trial/local_model_probe.json`.
+Trợ lý rà soát 20 đề xuất khớp tên và đoạn trích, thấy 2 bộ ba được câu nguồn
+hỗ trợ. Toàn bộ đề xuất của phép thử nằm ngoài dữ liệu chấp nhận.
+
 `analysis.py` đọc ngược từ Neo4j đã nhập. Degree Cypher đếm các cạnh đã chấp nhận;
 thành phần, cộng đồng Louvain và đường đi dùng đồ thị vô hướng gộp quan hệ song
 song thành một kề. PageRank dùng đồ thị đơn có hướng theo schema: các quan hệ

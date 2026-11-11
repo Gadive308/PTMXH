@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Takashimaya",
+    "ComfortDelGro",
+    "GM-AvtoVAZ",
+    "Lance Krall",
+    "Lion Group",
+    "David Belle",
+    "Cuisine of Toronto",
+    "FAW Toyota",
+    "List of Mazda facilities",
+    "Frank Jao",
+    "Universal Robina",
+    "The Miss Globe",
+    "List of Catholic saints",
+    "Long An FC",
+    "Beer in Asia",
+    "PressReader",
+    "List of Toyota factories",
+    "Banking in Vietnam",
+    "History (Southeast Asian TV channel)",
+    "GAC Honda"
+  ],
+  "missing_titles": [],
+  "invalid_titles": [],
+  "retrieved_at": "2026-11-11T04:27:10.212835+00:00",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-11-11T04:27:10.270856+00:00"
+}
