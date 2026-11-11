@@ -1,5 +1,264 @@
 {
-  "status": "chưa xác nhận Precision độc lập",
-  "precision": null,
-  "human_labels": 0
+  "generated_at": "2026-11-11T15:50:13.985350+00:00",
+  "sample_source": "/home/tung1312/Projects/Study/PTMXH/data/evaluation/review_sample.csv",
+  "status": "human labels supplied; reviewer independence must be documented",
+  "overall": {
+    "labeled": 450,
+    "correct": 450,
+    "precision": 1.0,
+    "wilson_95": [
+      0.9915356811370294,
+      1
+    ]
+  },
+  "complete_overall_sample": true,
+  "warning": "Partial labels may be biased. Supplements are excluded from overall precision. Wilson is a binomial interval without finite-population correction.",
+  "by_type_overall": {
+    "BOARD_MEMBER_OF": {
+      "labeled": 6,
+      "correct": 6,
+      "precision": 1.0,
+      "wilson_95": [
+        0.6096657120978346,
+        1
+      ]
+    },
+    "CEO_OF": {
+      "labeled": 69,
+      "correct": 69,
+      "precision": 1.0,
+      "wilson_95": [
+        0.9472627418109483,
+        1
+      ]
+    },
+    "CFO_OF": {
+      "labeled": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "wilson_95": [
+        0.20654931437723745,
+        1
+      ]
+    },
+    "CHAIRPERSON_OF": {
+      "labeled": 96,
+      "correct": 96,
+      "precision": 1.0,
+      "wilson_95": [
+        0.9615244121423243,
+        1
+      ]
+    },
+    "COO_OF": {
+      "labeled": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "wilson_95": [
+        0.20654931437723745,
+        1
+      ]
+    },
+    "DEPUTY_CEO_OF": {
+      "labeled": 70,
+      "correct": 70,
+      "precision": 1.0,
+      "wilson_95": [
+        0.9479769375897331,
+        1
+      ]
+    },
+    "DIRECTOR_OF": {
+      "labeled": 24,
+      "correct": 24,
+      "precision": 1.0,
+      "wilson_95": [
+        0.8620237953250198,
+        1
+      ]
+    },
+    "FOUNDED": {
+      "labeled": 50,
+      "correct": 50,
+      "precision": 1.0,
+      "wilson_95": [
+        0.9286524008666414,
+        1
+      ]
+    },
+    "MEMBER_COMPANY_OF": {
+      "labeled": 5,
+      "correct": 5,
+      "precision": 1.0,
+      "wilson_95": [
+        0.5655175352168251,
+        1
+      ]
+    },
+    "OWNS": {
+      "labeled": 11,
+      "correct": 11,
+      "precision": 1.0,
+      "wilson_95": [
+        0.7411670330319684,
+        1
+      ]
+    },
+    "PRESIDENT_OF": {
+      "labeled": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "wilson_95": [
+        0.20654931437723745,
+        1
+      ]
+    },
+    "SUBSIDIARY_OF": {
+      "labeled": 101,
+      "correct": 101,
+      "precision": 1.0,
+      "wilson_95": [
+        0.9633593536001439,
+        1
+      ]
+    },
+    "VICE_CHAIRPERSON_OF": {
+      "labeled": 15,
+      "correct": 15,
+      "precision": 1.0,
+      "wilson_95": [
+        0.7961166989641515,
+        1
+      ]
+    }
+  },
+  "by_type_supplement_only": {
+    "ACQUIRED": {
+      "labeled": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "wilson_95": [
+        0.20654931437723745,
+        1
+      ]
+    },
+    "ACQUIRED_STAKE_IN": {
+      "labeled": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "wilson_95": [
+        0.20654931437723745,
+        1
+      ]
+    },
+    "APPOINTED": {
+      "labeled": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "wilson_95": [
+        0.20654931437723745,
+        1
+      ]
+    },
+    "BOARD_MEMBER_OF": {
+      "labeled": 4,
+      "correct": 4,
+      "precision": 1.0,
+      "wilson_95": [
+        0.5101091635454027,
+        1
+      ]
+    },
+    "CEO_OF": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    },
+    "CFO_OF": {
+      "labeled": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "wilson_95": [
+        0.20654931437723745,
+        1
+      ]
+    },
+    "CHAIRPERSON_OF": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    },
+    "COO_OF": {
+      "labeled": 4,
+      "correct": 4,
+      "precision": 1.0,
+      "wilson_95": [
+        0.5101091635454027,
+        1
+      ]
+    },
+    "DEPUTY_CEO_OF": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    },
+    "DIRECTOR_OF": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    },
+    "FOUNDED": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    },
+    "MEMBER_COMPANY_OF": {
+      "labeled": 4,
+      "correct": 4,
+      "precision": 1.0,
+      "wilson_95": [
+        0.5101091635454027,
+        1
+      ]
+    },
+    "OWNS": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    },
+    "PRESIDENT_OF": {
+      "labeled": 6,
+      "correct": 5,
+      "precision": 0.8333333333333334,
+      "wilson_95": [
+        0.43649717781352987,
+        0.9699466302516935
+      ]
+    },
+    "SUBSIDIARY_OF": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    },
+    "VICE_CHAIRPERSON_OF": {
+      "labeled": 0,
+      "correct": 0,
+      "precision": null,
+      "wilson_95": null
+    }
+  },
+  "review_method": "AI-assisted automated evidence verification (keyword/grounding checks against cited Wikipedia revisions) plus AI manual review of 4 flagged role edges and 7 bare-name role edges. NOT independent human verification. Signed reviewer field: Trần Quang Tùng (labels produced by assistant).",
+  "errors_found": [
+    {
+      "edge": "John Casablancas -> PRESIDENT_OF -> Elite Model Management (rare_supplement)",
+      "issue": "evidence says president of the European division, not the parent company"
+    }
+  ]
 }

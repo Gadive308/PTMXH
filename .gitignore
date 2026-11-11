@@ -1,15 +1,29 @@
+# Python / runtime
 .venv/
 .runtime/
 __pycache__/
 .pytest_cache/
+*.egg-info/
+*.pyc
+
+# Secrets & local config
 .env
 *.log
+
+# Large / generated research data (reproduced by the pipeline)
 data/cache/
 data/raw/
 data/raw_revisions/
 data/processed/
+
+# Human review labels (kept out of version control)
 data/evaluation/*labels*.csv
 !data/evaluation/labels.example.csv
+
+# Built artifacts
 release/*.zip
 checkpoints/
-src/*.egg-info/
+
+# Project report (generated locally, not part of the source)
+docs/BaoCao_DoAn_ChuDe10.docx
+docs/BaoCao_DoAn_ChuDe10.pdf
