@@ -1,0 +1,198 @@
+{
+  "scope": "Snapshot existence and embedded reference metadata only. External factual verification is pending Phase 8.",
+  "source_sha256": "b40d71352397991250d47fd5ae7dbed2f79949884a729b5ea69b5712e79c6402",
+  "edge_query": "MATCH (s)-[r]->(t) WHERE r.id IN $ids AND r.dataset='vnbizgraph'\nRETURN s.id AS source_id,s.name AS source,t.id AS target_id,t.name AS target,\ntype(r) AS type,r.id AS edge_id,r.review_status AS review,r.evidence_ids AS evidence_ids,r.evidence_json AS records ORDER BY edge_id",
+  "ids": [
+    "edge:28947707a6be83f37065662c",
+    "edge:a5af1277d7d31aa37b382b1a",
+    "edge:a20cb39145f277a5384dc47f",
+    "edge:169e06cbdb201803a49f695c",
+    "edge:32cb438f6943717af8e77901"
+  ],
+  "edges": [
+    {
+      "source_id": "mention:a69bed5285e4b095148afba5",
+      "source": "Công ty TNHH một thành viên Quản lý nợ",
+      "target_id": "wp:en:64148901",
+      "target": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+      "type": "SUBSIDIARY_OF",
+      "edge_id": "edge:169e06cbdb201803a49f695c",
+      "review": "accepted_rule_unreviewed",
+      "evidence_ids": [
+        "ev:b3ff1bde481a477c12d5ca67",
+        "ev:932c07c9b29b2f7181f829d0",
+        "ev:02ba87ca83ca72fd48dc5e2a",
+        "ev:fec95f875ab3fe20aef2902d",
+        "ev:babe518ae004bcefd8854300",
+        "ev:2bf0079b9be034b6a04591b9",
+        "ev:c152b793cc070ca3c7858e0f",
+        "ev:232099376d5a91e66cd78454",
+        "ev:6bb425dd46fbf41866fc9cde",
+        "ev:d2794b29f8643e7ff9431070"
+      ],
+      "sample": [
+        {
+          "id": "ev:b3ff1bde481a477c12d5ca67",
+          "title": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75701889",
+          "locator": "infobox.subsid",
+          "raw_excerpt": "Công ty TNHH một thành viên Quản lý nợ"
+        }
+      ]
+    },
+    {
+      "source_id": "wp:vi:242981",
+      "source": "Quang Vinh (ca sĩ)",
+      "target_id": "wp:en:64148901",
+      "target": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+      "type": "FOUNDED",
+      "edge_id": "edge:28947707a6be83f37065662c",
+      "review": "accepted_rule_unreviewed",
+      "evidence_ids": [
+        "ev:5290be68b3c4298bb661334f",
+        "ev:8259f82edfb9210147816361",
+        "ev:dfbd7049b7b14ef8a3fe6ccd",
+        "ev:bc27667ba27f4764dbcdf181",
+        "ev:7505fd9e9165ffd154740fb4"
+      ],
+      "sample": [
+        {
+          "id": "ev:5290be68b3c4298bb661334f",
+          "title": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75701889",
+          "locator": "infobox.founder+foundation",
+          "raw_excerpt": "founder = [[Hoàng Quang Vinh]]\nfoundation = {{Ngày bắt đầu và tuổi/sandbox|1993|9|27|df=yes}}"
+        }
+      ]
+    },
+    {
+      "source_id": "mention:4df5dac8655457948e8f5020",
+      "source": "Công ty cổ phần Chứng khoán Kỹ thương",
+      "target_id": "wp:en:64148901",
+      "target": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+      "type": "SUBSIDIARY_OF",
+      "edge_id": "edge:32cb438f6943717af8e77901",
+      "review": "accepted_rule_unreviewed",
+      "evidence_ids": [
+        "ev:99dd8658b67855dd0d7f44ad",
+        "ev:b0feac89b56c6555bc2a56ff",
+        "ev:2557e693a795b9641639b549",
+        "ev:eafa1c37bc9fd7010078b278",
+        "ev:16704b982fc7a020ef6c5721",
+        "ev:f04bb5024e851c8ff653b7cb",
+        "ev:4766af3ef8ff4650caf21e2b",
+        "ev:921dcdd2ba8f1c5ef1b7e92a",
+        "ev:7e91aa66c34a05e5d67142aa",
+        "ev:d2079ef8de825642f96f38dc"
+      ],
+      "sample": [
+        {
+          "id": "ev:99dd8658b67855dd0d7f44ad",
+          "title": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75701889",
+          "locator": "infobox.subsid",
+          "raw_excerpt": "Công ty cổ phần Chứng khoán Kỹ thương"
+        }
+      ]
+    },
+    {
+      "source_id": "mention:de28c0754376acd0251023af",
+      "source": "Công ty TNHH Quản lý quỹ Kỹ thương",
+      "target_id": "wp:en:64148901",
+      "target": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+      "type": "SUBSIDIARY_OF",
+      "edge_id": "edge:a20cb39145f277a5384dc47f",
+      "review": "accepted_rule_unreviewed",
+      "evidence_ids": [
+        "ev:4fc50c375e11c84105d6af8a",
+        "ev:d9fec7c69970d1b3e66b1c37",
+        "ev:f94e0ea516e155ca3d14144d",
+        "ev:649e2e00cba6d4914f2b14a5",
+        "ev:a279f6141e433d3ebf5f0d08",
+        "ev:13b12b91b3c47d519dcea085",
+        "ev:864fde72b3eb5a6d20e9d97e",
+        "ev:ca2f596d4926552a48f929b8",
+        "ev:f32cd59d2b881f54cfa193c6",
+        "ev:12cd6abe02867144ef0e2b72"
+      ],
+      "sample": [
+        {
+          "id": "ev:4fc50c375e11c84105d6af8a",
+          "title": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75701889",
+          "locator": "infobox.subsid",
+          "raw_excerpt": "Công ty TNHH Quản lý quỹ Kỹ thương."
+        }
+      ]
+    },
+    {
+      "source_id": "mention:2d8b23799c23af22b5cb7ab8",
+      "source": "Hoàng Quang Vinh",
+      "target_id": "wp:en:64148901",
+      "target": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+      "type": "FOUNDED",
+      "edge_id": "edge:a5af1277d7d31aa37b382b1a",
+      "review": "accepted_rule_unreviewed",
+      "evidence_ids": [
+        "ev:0d2257f3f3a5274dd4527341",
+        "ev:d936871d2454df117060594c",
+        "ev:02b99460beb3e3ef6f43bda2",
+        "ev:725d68671afde977d20ab5a2",
+        "ev:b6519d2d2c53dd83cc0c20ae"
+      ],
+      "sample": [
+        {
+          "id": "ev:0d2257f3f3a5274dd4527341",
+          "title": "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75701889",
+          "locator": "infobox.founder",
+          "raw_excerpt": "[[Hoàng Quang Vinh]]\nfoundation = {{Ngày bắt đầu và tuổi/sandbox|1993|9|27|df=yes}}"
+        }
+      ]
+    }
+  ],
+  "node_query": "MATCH (o:Organization:VNBusinessEntity)\nWHERE toLower(o.name) CONTAINS $term OR any(a IN o.aliases WHERE toLower(a) CONTAINS $term)\nRETURN o.id AS id,o.name AS name,[a IN o.aliases WHERE toLower(a) CONTAINS $term][..4] AS matching_aliases\nORDER BY o.name LIMIT 5",
+  "nodes": {
+    "acb securities": [
+      {
+        "id": "mention:1308c732cc3b95cf9a45a213",
+        "name": "ACB Securities, ACB Leasing, ACB Real Estate",
+        "matching_aliases": [
+          "ACB Securities, ACB Leasing, ACB Real Estate"
+        ]
+      }
+    ],
+    "avg trong thương vụ": [
+      {
+        "id": "mention:2ecb594933debfc2bd861d64",
+        "name": "AVG trong thương vụ Mobifone mua AVG",
+        "matching_aliases": [
+          "AVG trong thương vụ Mobifone mua AVG"
+        ]
+      }
+    ],
+    "angkor dairy": [
+      {
+        "id": "mention:869680ddb13aaee37642d041",
+        "name": "Angkor Dairy Products Co., LTD, Phmon Penh, Cambodia. Producer of major Cambodian dairy brand Angkormilk",
+        "matching_aliases": [
+          "Angkor Dairy Products Co., LTD, Phmon Penh, Cambodia. Producer of major Cambodian dairy brand Angkormilk"
+        ]
+      },
+      {
+        "id": "mention:6107579b176ba377d2b521f1",
+        "name": "Angkor Dairy Products Co., LTD, Phmon Penh, Cambodia. Producter of major Cambodian dairy brand Angkormilk",
+        "matching_aliases": [
+          "Angkor Dairy Products Co., LTD, Phmon Penh, Cambodia. Producter of major Cambodian dairy brand Angkormilk"
+        ]
+      },
+      {
+        "id": "mention:9136052e694f47d352244380",
+        "name": "Angkor Dairy Products Co., LTD, Phnom Penh, Cambodia. Producer of major Cambodian dairy brand Angkormilk",
+        "matching_aliases": [
+          "Angkor Dairy Products Co., LTD, Phnom Penh, Cambodia. Producer of major Cambodian dairy brand Angkormilk"
+        ]
+      }
+    ]
+  }
+}

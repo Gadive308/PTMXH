@@ -1,0 +1,320 @@
+[
+  {
+    "id": "U01",
+    "question": "Theo dữ liệu đồ thị, ai từng sáng lập BHD?",
+    "raw_model_responses": [
+      "{ \"intent\": \"direct_relationship\", \"mentions\": [ {\"text\": \"BHD\", \"label\": \"Organization\"} ], \"relationship_hints\": [  ], \"hops\": 1, \"temporal\": { \"mode\": \"unspecified\", \"phrase\": null }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Person\", \"clarification\": null }"
+    ],
+    "interpretation": {
+      "intent": "direct_relationship",
+      "mentions": [
+        {
+          "text": "BHD",
+          "label": "Organization"
+        }
+      ],
+      "expected_label": "Person",
+      "relationship_hints": [
+        "FOUNDED"
+      ],
+      "hops": 1,
+      "temporal": {
+        "mode": "historical",
+        "phrase": "từng"
+      },
+      "aggregation": "none",
+      "ranking": "none",
+      "limit": null,
+      "analytics": [],
+      "clarification": null,
+      "asks_existence": false,
+      "context_references": []
+    },
+    "plan": {
+      "request": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "BHD",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "historical",
+          "phrase": "từng"
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "state": "ready",
+      "reason": null,
+      "clarification_kind": null,
+      "template": "neighbors",
+      "entity_ids": [
+        "wp:vi:3436118"
+      ],
+      "steps": [
+        {
+          "relationship": "FOUNDED",
+          "stored_source": [
+            "Person",
+            "VNBusinessEntity"
+          ],
+          "stored_target": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "direction": "incoming"
+        }
+      ],
+      "allowed_patterns": [
+        [
+          [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "FOUNDED",
+          [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        ],
+        [
+          [
+            "Person",
+            "VNBusinessEntity"
+          ],
+          "FOUNDED",
+          [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        ]
+      ],
+      "path_direction": null,
+      "max_hops": 1,
+      "limit": 100,
+      "links": [
+        {
+          "mention": {
+            "text": "BHD",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:vi:3436118",
+              "name": "BHD",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "BHD",
+              "similarity": 100
+            }
+          ]
+        }
+      ],
+      "count_target": null
+    },
+    "status": "insufficient_temporal_evidence",
+    "reason": "Some candidate paths lack temporal support"
+  },
+  {
+    "id": "U03",
+    "question": "ANA là tổ chức nào trong đồ thị này?",
+    "raw_model_responses": [
+      "{\n  \"intent\": \"entity_info\",\n  \"mentions\": [\n    {\n      \"text\": \"ANA\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [],\n  \"expected_label\": \"Organization\"\n}"
+    ],
+    "interpretation": {
+      "intent": "entity_info",
+      "mentions": [
+        {
+          "text": "ANA",
+          "label": "Organization"
+        }
+      ],
+      "expected_label": "Organization",
+      "relationship_hints": [],
+      "hops": 1,
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "aggregation": "none",
+      "ranking": "none",
+      "limit": null,
+      "analytics": [],
+      "clarification": null,
+      "asks_existence": false,
+      "context_references": []
+    },
+    "plan": {
+      "request": {
+        "intent": "entity_info",
+        "mentions": [
+          {
+            "text": "ANA",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "state": "ready",
+      "reason": null,
+      "clarification_kind": null,
+      "template": "entity_by_id",
+      "entity_ids": [
+        "wp:en:249482"
+      ],
+      "steps": [],
+      "allowed_patterns": [],
+      "path_direction": null,
+      "max_hops": 0,
+      "limit": 100,
+      "links": [
+        {
+          "mention": {
+            "text": "ANA",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:249482",
+              "name": "All Nippon Airways",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_alias",
+              "matched_name": "ANA",
+              "similarity": 100
+            }
+          ]
+        }
+      ],
+      "count_target": null
+    },
+    "status": "invalid_plan",
+    "reason": "Unexpected traversal"
+  },
+  {
+    "id": "U07",
+    "question": "Có bao nhiêu công ty con khác nhau được ghi nhận trong đồ thị?",
+    "raw_model_responses": [
+      "{\n  \"intent\": \"aggregation\",\n  \"mentions\": [\n    {\n      \"text\": \"công ty\",\n      \"label\": \"Organization\"\n    },\n    {\n      \"text\": \"con\",\n      \"label\": null\n    }\n  ],\n  \"relationship_hints\": [\n    \"SUBSIDIARY_OF\"\n  ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"count\",\n  \"ranking\": \"none\",\n  \"analytics\": [],\n  \"expected_label\": \"Organization\",\n  \"clarification\": null\n}"
+    ],
+    "interpretation": {
+      "intent": "aggregation",
+      "mentions": [
+        {
+          "text": "con",
+          "label": null
+        }
+      ],
+      "expected_label": "Organization",
+      "relationship_hints": [
+        "SUBSIDIARY_OF"
+      ],
+      "hops": 1,
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "aggregation": "count",
+      "ranking": "none",
+      "limit": null,
+      "analytics": [],
+      "clarification": null,
+      "asks_existence": false,
+      "context_references": []
+    },
+    "plan": {
+      "request": {
+        "intent": "aggregation",
+        "mentions": [
+          {
+            "text": "con",
+            "label": null
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "state": "clarification",
+      "reason": "Chưa tìm thấy “con”. Vui lòng cung cấp tên đầy đủ hoặc bí danh.",
+      "clarification_kind": "entity_not_found",
+      "template": null,
+      "entity_ids": [],
+      "steps": [],
+      "allowed_patterns": [
+        [
+          [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "SUBSIDIARY_OF",
+          [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        ]
+      ],
+      "path_direction": null,
+      "max_hops": 0,
+      "limit": 100,
+      "links": [
+        {
+          "mention": {
+            "text": "con",
+            "label": null
+          },
+          "status": "not_found",
+          "candidates": []
+        }
+      ],
+      "count_target": null
+    },
+    "status": "clarification_required",
+    "reason": "Chưa tìm thấy “con”. Vui lòng cung cấp tên đầy đủ hoặc bí danh."
+  }
+]

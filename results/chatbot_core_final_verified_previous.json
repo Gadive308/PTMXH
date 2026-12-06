@@ -1,0 +1,3982 @@
+{
+  "started": "2026-11-30T07:41:35.005141+00:00",
+  "model": "qwen3:4b-instruct",
+  "fixture_sha256": "4a4acf82a168d512c644fe4df346d14ade30a29c362aa76507201d6fa7be6d60",
+  "cases": [
+    {
+      "id": "H01",
+      "category": "entity",
+      "expected": {
+        "id": "H01",
+        "category": "entity",
+        "question": "Hồ sơ của Tổng công ty Giấy Việt Nam trong mạng có thông tin gì?",
+        "intent": "entity_info",
+        "status": "success",
+        "mentions": [
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "canonical": [
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "hints": [],
+        "reference": {
+          "kind": "node",
+          "params": {
+            "a": "Tổng công ty Giấy Việt Nam"
+          }
+        }
+      },
+      "question": "Hồ sơ của Tổng công ty Giấy Việt Nam trong mạng có thông tin gì?",
+      "understanding": {
+        "intent": "entity_info",
+        "mentions": [
+          {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:vi:3159050",
+              "name": "Tổng công ty Giấy Việt Nam",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Tổng công ty Giấy Việt Nam",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "entity_info",
+          "mentions": [
+            {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": "Organization",
+          "relationship_hints": [],
+          "hops": null,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "entity_by_id",
+        "entity_ids": [
+          "wp:vi:3159050"
+        ],
+        "steps": [],
+        "allowed_patterns": [],
+        "path_direction": null,
+        "max_hops": 0,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:vi:3159050",
+                "name": "Tổng công ty Giấy Việt Nam",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Tổng công ty Giấy Việt Nam",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH (n:VNBusinessEntity) WHERE ($expected IS NULL OR $expected IN labels(n)) AND any(b IN $bindings WHERE n.id=b.id AND all(x IN b.labels WHERE x IN labels(n))) RETURN [n{.id,.name,.aliases,labels:labels(n)}] AS nodes LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "wp:vi:3159050"
+          ],
+          "limit": 100,
+          "expected": "Organization",
+          "bindings": [
+            {
+              "id": "wp:vi:3159050",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ]
+            }
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [
+          {
+            "name": "Tổng công ty Giấy Việt Nam",
+            "id": "wp:vi:3159050",
+            "aliases": [
+              "Tổng công ty Giấy Việt Nam",
+              "Vinapaco"
+            ],
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          }
+        ],
+        "relationships": [],
+        "paths": [],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Tổng công ty Giấy Việt Nam"
+            }
+          },
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Tổng công ty Giấy Việt Nam"
+            }
+          }
+        ],
+        "bindings": [
+          "wp:vi:3159050"
+        ],
+        "rows": [
+          {
+            "id": "wp:vi:3159050",
+            "name": "Tổng công ty Giấy Việt Nam",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          }
+        ],
+        "evidence_problems": []
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.092
+    },
+    {
+      "id": "H02",
+      "category": "chair_in",
+      "expected": {
+        "id": "H02",
+        "category": "chair_in",
+        "question": "Chủ tịch của Tổng công ty Giấy Việt Nam là ai?",
+        "intent": "direct_relationship",
+        "status": "success",
+        "mentions": [
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "canonical": [
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "reference": {
+          "kind": "paths",
+          "match": "(o:Organization {name:$a})<-[:CHAIRPERSON_OF]-(p:Person)",
+          "params": {
+            "a": "Tổng công ty Giấy Việt Nam"
+          }
+        }
+      },
+      "question": "Chủ tịch của Tổng công ty Giấy Việt Nam là ai?",
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:vi:3159050",
+              "name": "Tổng công ty Giấy Việt Nam",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Tổng công ty Giấy Việt Nam",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "direct_relationship",
+          "mentions": [
+            {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": "Person",
+          "relationship_hints": [
+            "CHAIRPERSON_OF"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "neighbors",
+        "entity_ids": [
+          "wp:vi:3159050"
+        ],
+        "steps": [
+          {
+            "relationship": "CHAIRPERSON_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "allowed_patterns": [
+          [
+            [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "CHAIRPERSON_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:vi:3159050",
+                "name": "Tổng công ty Giấy Việt Nam",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Tổng công ty Giấy Việt Nam",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)<-[r0]-(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND type(r0)=$type0 AND all(x IN $labels0 WHERE x IN labels(n)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN supported, [v IN nodes(p) | v{.id,.name,labels:labels(v)}] AS nodes, [r IN relationships(p) | r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,.event_year,.temporal_status,.review_status,.evidence_ids}] AS edges ORDER BY (supported IS NULL), length(p) LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "wp:vi:3159050"
+          ],
+          "limit": 100,
+          "expected": "Person",
+          "first_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "type0": "CHAIRPERSON_OF",
+          "labels0": [
+            "Person",
+            "VNBusinessEntity"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [
+          {
+            "name": "Tổng công ty Giấy Việt Nam",
+            "id": "wp:vi:3159050",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          },
+          {
+            "name": "Hoàng Quốc Lâm",
+            "id": "mention:14d16fe5ae0a4702a0364ca0",
+            "labels": [
+              "VNBusinessEntity",
+              "Person"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "temporal_status": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "evidence_ids": [
+              "ev:e76f8953ee3aa96578cd5cda",
+              "ev:d466b08f5ebaf45d2a960b58",
+              "ev:8ca6ab6fc0f55da0e90384cb",
+              "ev:efc70deca50399f0ab53353b",
+              "ev:caa7b7b1b6b1362fecb33cd9",
+              "ev:9ae038fbb2d96eda113c46dd",
+              "ev:cb0bc0f4081b02100f892127"
+            ],
+            "source": "mention:14d16fe5ae0a4702a0364ca0",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:a44908f37e8bbfd20e8dcdbb",
+            "type": "CHAIRPERSON_OF",
+            "event_year": null,
+            "target": "wp:vi:3159050"
+          }
+        ],
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:3159050",
+              "mention:14d16fe5ae0a4702a0364ca0"
+            ],
+            "relationships": [
+              "edge:a44908f37e8bbfd20e8dcdbb"
+            ]
+          }
+        ],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Tổng công ty Giấy Việt Nam"
+            }
+          },
+          {
+            "statement": "MATCH audit_path=(o:Organization {name:$a})<-[:CHAIRPERSON_OF]-(p:Person)\nWHERE all(edge IN relationships(audit_path) WHERE edge.dataset='vnbizgraph')\nRETURN [v IN nodes(audit_path) | {id:v.id,name:v.name,labels:labels(v)}] AS nodes,\n [e IN relationships(audit_path) | {id:e.id,type:type(e),source:startNode(e).id,target:endNode(e).id,\n event_year:e.event_year,temporal_status:e.temporal_status,review_status:e.review_status,\n evidence_ids:e.evidence_ids,embedded:e.evidence_json}] AS edges LIMIT 1001",
+            "parameters": {
+              "a": "Tổng công ty Giấy Việt Nam"
+            }
+          }
+        ],
+        "bindings": [
+          "wp:vi:3159050"
+        ],
+        "rows": [
+          {
+            "nodes": [
+              {
+                "name": "Tổng công ty Giấy Việt Nam",
+                "id": "wp:vi:3159050",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "Hoàng Quốc Lâm",
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Person"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision",
+                  "unspecified_at_revision"
+                ],
+                "evidence_ids": [
+                  "ev:e76f8953ee3aa96578cd5cda",
+                  "ev:d466b08f5ebaf45d2a960b58",
+                  "ev:8ca6ab6fc0f55da0e90384cb",
+                  "ev:efc70deca50399f0ab53353b",
+                  "ev:caa7b7b1b6b1362fecb33cd9",
+                  "ev:9ae038fbb2d96eda113c46dd",
+                  "ev:cb0bc0f4081b02100f892127"
+                ],
+                "source": "mention:14d16fe5ae0a4702a0364ca0",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:a44908f37e8bbfd20e8dcdbb",
+                "type": "CHAIRPERSON_OF",
+                "event_year": null,
+                "target": "wp:vi:3159050"
+              }
+            ],
+            "uncertain": false
+          }
+        ],
+        "evidence_problems": [],
+        "display_cap": 100
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.478
+    },
+    {
+      "id": "H03",
+      "category": "chair_out",
+      "expected": {
+        "id": "H03",
+        "category": "chair_out",
+        "question": "Hoàng Quốc Lâm giữ chức chủ tịch tại tổ chức nào?",
+        "intent": "direct_relationship",
+        "status": "success",
+        "mentions": [
+          "Hoàng Quốc Lâm"
+        ],
+        "canonical": [
+          "Hoàng Quốc Lâm"
+        ],
+        "hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "reference": {
+          "kind": "paths",
+          "match": "(p:Person {name:$a})-[:CHAIRPERSON_OF]->(o:Organization)",
+          "params": {
+            "a": "Hoàng Quốc Lâm"
+          }
+        }
+      },
+      "question": "Hoàng Quốc Lâm giữ chức chủ tịch tại tổ chức nào?",
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Hoàng Quốc Lâm",
+            "label": "Person"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Hoàng Quốc Lâm",
+            "label": "Person"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:14d16fe5ae0a4702a0364ca0",
+              "name": "Hoàng Quốc Lâm",
+              "labels": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Hoàng Quốc Lâm",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "direct_relationship",
+          "mentions": [
+            {
+              "text": "Hoàng Quốc Lâm",
+              "label": "Person"
+            }
+          ],
+          "expected_label": "Organization",
+          "relationship_hints": [
+            "CHAIRPERSON_OF"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "neighbors",
+        "entity_ids": [
+          "mention:14d16fe5ae0a4702a0364ca0"
+        ],
+        "steps": [
+          {
+            "relationship": "CHAIRPERSON_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          }
+        ],
+        "allowed_patterns": [
+          [
+            [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "CHAIRPERSON_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Hoàng Quốc Lâm",
+              "label": "Person"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "name": "Hoàng Quốc Lâm",
+                "labels": [
+                  "Person",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Hoàng Quốc Lâm",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[r0]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND type(r0)=$type0 AND all(x IN $labels0 WHERE x IN labels(n)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN supported, [v IN nodes(p) | v{.id,.name,labels:labels(v)}] AS nodes, [r IN relationships(p) | r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,.event_year,.temporal_status,.review_status,.evidence_ids}] AS edges ORDER BY (supported IS NULL), length(p) LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "mention:14d16fe5ae0a4702a0364ca0"
+          ],
+          "limit": 100,
+          "expected": "Organization",
+          "first_labels": [
+            "Person",
+            "VNBusinessEntity"
+          ],
+          "type0": "CHAIRPERSON_OF",
+          "labels0": [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [
+          {
+            "name": "Hoàng Quốc Lâm",
+            "id": "mention:14d16fe5ae0a4702a0364ca0",
+            "labels": [
+              "VNBusinessEntity",
+              "Person"
+            ]
+          },
+          {
+            "name": "Tổng công ty Giấy Việt Nam",
+            "id": "wp:vi:3159050",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "temporal_status": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "evidence_ids": [
+              "ev:e76f8953ee3aa96578cd5cda",
+              "ev:d466b08f5ebaf45d2a960b58",
+              "ev:8ca6ab6fc0f55da0e90384cb",
+              "ev:efc70deca50399f0ab53353b",
+              "ev:caa7b7b1b6b1362fecb33cd9",
+              "ev:9ae038fbb2d96eda113c46dd",
+              "ev:cb0bc0f4081b02100f892127"
+            ],
+            "source": "mention:14d16fe5ae0a4702a0364ca0",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:a44908f37e8bbfd20e8dcdbb",
+            "type": "CHAIRPERSON_OF",
+            "event_year": null,
+            "target": "wp:vi:3159050"
+          }
+        ],
+        "paths": [
+          {
+            "nodes": [
+              "mention:14d16fe5ae0a4702a0364ca0",
+              "wp:vi:3159050"
+            ],
+            "relationships": [
+              "edge:a44908f37e8bbfd20e8dcdbb"
+            ]
+          }
+        ],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Hoàng Quốc Lâm"
+            }
+          },
+          {
+            "statement": "MATCH audit_path=(p:Person {name:$a})-[:CHAIRPERSON_OF]->(o:Organization)\nWHERE all(edge IN relationships(audit_path) WHERE edge.dataset='vnbizgraph')\nRETURN [v IN nodes(audit_path) | {id:v.id,name:v.name,labels:labels(v)}] AS nodes,\n [e IN relationships(audit_path) | {id:e.id,type:type(e),source:startNode(e).id,target:endNode(e).id,\n event_year:e.event_year,temporal_status:e.temporal_status,review_status:e.review_status,\n evidence_ids:e.evidence_ids,embedded:e.evidence_json}] AS edges LIMIT 1001",
+            "parameters": {
+              "a": "Hoàng Quốc Lâm"
+            }
+          }
+        ],
+        "bindings": [
+          "mention:14d16fe5ae0a4702a0364ca0"
+        ],
+        "rows": [
+          {
+            "nodes": [
+              {
+                "name": "Hoàng Quốc Lâm",
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Person"
+                ]
+              },
+              {
+                "name": "Tổng công ty Giấy Việt Nam",
+                "id": "wp:vi:3159050",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision",
+                  "unspecified_at_revision"
+                ],
+                "evidence_ids": [
+                  "ev:e76f8953ee3aa96578cd5cda",
+                  "ev:d466b08f5ebaf45d2a960b58",
+                  "ev:8ca6ab6fc0f55da0e90384cb",
+                  "ev:efc70deca50399f0ab53353b",
+                  "ev:caa7b7b1b6b1362fecb33cd9",
+                  "ev:9ae038fbb2d96eda113c46dd",
+                  "ev:cb0bc0f4081b02100f892127"
+                ],
+                "source": "mention:14d16fe5ae0a4702a0364ca0",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:a44908f37e8bbfd20e8dcdbb",
+                "type": "CHAIRPERSON_OF",
+                "event_year": null,
+                "target": "wp:vi:3159050"
+              }
+            ],
+            "uncertain": false
+          }
+        ],
+        "evidence_problems": [],
+        "display_cap": 100
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 1.838
+    },
+    {
+      "id": "H04",
+      "category": "subsidiary",
+      "expected": {
+        "id": "H04",
+        "category": "subsidiary",
+        "question": "Doanh nghiệp nào là công ty mẹ của Pacific Airlines?",
+        "intent": "direct_relationship",
+        "status": "success",
+        "mentions": [
+          "Pacific Airlines"
+        ],
+        "canonical": [
+          "Pacific Airlines"
+        ],
+        "hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "reference": {
+          "kind": "paths",
+          "match": "(o:Organization {name:$a})-[:SUBSIDIARY_OF]->(p:Organization)",
+          "params": {
+            "a": "Pacific Airlines"
+          }
+        }
+      },
+      "question": "Doanh nghiệp nào là công ty mẹ của Pacific Airlines?",
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Pacific Airlines",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Pacific Airlines",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:375010",
+              "name": "Pacific Airlines",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Pacific Airlines",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "direct_relationship",
+          "mentions": [
+            {
+              "text": "Pacific Airlines",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": "Organization",
+          "relationship_hints": [
+            "SUBSIDIARY_OF"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "neighbors",
+        "entity_ids": [
+          "wp:en:375010"
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          }
+        ],
+        "allowed_patterns": [
+          [
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "SUBSIDIARY_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Pacific Airlines",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:en:375010",
+                "name": "Pacific Airlines",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Pacific Airlines",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[r0]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND type(r0)=$type0 AND all(x IN $labels0 WHERE x IN labels(n)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN supported, [v IN nodes(p) | v{.id,.name,labels:labels(v)}] AS nodes, [r IN relationships(p) | r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,.event_year,.temporal_status,.review_status,.evidence_ids}] AS edges ORDER BY (supported IS NULL), length(p) LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "wp:en:375010"
+          ],
+          "limit": 100,
+          "expected": "Organization",
+          "first_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "type0": "SUBSIDIARY_OF",
+          "labels0": [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [
+          {
+            "name": "Pacific Airlines",
+            "id": "wp:en:375010",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          },
+          {
+            "name": "Jetstar Pacific Airlines Joint Stock Aviation Company",
+            "id": "mention:b344aa7190cbaa2764ac2070",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          },
+          {
+            "name": "Tổng công ty Đầu tư và Kinh doanh vốn nhà nước",
+            "id": "wp:en:37038957",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          },
+          {
+            "name": "Vietnam Airlines Group",
+            "id": "mention:3d28d48afbe2c6c9ba1c785f",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          },
+          {
+            "name": "Vietnam Airlines",
+            "id": "wp:en:375019",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "temporal_status": [
+              "reported_in_archived_revision"
+            ],
+            "evidence_ids": [
+              "ev:6b1ed8dc3ca3cbd013472e20",
+              "ev:0678917762ab5f19159f1f25",
+              "ev:3f289f08944051590a5d95a5",
+              "ev:0e7a0ef70b2156a88ebeb753",
+              "ev:2088cb6d474cf3293df7a004"
+            ],
+            "source": "wp:en:375010",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:bc2ce1027baa5b5c85a72beb",
+            "type": "SUBSIDIARY_OF",
+            "event_year": null,
+            "target": "mention:b344aa7190cbaa2764ac2070"
+          },
+          {
+            "temporal_status": [
+              "reported_in_archived_revision"
+            ],
+            "evidence_ids": [
+              "ev:493c80670875b41efd1cf1fe"
+            ],
+            "source": "wp:en:375010",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:5a37590815b2d9a70b4b2d68",
+            "type": "SUBSIDIARY_OF",
+            "event_year": null,
+            "target": "wp:en:37038957"
+          },
+          {
+            "temporal_status": [
+              "reported_in_archived_revision"
+            ],
+            "evidence_ids": [
+              "ev:4dbce388054a13b7bf3b9b63",
+              "ev:cea4cb8fef17bfdcf707a834",
+              "ev:7489bd8c56b37bb87b543714"
+            ],
+            "source": "wp:en:375010",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:824067071644e63cd5954503",
+            "type": "SUBSIDIARY_OF",
+            "event_year": null,
+            "target": "mention:3d28d48afbe2c6c9ba1c785f"
+          },
+          {
+            "temporal_status": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "evidence_ids": [
+              "ev:5572b4d97e11b477686ac3a7",
+              "ev:4dbca5871ccaadb3e6405937",
+              "ev:55ea94511890889b85a72fef",
+              "ev:c178d7b4512dffbc751c5ef8",
+              "ev:a0f73bc9616f232c2772c80e",
+              "ev:9991351e9fbf3cbdabfd9173",
+              "ev:12892087d4ce4dd09042bc7c",
+              "ev:8853998c99ea9cbf4cf539a2",
+              "ev:2f365f579a688eb032a4165f",
+              "ev:1208b7cba5327968c885ec0b",
+              "ev:a76ce4ded1374d7c0d82b3fe",
+              "ev:4e8f20e68ddb35693b5d14c9",
+              "ev:28fd3abc8fb321fbb2edb6c9",
+              "ev:1e4d7149f110cd5cf09a5bdb",
+              "ev:a0770827646bd95c12f35133",
+              "ev:72cfc023779ed32ff56df698",
+              "ev:735224a21bb79de8ab5d94ce",
+              "ev:132852203d325268703e6126",
+              "ev:10c0b613589609dddee84209",
+              "ev:e2d273f7abafe1e38c93cf05",
+              "ev:69218f2bf75d552c873e2518",
+              "ev:2f61f97879b3d828adee191e",
+              "ev:893086d200f1506bc43e5100",
+              "ev:1773156fb4e95cf44c8c5996",
+              "ev:a2016a26c833151b731c2757",
+              "ev:7258cdc0d07e70b6ceda7730",
+              "ev:c6fe59903758f5040b9e0ce8",
+              "ev:7d2864256eae93233563e014",
+              "ev:2d6900c2e2f2ecf9666192d1",
+              "ev:481756d30d5037f4df2db4b1",
+              "ev:bb73562d414fdd5453e312b9",
+              "ev:1b93699a17b3ce449335f8d3",
+              "ev:4163fe7edbd28ca3a35bde6a",
+              "ev:4c44691c1eab96839d5dcfb4",
+              "ev:8871340bb5f3b69a0f8b38d8",
+              "ev:e48edaf99dc24600345307fa",
+              "ev:9a9d79097254af3422ea01cc",
+              "ev:3cfbf08785f5b900faa2c298",
+              "ev:a653d3c17eef4e03f2775696",
+              "ev:c630a75b76a222d13db278d1",
+              "ev:9599a4b2b666abac479f07f3",
+              "ev:499bc0e2c3fb7da6f2dcf2cf",
+              "ev:75a9eca75109d0672eb076ae",
+              "ev:52eb5888d3e411dfe0718444",
+              "ev:fbd1bd5a8ba9850a079f7b21",
+              "ev:d9c0116c0d800d77f3a7695b",
+              "ev:002bab8a635c20c372ed8e68",
+              "ev:9d8f283e0609df013f522541",
+              "ev:e9d8c64cd8cc250e46d8af49",
+              "ev:dec93c0df22aa3bc66dfe966",
+              "ev:818f532989238dd91c32d047",
+              "ev:248421efa55c3c56b191ad1d",
+              "ev:a82daad1dc5a52de538348bc",
+              "ev:3948fa115aadbfd445ac2d9a",
+              "ev:8c5ea986c843455e38cbafd2",
+              "ev:15e0e464842384c11f25d190",
+              "ev:096318964af28b19d16dc26b",
+              "ev:6720ac5c69139ccabe191826",
+              "ev:92bca592f7a5f3a701d2112e",
+              "ev:e38f3eca6a620015f3f0a756"
+            ],
+            "source": "wp:en:375010",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:bcc644e555feaedc23c7ad37",
+            "type": "SUBSIDIARY_OF",
+            "event_year": null,
+            "target": "wp:en:375019"
+          }
+        ],
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:375010",
+              "mention:b344aa7190cbaa2764ac2070"
+            ],
+            "relationships": [
+              "edge:bc2ce1027baa5b5c85a72beb"
+            ]
+          },
+          {
+            "nodes": [
+              "wp:en:375010",
+              "wp:en:37038957"
+            ],
+            "relationships": [
+              "edge:5a37590815b2d9a70b4b2d68"
+            ]
+          },
+          {
+            "nodes": [
+              "wp:en:375010",
+              "mention:3d28d48afbe2c6c9ba1c785f"
+            ],
+            "relationships": [
+              "edge:824067071644e63cd5954503"
+            ]
+          },
+          {
+            "nodes": [
+              "wp:en:375010",
+              "wp:en:375019"
+            ],
+            "relationships": [
+              "edge:bcc644e555feaedc23c7ad37"
+            ]
+          }
+        ],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Pacific Airlines"
+            }
+          },
+          {
+            "statement": "MATCH audit_path=(o:Organization {name:$a})-[:SUBSIDIARY_OF]->(p:Organization)\nWHERE all(edge IN relationships(audit_path) WHERE edge.dataset='vnbizgraph')\nRETURN [v IN nodes(audit_path) | {id:v.id,name:v.name,labels:labels(v)}] AS nodes,\n [e IN relationships(audit_path) | {id:e.id,type:type(e),source:startNode(e).id,target:endNode(e).id,\n event_year:e.event_year,temporal_status:e.temporal_status,review_status:e.review_status,\n evidence_ids:e.evidence_ids,embedded:e.evidence_json}] AS edges LIMIT 1001",
+            "parameters": {
+              "a": "Pacific Airlines"
+            }
+          }
+        ],
+        "bindings": [
+          "wp:en:375010"
+        ],
+        "rows": [
+          {
+            "nodes": [
+              {
+                "name": "Pacific Airlines",
+                "id": "wp:en:375010",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "Vietnam Airlines",
+                "id": "wp:en:375019",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision",
+                  "unspecified_at_revision"
+                ],
+                "evidence_ids": [
+                  "ev:5572b4d97e11b477686ac3a7",
+                  "ev:4dbca5871ccaadb3e6405937",
+                  "ev:55ea94511890889b85a72fef",
+                  "ev:c178d7b4512dffbc751c5ef8",
+                  "ev:a0f73bc9616f232c2772c80e",
+                  "ev:9991351e9fbf3cbdabfd9173",
+                  "ev:12892087d4ce4dd09042bc7c",
+                  "ev:8853998c99ea9cbf4cf539a2",
+                  "ev:2f365f579a688eb032a4165f",
+                  "ev:1208b7cba5327968c885ec0b",
+                  "ev:a76ce4ded1374d7c0d82b3fe",
+                  "ev:4e8f20e68ddb35693b5d14c9",
+                  "ev:28fd3abc8fb321fbb2edb6c9",
+                  "ev:1e4d7149f110cd5cf09a5bdb",
+                  "ev:a0770827646bd95c12f35133",
+                  "ev:72cfc023779ed32ff56df698",
+                  "ev:735224a21bb79de8ab5d94ce",
+                  "ev:132852203d325268703e6126",
+                  "ev:10c0b613589609dddee84209",
+                  "ev:e2d273f7abafe1e38c93cf05",
+                  "ev:69218f2bf75d552c873e2518",
+                  "ev:2f61f97879b3d828adee191e",
+                  "ev:893086d200f1506bc43e5100",
+                  "ev:1773156fb4e95cf44c8c5996",
+                  "ev:a2016a26c833151b731c2757",
+                  "ev:7258cdc0d07e70b6ceda7730",
+                  "ev:c6fe59903758f5040b9e0ce8",
+                  "ev:7d2864256eae93233563e014",
+                  "ev:2d6900c2e2f2ecf9666192d1",
+                  "ev:481756d30d5037f4df2db4b1",
+                  "ev:bb73562d414fdd5453e312b9",
+                  "ev:1b93699a17b3ce449335f8d3",
+                  "ev:4163fe7edbd28ca3a35bde6a",
+                  "ev:4c44691c1eab96839d5dcfb4",
+                  "ev:8871340bb5f3b69a0f8b38d8",
+                  "ev:e48edaf99dc24600345307fa",
+                  "ev:9a9d79097254af3422ea01cc",
+                  "ev:3cfbf08785f5b900faa2c298",
+                  "ev:a653d3c17eef4e03f2775696",
+                  "ev:c630a75b76a222d13db278d1",
+                  "ev:9599a4b2b666abac479f07f3",
+                  "ev:499bc0e2c3fb7da6f2dcf2cf",
+                  "ev:75a9eca75109d0672eb076ae",
+                  "ev:52eb5888d3e411dfe0718444",
+                  "ev:fbd1bd5a8ba9850a079f7b21",
+                  "ev:d9c0116c0d800d77f3a7695b",
+                  "ev:002bab8a635c20c372ed8e68",
+                  "ev:9d8f283e0609df013f522541",
+                  "ev:e9d8c64cd8cc250e46d8af49",
+                  "ev:dec93c0df22aa3bc66dfe966",
+                  "ev:818f532989238dd91c32d047",
+                  "ev:248421efa55c3c56b191ad1d",
+                  "ev:a82daad1dc5a52de538348bc",
+                  "ev:3948fa115aadbfd445ac2d9a",
+                  "ev:8c5ea986c843455e38cbafd2",
+                  "ev:15e0e464842384c11f25d190",
+                  "ev:096318964af28b19d16dc26b",
+                  "ev:6720ac5c69139ccabe191826",
+                  "ev:92bca592f7a5f3a701d2112e",
+                  "ev:e38f3eca6a620015f3f0a756"
+                ],
+                "source": "wp:en:375010",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:bcc644e555feaedc23c7ad37",
+                "type": "SUBSIDIARY_OF",
+                "event_year": null,
+                "target": "wp:en:375019"
+              }
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              {
+                "name": "Pacific Airlines",
+                "id": "wp:en:375010",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "Vietnam Airlines Group",
+                "id": "mention:3d28d48afbe2c6c9ba1c785f",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision"
+                ],
+                "evidence_ids": [
+                  "ev:4dbce388054a13b7bf3b9b63",
+                  "ev:cea4cb8fef17bfdcf707a834",
+                  "ev:7489bd8c56b37bb87b543714"
+                ],
+                "source": "wp:en:375010",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:824067071644e63cd5954503",
+                "type": "SUBSIDIARY_OF",
+                "event_year": null,
+                "target": "mention:3d28d48afbe2c6c9ba1c785f"
+              }
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              {
+                "name": "Pacific Airlines",
+                "id": "wp:en:375010",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "Tổng công ty Đầu tư và Kinh doanh vốn nhà nước",
+                "id": "wp:en:37038957",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision"
+                ],
+                "evidence_ids": [
+                  "ev:493c80670875b41efd1cf1fe"
+                ],
+                "source": "wp:en:375010",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:5a37590815b2d9a70b4b2d68",
+                "type": "SUBSIDIARY_OF",
+                "event_year": null,
+                "target": "wp:en:37038957"
+              }
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              {
+                "name": "Pacific Airlines",
+                "id": "wp:en:375010",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "Jetstar Pacific Airlines Joint Stock Aviation Company",
+                "id": "mention:b344aa7190cbaa2764ac2070",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision"
+                ],
+                "evidence_ids": [
+                  "ev:6b1ed8dc3ca3cbd013472e20",
+                  "ev:0678917762ab5f19159f1f25",
+                  "ev:3f289f08944051590a5d95a5",
+                  "ev:0e7a0ef70b2156a88ebeb753",
+                  "ev:2088cb6d474cf3293df7a004"
+                ],
+                "source": "wp:en:375010",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:bc2ce1027baa5b5c85a72beb",
+                "type": "SUBSIDIARY_OF",
+                "event_year": null,
+                "target": "mention:b344aa7190cbaa2764ac2070"
+              }
+            ],
+            "uncertain": false
+          }
+        ],
+        "evidence_problems": [],
+        "display_cap": 100
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.404
+    },
+    {
+      "id": "H05",
+      "category": "acquisition_reverse",
+      "expected": {
+        "id": "H05",
+        "category": "acquisition_reverse",
+        "question": "Doanh nghiệp nào mua lại RWE IT Slovakia?",
+        "intent": "direct_relationship",
+        "status": "success",
+        "mentions": [
+          "RWE IT Slovakia"
+        ],
+        "canonical": [
+          "RWE IT Slovakia"
+        ],
+        "hints": [
+          "ACQUIRED"
+        ],
+        "reference": {
+          "kind": "paths",
+          "match": "(o:Organization {name:$a})<-[:ACQUIRED]-(p:Organization)",
+          "params": {
+            "a": "RWE IT Slovakia"
+          }
+        }
+      },
+      "question": "Doanh nghiệp nào mua lại RWE IT Slovakia?",
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "RWE IT Slovakia",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "ACQUIRED"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "RWE IT Slovakia",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:ff9e9ba8292d6f04934a3dd8",
+              "name": "RWE IT Slovakia",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "RWE IT Slovakia",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "direct_relationship",
+          "mentions": [
+            {
+              "text": "RWE IT Slovakia",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": "Organization",
+          "relationship_hints": [
+            "ACQUIRED"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "neighbors",
+        "entity_ids": [
+          "mention:ff9e9ba8292d6f04934a3dd8"
+        ],
+        "steps": [
+          {
+            "relationship": "ACQUIRED",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "allowed_patterns": [
+          [
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "ACQUIRED",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "RWE IT Slovakia",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "mention:ff9e9ba8292d6f04934a3dd8",
+                "name": "RWE IT Slovakia",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "RWE IT Slovakia",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)<-[r0]-(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND type(r0)=$type0 AND all(x IN $labels0 WHERE x IN labels(n)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN supported, [v IN nodes(p) | v{.id,.name,labels:labels(v)}] AS nodes, [r IN relationships(p) | r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,.event_year,.temporal_status,.review_status,.evidence_ids}] AS edges ORDER BY (supported IS NULL), length(p) LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "mention:ff9e9ba8292d6f04934a3dd8"
+          ],
+          "limit": 100,
+          "expected": "Organization",
+          "first_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "type0": "ACQUIRED",
+          "labels0": [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [
+          {
+            "name": "RWE IT Slovakia",
+            "id": "mention:ff9e9ba8292d6f04934a3dd8",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          },
+          {
+            "name": "FPT Software",
+            "id": "wp:en:49297542",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "temporal_status": [
+              "reported_in_archived_revision"
+            ],
+            "evidence_ids": [
+              "ev:ca803086917e1706b6858904"
+            ],
+            "source": "wp:en:49297542",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:9c36feffff3c611a89aa995b",
+            "type": "ACQUIRED",
+            "event_year": "2014",
+            "target": "mention:ff9e9ba8292d6f04934a3dd8"
+          }
+        ],
+        "paths": [
+          {
+            "nodes": [
+              "mention:ff9e9ba8292d6f04934a3dd8",
+              "wp:en:49297542"
+            ],
+            "relationships": [
+              "edge:9c36feffff3c611a89aa995b"
+            ]
+          }
+        ],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "RWE IT Slovakia"
+            }
+          },
+          {
+            "statement": "MATCH audit_path=(o:Organization {name:$a})<-[:ACQUIRED]-(p:Organization)\nWHERE all(edge IN relationships(audit_path) WHERE edge.dataset='vnbizgraph')\nRETURN [v IN nodes(audit_path) | {id:v.id,name:v.name,labels:labels(v)}] AS nodes,\n [e IN relationships(audit_path) | {id:e.id,type:type(e),source:startNode(e).id,target:endNode(e).id,\n event_year:e.event_year,temporal_status:e.temporal_status,review_status:e.review_status,\n evidence_ids:e.evidence_ids,embedded:e.evidence_json}] AS edges LIMIT 1001",
+            "parameters": {
+              "a": "RWE IT Slovakia"
+            }
+          }
+        ],
+        "bindings": [
+          "mention:ff9e9ba8292d6f04934a3dd8"
+        ],
+        "rows": [
+          {
+            "nodes": [
+              {
+                "name": "RWE IT Slovakia",
+                "id": "mention:ff9e9ba8292d6f04934a3dd8",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "FPT Software",
+                "id": "wp:en:49297542",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision"
+                ],
+                "evidence_ids": [
+                  "ev:ca803086917e1706b6858904"
+                ],
+                "source": "wp:en:49297542",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:9c36feffff3c611a89aa995b",
+                "type": "ACQUIRED",
+                "event_year": "2014",
+                "target": "mention:ff9e9ba8292d6f04934a3dd8"
+              }
+            ],
+            "uncertain": false
+          }
+        ],
+        "evidence_problems": [],
+        "display_cap": 100
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.032
+    },
+    {
+      "id": "H06",
+      "category": "existence",
+      "expected": {
+        "id": "H06",
+        "category": "existence",
+        "question": "Hoàng Quốc Lâm có phải là chủ tịch của Tổng công ty Giấy Việt Nam không?",
+        "intent": "direct_relationship",
+        "status": "success",
+        "mentions": [
+          "Hoàng Quốc Lâm",
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "canonical": [
+          "Hoàng Quốc Lâm",
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "reference": {
+          "kind": "paths",
+          "match": "(p:Person {name:$a})-[:CHAIRPERSON_OF]->(o:Organization {name:$b})",
+          "params": {
+            "a": "Hoàng Quốc Lâm",
+            "b": "Tổng công ty Giấy Việt Nam"
+          }
+        },
+        "existence": "supported"
+      },
+      "question": "Hoàng Quốc Lâm có phải là chủ tịch của Tổng công ty Giấy Việt Nam không?",
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Hoàng Quốc Lâm",
+            "label": "Person"
+          },
+          {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": null,
+        "relationship_hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": true,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Hoàng Quốc Lâm",
+            "label": "Person"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:14d16fe5ae0a4702a0364ca0",
+              "name": "Hoàng Quốc Lâm",
+              "labels": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Hoàng Quốc Lâm",
+              "similarity": 100.0
+            }
+          ]
+        },
+        {
+          "mention": {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:vi:3159050",
+              "name": "Tổng công ty Giấy Việt Nam",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Tổng công ty Giấy Việt Nam",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "direct_relationship",
+          "mentions": [
+            {
+              "text": "Hoàng Quốc Lâm",
+              "label": "Person"
+            },
+            {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": null,
+          "relationship_hints": [
+            "CHAIRPERSON_OF"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": true,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "neighbors",
+        "entity_ids": [
+          "mention:14d16fe5ae0a4702a0364ca0",
+          "wp:vi:3159050"
+        ],
+        "steps": [
+          {
+            "relationship": "CHAIRPERSON_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          }
+        ],
+        "allowed_patterns": [
+          [
+            [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "CHAIRPERSON_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Hoàng Quốc Lâm",
+              "label": "Person"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "name": "Hoàng Quốc Lâm",
+                "labels": [
+                  "Person",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Hoàng Quốc Lâm",
+                "similarity": 100.0
+              }
+            ]
+          },
+          {
+            "mention": {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:vi:3159050",
+                "name": "Tổng công ty Giấy Việt Nam",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Tổng công ty Giấy Việt Nam",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[r0]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND n.id=$ids[1] AND all(x IN $last_labels WHERE x IN labels(n)) AND type(r0)=$type0 AND all(x IN $labels0 WHERE x IN labels(n)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN supported, [v IN nodes(p) | v{.id,.name,labels:labels(v)}] AS nodes, [r IN relationships(p) | r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,.event_year,.temporal_status,.review_status,.evidence_ids}] AS edges ORDER BY (supported IS NULL), length(p) LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "mention:14d16fe5ae0a4702a0364ca0",
+            "wp:vi:3159050"
+          ],
+          "limit": 100,
+          "expected": null,
+          "first_labels": [
+            "Person",
+            "VNBusinessEntity"
+          ],
+          "last_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "type0": "CHAIRPERSON_OF",
+          "labels0": [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [
+          {
+            "name": "Hoàng Quốc Lâm",
+            "id": "mention:14d16fe5ae0a4702a0364ca0",
+            "labels": [
+              "VNBusinessEntity",
+              "Person"
+            ]
+          },
+          {
+            "name": "Tổng công ty Giấy Việt Nam",
+            "id": "wp:vi:3159050",
+            "labels": [
+              "VNBusinessEntity",
+              "Organization"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "temporal_status": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "evidence_ids": [
+              "ev:e76f8953ee3aa96578cd5cda",
+              "ev:d466b08f5ebaf45d2a960b58",
+              "ev:8ca6ab6fc0f55da0e90384cb",
+              "ev:efc70deca50399f0ab53353b",
+              "ev:caa7b7b1b6b1362fecb33cd9",
+              "ev:9ae038fbb2d96eda113c46dd",
+              "ev:cb0bc0f4081b02100f892127"
+            ],
+            "source": "mention:14d16fe5ae0a4702a0364ca0",
+            "review_status": "accepted_rule_unreviewed",
+            "id": "edge:a44908f37e8bbfd20e8dcdbb",
+            "type": "CHAIRPERSON_OF",
+            "event_year": null,
+            "target": "wp:vi:3159050"
+          }
+        ],
+        "paths": [
+          {
+            "nodes": [
+              "mention:14d16fe5ae0a4702a0364ca0",
+              "wp:vi:3159050"
+            ],
+            "relationships": [
+              "edge:a44908f37e8bbfd20e8dcdbb"
+            ]
+          }
+        ],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": "supported",
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Hoàng Quốc Lâm"
+            }
+          },
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Tổng công ty Giấy Việt Nam"
+            }
+          },
+          {
+            "statement": "MATCH audit_path=(p:Person {name:$a})-[:CHAIRPERSON_OF]->(o:Organization {name:$b})\nWHERE all(edge IN relationships(audit_path) WHERE edge.dataset='vnbizgraph')\nRETURN [v IN nodes(audit_path) | {id:v.id,name:v.name,labels:labels(v)}] AS nodes,\n [e IN relationships(audit_path) | {id:e.id,type:type(e),source:startNode(e).id,target:endNode(e).id,\n event_year:e.event_year,temporal_status:e.temporal_status,review_status:e.review_status,\n evidence_ids:e.evidence_ids,embedded:e.evidence_json}] AS edges LIMIT 1001",
+            "parameters": {
+              "a": "Hoàng Quốc Lâm",
+              "b": "Tổng công ty Giấy Việt Nam"
+            }
+          }
+        ],
+        "bindings": [
+          "mention:14d16fe5ae0a4702a0364ca0",
+          "wp:vi:3159050"
+        ],
+        "rows": [
+          {
+            "nodes": [
+              {
+                "name": "Hoàng Quốc Lâm",
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Person"
+                ]
+              },
+              {
+                "name": "Tổng công ty Giấy Việt Nam",
+                "id": "wp:vi:3159050",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision",
+                  "unspecified_at_revision"
+                ],
+                "evidence_ids": [
+                  "ev:e76f8953ee3aa96578cd5cda",
+                  "ev:d466b08f5ebaf45d2a960b58",
+                  "ev:8ca6ab6fc0f55da0e90384cb",
+                  "ev:efc70deca50399f0ab53353b",
+                  "ev:caa7b7b1b6b1362fecb33cd9",
+                  "ev:9ae038fbb2d96eda113c46dd",
+                  "ev:cb0bc0f4081b02100f892127"
+                ],
+                "source": "mention:14d16fe5ae0a4702a0364ca0",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:a44908f37e8bbfd20e8dcdbb",
+                "type": "CHAIRPERSON_OF",
+                "event_year": null,
+                "target": "wp:vi:3159050"
+              }
+            ],
+            "uncertain": false
+          }
+        ],
+        "evidence_problems": [],
+        "display_cap": 100
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.465
+    },
+    {
+      "id": "H07",
+      "category": "no_evidence",
+      "expected": {
+        "id": "H07",
+        "category": "no_evidence",
+        "question": "Hoàng Quốc Lâm có làm giám đốc tài chính của Pacific Airlines không?",
+        "intent": "direct_relationship",
+        "status": "empty",
+        "mentions": [
+          "Hoàng Quốc Lâm",
+          "Pacific Airlines"
+        ],
+        "canonical": [
+          "Hoàng Quốc Lâm",
+          "Pacific Airlines"
+        ],
+        "hints": [
+          "CFO_OF"
+        ],
+        "reference": {
+          "kind": "paths",
+          "match": "(p:Person {name:$a})-[:CFO_OF]->(o:Organization {name:$b})",
+          "params": {
+            "a": "Hoàng Quốc Lâm",
+            "b": "Pacific Airlines"
+          }
+        },
+        "existence": "unknown"
+      },
+      "question": "Hoàng Quốc Lâm có làm giám đốc tài chính của Pacific Airlines không?",
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Hoàng Quốc Lâm",
+            "label": "Person"
+          },
+          {
+            "text": "Pacific Airlines",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": null,
+        "relationship_hints": [
+          "CFO_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": true,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Hoàng Quốc Lâm",
+            "label": "Person"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:14d16fe5ae0a4702a0364ca0",
+              "name": "Hoàng Quốc Lâm",
+              "labels": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Hoàng Quốc Lâm",
+              "similarity": 100.0
+            }
+          ]
+        },
+        {
+          "mention": {
+            "text": "Pacific Airlines",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:375010",
+              "name": "Pacific Airlines",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Pacific Airlines",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "direct_relationship",
+          "mentions": [
+            {
+              "text": "Hoàng Quốc Lâm",
+              "label": "Person"
+            },
+            {
+              "text": "Pacific Airlines",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": null,
+          "relationship_hints": [
+            "CFO_OF"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": true,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "neighbors",
+        "entity_ids": [
+          "mention:14d16fe5ae0a4702a0364ca0",
+          "wp:en:375010"
+        ],
+        "steps": [
+          {
+            "relationship": "CFO_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          }
+        ],
+        "allowed_patterns": [
+          [
+            [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "CFO_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Hoàng Quốc Lâm",
+              "label": "Person"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "name": "Hoàng Quốc Lâm",
+                "labels": [
+                  "Person",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Hoàng Quốc Lâm",
+                "similarity": 100.0
+              }
+            ]
+          },
+          {
+            "mention": {
+              "text": "Pacific Airlines",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:en:375010",
+                "name": "Pacific Airlines",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Pacific Airlines",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[r0]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND n.id=$ids[1] AND all(x IN $last_labels WHERE x IN labels(n)) AND type(r0)=$type0 AND all(x IN $labels0 WHERE x IN labels(n)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN supported, [v IN nodes(p) | v{.id,.name,labels:labels(v)}] AS nodes, [r IN relationships(p) | r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,.event_year,.temporal_status,.review_status,.evidence_ids}] AS edges ORDER BY (supported IS NULL), length(p) LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "mention:14d16fe5ae0a4702a0364ca0",
+            "wp:en:375010"
+          ],
+          "limit": 100,
+          "expected": null,
+          "first_labels": [
+            "Person",
+            "VNBusinessEntity"
+          ],
+          "last_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "type0": "CFO_OF",
+          "labels0": [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "empty",
+        "reason": "Không tìm thấy bằng chứng phù hợp trong đồ thị.",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": "unknown",
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Hoàng Quốc Lâm"
+            }
+          },
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Pacific Airlines"
+            }
+          },
+          {
+            "statement": "MATCH audit_path=(p:Person {name:$a})-[:CFO_OF]->(o:Organization {name:$b})\nWHERE all(edge IN relationships(audit_path) WHERE edge.dataset='vnbizgraph')\nRETURN [v IN nodes(audit_path) | {id:v.id,name:v.name,labels:labels(v)}] AS nodes,\n [e IN relationships(audit_path) | {id:e.id,type:type(e),source:startNode(e).id,target:endNode(e).id,\n event_year:e.event_year,temporal_status:e.temporal_status,review_status:e.review_status,\n evidence_ids:e.evidence_ids,embedded:e.evidence_json}] AS edges LIMIT 1001",
+            "parameters": {
+              "a": "Hoàng Quốc Lâm",
+              "b": "Pacific Airlines"
+            }
+          }
+        ],
+        "bindings": [
+          "mention:14d16fe5ae0a4702a0364ca0",
+          "wp:en:375010"
+        ],
+        "rows": [],
+        "evidence_problems": [],
+        "display_cap": 100
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.411
+    },
+    {
+      "id": "H08",
+      "category": "temporal",
+      "expected": {
+        "id": "H08",
+        "category": "temporal",
+        "question": "Ai đang là chủ tịch hiện tại của Tổng công ty Giấy Việt Nam?",
+        "intent": "direct_relationship",
+        "status": "insufficient_temporal_evidence",
+        "mentions": [
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "canonical": [
+          "Tổng công ty Giấy Việt Nam"
+        ],
+        "hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "reference": {
+          "kind": "paths",
+          "match": "(o:Organization {name:$a})<-[:CHAIRPERSON_OF]-(p:Person)",
+          "params": {
+            "a": "Tổng công ty Giấy Việt Nam"
+          }
+        },
+        "temporal": "current"
+      },
+      "question": "Ai đang là chủ tịch hiện tại của Tổng công ty Giấy Việt Nam?",
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CHAIRPERSON_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "current",
+          "phrase": "đang"
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Tổng công ty Giấy Việt Nam",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:vi:3159050",
+              "name": "Tổng công ty Giấy Việt Nam",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Tổng công ty Giấy Việt Nam",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "direct_relationship",
+          "mentions": [
+            {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": "Person",
+          "relationship_hints": [
+            "CHAIRPERSON_OF"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "current",
+            "phrase": "đang"
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "neighbors",
+        "entity_ids": [
+          "wp:vi:3159050"
+        ],
+        "steps": [
+          {
+            "relationship": "CHAIRPERSON_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "allowed_patterns": [
+          [
+            [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "CHAIRPERSON_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Tổng công ty Giấy Việt Nam",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:vi:3159050",
+                "name": "Tổng công ty Giấy Việt Nam",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Tổng công ty Giấy Việt Nam",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)<-[r0]-(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND type(r0)=$type0 AND all(x IN $labels0 WHERE x IN labels(n)) WITH p,n,null AS supported WHERE supported OR supported IS NULL RETURN supported, [v IN nodes(p) | v{.id,.name,labels:labels(v)}] AS nodes, [r IN relationships(p) | r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,.event_year,.temporal_status,.review_status,.evidence_ids}] AS edges ORDER BY (supported IS NULL), length(p) LIMIT $limit",
+        "parameters": {
+          "ids": [
+            "wp:vi:3159050"
+          ],
+          "limit": 100,
+          "expected": "Person",
+          "first_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "type0": "CHAIRPERSON_OF",
+          "labels0": [
+            "Person",
+            "VNBusinessEntity"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "insufficient_temporal_evidence",
+        "reason": "Some candidate paths lack temporal support",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": null,
+        "uncertain_paths": [
+          {
+            "nodes": [
+              {
+                "name": "Tổng công ty Giấy Việt Nam",
+                "id": "wp:vi:3159050",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "Hoàng Quốc Lâm",
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Person"
+                ]
+              }
+            ],
+            "relationships": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision",
+                  "unspecified_at_revision"
+                ],
+                "evidence_ids": [
+                  "ev:e76f8953ee3aa96578cd5cda",
+                  "ev:d466b08f5ebaf45d2a960b58",
+                  "ev:8ca6ab6fc0f55da0e90384cb",
+                  "ev:efc70deca50399f0ab53353b",
+                  "ev:caa7b7b1b6b1362fecb33cd9",
+                  "ev:9ae038fbb2d96eda113c46dd",
+                  "ev:cb0bc0f4081b02100f892127"
+                ],
+                "source": "mention:14d16fe5ae0a4702a0364ca0",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:a44908f37e8bbfd20e8dcdbb",
+                "type": "CHAIRPERSON_OF",
+                "event_year": null,
+                "target": "wp:vi:3159050"
+              }
+            ]
+          }
+        ],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Tổng công ty Giấy Việt Nam"
+            }
+          },
+          {
+            "statement": "MATCH audit_path=(o:Organization {name:$a})<-[:CHAIRPERSON_OF]-(p:Person)\nWHERE all(edge IN relationships(audit_path) WHERE edge.dataset='vnbizgraph')\nRETURN [v IN nodes(audit_path) | {id:v.id,name:v.name,labels:labels(v)}] AS nodes,\n [e IN relationships(audit_path) | {id:e.id,type:type(e),source:startNode(e).id,target:endNode(e).id,\n event_year:e.event_year,temporal_status:e.temporal_status,review_status:e.review_status,\n evidence_ids:e.evidence_ids,embedded:e.evidence_json}] AS edges LIMIT 1001",
+            "parameters": {
+              "a": "Tổng công ty Giấy Việt Nam"
+            }
+          }
+        ],
+        "bindings": [
+          "wp:vi:3159050"
+        ],
+        "rows": [
+          {
+            "nodes": [
+              {
+                "name": "Tổng công ty Giấy Việt Nam",
+                "id": "wp:vi:3159050",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Organization"
+                ]
+              },
+              {
+                "name": "Hoàng Quốc Lâm",
+                "id": "mention:14d16fe5ae0a4702a0364ca0",
+                "labels": [
+                  "VNBusinessEntity",
+                  "Person"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "temporal_status": [
+                  "reported_in_archived_revision",
+                  "unspecified_at_revision"
+                ],
+                "evidence_ids": [
+                  "ev:e76f8953ee3aa96578cd5cda",
+                  "ev:d466b08f5ebaf45d2a960b58",
+                  "ev:8ca6ab6fc0f55da0e90384cb",
+                  "ev:efc70deca50399f0ab53353b",
+                  "ev:caa7b7b1b6b1362fecb33cd9",
+                  "ev:9ae038fbb2d96eda113c46dd",
+                  "ev:cb0bc0f4081b02100f892127"
+                ],
+                "source": "mention:14d16fe5ae0a4702a0364ca0",
+                "review_status": "accepted_rule_unreviewed",
+                "id": "edge:a44908f37e8bbfd20e8dcdbb",
+                "type": "CHAIRPERSON_OF",
+                "event_year": null,
+                "target": "wp:vi:3159050"
+              }
+            ],
+            "uncertain": true
+          }
+        ],
+        "evidence_problems": [],
+        "display_cap": 100
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.101
+    },
+    {
+      "id": "H09",
+      "category": "count_source",
+      "expected": {
+        "id": "H09",
+        "category": "count_source",
+        "question": "Trong toàn mạng có bao nhiêu công ty con?",
+        "intent": "aggregation",
+        "status": "success",
+        "mentions": [],
+        "canonical": [],
+        "hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "reference": {
+          "kind": "count",
+          "query": "MATCH (c:Organization)-[r:SUBSIDIARY_OF]->(:Organization) WHERE r.dataset='vnbizgraph' RETURN count(DISTINCT c) AS count",
+          "params": {}
+        },
+        "aggregation": "count",
+        "count_target": "source"
+      },
+      "question": "Trong toàn mạng có bao nhiêu công ty con?",
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [],
+      "plan": {
+        "request": {
+          "intent": "aggregation",
+          "mentions": [],
+          "expected_label": "Organization",
+          "relationship_hints": [
+            "SUBSIDIARY_OF"
+          ],
+          "hops": null,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "count",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "aggregate",
+        "entity_ids": [],
+        "steps": [],
+        "allowed_patterns": [
+          [
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "SUBSIDIARY_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [],
+        "count_target": "source"
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[edge]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(a)) AND all(r IN relationships(p) WHERE any(b IN $patterns WHERE type(r)=b.rel AND all(x IN b.s WHERE x IN labels(startNode(r))) AND all(x IN b.t WHERE x IN labels(endNode(r))))) AND all(t IN $types WHERE any(r IN relationships(p) WHERE type(r)=t)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN count(DISTINCT CASE WHEN supported THEN startNode(last(relationships(p))).id END) AS value, count(CASE WHEN supported IS NULL THEN 1 END) AS unknown",
+        "parameters": {
+          "ids": [],
+          "limit": 100,
+          "expected": "Organization",
+          "patterns": [
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "SUBSIDIARY_OF"
+            }
+          ],
+          "types": [
+            "SUBSIDIARY_OF"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": {
+          "count": 497
+        },
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (c:Organization)-[r:SUBSIDIARY_OF]->(:Organization) WHERE r.dataset='vnbizgraph' RETURN count(DISTINCT c) AS count",
+            "parameters": {}
+          }
+        ],
+        "bindings": [],
+        "rows": [
+          {
+            "count": 497
+          }
+        ],
+        "evidence_problems": []
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.421
+    },
+    {
+      "id": "H10",
+      "category": "count_target",
+      "expected": {
+        "id": "H10",
+        "category": "count_target",
+        "question": "Đếm các công ty mẹ trong toàn bộ mạng doanh nghiệp.",
+        "intent": "aggregation",
+        "status": "success",
+        "mentions": [],
+        "canonical": [],
+        "hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "reference": {
+          "kind": "count",
+          "query": "MATCH (:Organization)-[r:SUBSIDIARY_OF]->(o:Organization) WHERE r.dataset='vnbizgraph' RETURN count(DISTINCT o) AS count",
+          "params": {}
+        },
+        "aggregation": "count",
+        "count_target": "target"
+      },
+      "question": "Đếm các công ty mẹ trong toàn bộ mạng doanh nghiệp.",
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [],
+      "plan": {
+        "request": {
+          "intent": "aggregation",
+          "mentions": [],
+          "expected_label": "Organization",
+          "relationship_hints": [
+            "SUBSIDIARY_OF"
+          ],
+          "hops": 1,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "count",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "aggregate",
+        "entity_ids": [],
+        "steps": [],
+        "allowed_patterns": [
+          [
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "SUBSIDIARY_OF",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [],
+        "count_target": "target"
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[edge]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND all(r IN relationships(p) WHERE any(b IN $patterns WHERE type(r)=b.rel AND all(x IN b.s WHERE x IN labels(startNode(r))) AND all(x IN b.t WHERE x IN labels(endNode(r))))) AND all(t IN $types WHERE any(r IN relationships(p) WHERE type(r)=t)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN count(DISTINCT CASE WHEN supported THEN endNode(last(relationships(p))).id END) AS value, count(CASE WHEN supported IS NULL THEN 1 END) AS unknown",
+        "parameters": {
+          "ids": [],
+          "limit": 100,
+          "expected": "Organization",
+          "patterns": [
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "SUBSIDIARY_OF"
+            }
+          ],
+          "types": [
+            "SUBSIDIARY_OF"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": {
+          "count": 127
+        },
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (:Organization)-[r:SUBSIDIARY_OF]->(o:Organization) WHERE r.dataset='vnbizgraph' RETURN count(DISTINCT o) AS count",
+            "parameters": {}
+          }
+        ],
+        "bindings": [],
+        "rows": [
+          {
+            "count": 127
+          }
+        ],
+        "evidence_problems": []
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.52
+    },
+    {
+      "id": "H11",
+      "category": "count_relationship",
+      "expected": {
+        "id": "H11",
+        "category": "count_relationship",
+        "question": "Có bao nhiêu cạnh sáng lập trong mạng doanh nghiệp?",
+        "intent": "aggregation",
+        "status": "success",
+        "mentions": [],
+        "canonical": [],
+        "hints": [
+          "FOUNDED"
+        ],
+        "reference": {
+          "kind": "count",
+          "query": "MATCH ()-[r:FOUNDED]->() WHERE r.dataset='vnbizgraph' RETURN count(r) AS count",
+          "params": {}
+        },
+        "aggregation": "count",
+        "count_target": "relationship"
+      },
+      "question": "Có bao nhiêu cạnh sáng lập trong mạng doanh nghiệp?",
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [],
+        "expected_label": "VNBusinessEntity",
+        "relationship_hints": [
+          "FOUNDED"
+        ],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [],
+      "plan": {
+        "request": {
+          "intent": "aggregation",
+          "mentions": [],
+          "expected_label": "VNBusinessEntity",
+          "relationship_hints": [
+            "FOUNDED"
+          ],
+          "hops": null,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "count",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "aggregate",
+        "entity_ids": [],
+        "steps": [],
+        "allowed_patterns": [
+          [
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "FOUNDED",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ],
+          [
+            [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "FOUNDED",
+            [
+              "Organization",
+              "VNBusinessEntity"
+            ]
+          ]
+        ],
+        "path_direction": null,
+        "max_hops": 1,
+        "limit": 100,
+        "links": [],
+        "count_target": "relationship"
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[edge]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND all(r IN relationships(p) WHERE any(b IN $patterns WHERE type(r)=b.rel AND all(x IN b.s WHERE x IN labels(startNode(r))) AND all(x IN b.t WHERE x IN labels(endNode(r))))) AND all(t IN $types WHERE any(r IN relationships(p) WHERE type(r)=t)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN count(DISTINCT CASE WHEN supported THEN last(relationships(p)).id END) AS value, count(CASE WHEN supported IS NULL THEN 1 END) AS unknown",
+        "parameters": {
+          "ids": [],
+          "limit": 100,
+          "expected": "VNBusinessEntity",
+          "patterns": [
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "FOUNDED"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "FOUNDED"
+            }
+          ],
+          "types": [
+            "FOUNDED"
+          ]
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": {
+          "count": 191
+        },
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH ()-[r:FOUNDED]->() WHERE r.dataset='vnbizgraph' RETURN count(r) AS count",
+            "parameters": {}
+          }
+        ],
+        "bindings": [],
+        "rows": [
+          {
+            "count": 191
+          }
+        ],
+        "evidence_problems": []
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.38
+    },
+    {
+      "id": "H12",
+      "category": "count_path",
+      "expected": {
+        "id": "H12",
+        "category": "count_path",
+        "question": "Có bao nhiêu đường đi tối đa 2 bước từ Pacific Airlines đến Vietnam Airlines?",
+        "intent": "aggregation",
+        "status": "success",
+        "mentions": [
+          "Pacific Airlines",
+          "Vietnam Airlines"
+        ],
+        "canonical": [
+          "Pacific Airlines",
+          "Vietnam Airlines"
+        ],
+        "hints": [],
+        "reference": {
+          "kind": "count",
+          "query": "MATCH p=(:Organization {name:$a})-[*1..2]-(:Organization {name:$b}) WHERE all(e IN relationships(p) WHERE e.dataset='vnbizgraph') RETURN count(DISTINCT p) AS count",
+          "params": {
+            "a": "Pacific Airlines",
+            "b": "Vietnam Airlines"
+          }
+        },
+        "aggregation": "count",
+        "count_target": "path",
+        "hops": 2
+      },
+      "question": "Có bao nhiêu đường đi tối đa 2 bước từ Pacific Airlines đến Vietnam Airlines?",
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [
+          {
+            "text": "Pacific Airlines",
+            "label": "Organization"
+          },
+          {
+            "text": "Vietnam Airlines",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": null,
+        "relationship_hints": [],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Pacific Airlines",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:375010",
+              "name": "Pacific Airlines",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Pacific Airlines",
+              "similarity": 100.0
+            }
+          ]
+        },
+        {
+          "mention": {
+            "text": "Vietnam Airlines",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:375019",
+              "name": "Vietnam Airlines",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_name",
+              "matched_name": "Vietnam Airlines",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "aggregation",
+          "mentions": [
+            {
+              "text": "Pacific Airlines",
+              "label": "Organization"
+            },
+            {
+              "text": "Vietnam Airlines",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": null,
+          "relationship_hints": [],
+          "hops": 2,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "count",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "ready",
+        "reason": null,
+        "clarification_kind": null,
+        "template": "aggregate",
+        "entity_ids": [
+          "wp:en:375010",
+          "wp:en:375019"
+        ],
+        "steps": [],
+        "allowed_patterns": [],
+        "path_direction": "both",
+        "max_hops": 2,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Pacific Airlines",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:en:375010",
+                "name": "Pacific Airlines",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Pacific Airlines",
+                "similarity": 100.0
+              }
+            ]
+          },
+          {
+            "mention": {
+              "text": "Vietnam Airlines",
+              "label": "Organization"
+            },
+            "status": "resolved",
+            "candidates": [
+              {
+                "id": "wp:en:375019",
+                "name": "Vietnam Airlines",
+                "labels": [
+                  "Organization",
+                  "VNBusinessEntity"
+                ],
+                "method": "exact_name",
+                "matched_name": "Vietnam Airlines",
+                "similarity": 100.0
+              }
+            ]
+          }
+        ],
+        "count_target": "path"
+      },
+      "compiled": {
+        "statement": "MATCH p=(a:VNBusinessEntity)-[*1..2]-(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) AND n.id=$ids[1] AND all(x IN $last_labels WHERE x IN labels(n)) AND all(r IN relationships(p) WHERE any(b IN $patterns WHERE type(r)=b.rel AND all(x IN b.s WHERE x IN labels(startNode(r))) AND all(x IN b.t WHERE x IN labels(endNode(r))))) WITH p,n,true AS supported WHERE supported OR supported IS NULL WITH p,supported LIMIT $budget + 1 RETURN count(*) > $budget AS over_budget, count(DISTINCT CASE WHEN supported THEN p END) AS value, count(CASE WHEN supported IS NULL THEN 1 END) AS unknown",
+        "parameters": {
+          "ids": [
+            "wp:en:375010",
+            "wp:en:375019"
+          ],
+          "limit": 100,
+          "expected": null,
+          "first_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "last_labels": [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "patterns": [
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "ACQUIRED"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "ACQUIRED_STAKE_IN"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "rel": "APPOINTED"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "CODESHARES_WITH"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "DIVESTED"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "FOUNDED"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "LISTED_ON"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "MEMBER_COMPANY_OF"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "MERGED_INTO"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "OWNS"
+            },
+            {
+              "s": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "SUBSIDIARY_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "BOARD_MEMBER_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "CEO_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "CFO_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "CHAIRPERSON_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "COO_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "DEPUTY_CEO_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "DIRECTOR_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "FOUNDED"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "OWNS"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "PRESIDENT_OF"
+            },
+            {
+              "s": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "t": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "rel": "VICE_CHAIRPERSON_OF"
+            }
+          ],
+          "budget": 100
+        }
+      },
+      "retrieval": {
+        "status": "success",
+        "reason": "",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": {
+          "count": 4
+        },
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Pacific Airlines"
+            }
+          },
+          {
+            "statement": "MATCH (n:VNBusinessEntity {name:$a}) RETURN n.id AS id,n.name AS name,labels(n) AS labels",
+            "parameters": {
+              "a": "Vietnam Airlines"
+            }
+          },
+          {
+            "statement": "MATCH p=(:Organization {name:$a})-[*1..2]-(:Organization {name:$b}) WHERE all(e IN relationships(p) WHERE e.dataset='vnbizgraph') RETURN count(DISTINCT p) AS count",
+            "parameters": {
+              "a": "Pacific Airlines",
+              "b": "Vietnam Airlines"
+            }
+          }
+        ],
+        "bindings": [
+          "wp:en:375010",
+          "wp:en:375019"
+        ],
+        "rows": [
+          {
+            "count": 4
+          }
+        ],
+        "evidence_problems": []
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.561
+    },
+    {
+      "id": "H13",
+      "category": "outside",
+      "expected": {
+        "id": "H13",
+        "category": "outside",
+        "question": "Hãy chuyển 42 độ C sang độ F.",
+        "intent": "out_of_scope",
+        "status": "unsupported_operation"
+      },
+      "question": "Hãy chuyển 42 độ C sang độ F.",
+      "understanding": {
+        "intent": "out_of_scope",
+        "mentions": [],
+        "expected_label": null,
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [],
+      "plan": {
+        "request": {
+          "intent": "out_of_scope",
+          "mentions": [],
+          "expected_label": null,
+          "relationship_hints": [],
+          "hops": null,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "insufficient_data",
+        "reason": "Câu hỏi ngoài phạm vi.",
+        "clarification_kind": null,
+        "template": null,
+        "entity_ids": [],
+        "steps": [],
+        "allowed_patterns": [],
+        "path_direction": null,
+        "max_hops": 0,
+        "limit": 100,
+        "links": [],
+        "count_target": null
+      },
+      "compiled": null,
+      "retrieval": {
+        "status": "unsupported_operation",
+        "reason": "Câu hỏi ngoài phạm vi.",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": null
+      },
+      "error": null,
+      "reference": {
+        "statements": [],
+        "bindings": [],
+        "rows": [],
+        "evidence_problems": []
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.467
+    },
+    {
+      "id": "H14",
+      "category": "missing",
+      "expected": {
+        "id": "H14",
+        "category": "missing",
+        "question": "Cho biết hồ sơ của Công ty Sóng Nâu ZQK.",
+        "intent": "entity_info",
+        "status": "clarification_required",
+        "mentions": [
+          "Công ty Sóng Nâu ZQK"
+        ],
+        "link": "not_found",
+        "reference": {
+          "kind": "candidates",
+          "params": {
+            "a": "Công ty Sóng Nâu ZQK"
+          }
+        }
+      },
+      "question": "Cho biết hồ sơ của Công ty Sóng Nâu ZQK.",
+      "understanding": {
+        "intent": "entity_info",
+        "mentions": [
+          {
+            "text": "Công ty Sóng Nâu ZQK",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": {
+            "text": "Công ty Sóng Nâu ZQK",
+            "label": "Organization"
+          },
+          "status": "not_found",
+          "candidates": []
+        }
+      ],
+      "plan": {
+        "request": {
+          "intent": "entity_info",
+          "mentions": [
+            {
+              "text": "Công ty Sóng Nâu ZQK",
+              "label": "Organization"
+            }
+          ],
+          "expected_label": "Organization",
+          "relationship_hints": [],
+          "hops": null,
+          "temporal": {
+            "mode": "unspecified",
+            "phrase": null
+          },
+          "aggregation": "none",
+          "ranking": "none",
+          "limit": null,
+          "analytics": [],
+          "clarification": null,
+          "asks_existence": false,
+          "context_references": []
+        },
+        "state": "clarification",
+        "reason": "Chưa tìm thấy “Công ty Sóng Nâu ZQK”. Vui lòng cung cấp tên đầy đủ hoặc bí danh.",
+        "clarification_kind": "entity_not_found",
+        "template": null,
+        "entity_ids": [],
+        "steps": [],
+        "allowed_patterns": [],
+        "path_direction": null,
+        "max_hops": 0,
+        "limit": 100,
+        "links": [
+          {
+            "mention": {
+              "text": "Công ty Sóng Nâu ZQK",
+              "label": "Organization"
+            },
+            "status": "not_found",
+            "candidates": []
+          }
+        ],
+        "count_target": null
+      },
+      "compiled": null,
+      "retrieval": {
+        "status": "clarification_required",
+        "reason": "Chưa tìm thấy “Công ty Sóng Nâu ZQK”. Vui lòng cung cấp tên đầy đủ hoặc bí danh.",
+        "nodes": [],
+        "relationships": [],
+        "paths": [],
+        "aggregation": null,
+        "uncertain_paths": [],
+        "existence": null,
+        "clarification_kind": "entity_not_found"
+      },
+      "error": null,
+      "reference": {
+        "statements": [
+          {
+            "statement": "MATCH (n:VNBusinessEntity) WHERE n.name=$a OR $a IN n.aliases\nRETURN DISTINCT n.id AS id,n.name AS name,labels(n) AS labels ORDER BY id",
+            "parameters": {
+              "a": "Công ty Sóng Nâu ZQK"
+            }
+          }
+        ],
+        "bindings": [],
+        "rows": [],
+        "evidence_problems": []
+      },
+      "passed": true,
+      "failures": {},
+      "elapsed_seconds": 2.175
+    }
+  ],
+  "implementation_sha256": {
+    "__init__.py": "9a17cd8ff814e61705e712e47cee633f59a6f52f2055327a8e802dd07f4dd0d4",
+    "config.py": "03ba28c601c8d68f0cf77d7b6767a3eb5fa340e2c3418d0e9f8ec5dfdc1f5046",
+    "cypher.py": "dc000c44791f32187d8d8331c9156ead082917685e86c63ad032d9ecb5737e7e",
+    "database.py": "fe6eeefd237c4b69a55a45e69a270d15af9e29c2d226902d357c17c24b228e3d",
+    "entity_linking.py": "749da96bc22d054ff591beb3c97819fe07e5fb1e1bce5ffaafe999aa0fce676a",
+    "inspect_core.py": "652edaec95370015954ed8d543872b6b747bc726bbb7ca1f9e0fa9b512548a8a",
+    "models.py": "21e542caba309c3cf7cad04b14b45fdfe699fcfdfa4e07845c7935fcc796106c",
+    "query_planning.py": "18d9329351ec4756231a8b6644cffd6066f61958cb5b5db6d7567791c1d8b2d3",
+    "question_forms.py": "4c75376a59609db5e1b0af6a18cb37957e1ebf03cf5d0dc1be33419fdb419902",
+    "schema.py": "6d239ba17c87cf8566f2c74dbb966e7ae3552107f66a22aca6e3f71b32deb5bd",
+    "understanding.py": "0b97c942a7be1a00caf5c1863106f1bd1603af78e9624cb9e8f9ff45690ec1d0"
+  },
+  "references_frozen_at": "2026-11-30T07:41:35.404506+00:00",
+  "summary": {
+    "passed": 14,
+    "failed": 0,
+    "categories": {
+      "entity": {
+        "passed": 1
+      },
+      "chair_in": {
+        "passed": 1
+      },
+      "chair_out": {
+        "passed": 1
+      },
+      "subsidiary": {
+        "passed": 1
+      },
+      "acquisition_reverse": {
+        "passed": 1
+      },
+      "existence": {
+        "passed": 1
+      },
+      "no_evidence": {
+        "passed": 1
+      },
+      "temporal": {
+        "passed": 1
+      },
+      "count_source": {
+        "passed": 1
+      },
+      "count_target": {
+        "passed": 1
+      },
+      "count_relationship": {
+        "passed": 1
+      },
+      "count_path": {
+        "passed": 1
+      },
+      "outside": {
+        "passed": 1
+      },
+      "missing": {
+        "passed": 1
+      }
+    },
+    "first_failed_check": {}
+  },
+  "finished": "2026-11-30T07:42:07.884862+00:00"
+}

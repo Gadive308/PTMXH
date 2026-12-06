@@ -1,0 +1,12 @@
+[
+  {"id":"V01","question":"Phạm Kim Hùng từng thành lập những công ty nào?","reference":"03"},
+  {"id":"V02","question":"Trong đồ thị, HSBC Việt Nam là tổ chức nào?","reference":"Q02"},
+  {"id":"V03","question":"Trong toàn bộ mạng có bao nhiêu công ty mẹ khác nhau được ghi nhận?","reference":"07B"},
+  {"id":"V04","question":"Có bao nhiêu công ty con khác nhau trong toàn bộ mạng doanh nghiệp?","reference":"07C"},
+  {"id":"V05","question":"Hãy đếm số người là thành viên hội đồng quản trị của Khai Hoan Land.","reference":"Q17","count_target":"source"},
+  {"id":"V06","question":"Người đang giữ chức tổng giám đốc tại TNI King Coffee là ai?","reference":"N10"},
+  {"id":"V07","question":"Cho biết Thai Vietjet là công ty con của tổ chức nào.","reference":"Q08"},
+  {"id":"V08","question":"Theo đồ thị, ai giữ chức giám đốc tài chính tại VietJet Air?","reference":"Q03"},
+  {"id":"V09","question":"Trong đồ thị doanh nghiệp, hãy cho biết những ai đã sáng lập công ty mẹ của Bách Hóa Xanh.","reference":"05"},
+  {"id":"V10","question":"Họ đang nắm giữ cổ phần của công ty nào?","reference":"09B"}
+]

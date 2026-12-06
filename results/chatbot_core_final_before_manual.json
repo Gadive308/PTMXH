@@ -1,0 +1,240 @@
+{
+  "M01": {
+    "question": "Bach Hoa Xanh va Nguyen Duc Tai co lien he gi voi nhau trong do thi?",
+    "understanding": {
+      "intent": "direct_relationship",
+      "mentions": [
+        {
+          "text": "Bach Hoa Xanh",
+          "label": "Organization"
+        },
+        {
+          "text": "Nguyen Duc Tai",
+          "label": "Person"
+        }
+      ],
+      "expected_label": "Organization",
+      "relationship_hints": [],
+      "hops": 1,
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "aggregation": "none",
+      "ranking": "none",
+      "limit": null,
+      "analytics": [],
+      "clarification": null,
+      "asks_existence": false
+    },
+    "linking": [
+      {
+        "mention": {
+          "text": "Bach Hoa Xanh",
+          "label": "Organization"
+        },
+        "status": "resolved",
+        "candidates": [
+          {
+            "id": "mention:81c5325975d513afa72ab35e",
+            "name": "Bách Hóa Xanh",
+            "labels": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "method": "normalized",
+            "matched_name": "Bách Hóa Xanh",
+            "similarity": 100.0
+          }
+        ]
+      },
+      {
+        "mention": {
+          "text": "Nguyen Duc Tai",
+          "label": "Person"
+        },
+        "status": "resolved",
+        "candidates": [
+          {
+            "id": "wp:vi:19948494",
+            "name": "Nguyễn Đức Tài",
+            "labels": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "method": "exact_alias",
+            "matched_name": "Nguyen Duc Tai",
+            "similarity": 100.0
+          }
+        ]
+      }
+    ],
+    "plan": {
+      "request": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Bach Hoa Xanh",
+            "label": "Organization"
+          },
+          {
+            "text": "Nguyen Duc Tai",
+            "label": "Person"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false
+      },
+      "state": "clarification",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "template": null,
+      "entity_ids": [
+        "mention:81c5325975d513afa72ab35e",
+        "wp:vi:19948494"
+      ],
+      "steps": [],
+      "allowed_patterns": [],
+      "path_direction": null,
+      "max_hops": 0,
+      "limit": 100,
+      "links": [
+        {
+          "mention": {
+            "text": "Bach Hoa Xanh",
+            "label": "Organization"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:81c5325975d513afa72ab35e",
+              "name": "Bách Hóa Xanh",
+              "labels": [
+                "Organization",
+                "VNBusinessEntity"
+              ],
+              "method": "normalized",
+              "matched_name": "Bách Hóa Xanh",
+              "similarity": 100.0
+            }
+          ]
+        },
+        {
+          "mention": {
+            "text": "Nguyen Duc Tai",
+            "label": "Person"
+          },
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:vi:19948494",
+              "name": "Nguyễn Đức Tài",
+              "labels": [
+                "Person",
+                "VNBusinessEntity"
+              ],
+              "method": "exact_alias",
+              "matched_name": "Nguyen Duc Tai",
+              "similarity": 100.0
+            }
+          ]
+        }
+      ],
+      "count_target": null
+    },
+    "compiled": null,
+    "retrieval": {
+      "status": "clarification_required",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "nodes": [],
+      "relationships": [],
+      "paths": [],
+      "aggregation": null,
+      "uncertain_paths": [],
+      "existence": null
+    },
+    "error": null
+  },
+  "M02": {
+    "question": "Co bao nhieu nut thuoc loai Person trong do thi?",
+    "understanding": {
+      "intent": "aggregation",
+      "mentions": [],
+      "expected_label": "Person",
+      "relationship_hints": [],
+      "hops": null,
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "aggregation": "count",
+      "ranking": "none",
+      "limit": null,
+      "analytics": [],
+      "clarification": null,
+      "asks_existence": false
+    },
+    "linking": [],
+    "plan": {
+      "request": {
+        "intent": "aggregation",
+        "mentions": [],
+        "expected_label": "Person",
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false
+      },
+      "state": "ready",
+      "reason": null,
+      "template": "aggregate",
+      "entity_ids": [],
+      "steps": [],
+      "allowed_patterns": [],
+      "path_direction": null,
+      "max_hops": 0,
+      "limit": 100,
+      "links": [],
+      "count_target": "node"
+    },
+    "compiled": {
+      "statement": "MATCH (n:VNBusinessEntity) WHERE ($expected IS NULL OR $expected IN labels(n)) RETURN count(n) AS value, 0 AS unknown",
+      "parameters": {
+        "ids": [],
+        "limit": 100,
+        "expected": "Person"
+      }
+    },
+    "retrieval": {
+      "status": "success",
+      "reason": "",
+      "nodes": [],
+      "relationships": [],
+      "paths": [],
+      "aggregation": {
+        "count": 841
+      },
+      "uncertain_paths": [],
+      "existence": null
+    },
+    "error": null
+  }
+}

@@ -1,0 +1,2289 @@
+{
+  "node_labels": [
+    {
+      "label": "VNBusinessEntity"
+    },
+    {
+      "label": "Person"
+    },
+    {
+      "label": "Organization"
+    }
+  ],
+  "relationship_types": [
+    {
+      "relationshipType": "FOUNDED"
+    },
+    {
+      "relationshipType": "CHAIRPERSON_OF"
+    },
+    {
+      "relationshipType": "CEO_OF"
+    },
+    {
+      "relationshipType": "OWNS"
+    },
+    {
+      "relationshipType": "SUBSIDIARY_OF"
+    },
+    {
+      "relationshipType": "DIVESTED"
+    },
+    {
+      "relationshipType": "ACQUIRED_STAKE_IN"
+    },
+    {
+      "relationshipType": "ACQUIRED"
+    },
+    {
+      "relationshipType": "BOARD_MEMBER_OF"
+    },
+    {
+      "relationshipType": "MERGED_INTO"
+    },
+    {
+      "relationshipType": "PRESIDENT_OF"
+    },
+    {
+      "relationshipType": "APPOINTED"
+    },
+    {
+      "relationshipType": "VICE_CHAIRPERSON_OF"
+    },
+    {
+      "relationshipType": "DEPUTY_CEO_OF"
+    },
+    {
+      "relationshipType": "DIRECTOR_OF"
+    },
+    {
+      "relationshipType": "CFO_OF"
+    },
+    {
+      "relationshipType": "MEMBER_COMPANY_OF"
+    },
+    {
+      "relationshipType": "LISTED_ON"
+    },
+    {
+      "relationshipType": "COO_OF"
+    },
+    {
+      "relationshipType": "CODESHARES_WITH"
+    }
+  ],
+  "node_properties": [
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "name",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "aliases",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "pages_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "in_vietnam_scope",
+      "propertyTypes": [
+        "Boolean"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "merged_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "identity_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "identity_method",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "naming_evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "identity_cautions_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Person`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Person",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "alias_evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "name",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "aliases",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "pages_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "in_vietnam_scope",
+      "propertyTypes": [
+        "Boolean"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "merged_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "identity_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "identity_method",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "naming_evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "identity_cautions_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "nodeType": ":`Organization`:`VNBusinessEntity`",
+      "nodeLabels": [
+        "Organization",
+        "VNBusinessEntity"
+      ],
+      "propertyName": "alias_evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    }
+  ],
+  "relationship_properties": [
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`FOUNDED`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CHAIRPERSON_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CEO_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`OWNS`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`SUBSIDIARY_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIVESTED`",
+      "propertyName": "event_year",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED_STAKE_IN`",
+      "propertyName": "event_year",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`ACQUIRED`",
+      "propertyName": "event_year",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`BOARD_MEMBER_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MERGED_INTO`",
+      "propertyName": "event_year",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`PRESIDENT_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`APPOINTED`",
+      "propertyName": "event_year",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`VICE_CHAIRPERSON_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DEPUTY_CEO_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`DIRECTOR_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CFO_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`MEMBER_COMPANY_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`LISTED_ON`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`COO_OF`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "id",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "snapshot",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "evidence_json",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "split",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "temporal_status",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "source",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "evidence_ids",
+      "propertyTypes": [
+        "StringArray"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "review_status",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "target",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    },
+    {
+      "relType": ":`CODESHARES_WITH`",
+      "propertyName": "dataset",
+      "propertyTypes": [
+        "String"
+      ],
+      "mandatory": true
+    }
+  ],
+  "relationship_patterns": [
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "ACQUIRED",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 1
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "ACQUIRED_STAKE_IN",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 5
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "APPOINTED",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "count": 2
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "BOARD_MEMBER_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 42
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "CEO_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 304
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "CFO_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 9
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "CHAIRPERSON_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 333
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "CODESHARES_WITH",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 25
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "COO_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 5
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "DEPUTY_CEO_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 230
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "DIRECTOR_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 73
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "DIVESTED",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 3
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "FOUNDED",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 139
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "FOUNDED",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 52
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "LISTED_ON",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 778
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "MEMBER_COMPANY_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 54
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "MERGED_INTO",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 1
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "OWNS",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 10
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "OWNS",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 80
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "PRESIDENT_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 12
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "relationship": "SUBSIDIARY_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 530
+    },
+    {
+      "source_labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "relationship": "VICE_CHAIRPERSON_OF",
+      "target_labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 66
+    }
+  ],
+  "node_counts": [
+    {
+      "labels": [
+        "VNBusinessEntity",
+        "Person"
+      ],
+      "count": 841
+    },
+    {
+      "labels": [
+        "VNBusinessEntity",
+        "Organization"
+      ],
+      "count": 1821
+    }
+  ]
+}

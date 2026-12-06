@@ -1,4 +1,6 @@
 import json
+import csv
+from .network_metrics import structural_metrics
 import textwrap
 from collections import Counter
 import networkx as nx
@@ -22,7 +24,9 @@ def main():
     person_ids={n['id'] for n in nodes if 'Person' in n['labels']}
     directed=nx.DiGraph(); directed.add_nodes_from(names)
     directed.add_edges_from((e['source'],e['target']) for e in edges)
-    graph=directed.to_undirected()
+    raw_graph = directed.to_undirected()
+    graph = raw_graph.copy()
+    graph.remove_edges_from(nx.selfloop_edges(graph))
     components=sorted(nx.connected_components(graph),key=lambda c:(-len(c),sorted(c)))
     communities=nx.community.louvain_communities(graph,seed=20261110) if graph.number_of_edges() else [{n} for n in graph]
     pagerank=nx.pagerank(directed,alpha=.85,max_iter=1000) if len(graph) else {}
@@ -43,7 +47,78 @@ def main():
             'components':len(components),'component_sizes':[len(c) for c in components],
             'communities':len(communities),'community_sizes':sorted([len(c) for c in communities],reverse=True),
             'top_degree_neo4j':cypher_degree,'top_pagerank':ranking,'example_path':[names[n] for n in path],'neo4j_shortest_path':neo_path}
-    save_json(ROOT/'results/network_analysis.json',result)
+    print("Computing structural metrics...", flush=True)
+
+    structural, node_metrics = structural_metrics(
+        raw_graph, communities
+    )
+
+    result["structural_metrics"] = structural
+    result["projection"]["components_communities_paths"] += (
+        "; self-loops excluded"
+    )
+
+    ranked_ids = sorted(
+        pagerank,
+        key=lambda n: (-pagerank[n], n),
+    )
+
+    node_rows = [
+        {
+            "id": n,
+            "name": names[n],
+            "type": (
+                "Person"
+                if n in person_ids
+                else "Organization"
+            ),
+            "pagerank": pagerank[n],
+            "rank": rank,
+            **node_metrics[n],
+        }
+        for rank, n in enumerate(ranked_ids, start=1)
+    ]
+
+    assert len(node_rows) == len(nodes)
+    assert abs(sum(pagerank.values()) - 1.0) < 1e-8
+    assert sum(map(len, communities)) == len(nodes)
+
+    result["top_pagerank_person"] = [
+        r for r in node_rows
+        if r["type"] == "Person"
+    ][:20]
+
+    result["top_pagerank_organization"] = [
+        r for r in node_rows
+        if r["type"] == "Organization"
+    ][:20]
+
+    save_json(
+        ROOT / "results/network_analysis.json",
+        result,
+    )
+
+    save_json(
+        ROOT / "results/node_metrics.json",
+        {
+            "snapshot": fingerprint,
+            "nodes": node_rows,
+        },
+    )
+
+    with open(
+        ROOT / "results/node_metrics.csv",
+        "w",
+        newline="",
+        encoding="utf-8-sig",
+    ) as f:
+        writer = csv.DictWriter(
+            f, fieldnames=list(node_rows[0])
+        )
+        writer.writeheader()
+        writer.writerows(node_rows)
+
+    print("Structural metrics completed.", flush=True)
     write_jsonl(ROOT/'results/community_membership.jsonl',[{'id':n,'name':names[n],'community':i} for i,c in enumerate(communities) for n in sorted(c)])
     out=ROOT/'results/figures'; out.mkdir(parents=True,exist_ok=True)
     fig,ax=plt.subplots(figsize=(9,5)); counts=Counter(e['type'] for e in edges)

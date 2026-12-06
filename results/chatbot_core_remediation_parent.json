@@ -1,0 +1,114 @@
+{
+  "model": "qwen3:4b-instruct",
+  "trace": {
+    "question": "Có bao nhiêu tổ chức là công ty mẹ của doanh nghiệp khác?",
+    "understanding": {
+      "intent": "aggregation",
+      "mentions": [],
+      "expected_label": "Organization",
+      "relationship_hints": [
+        "SUBSIDIARY_OF"
+      ],
+      "hops": 1,
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "aggregation": "count",
+      "ranking": "none",
+      "limit": null,
+      "analytics": [],
+      "clarification": null,
+      "asks_existence": false
+    },
+    "linking": [],
+    "plan": {
+      "request": {
+        "intent": "aggregation",
+        "mentions": [],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false
+      },
+      "state": "ready",
+      "reason": null,
+      "template": "aggregate",
+      "entity_ids": [],
+      "steps": [],
+      "allowed_patterns": [
+        [
+          [
+            "Organization",
+            "VNBusinessEntity"
+          ],
+          "SUBSIDIARY_OF",
+          [
+            "Organization",
+            "VNBusinessEntity"
+          ]
+        ]
+      ],
+      "path_direction": null,
+      "max_hops": 1,
+      "limit": 100,
+      "links": [],
+      "count_target": "target"
+    },
+    "compiled": {
+      "statement": "MATCH p=(a:VNBusinessEntity)-[edge]->(n:VNBusinessEntity) WHERE all(r IN relationships(p) WHERE r.dataset='vnbizgraph') AND ($expected IS NULL OR $expected IN labels(n)) AND all(r IN relationships(p) WHERE any(b IN $patterns WHERE type(r)=b.rel AND all(x IN b.s WHERE x IN labels(startNode(r))) AND all(x IN b.t WHERE x IN labels(endNode(r))))) AND all(t IN $types WHERE any(r IN relationships(p) WHERE type(r)=t)) WITH p,n,true AS supported WHERE supported OR supported IS NULL RETURN count(DISTINCT CASE WHEN supported THEN endNode(last(relationships(p))).id END) AS value, count(CASE WHEN supported IS NULL THEN 1 END) AS unknown",
+      "parameters": {
+        "ids": [],
+        "limit": 100,
+        "expected": "Organization",
+        "patterns": [
+          {
+            "s": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "t": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "rel": "SUBSIDIARY_OF"
+          }
+        ],
+        "types": [
+          "SUBSIDIARY_OF"
+        ]
+      }
+    },
+    "retrieval": {
+      "status": "success",
+      "reason": "",
+      "nodes": [],
+      "relationships": [],
+      "paths": [],
+      "aggregation": {
+        "count": 127
+      },
+      "uncertain_paths": [],
+      "existence": null
+    },
+    "error": null
+  },
+  "reference_statement": "MATCH (child:Organization)-[r:SUBSIDIARY_OF]->(parent:Organization) WHERE r.dataset='vnbizgraph' RETURN count(DISTINCT parent) AS parents, count(DISTINCT child) AS children, count(DISTINCT r) AS edges",
+  "reference": {
+    "parents": 127,
+    "children": 497,
+    "edges": 530
+  },
+  "passed": true
+}

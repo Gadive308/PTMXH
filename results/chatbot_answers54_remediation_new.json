@@ -1,0 +1,1206 @@
+{
+  "suite": "remediation-unseen",
+  "model": "qwen3:4b-instruct",
+  "cases": [
+    {
+      "id": "V01",
+      "question": "Phạm Kim Hùng từng thành lập những công ty nào?",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Phạm Kim Hùng sáng lập Base.vn [1].\nCâu trả lời xét các ghi nhận trong quá khứ.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:54b85462a22c876f58743cc3"
+        ],
+        "status": "success",
+        "method": "model",
+        "claims": [
+          {
+            "text": "Phạm Kim Hùng sáng lập Base.vn [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:fe80ddec999db85df33ef35d",
+              "wp:vi:19955921"
+            ],
+            "relationship_id": "edge:82713e013c102d75010a7d73",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:54b85462a22c876f58743cc3",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:54b85462a22c876f58743cc3",
+              "relationship_id": "edge:82713e013c102d75010a7d73",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19955921,
+                "title": "Base.vn",
+                "url": "https://vi.wikipedia.org/wiki/Base.vn",
+                "revision_id": 74447226,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74447226",
+                "revision_timestamp": null,
+                "retrieved_at": "2026-11-09T21:53:50.742892+00:00",
+                "locator": "infobox.người thành lập",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:54b85462a22c876f58743cc3",
+                "relationship_id": "edge:82713e013c102d75010a7d73",
+                "verdict": "supported",
+                "reason": "recorded_event_without_requested_date"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                5,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:fe80ddec999db85df33ef35d",
+          "wp:vi:19955921"
+        ],
+        "relationship_ids": [
+          "edge:82713e013c102d75010a7d73"
+        ],
+        "qualifications": [
+          "Câu trả lời xét các ghi nhận trong quá khứ.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 1,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 715,
+        "output_tokens": 25,
+        "latency_ms": 16191.59419999778
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:54b85462a22c876f58743cc3",
+          "excerpt": "Phạm Kim Hùng\nthành lập = Tháng 8 năm 2016, [[Hà Nội]], {{VIE}}"
+        }
+      ],
+      "prompt_charged": 715,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 28.791,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V02",
+      "question": "Trong đồ thị, HSBC Việt Nam là tổ chức nào?",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "HSBC (Việt Nam) là một tổ chức trong đồ thị.",
+        "cited_evidence_ids": [],
+        "status": "success",
+        "method": "model",
+        "claims": [
+          {
+            "text": "HSBC (Việt Nam) là một tổ chức trong đồ thị.",
+            "provenance": "graph",
+            "entity_ids": [
+              "wp:vi:789371"
+            ],
+            "relationship_id": null,
+            "relationship_type": null,
+            "evidence_id": null,
+            "temporal": null,
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [],
+            "attribution": "graph"
+          }
+        ],
+        "citations": [],
+        "entity_ids": [
+          "wp:vi:789371"
+        ],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 253,
+        "output_tokens": 26,
+        "latency_ms": 8865.547100002004
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [],
+      "prompt_charged": 253,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 20.01,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V03",
+      "question": "Trong toàn bộ mạng có bao nhiêu công ty mẹ khác nhau được ghi nhận?",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Trong đồ thị có 127 công ty mẹ khác nhau phù hợp với truy vấn.",
+        "cited_evidence_ids": [],
+        "status": "success",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Trong đồ thị có 127 công ty mẹ khác nhau phù hợp với truy vấn.",
+            "provenance": "graph",
+            "entity_ids": [],
+            "relationship_id": null,
+            "relationship_type": null,
+            "evidence_id": null,
+            "temporal": null,
+            "event_year": null,
+            "count": 127,
+            "count_unit": "target",
+            "recorded_time": [],
+            "attribution": "graph"
+          }
+        ],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.02510000194888562
+      },
+      "reference_rows": 1,
+      "reference_count": 127,
+      "source_excerpts": [],
+      "prompt_charged": 266,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 13.998,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V04",
+      "question": "Có bao nhiêu công ty con khác nhau trong toàn bộ mạng doanh nghiệp?",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Trong đồ thị có 497 công ty con khác nhau phù hợp với truy vấn.",
+        "cited_evidence_ids": [],
+        "status": "success",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Trong đồ thị có 497 công ty con khác nhau phù hợp với truy vấn.",
+            "provenance": "graph",
+            "entity_ids": [],
+            "relationship_id": null,
+            "relationship_type": null,
+            "evidence_id": null,
+            "temporal": null,
+            "event_year": null,
+            "count": 497,
+            "count_unit": "source",
+            "recorded_time": [],
+            "attribution": "graph"
+          }
+        ],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.025200002710334957
+      },
+      "reference_rows": 1,
+      "reference_count": 497,
+      "source_excerpts": [],
+      "prompt_charged": 265,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 14.499,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V05",
+      "question": "Hãy đếm số người là thành viên hội đồng quản trị của Khai Hoan Land.",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Trong đồ thị có 1 thực thể ở đầu nguồn khác nhau (Khai Hoan Land) phù hợp với truy vấn.",
+        "cited_evidence_ids": [],
+        "status": "success",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Trong đồ thị có 1 thực thể ở đầu nguồn khác nhau (Khai Hoan Land) phù hợp với truy vấn.",
+            "provenance": "graph",
+            "entity_ids": [
+              "wp:en:71870299"
+            ],
+            "relationship_id": null,
+            "relationship_type": null,
+            "evidence_id": null,
+            "temporal": null,
+            "event_year": null,
+            "count": 1,
+            "count_unit": "source",
+            "recorded_time": [],
+            "attribution": "graph"
+          }
+        ],
+        "citations": [],
+        "entity_ids": [
+          "wp:en:71870299"
+        ],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.025499997718725353
+      },
+      "reference_rows": 1,
+      "reference_count": 1,
+      "source_excerpts": [],
+      "prompt_charged": 282,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 11.904,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V06",
+      "question": "Người đang giữ chức tổng giám đốc tại TNI King Coffee là ai?",
+      "expected": "insufficient_temporal_evidence",
+      "failures": [],
+      "answer": {
+        "text": "Đồ thị gợi ý Đặng Lê Nguyên Vũ cho chức tổng giám đốc tại TNI King Coffee [1].\nĐoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:02da98541425a74b2cf30abc"
+        ],
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Đồ thị gợi ý Đặng Lê Nguyên Vũ cho chức tổng giám đốc tại TNI King Coffee [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:en:48995515",
+              "mention:77e5bb7609d631c996e2d7b8"
+            ],
+            "relationship_id": "edge:fb94440de97ccf500eebd952",
+            "relationship_type": "CEO_OF",
+            "evidence_id": "ev:02da98541425a74b2cf30abc",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "unresolved_subject"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:02da98541425a74b2cf30abc",
+              "relationship_id": "edge:fb94440de97ccf500eebd952",
+              "provenance": {
+                "language": "en",
+                "page_id": 67630733,
+                "title": "Le Hoang Diep Thao",
+                "url": "https://en.wikipedia.org/wiki/Le_Hoang_Diep_Thao",
+                "revision_id": 1241502467,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1241502467",
+                "revision_timestamp": "2024-08-21T14:42:26Z",
+                "retrieved_at": "2026-11-11T14:47:23.669873+00:00",
+                "locator": "text_nlp.sentence.7",
+                "method": "text_role_span"
+              },
+              "temporal": {
+                "evidence_id": "ev:02da98541425a74b2cf30abc",
+                "relationship_id": "edge:fb94440de97ccf500eebd952",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "wp:en:48995515",
+          "mention:77e5bb7609d631c996e2d7b8"
+        ],
+        "relationship_ids": [
+          "edge:fb94440de97ccf500eebd952"
+        ],
+        "qualifications": [
+          "Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.",
+          "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 0,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [
+            0
+          ],
+          "row_limit": false,
+          "unresolved_subject_paths": [
+            0
+          ]
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.19049999536946416
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:02da98541425a74b2cf30abc",
+          "excerpt": "She is currently chairwoman and CEO of TNI King Coffee, headquartered in Singapore."
+        }
+      ],
+      "prompt_charged": 772,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 11.818,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V07",
+      "question": "Cho biết Thai Vietjet là công ty con của tổ chức nào.",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Thai Vietjet là công ty con của VietJet Air [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:94d9c877c31cbdc16ee517fc"
+        ],
+        "status": "success",
+        "method": "model",
+        "claims": [
+          {
+            "text": "Thai Vietjet là công ty con của VietJet Air [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:9c2afb3b5131213b2c9483c1",
+              "wp:en:14551237"
+            ],
+            "relationship_id": "edge:71b78e5df5275f9dcb098918",
+            "relationship_type": "SUBSIDIARY_OF",
+            "evidence_id": "ev:94d9c877c31cbdc16ee517fc",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:94d9c877c31cbdc16ee517fc",
+              "relationship_id": "edge:71b78e5df5275f9dcb098918",
+              "provenance": {
+                "language": "en",
+                "page_id": 14551237,
+                "title": "VietJet Air",
+                "url": "https://en.wikipedia.org/wiki/VietJet_Air",
+                "revision_id": 696459521,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=696459521",
+                "revision_timestamp": "2015-12-23T08:31:48Z",
+                "retrieved_at": "2026-11-11T14:56:55.142930+00:00",
+                "locator": "infobox.subsidiaries",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:94d9c877c31cbdc16ee517fc",
+                "relationship_id": "edge:71b78e5df5275f9dcb098918",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                2,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:9c2afb3b5131213b2c9483c1",
+          "wp:en:14551237"
+        ],
+        "relationship_ids": [
+          "edge:71b78e5df5275f9dcb098918"
+        ],
+        "qualifications": [
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 1,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 726,
+        "output_tokens": 26,
+        "latency_ms": 18065.182100006496
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:94d9c877c31cbdc16ee517fc",
+          "excerpt": "[[Thai Vietjet]]"
+        }
+      ],
+      "prompt_charged": 726,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 30.954,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V08",
+      "question": "Theo đồ thị, ai giữ chức giám đốc tài chính tại VietJet Air?",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Hồ Ngọc Yến Phương giữ chức giám đốc tài chính của VietJet Air [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:0caa56416d1180fa1a011948"
+        ],
+        "status": "success",
+        "method": "model",
+        "claims": [
+          {
+            "text": "Hồ Ngọc Yến Phương giữ chức giám đốc tài chính của VietJet Air [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:ca4f236fe3c5ce0d3df089bb",
+              "wp:en:14551237"
+            ],
+            "relationship_id": "edge:66e3da09d4076008a9126c68",
+            "relationship_type": "CFO_OF",
+            "evidence_id": "ev:0caa56416d1180fa1a011948",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:0caa56416d1180fa1a011948",
+              "relationship_id": "edge:66e3da09d4076008a9126c68",
+              "provenance": {
+                "language": "vi",
+                "page_id": 200476,
+                "title": "VietJet Air",
+                "url": "https://vi.wikipedia.org/wiki/VietJet_Air",
+                "revision_id": 71001348,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=71001348",
+                "revision_timestamp": "2023-12-27T22:30:30Z",
+                "retrieved_at": "2026-11-11T04:37:22.048983+00:00",
+                "locator": "text_nlp.sentence.100",
+                "method": "text_role_span"
+              },
+              "temporal": {
+                "evidence_id": "ev:0caa56416d1180fa1a011948",
+                "relationship_id": "edge:66e3da09d4076008a9126c68",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                4,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:ca4f236fe3c5ce0d3df089bb",
+          "wp:en:14551237"
+        ],
+        "relationship_ids": [
+          "edge:66e3da09d4076008a9126c68"
+        ],
+        "qualifications": [
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 1,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 741,
+        "output_tokens": 32,
+        "latency_ms": 23813.902800000506
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:0caa56416d1180fa1a011948",
+          "excerpt": "* Bà Hồ Ngọc Yến Phương: Phó Tổng Giám đốc kiêm Giám đốc Tài chính"
+        }
+      ],
+      "prompt_charged": 741,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 40.178,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V09",
+      "question": "Trong đồ thị doanh nghiệp, hãy cho biết những ai đã sáng lập công ty mẹ của Bách Hóa Xanh.",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. Tran Le Quan sáng lập Tập đoàn Thế Giới Di Động [2].\nTran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\nDieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\nDinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\nNguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:4e7204d356b79a15ea4946e5",
+          "ev:104cc2a5dcf1103e25c5d037",
+          "ev:77903e7a7409cd7fe853a7bc",
+          "ev:c0f157575a5b65becc08aa89",
+          "ev:31f6ba65c219fa445ee06d2e",
+          "ev:2bfcd820006cb78448b0ce83"
+        ],
+        "status": "success",
+        "method": "hybrid",
+        "claims": [
+          {
+            "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:81934d9eef1cba7eab82d316",
+            "relationship_type": "SUBSIDIARY_OF",
+            "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tran Le Quan sáng lập Tập đoàn Thế Giới Di Động [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3d6105860411a9ee2193b889",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:9d2ac723fd5c855bf05a4420",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:89dec17f6219b7a78a403888",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:c692ef251c0d35f527f2a479",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:505f39922e595f122bba2427",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:c0f157575a5b65becc08aa89",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3745b0bcdd034181920cf661",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19948494",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+              "relationship_id": "edge:81934d9eef1cba7eab82d316",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19945702,
+                "title": "Tập đoàn Thế Giới Di Động",
+                "url": "https://vi.wikipedia.org/wiki/T%E1%BA%ADp_%C4%91o%C3%A0n_Th%E1%BA%BF_Gi%E1%BB%9Bi_Di_%C4%90%E1%BB%99ng",
+                "revision_id": 75642146,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75642146",
+                "revision_timestamp": null,
+                "retrieved_at": "2026-11-09T21:57:50.841668+00:00",
+                "locator": "infobox.công ty con",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+                "relationship_id": "edge:81934d9eef1cba7eab82d316",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+              "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+                "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 3,
+            "reference": {
+              "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+              "relationship_id": "edge:89dec17f6219b7a78a403888",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+                "relationship_id": "edge:89dec17f6219b7a78a403888",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 4,
+            "reference": {
+              "evidence_id": "ev:c0f157575a5b65becc08aa89",
+              "relationship_id": "edge:505f39922e595f122bba2427",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:c0f157575a5b65becc08aa89",
+                "relationship_id": "edge:505f39922e595f122bba2427",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 5,
+            "reference": {
+              "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+              "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+                "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 6,
+            "reference": {
+              "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+              "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+                "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:81c5325975d513afa72ab35e",
+          "wp:en:78557595",
+          "mention:3d6105860411a9ee2193b889",
+          "mention:9d2ac723fd5c855bf05a4420",
+          "mention:c692ef251c0d35f527f2a479",
+          "mention:3745b0bcdd034181920cf661",
+          "wp:vi:19948494"
+        ],
+        "relationship_ids": [
+          "edge:81934d9eef1cba7eab82d316",
+          "edge:c072b1e283f1cfa81709ecf7",
+          "edge:89dec17f6219b7a78a403888",
+          "edge:505f39922e595f122bba2427",
+          "edge:63e5d9d3756b88ff436d08c4",
+          "edge:1b01b4597ca5825e4f51af9b"
+        ],
+        "qualifications": [
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 5,
+          "supported_paths": 5,
+          "packed_paths": [
+            4,
+            2,
+            3,
+            1,
+            0
+          ],
+          "answered_paths": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 2895,
+        "output_tokens": 59,
+        "latency_ms": 11444.102300003578
+      },
+      "reference_rows": 5,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+          "excerpt": "Bách Hóa Xanh"
+        },
+        {
+          "marker": 2,
+          "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+          "excerpt": "[[Tran Le Quan]]\nfounded = March 2004"
+        },
+        {
+          "marker": 3,
+          "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+          "excerpt": "[[Tran Huy Thanh Tung]]\nfounded = March 2004"
+        },
+        {
+          "marker": 4,
+          "evidence_id": "ev:c0f157575a5b65becc08aa89",
+          "excerpt": "[[Dieu Chinh Hai Trieu]]\nfounded = March 2004"
+        },
+        {
+          "marker": 5,
+          "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+          "excerpt": "[[Dinh Anh Huan]]\nfounded = March 2004"
+        },
+        {
+          "marker": 6,
+          "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+          "excerpt": "[[Nguyen Duc Tai]]\nfounded = March 2004"
+        }
+      ],
+      "prompt_charged": 2895,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 24.301,
+      "understanding_calls": 1
+    },
+    {
+      "id": "V10",
+      "question": "Họ đang nắm giữ cổ phần của công ty nào?",
+      "expected": "missing_reference",
+      "failures": [],
+      "answer": {
+        "text": "Bạn đang nhắc tới người hoặc tổ chức nào? Vui lòng cho biết tên cụ thể.",
+        "cited_evidence_ids": [],
+        "status": "missing_reference",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.015500001609325409
+      },
+      "reference_rows": 0,
+      "reference_count": null,
+      "source_excerpts": [],
+      "prompt_charged": 254,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 0.149,
+      "understanding_calls": 0
+    }
+  ]
+}

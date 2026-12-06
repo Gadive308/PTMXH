@@ -1,0 +1,292 @@
+{
+  "CODESHARES_WITH": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Hai hãng hàng không có thỏa thuận liên danh chuyến bay được nêu trực tiếp. Quan hệ đối xứng, lưu một lần.",
+    "accept_when": "Mục thỏa thuận liên danh nêu đích danh hãng chủ thể và danh sách hãng đối tác",
+    "reject_when": "Loại liên minh chung, tuyến bay, liên doanh sở hữu, thông báo dự kiến và hàng có tên chưa phân giải",
+    "attributes": "section_context, temporal_status"
+  },
+  "MEMBER_COMPANY_OF": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Công ty được nêu đích danh là thành viên của tập đoàn doanh nghiệp",
+    "accept_when": "Mục công ty thành viên, dòng cấp đầu nêu một doanh nghiệp",
+    "reject_when": "Chi nhánh, đơn vị nhà nước, thành viên gián tiếp, hoặc cặp đã có SUBSIDIARY_OF",
+    "attributes": "section_context, temporal_status"
+  },
+  "LISTED_ON": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Công ty được nguồn ghi nhận niêm yết tại sở giao dịch là doanh nghiệp",
+    "accept_when": "Bảng niêm yết ghi rõ công ty, mã và sở giao dịch đã định danh",
+    "reject_when": "Chứng chỉ quỹ, thị trường OTC/UPCoM, mã trùng nhiều tên chưa phân giải",
+    "attributes": "ticker, exchange_code, exchange_revision, listing_date_text"
+  },
+  "FOUNDED": {
+    "source": [
+      "Person",
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "fact",
+    "meaning": "Thực thể nguồn trực tiếp sáng lập tổ chức đích",
+    "accept_when": "Trường founder hoặc mệnh đề founded by/sáng lập có chủ thể xác định",
+    "reject_when": "Chỉ có năm thành lập; người tài trợ; đổi tên hoặc kế thừa không phải sáng lập",
+    "attributes": "mentioned_years, date_mentions, foundation_date_text nếu trường Infobox cung cấp"
+  },
+  "CHAIRPERSON_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Chủ tịch HĐQT/hội đồng thành viên; không nhận phó chủ tịch",
+    "accept_when": "Chức danh chairman/chairperson/chủ tịch gắn rõ doanh nghiệp",
+    "reject_when": "Phó chủ tịch; chủ tịch nước/tỉnh; chức danh của công ty khác; ngữ cảnh chưa phân giải",
+    "attributes": "role_text, temporal_status, mentioned_years, date_mentions"
+  },
+  "CEO_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Tổng giám đốc/CEO; không nhận giám đốc hoặc phó tổng giám đốc",
+    "accept_when": "CEO/chief executive officer/tổng giám đốc gắn rõ doanh nghiệp",
+    "reject_when": "Giám đốc, giám đốc bộ phận, phó tổng giám đốc hoặc chức danh công ty khác",
+    "attributes": "role_text, temporal_status, mentioned_years, date_mentions"
+  },
+  "BOARD_MEMBER_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Thành viên hội đồng quản trị được nêu trực tiếp",
+    "accept_when": "Nêu trực tiếp thành viên HĐQT và doanh nghiệp",
+    "reject_when": "Suy từ việc giữ CEO/chủ tịch; ban quản lý không phải HĐQT",
+    "attributes": "role_text, temporal_status, mentioned_years, date_mentions"
+  },
+  "OWNS": {
+    "source": [
+      "Person",
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Nắm giữ cổ phần/vốn; không đồng nhất với mua lại toàn doanh nghiệp",
+    "accept_when": "Trường owner hoặc phát biểu nắm giữ cổ phần/vốn",
+    "reject_when": "Suy ngược từ công ty con; mua cổ phần chưa hoàn tất; trung gian qua công ty khác chưa rõ",
+    "attributes": "ownership_percent khi gán duy nhất, temporal_status, mentioned_years"
+  },
+  "SUBSIDIARY_OF": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Công ty nguồn là công ty con của công ty mẹ đích",
+    "accept_when": "Trường parent/subsidiaries hoặc mệnh đề công ty con của",
+    "reject_when": "Parent liệt kê nhiều cổ đông hoặc tỷ lệ ≤50%; quan hệ hợp tác; nhãn hiệu không phải công ty",
+    "attributes": "temporal_status, mentioned_years, date_mentions"
+  },
+  "ACQUIRED": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "event",
+    "meaning": "Bên nguồn hoàn tất mua lại doanh nghiệp đích; không chỉ mua cổ phần",
+    "accept_when": "Chủ thể đã mua lại doanh nghiệp, có năm rõ ràng",
+    "reject_when": "Dự kiến/thỏa thuận; chỉ mua cổ phần, nhà máy, thương hiệu, tài sản hoặc bộ phận",
+    "attributes": "event_year, date_mentions"
+  },
+  "MERGED_INTO": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "event",
+    "meaning": "Tổ chức nguồn sáp nhập vào tổ chức đích; không suy chiều từ hợp nhất ngang hàng",
+    "accept_when": "Merged into/sáp nhập vào chỉ rõ bên nhập và bên nhận, có năm",
+    "reject_when": "Merged with/hợp nhất ngang hàng không rõ chiều; mua lại",
+    "attributes": "event_year, date_mentions"
+  },
+  "DIVESTED": {
+    "source": [
+      "Person",
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "event",
+    "meaning": "Nguồn đã thoái/bán vốn tại tổ chức đích",
+    "accept_when": "Đã thoái hoặc bán vốn tại một doanh nghiệp, có năm",
+    "reject_when": "Kế hoạch thoái vốn; bán sản phẩm/tài sản; không rõ doanh nghiệp đích",
+    "attributes": "event_year, date_mentions; tỷ lệ giữ trong trích đoạn nếu chưa gán"
+  },
+  "APPOINTED": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Person"
+    ],
+    "kind": "event",
+    "meaning": "Tổ chức nguồn bổ nhiệm người đích, kèm chức vụ rõ ràng",
+    "accept_when": "Tổ chức trực tiếp bổ nhiệm người, có chức danh và năm",
+    "reject_when": "Chỉ nói đang giữ chức; bầu cử không phải bổ nhiệm; tổ chức bổ nhiệm không xác định",
+    "attributes": "event_year, date_mentions, role_text"
+  },
+  "DISMISSED": {
+    "source": [
+      "Organization"
+    ],
+    "target": [
+      "Person"
+    ],
+    "kind": "event",
+    "meaning": "Tổ chức nguồn miễn nhiệm người đích; không nhận từ nhiệm",
+    "accept_when": "Tổ chức trực tiếp miễn nhiệm người, có chức danh và năm",
+    "reject_when": "Từ chức/từ nhiệm; tạm đình chỉ; chỉ hết nhiệm kỳ",
+    "attributes": "event_year, date_mentions, role_text"
+  },
+  "ACQUIRED_STAKE_IN": {
+    "source": [
+      "Person",
+      "Organization"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "event",
+    "meaning": "Đã mua cổ phần/vốn trong doanh nghiệp đích; chỉ tạo sự kiện này, không tự suy thêm OWNS",
+    "accept_when": "Mua tỷ lệ cổ phần cụ thể của doanh nghiệp, có năm",
+    "reject_when": "Mua cả công ty; chưa hoàn tất; sở hữu chung không nêu giao dịch",
+    "attributes": "event_year, date_mentions, ownership_percent"
+  },
+  "RESIGNED_FROM": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "event",
+    "meaning": "Người nguồn tự từ nhiệm chức vụ ở doanh nghiệp đích; không coi là miễn nhiệm",
+    "accept_when": "Người trực tiếp từ nhiệm khỏi tổ chức, có năm",
+    "reject_when": "Bị miễn nhiệm; bị sa thải; tạm đình chỉ; tên người chưa phân giải",
+    "attributes": "event_year, date_mentions; chức vụ giữ trong trích đoạn"
+  },
+  "PRESIDENT_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Chức danh President của doanh nghiệp; không suy ra CEO hoặc chủ tịch HĐQT",
+    "accept_when": "President của doanh nghiệp được nêu nguyên văn",
+    "reject_when": "Vice president; tổng thống; tự đồng nhất President với CEO/Chairman",
+    "attributes": "role_text, temporal_status, mentioned_years, date_mentions"
+  },
+  "VICE_CHAIRPERSON_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Phó chủ tịch HĐQT/hội đồng thành viên; giữ nguyên cấp phó, không coi là chủ tịch",
+    "accept_when": "Nêu phó chủ tịch/vice chairman và doanh nghiệp rõ ràng",
+    "reject_when": "Chủ tịch; phó chủ tịch cơ quan công quyền; tự suy thêm thành viên HĐQT",
+    "attributes": "role_text, temporal_status, mentioned_years"
+  },
+  "DEPUTY_CEO_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Phó tổng giám đốc/deputy CEO; không coi là CEO",
+    "accept_when": "Nêu phó tổng giám đốc/deputy CEO hoặc deputy general director",
+    "reject_when": "CEO; phó giám đốc không có chữ tổng; trợ lý CEO",
+    "attributes": "role_text, temporal_status, mentioned_years"
+  },
+  "DIRECTOR_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Giám đốc doanh nghiệp được nêu bằng chức danh Giám đốc; không đồng nhất với tổng giám đốc hoặc giám đốc bộ phận",
+    "accept_when": "Nêu Giám đốc gắn trực tiếp doanh nghiệp, không có định ngữ bộ phận",
+    "reject_when": "Tổng/phó giám đốc; giám đốc phòng/ban; tự suy từ chữ director tiếng Anh nhập nhằng",
+    "attributes": "role_text, temporal_status, mentioned_years"
+  },
+  "CFO_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Giám đốc tài chính/CFO của doanh nghiệp, được nêu trực tiếp",
+    "accept_when": "Nêu CFO/chief financial officer/giám đốc tài chính",
+    "reject_when": "Phó CFO; phó tổng giám đốc phụ trách tài chính; giám đốc nói chung",
+    "attributes": "role_text, temporal_status, mentioned_years"
+  },
+  "COO_OF": {
+    "source": [
+      "Person"
+    ],
+    "target": [
+      "Organization"
+    ],
+    "kind": "state",
+    "meaning": "Giám đốc vận hành/COO của doanh nghiệp, được nêu trực tiếp",
+    "accept_when": "Nêu COO/chief operating officer/giám đốc vận hành",
+    "reject_when": "Phó COO; giám đốc điều hành không rõ là COO; CEO",
+    "attributes": "role_text, temporal_status, mentioned_years"
+  }
+}

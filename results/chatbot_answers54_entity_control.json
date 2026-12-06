@@ -1,0 +1,61 @@
+{
+  "id": "04",
+  "question": "Cho tôi biết thông tin về ANA.",
+  "expected": "success",
+  "failures": [],
+  "answer": {
+    "text": "Đồ thị ghi nhận All Nippon Airways là một tổ chức.",
+    "cited_evidence_ids": [],
+    "status": "success",
+    "method": "model",
+    "claims": [
+      {
+        "text": "Đồ thị ghi nhận All Nippon Airways là một tổ chức.",
+        "provenance": "graph",
+        "entity_ids": [
+          "wp:en:249482"
+        ],
+        "relationship_id": null,
+        "relationship_type": null,
+        "evidence_id": null,
+        "temporal": null,
+        "event_year": null,
+        "count": null,
+        "count_unit": null,
+        "recorded_time": [],
+        "attribution": "graph"
+      }
+    ],
+    "citations": [],
+    "entity_ids": [
+      "wp:en:249482"
+    ],
+    "relationship_ids": [],
+    "qualifications": [],
+    "limitations": [],
+    "coverage": {
+      "retrieved_paths": 0,
+      "supported_paths": 0,
+      "packed_paths": [],
+      "answered_paths": [],
+      "uncertain_paths": [],
+      "row_limit": false,
+      "unresolved_subject_paths": []
+    },
+    "validation": "validated",
+    "answer_model_calls": 1,
+    "input_tokens": 245,
+    "output_tokens": 29,
+    "latency_ms": 1536.9605000014417
+  },
+  "reference_rows": 1,
+  "reference_count": null,
+  "source_excerpts": [],
+  "prompt_charged": 245,
+  "counting": "native_runner_exact",
+  "reserve": 512,
+  "margin": 128,
+  "window": 4096,
+  "elapsed_seconds": 4.501,
+  "understanding_calls": 1
+}

@@ -1,0 +1,230 @@
+"""Build bounded, declarative plans. No graph queries are executed here."""
+from itertools import permutations
+import re
+from typing import Literal
+
+from pydantic import Field
+
+from .config import Settings
+from . import question_forms as forms
+from .entity_linking import EntityLinker, Link, normalize
+from .schema import Pattern, SchemaManager
+from .understanding import Fields, Interpretation, QuestionUnderstanding
+
+
+class Step(Fields):
+    relationship: str
+    stored_source: tuple[str, ...]
+    stored_target: tuple[str, ...]
+    direction: Literal["incoming", "outgoing"]
+
+
+class QueryPlan(Fields):
+    request: Interpretation
+    state: Literal["ready", "clarification", "insufficient_data"]
+    reason: str | None = None
+    clarification_kind: Literal["entity_not_found", "ambiguous_entity", "missing_reference", "missing_constraints"] | None = None
+    template: Literal["entity_by_id", "neighbors", "typed_path", "bounded_path", "shared_neighbor", "aggregate", "analytics"] | None = None
+    entity_ids: tuple[str, ...]
+    steps: tuple[Step, ...] = ()
+    allowed_patterns: tuple[Pattern, ...] = ()
+    path_direction: Literal["both"] | None = None
+    max_hops: int = Field(ge=0, le=4)
+    limit: int = Field(gt=0)
+    links: tuple[Link, ...]
+    count_target: Literal["node", "source", "target", "relationship", "path"] | None = None
+    distinct_endpoints: bool = False
+
+
+def _count_unit(wording):
+    if forms.path_count(wording):
+        return "path"
+    match = re.search(r"\b(?:bao nhieu|so luong|tong so|dem|so)\s+(?:(?:cac|nhung|tong so)\s+)?"
+                      r"(duong (?:di|dan)|(?:moi )?quan he|lien ket|canh)\b", wording)
+    if match:
+        return "path" if match[1].startswith("duong") else "relationship"
+    return None
+
+
+def _count_target(request, wording, patterns, steps):
+    explicit = _count_unit(wording)
+    if explicit:
+        return explicit
+    if not patterns:
+        return "node"
+    if steps:
+        return "target" if steps[-1].direction == "outgoing" else "source"
+    if set(request.relationship_hints) == {"SUBSIDIARY_OF"}:
+        role = forms.ownership_count_role(wording)
+        if role:
+            return "target" if role == "me" else "source"
+    verbs = {"ACQUIRED": "mua lai|thau tom", "FOUNDED": "sang lap|thanh lap", "OWNS": "so huu",
+             "APPOINTED": "bo nhiem", "DISMISSED": "mien nhiem"}
+    if len(request.relationship_hints) == 1 and (verb := verbs.get(request.relationship_hints[0])):
+        role = re.search(r"\b(?:bao nhieu|so luong|tong so|dem|so) (?:cac )?"
+                         r"(?:cong ty|doanh nghiep|to chuc|nguoi|doanh nhan) (?:da |tung )?"
+                         r"(?:(bi|duoc) )?(?:" + verb + r")\b", wording)
+        if role:
+            return "target" if role[1] else "source"
+    label = request.expected_label
+    if label:
+        sides = {side for s, _, t in patterns for side, labels in (("source", s), ("target", t))
+                 if label in labels}
+        return sides.pop() if len(sides) == 1 else None
+    # Preserve the structured, unqualified count-of-relationships operation.
+    return "relationship" if not wording else None
+
+
+def _verb_direction(wording, anchor, verb):
+    """Infer voice only for local subject/verb or verb/object constructions."""
+    noun = r"(?<!\w)" + re.escape(normalize(anchor)) + r"(?!\w)"
+    predicate = "(?:" + verb + ")"
+    tense = r"(?:(?:da|tung|se|dang) )?"
+    active = bool(re.search(noun + " " + tense + predicate + r"\b", wording)
+                  or re.search(predicate + r" boi " + noun, wording))
+    passive = bool(re.search(noun + " " + tense + r"(?:bi|duoc) " + predicate, wording)
+                   or re.search(predicate + " " + noun, wording))
+    if active != passive:
+        return "outgoing" if active else "incoming"
+    return None
+
+
+class QueryPlanner:
+    def __init__(self, linker: EntityLinker, schema: SchemaManager, settings: Settings):
+        self.linker = linker
+        self.schema = schema
+        self.settings = settings
+
+    def from_question(self, question: str, understanding: QuestionUnderstanding):
+        return self.plan(understanding.interpret(question), question)
+
+    def plan(self, request: Interpretation, question: str = "") -> QueryPlan:
+        request, links = self.link_mentions(request, question)
+        return self.plan_linked(request, links, question)
+
+    def link_mentions(self, request: Interpretation, question: str) -> tuple[Interpretation, tuple[Link, ...]]:
+        request = self.linker.qualify_mentions(request, question)
+        return request, self.linker.link_all(request.mentions)
+
+    def plan_linked(self, request: Interpretation, links: tuple[Link, ...], question: str) -> QueryPlan:
+        wording = normalize(question)
+        ids = tuple(link.resolved.id for link in links if link.resolved)
+        labels = [m.label for m in request.mentions] + [request.expected_label]
+        maximum = self.settings.max_hops
+        limit = min(request.limit or self.settings.max_query_results, self.settings.max_query_results)
+        hints = tuple(dict.fromkeys(request.relationship_hints))
+        patterns = tuple(p for rel in hints for p in self.schema.patterns_for(rel))
+
+        def result(state, reason=None, template=None, hops=0, steps=(), kind=None):
+            count_target = None
+            if template == "aggregate" and request.aggregation == "count":
+                count_target = _count_target(request, wording, patterns, steps)
+                if count_target is None:
+                    state, reason, template = "clarification", "Cần xác định đối tượng được đếm và vai trò của nó.", None
+            return QueryPlan(request=request, state=state, reason=reason, template=template,
+                             clarification_kind=(kind or "missing_constraints") if state=="clarification" else None,
+                             count_target=count_target,
+                             distinct_endpoints=template == "aggregate" and not ids and hints == ("SUBSIDIARY_OF",)
+                             and bool(re.search(r"\bcua (?:(?:mot|cac|nhung) )?(?:cong ty|doanh nghiep|to chuc) khac\b", wording)),
+                             entity_ids=ids, steps=steps, max_hops=hops, limit=limit, links=links,
+                             allowed_patterns=patterns, path_direction="both" if template == "bounded_path" or
+                             (count_target == "path" and not steps) else None)
+
+        if any(label and not self.schema.has_label(label) for label in labels):
+            return result("insufficient_data", "Nhãn yêu cầu không có trong schema.")
+        if any(not self.schema.patterns_for(rel) for rel in hints):
+            return result("insufficient_data", "Schema thiếu mẫu cho quan hệ yêu cầu.")
+        if request.intent == "out_of_scope":
+            return result("insufficient_data", "Câu hỏi ngoài phạm vi.")
+        if request.context_references:
+            return result("clarification", request.clarification or "Vui lòng nêu tên thực thể đang được nhắc đến.",
+                          kind="missing_reference")
+        for link in links:
+            if link.status == "not_found":
+                return result("clarification", f"Chưa tìm thấy “{link.mention.text}”. Vui lòng cung cấp tên đầy đủ hoặc bí danh.",
+                              kind="entity_not_found")
+            if link.status == "ambiguous":
+                options = ", ".join(f"{c.name} ({c.id})" for c in link.candidates[:4])
+                return result("clarification", f"“{link.mention.text}” khớp nhiều thực thể. Bạn muốn chọn {options}?",
+                              kind="ambiguous_entity")
+        if request.clarification:
+            return result("clarification", request.clarification)
+        if request.limit and request.limit > limit:
+            return result("clarification", f"Yêu cầu vượt giới hạn {limit} kết quả.")
+        if (request.hops or 0) > maximum or len(hints) > maximum:
+            return result("clarification", "Số bước vượt giới hạn cấu hình.")
+        if request.intent in ("ranking", "network_metrics", "community", "network_core"):
+            return result("ready", template="analytics", hops=maximum if hints else 0)
+        if request.intent == "entity_info":
+            return result("ready", template="entity_by_id") if ids else result("clarification", "Cần tên thực thể.")
+        if request.shared:
+            anchor_label = "Organization" if request.shared == "founder" else "Person"
+            if len(ids) != 2 or len(set(ids)) != 2 or any(anchor_label not in link.resolved.labels for link in links):
+                return result("clarification", "Cần hai thực thể phân biệt có vai trò phù hợp.")
+            return result("ready", template="shared_neighbor", hops=2)
+        if request.intent == "path_search" or forms.path_count(wording):
+            depth = forms.depth_in(wording)
+            if depth is not None and not 1 <= depth <= maximum:
+                return result("clarification", f"Vui lòng chọn độ sâu từ 1 đến {maximum} bước.")
+            if request.discover_neighbors and len(ids) == 1 and depth:
+                return result("ready", template="bounded_path", hops=depth)
+            if re.search(r"\b(?:co huong|mot chieu|theo chieu|dung \d+|chinh xac|khong lap|ngan nhat|chi qua|bat buoc|gian tiep)\b", wording):
+                return result("insufficient_data", "Chưa hỗ trợ ràng buộc chiều, độ dài chính xác hoặc lọc đường đi này.")
+            if len(set(ids)) != 2 or len(ids) != 2:
+                return result("clarification", "Cần hai đầu đường đi phân biệt.")
+            if forms.path_count(wording):
+                if not depth:
+                    return result("clarification", f"Bạn muốn đếm đường đi trong tối đa bao nhiêu bước (1–{maximum})?")
+                if hints or not forms.supported_path_count(wording, [m.text for m in request.mentions]):
+                    return result("insufficient_data", "Chỉ hỗ trợ đếm đường giữa hai tên với số bước tối đa, đi hai chiều.")
+                return result("ready", template="aggregate", hops=depth)
+            names = [m.text for m in request.mentions]
+            if wording and not re.search(r"\bduong\b", wording) and not forms.connection_question(wording, names):
+                return result("clarification", "Bạn muốn kiểm tra một quan hệ cụ thể hay tìm đường giữa hai thực thể?")
+            return result("ready", template="bounded_path", hops=depth or request.hops or maximum)
+        if request.intent == "aggregation" and not hints:
+            if _count_unit(wording) == "relationship":
+                return result("ready", template="aggregate", hops=1)
+            return result("ready", template="aggregate", hops=(request.hops or maximum) if ids else 0)
+        if request.intent == "aggregation" and not ids and len(hints) == 1:
+            if hints == ("SUBSIDIARY_OF",) and forms.names_company_owner(wording):
+                return result("clarification", "Bạn muốn đếm cho doanh nghiệp nào? Vui lòng cho biết tên.")
+            return result("ready", template="aggregate", hops=1)
+        if not ids or not hints:
+            return result("clarification", "Cần thực thể xuất phát và loại quan hệ.")
+        if request.intent == "direct_relationship" and len(hints) > 1:
+            return result("clarification", "Cần phân biệt quan hệ song song với chuỗi nhiều bước.")
+        if request.intent == "multi_hop" and len(hints) < 2:
+            return result("clarification", "Chưa đủ thông tin để xác định các bước quan hệ.")
+        if len(ids) > 2:
+            return result("clarification", "Cần xác định vai trò của từng thực thể.")
+        target = links[1].resolved.labels if len(ids) == 2 else ()
+        paths = []
+        parent = bool(re.search(r"\bcong ty me cua\b", wording))
+        child = bool(re.search(r"\bcong ty con cua\b", wording))
+        anchor_is_role = bool(re.search(re.escape(normalize(request.mentions[0].text))
+                                        + r" (?:co phai )?la cong ty (?:me|con) cua\b", wording))
+        acquisition = _verb_direction(wording, request.mentions[0].text, r"mua lai|thau tom")
+        for order in permutations(hints):
+            partial = [(links[0].resolved.labels, ())]
+            for rel in order:
+                following = []
+                for source, _, dest in self.schema.patterns_for(rel):
+                    for direction, start, end in (("outgoing", source, dest), ("incoming", dest, source)):
+                        if rel == "SUBSIDIARY_OF" and parent != child and (direction == "outgoing") != (parent != anchor_is_role):
+                            continue
+                        if rel == "ACQUIRED" and acquisition and direction != acquisition:
+                            continue
+                        for current, steps in partial:
+                            if set(start) == set(current):
+                                step = Step(relationship=rel, stored_source=source, stored_target=dest, direction=direction)
+                                following.append((end, (*steps, step)))
+                partial = following
+            paths.extend(steps for end, steps in partial if (not target or set(target) == set(end))
+                         and (not request.expected_label or request.expected_label in end))
+        if not paths:
+            return result("insufficient_data", "Không có mẫu schema phù hợp hai đầu quan hệ.")
+        if len(paths) != 1:
+            return result("clarification", "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.")
+        template = "aggregate" if request.intent == "aggregation" else "neighbors" if len(hints) == 1 else "typed_path"
+        return result("ready", template=template, hops=len(paths[0]), steps=paths[0])

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-11T15:15:45.809132+00:00",
+  "generated_at": "2026-12-06T09:34:51.470216+00:00",
   "snapshot": "9121b006443f3c7d2b7483155599ec6dfba96ecbf7ab4f2cbe9c2dc2fe74a9f8",
   "source": "read back from running Neo4j",
   "projection": {
     "edges": "all accepted relation types",
     "time": "historical aggregate; not a simultaneous present-day network",
-    "components_communities_paths": "undirected, parallel relation types collapse to one adjacency",
+    "components_communities_paths": "undirected, parallel relation types collapse to one adjacency; self-loops excluded",
     "pagerank": "directed according to stored relation direction, unweighted; not interpreted as economic power",
     "derived_edges_counted_in_dataset": false
   },
@@ -746,7 +746,7 @@
     "Masan Group",
     "Tập đoàn Vingroup",
     "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
-    "Ngân hàng thương mại cổ phần Quân đội",
+    "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
     "Nguyễn Mạnh Hùng (thiếu tướng)",
     "Tổng công ty Viễn thông MobiFone",
     "Tập đoàn Bưu chính Viễn thông Việt Nam",
@@ -771,5 +771,5931 @@
       "VNPT VinaPhone"
     ],
     "hops": 13
-  }
+  },
+  "structural_metrics": {
+    "networkx_version": "3.7",
+    "seed": 20261110,
+    "removed_self_loops": 0,
+    "nodes": 2662,
+    "edges": 2502,
+    "isolates": 0,
+    "components": 231,
+    "largest_component_size": 1571,
+    "largest_component_coverage": 0.5901577761081893,
+    "reachable_pairs": 1246380,
+    "reachable_pair_fraction": 0.3519067048281505,
+    "average_shortest_path_reachable_pairs": 4.681750349010734,
+    "average_shortest_path_lcc": 4.702080300996971,
+    "diameter_lcc": 13,
+    "average_clustering": 0.007967860308276712,
+    "transitivity": 0.000551555624088154,
+    "modularity": 0.912994224923818,
+    "max_core": 3,
+    "max_core_nodes": [
+      "wp:en:39701244",
+      "wp:en:57374624",
+      "wp:en:58580928",
+      "wp:vi:19814121"
+    ],
+    "communities": [
+      {
+        "community": 0,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:01367957540ca7e88fd2fc8d",
+          "mention:909099c51c1515ff1b3b429a",
+          "wp:vi:14832125"
+        ],
+        "central_nodes": [
+          "wp:vi:14832125",
+          "mention:01367957540ca7e88fd2fc8d",
+          "mention:909099c51c1515ff1b3b429a"
+        ]
+      },
+      {
+        "community": 1,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:01eb56ea8c1b426106e90cad",
+          "mention:485bbc532ead4b91380421d8",
+          "wp:en:56648108"
+        ],
+        "central_nodes": [
+          "wp:en:56648108",
+          "mention:01eb56ea8c1b426106e90cad",
+          "mention:485bbc532ead4b91380421d8"
+        ]
+      },
+      {
+        "community": 2,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:054dc321200c1f59b31721d8",
+          "wp:en:77014335"
+        ],
+        "central_nodes": [
+          "mention:054dc321200c1f59b31721d8",
+          "wp:en:77014335"
+        ]
+      },
+      {
+        "community": 3,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:063eede76a773d180a8dc372",
+          "wp:en:66584841"
+        ],
+        "central_nodes": [
+          "mention:063eede76a773d180a8dc372",
+          "wp:en:66584841"
+        ]
+      },
+      {
+        "community": 4,
+        "size": 11,
+        "internal_edges": 10,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0768fd89eb50cccf53af2ed5",
+          "mention:099b5bf407a4261bd41c1e02",
+          "mention:427438a76d7c2a72c8c48120",
+          "mention:8d56b1d3022ca769b642d706",
+          "mention:8e1675e03e0d652e1aca7f18",
+          "mention:90367aec06e816ed1432de8e",
+          "mention:ab265a9d3f19c088e620f557",
+          "mention:ac2767f3eef997adbaffae7e",
+          "mention:b9aececed444b7b64bd1aa7b",
+          "mention:e3988f236bbdc80aa0ac08d7",
+          "wp:vi:19793130"
+        ],
+        "central_nodes": [
+          "wp:vi:19793130",
+          "mention:0768fd89eb50cccf53af2ed5",
+          "mention:099b5bf407a4261bd41c1e02"
+        ]
+      },
+      {
+        "community": 5,
+        "size": 62,
+        "internal_edges": 62,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:ad11c552097618e02f61057b",
+          "wp:en:14551237",
+          "wp:en:49925133"
+        ],
+        "central_nodes": [
+          "wp:en:14551237",
+          "wp:vi:19681524",
+          "wp:en:66218930"
+        ]
+      },
+      {
+        "community": 6,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0af5314ea81c254f545ed00c",
+          "wp:vi:19683492"
+        ],
+        "central_nodes": [
+          "mention:0af5314ea81c254f545ed00c",
+          "wp:vi:19683492"
+        ]
+      },
+      {
+        "community": 7,
+        "size": 10,
+        "internal_edges": 9,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0e2266a12cdec21213af8279",
+          "mention:2e0457aca34af08ab8d25f22",
+          "mention:569dd1d7437ca5216c108312",
+          "mention:59eba646d30622332543b601",
+          "mention:7b2000faa470994b255a47dd",
+          "mention:8f96b2a1c40110d39782c14a",
+          "mention:a1b3d7867d63bda2f4c69fa8",
+          "mention:c1e4ff72e6decb5e633ff677",
+          "mention:cbbe4423913f73b5e29129a1",
+          "wp:vi:1314627"
+        ],
+        "central_nodes": [
+          "wp:vi:1314627",
+          "mention:0e2266a12cdec21213af8279",
+          "mention:2e0457aca34af08ab8d25f22"
+        ]
+      },
+      {
+        "community": 8,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:11e07b773c9637542855fd59",
+          "mention:d9d0db99b1b290bc60cb7491",
+          "wp:vi:16453467"
+        ],
+        "central_nodes": [
+          "wp:vi:16453467",
+          "mention:11e07b773c9637542855fd59",
+          "mention:d9d0db99b1b290bc60cb7491"
+        ]
+      },
+      {
+        "community": 9,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:134bb8a78674c277ebadded0",
+          "mention:15ab85f1210330d589ea08e0",
+          "mention:192e76e5f1523dc081dbe76e",
+          "mention:2f91a3d3ca07d39b77164f84",
+          "mention:510b9ae4a9fce6878c7abbee",
+          "mention:9ec599f23a77c02f9047f61d",
+          "mention:f051663ff7bf6e4ebdb63466",
+          "wp:en:3813032"
+        ],
+        "central_nodes": [
+          "wp:en:3813032",
+          "mention:134bb8a78674c277ebadded0",
+          "mention:15ab85f1210330d589ea08e0"
+        ]
+      },
+      {
+        "community": 10,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:198b324fb7820f6a28155122",
+          "mention:3b4844fc930f9de353cc5731",
+          "mention:878a242cc875dfccfe763c6d",
+          "mention:cff7cbe072f732e94499462f",
+          "wp:vi:19788477",
+          "wp:vi:3159083"
+        ],
+        "central_nodes": [
+          "wp:vi:3159083",
+          "mention:198b324fb7820f6a28155122",
+          "mention:3b4844fc930f9de353cc5731"
+        ]
+      },
+      {
+        "community": 11,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1f81c0109d278fe2092d34ba",
+          "wp:en:74789008"
+        ],
+        "central_nodes": [
+          "mention:1f81c0109d278fe2092d34ba",
+          "wp:en:74789008"
+        ]
+      },
+      {
+        "community": 12,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:21a4fccc4a6a85e01fb92e68",
+          "wp:vi:302014"
+        ],
+        "central_nodes": [
+          "mention:21a4fccc4a6a85e01fb92e68",
+          "wp:vi:302014"
+        ]
+      },
+      {
+        "community": 13,
+        "size": 11,
+        "internal_edges": 10,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:25b676258e18b3a61b1a2d63",
+          "mention:4383b1ce8a5ae330c6c9247b",
+          "mention:5d7f65cd50fe5ecc8046e946",
+          "mention:b78e08407a155b0ea5685f6c",
+          "mention:d96e9bca8d3be40f0bb9f17f",
+          "mention:dc7b7d3f7b4573a264bde52f",
+          "mention:eed8ca93ca9be01679eb765b",
+          "wp:en:76021373",
+          "wp:vi:14669701",
+          "wp:vi:1520510",
+          "wp:vi:1612664"
+        ],
+        "central_nodes": [
+          "wp:en:76021373",
+          "wp:vi:1520510",
+          "wp:vi:1612664"
+        ]
+      },
+      {
+        "community": 14,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:269a1ec5e1703a8b9493829a",
+          "wp:vi:18139060"
+        ],
+        "central_nodes": [
+          "mention:269a1ec5e1703a8b9493829a",
+          "wp:vi:18139060"
+        ]
+      },
+      {
+        "community": 15,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:28bf7517b556094f4682d4ad",
+          "mention:9e998fad87c773828d82ffac",
+          "mention:e984a6832608470777df7490",
+          "wp:vi:1298300"
+        ],
+        "central_nodes": [
+          "wp:vi:1298300",
+          "mention:28bf7517b556094f4682d4ad",
+          "mention:9e998fad87c773828d82ffac"
+        ]
+      },
+      {
+        "community": 16,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:291e84ec98533844592708bb",
+          "mention:43ddf5d0779b0544e2b84a52",
+          "wp:vi:199790"
+        ],
+        "central_nodes": [
+          "wp:vi:199790",
+          "mention:291e84ec98533844592708bb",
+          "mention:43ddf5d0779b0544e2b84a52"
+        ]
+      },
+      {
+        "community": 17,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:294f4b9a47a25731877efbec",
+          "mention:e8c4a76336c586e5dc3e5993",
+          "wp:vi:19943291"
+        ],
+        "central_nodes": [
+          "wp:vi:19943291",
+          "mention:294f4b9a47a25731877efbec",
+          "mention:e8c4a76336c586e5dc3e5993"
+        ]
+      },
+      {
+        "community": 18,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2be1010621fa3676b6cb8d82",
+          "wp:vi:20014074"
+        ],
+        "central_nodes": [
+          "mention:2be1010621fa3676b6cb8d82",
+          "wp:vi:20014074"
+        ]
+      },
+      {
+        "community": 19,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2e4de11019192aa83ba0b9af",
+          "wp:vi:15275514"
+        ],
+        "central_nodes": [
+          "mention:2e4de11019192aa83ba0b9af",
+          "wp:vi:15275514"
+        ]
+      },
+      {
+        "community": 20,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:300f71661e27e60ec92cbd5f",
+          "mention:f2c59bc6f1930af850d239ec"
+        ],
+        "central_nodes": [
+          "mention:300f71661e27e60ec92cbd5f",
+          "mention:f2c59bc6f1930af850d239ec"
+        ]
+      },
+      {
+        "community": 21,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:34441bfe5f98223e79131d80",
+          "wp:en:32850338",
+          "wp:en:33158192"
+        ],
+        "central_nodes": [
+          "wp:en:32850338",
+          "mention:34441bfe5f98223e79131d80",
+          "wp:en:33158192"
+        ]
+      },
+      {
+        "community": 22,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:363f4e5a113af94ebfbf148e",
+          "mention:6092059de4046da9dcedc605",
+          "mention:7a027b9c49e303405200375f",
+          "mention:c2371f89751de4d86c345feb",
+          "wp:en:30160833"
+        ],
+        "central_nodes": [
+          "wp:en:30160833",
+          "mention:363f4e5a113af94ebfbf148e",
+          "mention:6092059de4046da9dcedc605"
+        ]
+      },
+      {
+        "community": 23,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:36c47e95707c1294a5ce3b03",
+          "mention:3f2b4d8c4007e9f3800f56f2",
+          "wp:vi:19851547"
+        ],
+        "central_nodes": [
+          "wp:vi:19851547",
+          "mention:36c47e95707c1294a5ce3b03",
+          "mention:3f2b4d8c4007e9f3800f56f2"
+        ]
+      },
+      {
+        "community": 24,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3821c3fa687ff3b077ae855f",
+          "wp:en:2512069",
+          "wp:en:32513846",
+          "wp:en:61509552"
+        ],
+        "central_nodes": [
+          "wp:en:32513846",
+          "mention:3821c3fa687ff3b077ae855f",
+          "wp:en:2512069"
+        ]
+      },
+      {
+        "community": 25,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:387bd6ef0e6cb4ed1455875d",
+          "wp:vi:18240597"
+        ],
+        "central_nodes": [
+          "mention:387bd6ef0e6cb4ed1455875d",
+          "wp:vi:18240597"
+        ]
+      },
+      {
+        "community": 26,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3abe130f9f66824ea3a389a4",
+          "wp:en:5725878"
+        ],
+        "central_nodes": [
+          "mention:3abe130f9f66824ea3a389a4",
+          "wp:en:5725878"
+        ]
+      },
+      {
+        "community": 27,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3cc3339ffb2993dbf360c757",
+          "wp:vi:1036049"
+        ],
+        "central_nodes": [
+          "mention:3cc3339ffb2993dbf360c757",
+          "wp:vi:1036049"
+        ]
+      },
+      {
+        "community": 28,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3d3514574a60fb123f8ade31",
+          "mention:6ffeeb1fbf27fddf9041bb5a",
+          "mention:9964b004c553e5cd912a51b7",
+          "mention:bfaa08ff765ed63fd2f227de",
+          "mention:c1eadafaf7b1b55b34fc0f88",
+          "mention:f1ca1919434bc7507ef7f6ae",
+          "wp:vi:1408652"
+        ],
+        "central_nodes": [
+          "wp:vi:1408652",
+          "mention:3d3514574a60fb123f8ade31",
+          "mention:6ffeeb1fbf27fddf9041bb5a"
+        ]
+      },
+      {
+        "community": 29,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3da98acab087da2c84c1736d",
+          "mention:8f9256f008c039a952549c8b",
+          "wp:en:16348067",
+          "wp:vi:3346360"
+        ],
+        "central_nodes": [
+          "wp:en:16348067",
+          "wp:vi:3346360",
+          "mention:3da98acab087da2c84c1736d"
+        ]
+      },
+      {
+        "community": 30,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3f2376df9b30f1c040fd90e6",
+          "wp:en:67021946"
+        ],
+        "central_nodes": [
+          "mention:3f2376df9b30f1c040fd90e6",
+          "wp:en:67021946"
+        ]
+      },
+      {
+        "community": 31,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3f84f2dee179b2b6d26ea1b7",
+          "wp:vi:2167985"
+        ],
+        "central_nodes": [
+          "mention:3f84f2dee179b2b6d26ea1b7",
+          "wp:vi:2167985"
+        ]
+      },
+      {
+        "community": 32,
+        "size": 23,
+        "internal_edges": 22,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:03d4eea1cfda9d562f6a3dee",
+          "mention:0493d4797707d73ef9071908",
+          "mention:36bc8181a44905af834f69bd",
+          "mention:3d807fe69b83bad73fe761df",
+          "mention:414903ec4bd1897240b57342",
+          "mention:4180fb326ccefd01a72a3b5f",
+          "mention:4a52b08f0807c2b3d223f05a",
+          "mention:4cdc64cd214b0147e199cd2f",
+          "mention:4fb5464e760f4c880346c0c1",
+          "mention:54f8f5484543303a52bb4ae9",
+          "mention:5af7350634e6d7b6ea18e685",
+          "mention:6421952fe904713b4ef7afd9",
+          "mention:7014de6f454937dd3f76c28c",
+          "mention:80bea181391b8bbc27960384",
+          "mention:9483ce977d6799ffeee3e850",
+          "mention:9da69519ef71c306502310c3",
+          "mention:b3897b8233bae27963535c40",
+          "mention:d21a006059db24a020aa1624",
+          "mention:d38dbb159e2742a5bbcbf8cd",
+          "mention:df86be441f08b2498afe1162",
+          "mention:e6bc9f7d62809459aa6e0c23",
+          "mention:e7d8beb5a0656b15ff605ea2",
+          "mention:eec8d221e51a6815ad2afa70"
+        ],
+        "central_nodes": [
+          "mention:54f8f5484543303a52bb4ae9",
+          "mention:03d4eea1cfda9d562f6a3dee",
+          "mention:0493d4797707d73ef9071908"
+        ]
+      },
+      {
+        "community": 33,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:444bd528f25571404c0cb036",
+          "wp:en:80063"
+        ],
+        "central_nodes": [
+          "mention:444bd528f25571404c0cb036",
+          "wp:en:80063"
+        ]
+      },
+      {
+        "community": 34,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:46abf66ccf935e69c50b6053",
+          "wp:vi:1463216"
+        ],
+        "central_nodes": [
+          "mention:46abf66ccf935e69c50b6053",
+          "wp:vi:1463216"
+        ]
+      },
+      {
+        "community": 35,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:472228679408aedd54bceaa9",
+          "mention:bb435f47702c7d0a986951d5",
+          "wp:en:20403738"
+        ],
+        "central_nodes": [
+          "wp:en:20403738",
+          "mention:472228679408aedd54bceaa9",
+          "mention:bb435f47702c7d0a986951d5"
+        ]
+      },
+      {
+        "community": 36,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:47407bc4b271ab32919b85d2",
+          "wp:vi:19525373",
+          "wp:vi:19557717"
+        ],
+        "central_nodes": [
+          "wp:vi:19525373",
+          "mention:47407bc4b271ab32919b85d2",
+          "wp:vi:19557717"
+        ]
+      },
+      {
+        "community": 37,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:487da5824bf64c617dc52b14",
+          "wp:vi:15682115"
+        ],
+        "central_nodes": [
+          "mention:487da5824bf64c617dc52b14",
+          "wp:vi:15682115"
+        ]
+      },
+      {
+        "community": 38,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:49d8f27558742558e26b9e11",
+          "wp:en:21156405",
+          "wp:en:37231747"
+        ],
+        "central_nodes": [
+          "wp:en:21156405",
+          "mention:49d8f27558742558e26b9e11",
+          "wp:en:37231747"
+        ]
+      },
+      {
+        "community": 39,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4a80c9f8a34904eb26848751",
+          "wp:en:40782213"
+        ],
+        "central_nodes": [
+          "mention:4a80c9f8a34904eb26848751",
+          "wp:en:40782213"
+        ]
+      },
+      {
+        "community": 40,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4abd886dc762244745192dea",
+          "mention:5988c0a7680e3038da28bb58",
+          "wp:vi:15569866"
+        ],
+        "central_nodes": [
+          "wp:vi:15569866",
+          "mention:4abd886dc762244745192dea",
+          "mention:5988c0a7680e3038da28bb58"
+        ]
+      },
+      {
+        "community": 41,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4bc1577696d828d32e810a7b",
+          "mention:d83dde3c863e2213b0025348",
+          "wp:en:35572858"
+        ],
+        "central_nodes": [
+          "wp:en:35572858",
+          "mention:4bc1577696d828d32e810a7b",
+          "mention:d83dde3c863e2213b0025348"
+        ]
+      },
+      {
+        "community": 42,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4d19ddacd46db5be642476eb",
+          "wp:vi:19720026"
+        ],
+        "central_nodes": [
+          "mention:4d19ddacd46db5be642476eb",
+          "wp:vi:19720026"
+        ]
+      },
+      {
+        "community": 43,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:54ace505546fc8b7ed190f31",
+          "wp:vi:436621"
+        ],
+        "central_nodes": [
+          "mention:54ace505546fc8b7ed190f31",
+          "wp:vi:436621"
+        ]
+      },
+      {
+        "community": 44,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:556f26c46c481f25839173fe",
+          "wp:vi:791916"
+        ],
+        "central_nodes": [
+          "mention:556f26c46c481f25839173fe",
+          "wp:vi:791916"
+        ]
+      },
+      {
+        "community": 45,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5655d67d85fc96001746a5d4",
+          "wp:vi:19949708"
+        ],
+        "central_nodes": [
+          "mention:5655d67d85fc96001746a5d4",
+          "wp:vi:19949708"
+        ]
+      },
+      {
+        "community": 46,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:236d5c0e357cc093a30531f6",
+          "mention:5671f5b6e8b3b0218531ed19",
+          "mention:b7f7b49134c8f2d625b2eae5",
+          "wp:vi:1429212"
+        ],
+        "central_nodes": [
+          "mention:236d5c0e357cc093a30531f6",
+          "wp:vi:1429212",
+          "mention:5671f5b6e8b3b0218531ed19"
+        ]
+      },
+      {
+        "community": 47,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:433c0537c2bed8e1b908d012",
+          "mention:5efd62c7843dc3c087a89cc7"
+        ],
+        "central_nodes": [
+          "mention:433c0537c2bed8e1b908d012",
+          "mention:5efd62c7843dc3c087a89cc7"
+        ]
+      },
+      {
+        "community": 48,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:60982ae1a443932b036eec90",
+          "wp:vi:3384621",
+          "wp:vi:3691294"
+        ],
+        "central_nodes": [
+          "wp:vi:3384621",
+          "mention:60982ae1a443932b036eec90",
+          "wp:vi:3691294"
+        ]
+      },
+      {
+        "community": 49,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:6478db994f9bb0e3a5a77812",
+          "wp:vi:19546761"
+        ],
+        "central_nodes": [
+          "mention:6478db994f9bb0e3a5a77812",
+          "wp:vi:19546761"
+        ]
+      },
+      {
+        "community": 50,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:6590b8ce258fef23d79a8fe2",
+          "wp:vi:15110364"
+        ],
+        "central_nodes": [
+          "mention:6590b8ce258fef23d79a8fe2",
+          "wp:vi:15110364"
+        ]
+      },
+      {
+        "community": 51,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:6a148f2af25bffa17923d844",
+          "wp:vi:3706174"
+        ],
+        "central_nodes": [
+          "mention:6a148f2af25bffa17923d844",
+          "wp:vi:3706174"
+        ]
+      },
+      {
+        "community": 52,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:6f87090e4760adc31d0d081d",
+          "wp:vi:19609848"
+        ],
+        "central_nodes": [
+          "mention:6f87090e4760adc31d0d081d",
+          "wp:vi:19609848"
+        ]
+      },
+      {
+        "community": 53,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:39bd8f1c9071204b8dcc0fed",
+          "mention:4eb52cf07a2c1a48c1027178",
+          "mention:6ff548dae0b0dcf8491bdac8",
+          "mention:b4b86822deab1a3910fb14f6",
+          "mention:f16fd0befda81dccbf1a0491",
+          "wp:vi:19841656",
+          "wp:vi:19951319"
+        ],
+        "central_nodes": [
+          "wp:vi:19841656",
+          "wp:vi:19951319",
+          "mention:39bd8f1c9071204b8dcc0fed"
+        ]
+      },
+      {
+        "community": 54,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:72ef57d63b0fe13bcc52a765",
+          "mention:bfc288a5d2f6d6e79b3fc2b5"
+        ],
+        "central_nodes": [
+          "mention:72ef57d63b0fe13bcc52a765",
+          "mention:bfc288a5d2f6d6e79b3fc2b5"
+        ]
+      },
+      {
+        "community": 55,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:73be63e8343e70cc769d815e",
+          "wp:vi:20039114"
+        ],
+        "central_nodes": [
+          "mention:73be63e8343e70cc769d815e",
+          "wp:vi:20039114"
+        ]
+      },
+      {
+        "community": 56,
+        "size": 117,
+        "internal_edges": 122,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:0de1339ab53cf69dfde58b98",
+          "mention:0dec5170c1211dc1019425cc",
+          "mention:73ea681e673e39463e7b4197",
+          "mention:885c2a0aeda98414d0d8b1ac",
+          "mention:de2be60d7819d4a64eaa40f4",
+          "wp:en:49637952",
+          "wp:en:58467246",
+          "wp:vi:13478543",
+          "wp:vi:14241062"
+        ],
+        "central_nodes": [
+          "mention:0de1339ab53cf69dfde58b98",
+          "wp:en:49637952",
+          "mention:73ea681e673e39463e7b4197"
+        ]
+      },
+      {
+        "community": 57,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5b2971c6f3e2a2680380e4fe",
+          "mention:6619e6a215328ad7aea9f1d4",
+          "mention:78b5ce138403a6f6b4c400ba",
+          "mention:977681f2711c4a5cfd71b4ce",
+          "wp:en:75593385",
+          "wp:vi:11310737"
+        ],
+        "central_nodes": [
+          "wp:en:75593385",
+          "wp:vi:11310737",
+          "mention:5b2971c6f3e2a2680380e4fe"
+        ]
+      },
+      {
+        "community": 58,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7b4e9183ebfacdb22bb96873",
+          "wp:vi:1167207"
+        ],
+        "central_nodes": [
+          "mention:7b4e9183ebfacdb22bb96873",
+          "wp:vi:1167207"
+        ]
+      },
+      {
+        "community": 59,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7d6e44cbabce35c0776be121",
+          "mention:9aae382ef8abb6357604e766",
+          "wp:en:8747151"
+        ],
+        "central_nodes": [
+          "wp:en:8747151",
+          "mention:7d6e44cbabce35c0776be121",
+          "mention:9aae382ef8abb6357604e766"
+        ]
+      },
+      {
+        "community": 60,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:88a9232198e90f06a9bf49be",
+          "wp:vi:12570517"
+        ],
+        "central_nodes": [
+          "mention:88a9232198e90f06a9bf49be",
+          "wp:vi:12570517"
+        ]
+      },
+      {
+        "community": 61,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8a60946b196238efe71266de",
+          "wp:en:64583772"
+        ],
+        "central_nodes": [
+          "mention:8a60946b196238efe71266de",
+          "wp:en:64583772"
+        ]
+      },
+      {
+        "community": 62,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8acc7980a67121173a405f6f",
+          "wp:vi:3424118"
+        ],
+        "central_nodes": [
+          "mention:8acc7980a67121173a405f6f",
+          "wp:vi:3424118"
+        ]
+      },
+      {
+        "community": 63,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:92afaa739d209a3b86b0917d",
+          "wp:en:82304393"
+        ],
+        "central_nodes": [
+          "mention:92afaa739d209a3b86b0917d",
+          "wp:en:82304393"
+        ]
+      },
+      {
+        "community": 64,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:947345905aa8cedf666cd72f",
+          "wp:vi:13465705"
+        ],
+        "central_nodes": [
+          "mention:947345905aa8cedf666cd72f",
+          "wp:vi:13465705"
+        ]
+      },
+      {
+        "community": 65,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8d01f907ac1754bc6d91a8a0",
+          "mention:96245dfd0a2aa60a7def1ead"
+        ],
+        "central_nodes": [
+          "mention:8d01f907ac1754bc6d91a8a0",
+          "mention:96245dfd0a2aa60a7def1ead"
+        ]
+      },
+      {
+        "community": 66,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:9b876b0d5ffe216e2136507a",
+          "wp:en:43853466"
+        ],
+        "central_nodes": [
+          "mention:9b876b0d5ffe216e2136507a",
+          "wp:en:43853466"
+        ]
+      },
+      {
+        "community": 67,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:a3832fc9467566aa50805190",
+          "wp:en:83589645"
+        ],
+        "central_nodes": [
+          "mention:a3832fc9467566aa50805190",
+          "wp:en:83589645"
+        ]
+      },
+      {
+        "community": 68,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:a9e9a620f0ee331b819eb324",
+          "wp:en:61343341"
+        ],
+        "central_nodes": [
+          "mention:a9e9a620f0ee331b819eb324",
+          "wp:en:61343341"
+        ]
+      },
+      {
+        "community": 69,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:b1fe3dedb069d8831b11bcd4",
+          "mention:d1c04e3da02875913c23dde3",
+          "mention:f9bbead4992e7ed382a469b6",
+          "wp:vi:2361975",
+          "wp:vi:843953"
+        ],
+        "central_nodes": [
+          "wp:vi:2361975",
+          "wp:vi:843953",
+          "mention:b1fe3dedb069d8831b11bcd4"
+        ]
+      },
+      {
+        "community": 70,
+        "size": 26,
+        "internal_edges": 26,
+        "max_local_core": 2,
+        "core_nodes": [
+          "wp:vi:152045",
+          "wp:vi:19731960",
+          "wp:vi:3171367"
+        ],
+        "central_nodes": [
+          "wp:vi:3165723",
+          "wp:vi:152045",
+          "wp:vi:3171367"
+        ]
+      },
+      {
+        "community": 71,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:b5ae77fc4b47ffc747a826f7",
+          "wp:en:15961742"
+        ],
+        "central_nodes": [
+          "mention:b5ae77fc4b47ffc747a826f7",
+          "wp:en:15961742"
+        ]
+      },
+      {
+        "community": 72,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:b95d7afb6c45323e80313c64",
+          "wp:vi:19604934"
+        ],
+        "central_nodes": [
+          "mention:b95d7afb6c45323e80313c64",
+          "wp:vi:19604934"
+        ]
+      },
+      {
+        "community": 73,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:bd72c01d85f530d7cd17020e",
+          "wp:en:46416764",
+          "wp:vi:3214853"
+        ],
+        "central_nodes": [
+          "wp:en:46416764",
+          "mention:bd72c01d85f530d7cd17020e",
+          "wp:vi:3214853"
+        ]
+      },
+      {
+        "community": 74,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:be8d775db3f92b9d2fe5afae",
+          "wp:vi:818584"
+        ],
+        "central_nodes": [
+          "mention:be8d775db3f92b9d2fe5afae",
+          "wp:vi:818584"
+        ]
+      },
+      {
+        "community": 75,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:c10cbc56a321526876cf74d3",
+          "wp:vi:110280"
+        ],
+        "central_nodes": [
+          "mention:c10cbc56a321526876cf74d3",
+          "wp:vi:110280"
+        ]
+      },
+      {
+        "community": 76,
+        "size": 3,
+        "internal_edges": 3,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:c9773ef24d4dcdba0aa4aab0",
+          "wp:en:68971868",
+          "wp:en:69025288"
+        ],
+        "central_nodes": [
+          "mention:c9773ef24d4dcdba0aa4aab0",
+          "wp:en:68971868",
+          "wp:en:69025288"
+        ]
+      },
+      {
+        "community": 77,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:d21bc080240bfb84b15d356e",
+          "wp:vi:2262518"
+        ],
+        "central_nodes": [
+          "mention:d21bc080240bfb84b15d356e",
+          "wp:vi:2262518"
+        ]
+      },
+      {
+        "community": 78,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:dcddce7b1f02e9a981ce79c0",
+          "mention:fbce0375c5c941af4eec8aab",
+          "wp:vi:13465778",
+          "wp:vi:7814782"
+        ],
+        "central_nodes": [
+          "wp:vi:7814782",
+          "mention:dcddce7b1f02e9a981ce79c0",
+          "mention:fbce0375c5c941af4eec8aab"
+        ]
+      },
+      {
+        "community": 79,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:de311aa7ddb4f89635307dca",
+          "mention:f0cc7ca18abfe50f0dc0ae32",
+          "wp:en:28158729",
+          "wp:vi:108060"
+        ],
+        "central_nodes": [
+          "wp:en:28158729",
+          "mention:de311aa7ddb4f89635307dca",
+          "mention:f0cc7ca18abfe50f0dc0ae32"
+        ]
+      },
+      {
+        "community": 80,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:e43784d6ca3d80001fb92e0e",
+          "wp:vi:20044334"
+        ],
+        "central_nodes": [
+          "mention:e43784d6ca3d80001fb92e0e",
+          "wp:vi:20044334"
+        ]
+      },
+      {
+        "community": 81,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:e6ff2a1f1f4b0b50545f933d",
+          "wp:vi:19884802"
+        ],
+        "central_nodes": [
+          "mention:e6ff2a1f1f4b0b50545f933d",
+          "wp:vi:19884802"
+        ]
+      },
+      {
+        "community": 82,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:e91c3ca160811b4c58f4c546",
+          "wp:en:78073960"
+        ],
+        "central_nodes": [
+          "mention:e91c3ca160811b4c58f4c546",
+          "wp:en:78073960"
+        ]
+      },
+      {
+        "community": 83,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:f27a6a0afef10b33ed68152b",
+          "wp:vi:19652287"
+        ],
+        "central_nodes": [
+          "mention:f27a6a0afef10b33ed68152b",
+          "wp:vi:19652287"
+        ]
+      },
+      {
+        "community": 84,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:264d8c36d6c237c2da0fd2a7",
+          "mention:f374174ffb806ade5d9f8f4c"
+        ],
+        "central_nodes": [
+          "mention:264d8c36d6c237c2da0fd2a7",
+          "mention:f374174ffb806ade5d9f8f4c"
+        ]
+      },
+      {
+        "community": 85,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:f37af44d13645b1da90401f5",
+          "wp:vi:19793677"
+        ],
+        "central_nodes": [
+          "mention:f37af44d13645b1da90401f5",
+          "wp:vi:19793677"
+        ]
+      },
+      {
+        "community": 86,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:40340b4e7f11a29f7e27c7e7",
+          "mention:f4718548f5e46fb66b356c67"
+        ],
+        "central_nodes": [
+          "mention:40340b4e7f11a29f7e27c7e7",
+          "mention:f4718548f5e46fb66b356c67"
+        ]
+      },
+      {
+        "community": 87,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:f669d6849bbb70591f0906f7",
+          "wp:vi:455365"
+        ],
+        "central_nodes": [
+          "mention:f669d6849bbb70591f0906f7",
+          "wp:vi:455365"
+        ]
+      },
+      {
+        "community": 88,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:fb25942d92d7312cec910802",
+          "wp:en:5757319"
+        ],
+        "central_nodes": [
+          "mention:fb25942d92d7312cec910802",
+          "wp:en:5757319"
+        ]
+      },
+      {
+        "community": 89,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:fbfe90832ede43a21d486c92",
+          "wp:en:30433662",
+          "wp:en:42369458"
+        ],
+        "central_nodes": [
+          "wp:en:42369458",
+          "mention:fbfe90832ede43a21d486c92",
+          "wp:en:30433662"
+        ]
+      },
+      {
+        "community": 90,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:feb80c5c46bfc7c38691b35d",
+          "wp:en:84239790"
+        ],
+        "central_nodes": [
+          "mention:feb80c5c46bfc7c38691b35d",
+          "wp:en:84239790"
+        ]
+      },
+      {
+        "community": 91,
+        "size": 12,
+        "internal_edges": 11,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1df1818da76af6c46eec0a22",
+          "mention:43de5b236fb470b3b2517d4b",
+          "mention:50eb1c6d1ac32bf61ec17917",
+          "mention:5f9c861888ff59067306ac77",
+          "mention:6107579b176ba377d2b521f1",
+          "mention:6fc3187fb4dcf391bedd4ec2",
+          "mention:869680ddb13aaee37642d041",
+          "mention:9136052e694f47d352244380",
+          "mention:9e888a9bf7900ebc049548bb",
+          "mention:f5a2e77eac968f5d2c357005",
+          "wp:en:10079515",
+          "wp:vi:313071"
+        ],
+        "central_nodes": [
+          "wp:en:10079515",
+          "mention:1df1818da76af6c46eec0a22",
+          "mention:43de5b236fb470b3b2517d4b"
+        ]
+      },
+      {
+        "community": 92,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:1041230",
+          "wp:en:35584163",
+          "wp:en:9126979"
+        ],
+        "central_nodes": [
+          "wp:en:1041230",
+          "wp:en:35584163",
+          "wp:en:9126979"
+        ]
+      },
+      {
+        "community": 93,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:03eb0561be2e9824c2411784",
+          "mention:6b900097123b042a70785d0d",
+          "mention:d4058cbddd4beaeb0299f30a",
+          "wp:en:1110104",
+          "wp:en:38998017"
+        ],
+        "central_nodes": [
+          "wp:en:1110104",
+          "mention:6b900097123b042a70785d0d",
+          "mention:03eb0561be2e9824c2411784"
+        ]
+      },
+      {
+        "community": 94,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:10795799f4c63fe4e3520b11",
+          "mention:57c79dd0dad7db041e700832",
+          "mention:699b6a4526fdd397a5a1d335",
+          "mention:b536b5b3a5c96d86eb93d6ae",
+          "mention:d0b5f70bd65487e8ac835139",
+          "wp:en:11401846",
+          "wp:vi:321223"
+        ],
+        "central_nodes": [
+          "wp:en:11401846",
+          "mention:10795799f4c63fe4e3520b11",
+          "mention:57c79dd0dad7db041e700832"
+        ]
+      },
+      {
+        "community": 95,
+        "size": 10,
+        "internal_edges": 9,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:18a937949cfdb522897d9e17",
+          "mention:1d42e67d96d5f439f2761211",
+          "mention:95a3379c0a119653a83c70de",
+          "mention:a67f4ae92ad4bc14c4d76b71",
+          "mention:b1c06c45ca234802dea17c8b",
+          "mention:c3f493f58a279ec6f21e60cf",
+          "mention:fb4bd291c11a37073015e063",
+          "mention:fe74390e3bb9908086cd09c3",
+          "wp:en:13736885",
+          "wp:vi:19271444"
+        ],
+        "central_nodes": [
+          "wp:en:13736885",
+          "mention:18a937949cfdb522897d9e17",
+          "mention:1d42e67d96d5f439f2761211"
+        ]
+      },
+      {
+        "community": 96,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5ba7a6097b60d7f902d3decd",
+          "mention:fc44affd64747bc877a1d2c2",
+          "wp:en:15269295"
+        ],
+        "central_nodes": [
+          "wp:en:15269295",
+          "mention:5ba7a6097b60d7f902d3decd",
+          "mention:fc44affd64747bc877a1d2c2"
+        ]
+      },
+      {
+        "community": 97,
+        "size": 26,
+        "internal_edges": 25,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:004911809576fcc32ce46d44",
+          "mention:2b0d15ee6650f887fc79e7ac",
+          "mention:5825ce230ab59d8700b3287b",
+          "mention:73385209e001daa11b961b92",
+          "mention:7bc6438083288d4a5b0531cf",
+          "mention:7df4b6860d2839df5e373892",
+          "mention:868e1acc3c0e771f0c915b67",
+          "mention:9cc425f08dc2d09b532000db",
+          "mention:a131e58922bc635547a7cb72",
+          "mention:a3185e1f8a14a498d5187b2f",
+          "mention:ad17b370289f7a810a598c27",
+          "mention:bbe64eede2a953527564b10d",
+          "mention:c9161f613af05e21bfa6ba8b",
+          "mention:cd53aa3783c56a5b58fcd3a6",
+          "mention:cf24c2bbc88ab876b1b8156d",
+          "mention:e241a582100267bbde6e531e",
+          "mention:ebf60cf87a7c0e818b65dc71",
+          "mention:f9b1e8bddd33285ae4751e48",
+          "mention:fcac633fd3c635b8ad623c0b",
+          "mention:fd66d4fdf5a142577af7f9d6",
+          "wp:en:15289190",
+          "wp:en:3469802",
+          "wp:en:4119260",
+          "wp:en:58434083",
+          "wp:vi:11100601",
+          "wp:vi:13480303"
+        ],
+        "central_nodes": [
+          "wp:en:15289190",
+          "wp:en:4119260",
+          "wp:vi:13480303"
+        ]
+      },
+      {
+        "community": 98,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:212e5d232bbbf62331ad8387",
+          "mention:36bf1fce5fc7ca1f420cd179",
+          "wp:en:16449577"
+        ],
+        "central_nodes": [
+          "wp:en:16449577",
+          "mention:212e5d232bbbf62331ad8387",
+          "mention:36bf1fce5fc7ca1f420cd179"
+        ]
+      },
+      {
+        "community": 99,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:a1f58973a0ca136127b66633",
+          "wp:en:18978309"
+        ],
+        "central_nodes": [
+          "mention:a1f58973a0ca136127b66633",
+          "wp:en:18978309"
+        ]
+      },
+      {
+        "community": 100,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:19062d673dadad6f3956def1",
+          "wp:en:1965536"
+        ],
+        "central_nodes": [
+          "mention:19062d673dadad6f3956def1",
+          "wp:en:1965536"
+        ]
+      },
+      {
+        "community": 101,
+        "size": 54,
+        "internal_edges": 53,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:03b9d9432cd6e1ef8b2f2213",
+          "mention:0d3cbe623309b342dfd81572",
+          "mention:1b53b2b9b92c16b88a2b1e8e",
+          "mention:26b406acdd03334c8554482c",
+          "mention:2a3a79c847d11d99275772f9",
+          "mention:2a51a9e051e3f6e9726679f3",
+          "mention:4056bcae0b9af48bef78255c",
+          "mention:56ea7dd12eb96b5e99531c95",
+          "mention:576dfe10e550be6eabd6a0be",
+          "mention:5f12a5bab67903fdc8672da3",
+          "mention:60828b41c93d729345787de2",
+          "mention:6c6b7400c129d53447938b73",
+          "mention:725e519e10cc91028fdc37fc",
+          "mention:753b290f2b7acabb593a7f98",
+          "mention:76a51b575553163d916ca577",
+          "mention:780710ea2bb6d02346a847c4",
+          "mention:793253dcddd9d87ee0f0148c",
+          "mention:851863ab84fcd0c9541ded67",
+          "mention:869ddc373ce8e38f7d39969f",
+          "mention:87fa43e295819a500fd89474",
+          "mention:8df5bcbfd73d5f800d3eb14f",
+          "mention:8e05dbb22a21a9888a81d40b",
+          "mention:917031f4b718a516b58da78b",
+          "mention:94201bf88ccf5aa053fc7d20",
+          "mention:95267f7dbbd831a0e771a83e",
+          "mention:99fe7cdec7da0687a0ba1af3",
+          "mention:9acb8dcd4e6b74c57666bdf6",
+          "mention:9bdf3b8f9bda876670c61b87",
+          "mention:9dcbb00f3c812f04605ccbeb",
+          "mention:a1207cd48ff029a224c7e258",
+          "mention:a6c12eaeb6f03de0e8b234f8",
+          "mention:ab10a58571dc23fbd1771844",
+          "mention:ad5f4dd5860c6789968f1638",
+          "mention:b030f62c30055d085f69f82b",
+          "mention:b54a935649f7fcc643b63055",
+          "mention:b9001872efcc863d2003cea8",
+          "mention:bf9c433ca2ef2730bf1d0333",
+          "mention:c03ea3b6b903f0d1f280be98",
+          "mention:c0ee15c059e89b5bb61981d1",
+          "mention:c4bd95932dc93b8c3f159c8e",
+          "mention:c8d952b521e3ca4be1c0c16b",
+          "mention:d1bcf420582c19869d7c7f53",
+          "mention:d74845f4e4c9daed8d31474d",
+          "mention:d882558650f1ff291ab62c4d",
+          "mention:df83efc75602355256f83e17",
+          "mention:ec0d9c61ebe442bda6135161",
+          "mention:f1bff0a27857c6fdc59f989a",
+          "mention:f25af6a5e67db3babf6813b3",
+          "mention:f31cc58385e95dde9a0bf6dc",
+          "mention:f3215c965eab5fb9cc461aa2",
+          "wp:en:13461882",
+          "wp:en:19998253",
+          "wp:vi:20006840",
+          "wp:vi:76607"
+        ],
+        "central_nodes": [
+          "wp:en:19998253",
+          "wp:vi:76607",
+          "wp:vi:20006840"
+        ]
+      },
+      {
+        "community": 102,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:20696886",
+          "wp:vi:13055244",
+          "wp:vi:13932099",
+          "wp:vi:19789813",
+          "wp:vi:3670844"
+        ],
+        "central_nodes": [
+          "wp:en:20696886",
+          "wp:vi:13055244",
+          "wp:vi:13932099"
+        ]
+      },
+      {
+        "community": 103,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0ccad60947f18270a039f663",
+          "mention:0f4c18442c5004818d8699ed",
+          "mention:36985d226b12551af03b8403",
+          "mention:707b32f08f9ee69e979e814e",
+          "mention:9ed3829bf88c396289d8df4d",
+          "mention:ccdf5b5b9d9e8c09ee096b02",
+          "wp:en:21113442"
+        ],
+        "central_nodes": [
+          "wp:en:21113442",
+          "mention:0ccad60947f18270a039f663",
+          "mention:0f4c18442c5004818d8699ed"
+        ]
+      },
+      {
+        "community": 104,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3cb201ec73f9754a1f5a7a56",
+          "wp:en:21139526"
+        ],
+        "central_nodes": [
+          "mention:3cb201ec73f9754a1f5a7a56",
+          "wp:en:21139526"
+        ]
+      },
+      {
+        "community": 105,
+        "size": 13,
+        "internal_edges": 12,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:109f8df9c154ffab3b257694",
+          "mention:11f3779169d1f1b0ed408e84",
+          "mention:3a37af9c0c75aad1def82610",
+          "mention:48091b2d4180b9526ccb12a1",
+          "mention:5f6f15a09b41b2ce19134f17",
+          "mention:776cd776f2a57b169ff5b99f",
+          "mention:817cf673fc22286e1068d51b",
+          "mention:b6455067d211afe84ce3012e",
+          "mention:bfec8e4f0f8502e0a0f7e9d2",
+          "mention:ec85b0494a0af66113db69df",
+          "wp:en:21126703",
+          "wp:en:21174360",
+          "wp:en:21232586"
+        ],
+        "central_nodes": [
+          "wp:en:21232586",
+          "mention:109f8df9c154ffab3b257694",
+          "mention:11f3779169d1f1b0ed408e84"
+        ]
+      },
+      {
+        "community": 106,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2411a7b79631d7748babf718",
+          "mention:9fda7fa3a19fdb1fd178334b",
+          "wp:en:22372286"
+        ],
+        "central_nodes": [
+          "wp:en:22372286",
+          "mention:2411a7b79631d7748babf718",
+          "mention:9fda7fa3a19fdb1fd178334b"
+        ]
+      },
+      {
+        "community": 107,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:bef281c606f8e21355dae8f0",
+          "wp:en:24895479"
+        ],
+        "central_nodes": [
+          "mention:bef281c606f8e21355dae8f0",
+          "wp:en:24895479"
+        ]
+      },
+      {
+        "community": 108,
+        "size": 71,
+        "internal_edges": 71,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:33f7879de0338d42089a68ae",
+          "wp:en:25568858",
+          "wp:vi:3171950",
+          "wp:vi:3218792"
+        ],
+        "central_nodes": [
+          "wp:en:25568858",
+          "wp:en:76021040",
+          "wp:vi:1466538"
+        ]
+      },
+      {
+        "community": 109,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:20bff908f28182f7e399ae1e",
+          "mention:8040b554d70ea401f6cacf91",
+          "wp:en:26343899"
+        ],
+        "central_nodes": [
+          "wp:en:26343899",
+          "mention:20bff908f28182f7e399ae1e",
+          "mention:8040b554d70ea401f6cacf91"
+        ]
+      },
+      {
+        "community": 110,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:268416",
+          "wp:vi:3306713"
+        ],
+        "central_nodes": [
+          "wp:en:268416",
+          "wp:vi:3306713"
+        ]
+      },
+      {
+        "community": 111,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4037936ceeb7c5dbb7be65bf",
+          "wp:en:2692786",
+          "wp:en:36620183",
+          "wp:en:39091762"
+        ],
+        "central_nodes": [
+          "wp:en:2692786",
+          "mention:4037936ceeb7c5dbb7be65bf",
+          "wp:en:36620183"
+        ]
+      },
+      {
+        "community": 112,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1ed149d34007b1460c94ac1a",
+          "mention:24cb2aa31648951d4ea26ac3",
+          "mention:3958e9d235995fdd46de8a19",
+          "mention:77e5bb7609d631c996e2d7b8",
+          "wp:en:27635305",
+          "wp:en:48995515",
+          "wp:en:67630733",
+          "wp:vi:12311592"
+        ],
+        "central_nodes": [
+          "wp:en:67630733",
+          "wp:en:27635305",
+          "wp:en:48995515"
+        ]
+      },
+      {
+        "community": 113,
+        "size": 102,
+        "internal_edges": 103,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:521dc8bf1b25c9d9783d9633",
+          "wp:en:2790846",
+          "wp:en:37720263",
+          "wp:vi:19970721",
+          "wp:vi:532315"
+        ],
+        "central_nodes": [
+          "wp:en:2790846",
+          "wp:vi:19668435",
+          "wp:vi:408100"
+        ]
+      },
+      {
+        "community": 114,
+        "size": 13,
+        "internal_edges": 12,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:166fd7fb506f3138e27cc608",
+          "mention:3989b1851777f6744326156c",
+          "mention:3ac91ed647da4396646f2ece",
+          "mention:868111a516439dc7c50ebacb",
+          "mention:a134b334502044672a98dab7",
+          "mention:a25672b216f5fbdce5f382ce",
+          "mention:aff4fef5000309b737721f8c",
+          "mention:d349e33405a8f67078ec6aa8",
+          "mention:e3ed99e7ee1afa8f74920fd0",
+          "mention:f74e3d4fd66c24ebe64d3071",
+          "wp:en:28786701",
+          "wp:en:322581",
+          "wp:vi:11983896"
+        ],
+        "central_nodes": [
+          "wp:en:28786701",
+          "wp:vi:11983896",
+          "mention:166fd7fb506f3138e27cc608"
+        ]
+      },
+      {
+        "community": 115,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:19ce94eca572666c7c0b2c1c",
+          "mention:a43297451904d8cd974f7683",
+          "wp:en:30542159"
+        ],
+        "central_nodes": [
+          "wp:en:30542159",
+          "mention:19ce94eca572666c7c0b2c1c",
+          "mention:a43297451904d8cd974f7683"
+        ]
+      },
+      {
+        "community": 116,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:32374217",
+          "wp:en:32375211"
+        ],
+        "central_nodes": [
+          "wp:en:32374217",
+          "wp:en:32375211"
+        ]
+      },
+      {
+        "community": 117,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:08b3ad6f27045c8865a645b5",
+          "mention:0afbbf0996c3db2b4abb96ed",
+          "wp:en:32483865"
+        ],
+        "central_nodes": [
+          "wp:en:32483865",
+          "mention:08b3ad6f27045c8865a645b5",
+          "mention:0afbbf0996c3db2b4abb96ed"
+        ]
+      },
+      {
+        "community": 118,
+        "size": 336,
+        "internal_edges": 335,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:01c1ed66fff19d06abd07c95",
+          "mention:0361a23039909c07fb667a8d",
+          "mention:05b692e17d249d0eb833881a",
+          "mention:06141c58a9015bab58c5cfc1",
+          "mention:0617aa6aeb89b5a97009a79a",
+          "mention:07d2e52dfa759f734d7c488f",
+          "mention:08d8a30e1453b7d98b6a5e52",
+          "mention:09669c7dc94c393e294c5ef3",
+          "mention:09d17281a59481cbba22e37a",
+          "mention:0a735f4cacee06de700d84df",
+          "mention:0b265e55b58052481e23cc60",
+          "mention:0c42d566f42cff4280b26d04",
+          "mention:0e35ef5b30da518d61e042fc",
+          "mention:0e8b05c17aa09667babe74f0",
+          "mention:110e88c08d1b5ebb3206dda3",
+          "mention:1188b1f0c4d84b6746a2eedb",
+          "mention:11d455b90dec5f1341a5c337",
+          "mention:124dd8bf08eaba0d65977a25",
+          "mention:12b8031573b567350a690bbf",
+          "mention:131c401548b364cd877b5458",
+          "mention:1461f983d040d6b80f7451ea",
+          "mention:1904bd807e2690dcca231069",
+          "mention:1aa71faad6014f13dbc6dd20",
+          "mention:1c2033e2b89a23bc8e4cdd98",
+          "mention:1d1a68761acd4c11754ad817",
+          "mention:1d56f41995299016fdb1f4ea",
+          "mention:1ec46da9a2e773f9e94598a7",
+          "mention:1f823bb232ba0b8696c6e86a",
+          "mention:1fde02b5ef35ae1124412c72",
+          "mention:20110518de6c554e98995083",
+          "mention:20c8df4f47ac0bfecd86ce39",
+          "mention:20f1237ebdaa4adacfa5f047",
+          "mention:2214834a67f87ff2d1dab575",
+          "mention:222aa1e8ad8a0db77db3177a",
+          "mention:225a2c32b5982924858372a9",
+          "mention:2282fd6a74a0960423d6e04f",
+          "mention:24d45350b68aa78272ac0992",
+          "mention:2526a94beb655f9773e889e4",
+          "mention:253e32232f9b0d935936808f",
+          "mention:25e73dc84b52df141039eb78",
+          "mention:272974d5b87a87ad8f294985",
+          "mention:29569a1b682a3c6fc11b6846",
+          "mention:2a38bbeaf7c365d8c2499f33",
+          "mention:2a51a166a640dfd3f84dd3a3",
+          "mention:2aae09956016ef0bd49ccccb",
+          "mention:2b1eb5e34ecf7c00068052b7",
+          "mention:2bb042fea91531f15e8afb0a",
+          "mention:2bf513d6dd8f212f718d2f76",
+          "mention:2bf93787456bdeaa58406d1d",
+          "mention:2bfd2956fe97412dddc4f07e",
+          "mention:2c2441a0452064abe8c0c59a",
+          "mention:2c8e7b75a1d27f9a1f0f9daf",
+          "mention:2ccaadc25eb60b1b4be649ce",
+          "mention:2cfd49f6da87b6e98a7b1b49",
+          "mention:2d3a29c713ef0aa7837d3504",
+          "mention:2d6f028ea274c20d68e277f8",
+          "mention:2e7b7a8ca78a7ffa984e40dc",
+          "mention:2ec878a4bc270bb258c25e35",
+          "mention:2f9fceda07ff9b9edb89ea32",
+          "mention:308889a97e49335fdea91cf7",
+          "mention:31bc54d4b756c6f97d5a3de8",
+          "mention:3397b660122697fa5906235a",
+          "mention:33d2d607f91b55419459b084",
+          "mention:342e0c230dadc1092be4363b",
+          "mention:350315780a4b0bcfa634c770",
+          "mention:360a09f4e32e5d1bed8a3655",
+          "mention:363f58b12f2dd2884788e60e",
+          "mention:368c1213152f867605cc86a0",
+          "mention:36b06a540692bcfa4ccb9f90",
+          "mention:3732cafb8a147d9aff5a327e",
+          "mention:378dc615845395f51ebadcf1",
+          "mention:37f46527d8989e0566787443",
+          "mention:3847adbbf7b0b73743bf1853",
+          "mention:38b5bbb7ad3c4e9a9cc3dde1",
+          "mention:38d9fd3c97756e44d03e53f3",
+          "mention:390a79536f455bda68a08c19",
+          "mention:3a0464dacbde80846b69e326",
+          "mention:3ab5cd448cf6e48446bd03cd",
+          "mention:3ac82806793fb4e467dcf854",
+          "mention:3accec0995dd49e1bb2f57e0",
+          "mention:3b06ba4ba179f05e17a8bb85",
+          "mention:3c7aa3fdf6b228a34f3ed80b",
+          "mention:3c8116f08cdb305261e0a610",
+          "mention:3d6737fd0a5da70605619b75",
+          "mention:3f2c17c5627dbeab7ac637f1",
+          "mention:3fa1a052e8d4c0e1ac1865c7",
+          "mention:41c14ebdd86a26667ad04407",
+          "mention:4486253b0b22612497da50a9",
+          "mention:44a83fe852bc99e659554870",
+          "mention:462b4b6597b53b9da74994de",
+          "mention:46346c2d1d8fb341c2c85eb5",
+          "mention:471f5ddd7108e38ef28b507a",
+          "mention:47bc73bd9f622a4e7d5527c0",
+          "mention:47c12ffff539837d1e361d77",
+          "mention:48bad24f51529cff143bd38f",
+          "mention:49076887ce5643406e966919",
+          "mention:4c27d0d592c5b6f55c822cad",
+          "mention:4c44318e7790af22e85b85e8",
+          "mention:4c7008c133c5330e0ed77541",
+          "mention:4ccfa8be7792fd184a235ab7",
+          "mention:4de08008866c327cfe280dd0",
+          "mention:4df83a7260eebd844045a46a",
+          "mention:4eee3e575e6782ed14d536d5",
+          "mention:4f3a2bcbb0335989f97b9769",
+          "mention:51b96bf7b2ff7c4750b9e8bd",
+          "mention:5213c4da332c559fbf433329",
+          "mention:5469d169e87a978c69ae003e",
+          "mention:550b8045b014cca7c28edf64",
+          "mention:55fdd84949cb9860e49b6cad",
+          "mention:56814d04cbef30b3fae570e4",
+          "mention:571bf71c06e504535ad57d36",
+          "mention:573192da5c5c5507892053d6",
+          "mention:57cccb2e83af6514cd097d1c",
+          "mention:585f009fd39aa3e6d53c9379",
+          "mention:59230b2d9f9b64f5e0f6f92b",
+          "mention:5968df33c07cc827a9e72537",
+          "mention:597e03aaf532a6bd19aaee70",
+          "mention:5985dcb05a80132314940761",
+          "mention:5a740d46fadf1279371f3a70",
+          "mention:5b867e6f79022a9f0ccf1a3c",
+          "mention:5d9bdb602015e9bbc1e79695",
+          "mention:5dd20e1d4de873f945dbb8a7",
+          "mention:5ddeff647d5f6a82f3274ba7",
+          "mention:5e1d7f77fe6c584093aa0ea7",
+          "mention:5e2ce30c3236eb934c250ba5",
+          "mention:5f2d766d142a4abe07281fc0",
+          "mention:5f3d641fb343178e766a66ee",
+          "mention:5fdafbc3ffb31291681938cb",
+          "mention:605bc7775d05a38614c26955",
+          "mention:612b5e7f8c4067bd4fcc06a3",
+          "mention:614b8ca3f0443582135c3dfa",
+          "mention:61b0684ecd3ee5f074ea2506",
+          "mention:6265f4386d085b386609d9dc",
+          "mention:62f848564787eda5810df795",
+          "mention:63410f8a99a2593a456013a7",
+          "mention:64b17ef03335014a11e07d42",
+          "mention:65bae3f6a1a0fc4c2b49f8b6",
+          "mention:663e0f15d4b2d69341761023",
+          "mention:674468324bc8b4afb6828593",
+          "mention:6820cfaea62c4b4f3f391650",
+          "mention:68f1489b02d183934fa9a387",
+          "mention:690a2d9ed0e371099541e321",
+          "mention:699966d97458cf156aa6adca",
+          "mention:69eefa23140b144d272b4c6a",
+          "mention:6ca96e35a5a2dc15d2a69959",
+          "mention:6cacd8429a47bcd7c48d5445",
+          "mention:6d5006cd043d72ed40f71488",
+          "mention:6df1bf53373f6f6fc70fe6c1",
+          "mention:6e3776213673e5517b43c9bb",
+          "mention:6e988ec1eb4b16eb08b9820d",
+          "mention:7048ecee2280e917bf9e2070",
+          "mention:708baad9742975f7f000633c",
+          "mention:70adc3d308f51bbc4c33ca13",
+          "mention:70f1d4634b5083e4274f07a1",
+          "mention:71050149f4c427bcf78a8b67",
+          "mention:713e176eff08d4b3f600360d",
+          "mention:7201b2fbdfe8df9211b71681",
+          "mention:728e1bda3e49e3f2373f5c55",
+          "mention:750dd3f279f1fbb56e5bea24",
+          "mention:76bd3f5a6f32fb5316537270",
+          "mention:772eaf47b736087837de79bf",
+          "mention:779ae7fca1f914070d0b852f",
+          "mention:77fd172a892485d147b8202e",
+          "mention:786acc0e6211f23f54421253",
+          "mention:78fe9405fa734b84fa5c9c36",
+          "mention:79a3a99aeebf30774274f41e",
+          "mention:7c091301369eaa745157d1e5",
+          "mention:7dee0ba3b15cd2bfdd149c57",
+          "mention:7ed5ed570ddb0258d601a70f",
+          "mention:7eecd8e1f0d38b3de28710d6",
+          "mention:7f635c0e30754d655aab687d",
+          "mention:7f80977296918b1355eb3007",
+          "mention:7fbe556ba7af4bb291a02452",
+          "mention:7fe2dc02ad0473ed754ef78d",
+          "mention:802cfa8a4e4ed9759f039e52",
+          "mention:808ff70258bcbb7e8085f219",
+          "mention:80f2f580f60ec2eda789b02c",
+          "mention:80f3c53ef91035c68329d804",
+          "mention:8192059e3ed52782f9860f04",
+          "mention:82d65059fd5a13fd08464431",
+          "mention:832b450b2dbe7b044385a79e",
+          "mention:840b5b10908b7f8f0a2b113a",
+          "mention:8581f5055b2483bcb8dd63fc",
+          "mention:85b068b0492a231f84cfefd3",
+          "mention:88b828efa300ee6986934f01",
+          "mention:8957a7b960c0f7c6f0d43c70",
+          "mention:89e3b9386e58a21b6523a1ee",
+          "mention:8a24a0b16e102b11a3b10802",
+          "mention:8ba403d9eceb7fa07c6e5ad6",
+          "mention:8c6081868b778479ab4984b8",
+          "mention:8d1e19ee1fead291db91fe5c",
+          "mention:8f5588c6309b7cf6ca0d158e",
+          "mention:9042dd31ef4c62f9d7bb7381",
+          "mention:9063afd12aea6e346a28cd80",
+          "mention:9140fd68cc5e13cce47485e6",
+          "mention:9492c7646128ba133eb972d0",
+          "mention:94a1d87e200a055c6ddc897e",
+          "mention:96b2fc0717d4bf5870243e99",
+          "mention:96db3981964f6d41e0bbcaae",
+          "mention:97e004f63b59ad4a465024d6",
+          "mention:98b3215431fbb878c734f7d9",
+          "mention:9b07a6afd8a71c8a5061efff",
+          "mention:9e45a5f0cc8bb16979f2b1b7",
+          "mention:9f13ba029ad530cf8df9f1cd",
+          "mention:9fcd6d8b4a5d8a340b60ff6d",
+          "mention:a078f94d5a48705bd98f684e",
+          "mention:a26cc07c4c44b1fccdafdaa2",
+          "mention:a48eb5f3f8fe6216be3f2da6",
+          "mention:a58e7917bd3bfc0a3ecf5b70",
+          "mention:a612ed7d91410ffc529f67af",
+          "mention:a696b1a76fd1ac9127fdb3f3",
+          "mention:a7028cefcfd68b5fdb3d438d",
+          "mention:a870b44ccce1988ab52eedcd",
+          "mention:a895b5571670c6e0b3517cfe",
+          "mention:aa31c5483259cbe5cdfdfba7",
+          "mention:ab1ba4938fd8fec2b173e2b7",
+          "mention:abdc084c672d4c6066221986",
+          "mention:ac635427a962f01c37b5e278",
+          "mention:aca0507cca78a06bdbdf023f",
+          "mention:ad288dd2f56be86589b8ed6d",
+          "mention:afe3975df8e4d860e749755c",
+          "mention:b06860b590e866ffa67dbc1f",
+          "mention:b08ed47febeb2254b4977967",
+          "mention:b6c6fa72bce0aaa4a1d449e1",
+          "mention:b6ff9a15d50c91270bdc2394",
+          "mention:b899dda92084910737a12340",
+          "mention:b8adef8c61d0b6a9ec5384ab",
+          "mention:b9b7376408c7a83100bdfacf",
+          "mention:ba24e04f151b9bac562c049a",
+          "mention:ba8687f3a5220ae6082b72c2",
+          "mention:bc5f9eba2a6e338d9a45568c",
+          "mention:bd765850552226f60a950eca",
+          "mention:bd82c49bc5baa38bc3890344",
+          "mention:be4f1cc97439eec40d55a748",
+          "mention:be6f1e4271a2d05f3181b834",
+          "mention:bf8d6673863d2d4741225a23",
+          "mention:c01ae7bb5b7ddb4e7c662304",
+          "mention:c0cbf882de4bc11b2d6ce9b4",
+          "mention:c1c7d767c5aff96d2286d912",
+          "mention:c21658aff1aba89a410b5d2c",
+          "mention:c45dcc055948284df75ee148",
+          "mention:c4973857b7d8dd6f792af738",
+          "mention:c6f88e41d436afb80ae5ea42",
+          "mention:c7ed3fa5baeac93ebbeee9db",
+          "mention:cac5bc067b0d3e04a19e976f",
+          "mention:cad437ffb9ba3a008dd2a310",
+          "mention:cc1ec73adb8ddc6c3c2eb475",
+          "mention:cc983ac19789ab5a179a7475",
+          "mention:cd2f35da51d113f3dc50e9d6",
+          "mention:cd8161dc9a76763c9c0a74b6",
+          "mention:cf68aa5a64e8c28ea84782ea",
+          "mention:cf9430c7bbd6aac82357a056",
+          "mention:d0af28e2642c0404f115f283",
+          "mention:d17ac1fb39001d3d42baa9bc",
+          "mention:d2d15ea2f7bc41ea7be41ea5",
+          "mention:d2ef31018eb7abd7adee11a3",
+          "mention:d3edfeddc4b7c191ed7c54c5",
+          "mention:d447c18b62459d3b4badf298",
+          "mention:d535488c389afdf388821090",
+          "mention:d556ebf5ba7c63de58374408",
+          "mention:d59372cfa4e6ad0e1e9cbf68",
+          "mention:d61f36eff128ce37ac5e2962",
+          "mention:d68f8ee6f4fa32c20bf5dfa4",
+          "mention:d72929edd8d14ca86c286eb8",
+          "mention:d79368a6f72ca5b9a7886129",
+          "mention:d80371574bf1463ab97a4966",
+          "mention:d9094203a609797eff6dbcf8",
+          "mention:d90959fd6923edb5facab41a",
+          "mention:d90c0b709e9c6aa3efd0cb17",
+          "mention:d9a1c2d939446ac34b2c8a9b",
+          "mention:d9ce01b82230b7fab7cb78d8",
+          "mention:da45f8125c7102a3d4bb373d",
+          "mention:da48ca1b30623f37cf21577a",
+          "mention:dc35e1ba22c96d4b4243f0eb",
+          "mention:e044bd285817b38c296d662f",
+          "mention:e0b730ccd8f9f7c8a3efa32e",
+          "mention:e0c70a978afb7613add913f9",
+          "mention:e12dd61a16c483b4b78053af",
+          "mention:e2ae7eef98b87264ce422d3b",
+          "mention:e57390cac4623495f6e89531",
+          "mention:e68ab6cf233587e47fac029d",
+          "mention:e6ec8653f0e007f528c21713",
+          "mention:e80d1d34f6c22f6e9258a57e",
+          "mention:e8ad3c0c592d94fb8adf7b89",
+          "mention:ea1ef6bd12b51c1534aaff35",
+          "mention:ea577f0bf1e2e733f6969c23",
+          "mention:ec084845a69265be69c4eebc",
+          "mention:ec0d3644067dfa09b11ceebd",
+          "mention:ec7597745f19fbbd664253a0",
+          "mention:ed2754c2fca1542041b13986",
+          "mention:ed2bbd663fd84a5b8d4d9945",
+          "mention:ed2eb51cd8be5848faa18db2",
+          "mention:ed93c30b5181c44be07f6b26",
+          "mention:ee2aa82707669e87ebe960a8",
+          "mention:eeba2808daaba3c3a747c995",
+          "mention:f100d87464468cb8126e7c0b",
+          "mention:f159ef60b5fc6ea0839a35f7",
+          "mention:f163d10fa3c3a82598e5edd3",
+          "mention:f17bd67440b25dda8f354b98",
+          "mention:f198ae49016358c7d0d3dc00",
+          "mention:f1ea981349c03680d69e7faf",
+          "mention:f3d5ba00ab86ee540d692b4e",
+          "mention:f4cc8146329aca41d3b3d154",
+          "mention:f4d87b1e9d3269cb036081db",
+          "mention:f5604ccac29eee4cb9e9f52f",
+          "mention:f67c51d174a7147d96c7aa97",
+          "mention:f77ef3d808a5e4884fb8945b",
+          "mention:f7dd64645a010f84f84ab07b",
+          "mention:f828a028e846f2488d22e0ab",
+          "mention:f9b56c00396838b1c3fb24d6",
+          "mention:fa12cb2d34683a445d8711a0",
+          "mention:fa39f5fe59f4e405733c3be7",
+          "mention:faff1e3e4c324e4bda62c571",
+          "mention:fb158e7b7cb36b88ca90b625",
+          "mention:fbce03c9de779492709fb27a",
+          "mention:fc0c99b4e32ba787c8fc5326",
+          "mention:fc51c451ac74b71ea11e633c",
+          "mention:fd71ee9753f958a2192f67ba",
+          "mention:fe607cc7f700fd55d187d33f",
+          "mention:fee416a580907e2c21d47ad2",
+          "mention:ff83f566cfd0a2537b93b151",
+          "wp:en:21125867",
+          "wp:en:32496593",
+          "wp:en:76013073",
+          "wp:vi:112244",
+          "wp:vi:13481110",
+          "wp:vi:13481475",
+          "wp:vi:13808652",
+          "wp:vi:14699420",
+          "wp:vi:19719851",
+          "wp:vi:19726404",
+          "wp:vi:19974258",
+          "wp:vi:301421",
+          "wp:vi:3132331",
+          "wp:vi:3646989",
+          "wp:vi:79577"
+        ],
+        "central_nodes": [
+          "wp:vi:79577",
+          "wp:en:76013073",
+          "wp:en:32496593"
+        ]
+      },
+      {
+        "community": 119,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:12102",
+          "wp:en:33011392",
+          "wp:en:354543"
+        ],
+        "central_nodes": [
+          "wp:en:33011392",
+          "wp:en:12102",
+          "wp:en:354543"
+        ]
+      },
+      {
+        "community": 120,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:525b8cb51905f0cf45a5215a",
+          "wp:en:36242913"
+        ],
+        "central_nodes": [
+          "mention:525b8cb51905f0cf45a5215a",
+          "wp:en:36242913"
+        ]
+      },
+      {
+        "community": 121,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0120c52d2a9410b67d852d24",
+          "mention:18a1ce061eb0685cb023c2e6",
+          "mention:4a77004bdda5171cd680a68e",
+          "mention:4b16f0bc2e1ad43343b16a43",
+          "mention:f4dd717985c8bd4fa1f9a818",
+          "wp:en:183654",
+          "wp:en:37730405"
+        ],
+        "central_nodes": [
+          "wp:en:37730405",
+          "mention:0120c52d2a9410b67d852d24",
+          "mention:18a1ce061eb0685cb023c2e6"
+        ]
+      },
+      {
+        "community": 122,
+        "size": 10,
+        "internal_edges": 9,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:028d2787c35b9763c6819345",
+          "mention:3132b0c39d0ca574cb9e2801",
+          "mention:48ff602d94078593726a9513",
+          "mention:7449506e5079296a2f55ac0f",
+          "mention:94b3d17e8e5313b90bfd0d39",
+          "mention:b2da2119bab10aedc2697ee0",
+          "mention:c5021866c653b7a936ffe45f",
+          "mention:ca5bace6b8eb1fd5d628365b",
+          "mention:cd193c761014402858d93425",
+          "wp:en:37982650"
+        ],
+        "central_nodes": [
+          "wp:en:37982650",
+          "mention:028d2787c35b9763c6819345",
+          "mention:3132b0c39d0ca574cb9e2801"
+        ]
+      },
+      {
+        "community": 123,
+        "size": 99,
+        "internal_edges": 100,
+        "max_local_core": 2,
+        "core_nodes": [
+          "wp:en:25254",
+          "wp:en:375010",
+          "wp:en:375019",
+          "wp:vi:278599",
+          "wp:vi:3702677"
+        ],
+        "central_nodes": [
+          "wp:en:375019",
+          "wp:en:375010",
+          "wp:en:38038817"
+        ]
+      },
+      {
+        "community": 124,
+        "size": 9,
+        "internal_edges": 8,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:03f3dcd860c0786cdc2d51c3",
+          "mention:098ce39764f126bc79550969",
+          "mention:11442fb7caa82e32a4bc4673",
+          "mention:12bb1bdbb7ea953e4a9e5dce",
+          "mention:a083e61d3e15ebf4ed65193e",
+          "mention:ed531df0d59c85ef45ceebd9",
+          "mention:f82509f8f1db8db1818ac0ff",
+          "wp:en:10418874",
+          "wp:en:38117290"
+        ],
+        "central_nodes": [
+          "wp:en:38117290",
+          "mention:03f3dcd860c0786cdc2d51c3",
+          "mention:098ce39764f126bc79550969"
+        ]
+      },
+      {
+        "community": 125,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:64d1a0faed33e93ed50ae6d9",
+          "mention:7e1884a4d501174bf2585188",
+          "mention:c5dce61b29427e411a784412",
+          "mention:d2b997f77c17df4751021263",
+          "mention:ed594b03169eb46eb2af2d54",
+          "wp:en:38117813"
+        ],
+        "central_nodes": [
+          "wp:en:38117813",
+          "mention:64d1a0faed33e93ed50ae6d9",
+          "mention:7e1884a4d501174bf2585188"
+        ]
+      },
+      {
+        "community": 126,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8deb7edf29db75141223e6d0",
+          "wp:en:386440"
+        ],
+        "central_nodes": [
+          "mention:8deb7edf29db75141223e6d0",
+          "wp:en:386440"
+        ]
+      },
+      {
+        "community": 127,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:27687138",
+          "wp:en:39164236"
+        ],
+        "central_nodes": [
+          "wp:en:27687138",
+          "wp:en:39164236"
+        ]
+      },
+      {
+        "community": 128,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0059d2b11bf08a5886529d40",
+          "mention:466fcb9be18dd1732aa5b7e0",
+          "mention:8f7983cf43df6541644069ad",
+          "wp:en:40038499"
+        ],
+        "central_nodes": [
+          "wp:en:40038499",
+          "mention:0059d2b11bf08a5886529d40",
+          "mention:466fcb9be18dd1732aa5b7e0"
+        ]
+      },
+      {
+        "community": 129,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7eb176b369f6e7f1a9ceae51",
+          "wp:en:45115511"
+        ],
+        "central_nodes": [
+          "mention:7eb176b369f6e7f1a9ceae51",
+          "wp:en:45115511"
+        ]
+      },
+      {
+        "community": 130,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:105fe51a99fa306243b56eae",
+          "wp:en:47134338"
+        ],
+        "central_nodes": [
+          "mention:105fe51a99fa306243b56eae",
+          "wp:en:47134338"
+        ]
+      },
+      {
+        "community": 131,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4bcff2e00793a1453f6790b9",
+          "wp:en:1488411",
+          "wp:en:50390483"
+        ],
+        "central_nodes": [
+          "wp:en:50390483",
+          "mention:4bcff2e00793a1453f6790b9",
+          "wp:en:1488411"
+        ]
+      },
+      {
+        "community": 132,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1c37c6a2d740fc1b78d022f3",
+          "wp:en:50714040",
+          "wp:vi:2439854"
+        ],
+        "central_nodes": [
+          "wp:en:50714040",
+          "mention:1c37c6a2d740fc1b78d022f3",
+          "wp:vi:2439854"
+        ]
+      },
+      {
+        "community": 133,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:50965028",
+          "wp:en:6985428"
+        ],
+        "central_nodes": [
+          "wp:en:50965028",
+          "wp:en:6985428"
+        ]
+      },
+      {
+        "community": 134,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:en:2511380",
+          "wp:en:37016228",
+          "wp:en:5248736",
+          "wp:en:6002528",
+          "wp:en:64180007",
+          "wp:vi:1377405"
+        ],
+        "central_nodes": [
+          "wp:en:5248736",
+          "wp:en:2511380",
+          "wp:en:37016228"
+        ]
+      },
+      {
+        "community": 135,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0fd370f4a2b8eabb07449deb",
+          "mention:6f751c98399b685961c8c7ab",
+          "mention:c5a34d6eba56165f8b4bd2af",
+          "wp:en:54743624"
+        ],
+        "central_nodes": [
+          "wp:en:54743624",
+          "mention:0fd370f4a2b8eabb07449deb",
+          "mention:6f751c98399b685961c8c7ab"
+        ]
+      },
+      {
+        "community": 136,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:55ded8148fd277eb9c2a3ebc",
+          "mention:6e82ee62463fd217c6c882f2",
+          "wp:en:55257484"
+        ],
+        "central_nodes": [
+          "wp:en:55257484",
+          "mention:55ded8148fd277eb9c2a3ebc",
+          "mention:6e82ee62463fd217c6c882f2"
+        ]
+      },
+      {
+        "community": 137,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:428f6aa9be867eeb3bef63db",
+          "mention:c0648be28535ac701897d228",
+          "wp:en:51114180",
+          "wp:en:56769357"
+        ],
+        "central_nodes": [
+          "wp:en:56769357",
+          "mention:428f6aa9be867eeb3bef63db",
+          "mention:c0648be28535ac701897d228"
+        ]
+      },
+      {
+        "community": 138,
+        "size": 20,
+        "internal_edges": 20,
+        "max_local_core": 2,
+        "core_nodes": [
+          "wp:en:52772290",
+          "wp:en:56954183",
+          "wp:vi:3259913"
+        ],
+        "central_nodes": [
+          "wp:en:56954183",
+          "wp:vi:3259913",
+          "wp:en:52772290"
+        ]
+      },
+      {
+        "community": 139,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0a82fd28cd445a5d24f6995f",
+          "mention:41c831d57bd41438ac51d049",
+          "mention:6b95f8569ccce0f9a46b3790",
+          "mention:cff9ddbda1de474660425abf",
+          "wp:en:5757452",
+          "wp:en:71632672"
+        ],
+        "central_nodes": [
+          "wp:en:71632672",
+          "mention:0a82fd28cd445a5d24f6995f",
+          "wp:en:5757452"
+        ]
+      },
+      {
+        "community": 140,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:31cd831775c77f1e44eac24b",
+          "wp:en:58780971"
+        ],
+        "central_nodes": [
+          "mention:31cd831775c77f1e44eac24b",
+          "wp:en:58780971"
+        ]
+      },
+      {
+        "community": 141,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2b6ebf74a89878f8561f172a",
+          "mention:950a8b1cfba81be2974ff348",
+          "wp:en:58884784"
+        ],
+        "central_nodes": [
+          "wp:en:58884784",
+          "mention:2b6ebf74a89878f8561f172a",
+          "mention:950a8b1cfba81be2974ff348"
+        ]
+      },
+      {
+        "community": 142,
+        "size": 10,
+        "internal_edges": 9,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5dc5bc8d7a474a944da3b2a8",
+          "mention:6c88e27eb1788f215c819076",
+          "mention:893233edc9a035ef14370262",
+          "mention:8d3d9bd167d78e50f6300fd1",
+          "mention:b7d107b70216f1b561baf040",
+          "mention:dd5aa1f349806255e3c8892c",
+          "mention:ef65abfb90cf45e3b973c79d",
+          "mention:f2f49bcd48fc0774c0e5c821",
+          "mention:f8010d7903a5610318502cd8",
+          "wp:en:65528014"
+        ],
+        "central_nodes": [
+          "wp:en:65528014",
+          "mention:5dc5bc8d7a474a944da3b2a8",
+          "mention:6c88e27eb1788f215c819076"
+        ]
+      },
+      {
+        "community": 143,
+        "size": 9,
+        "internal_edges": 8,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:09280b2e89f3d99fe89022b7",
+          "mention:1308c732cc3b95cf9a45a213",
+          "mention:67dd4e66bba2c0ea61b6e77e",
+          "mention:763204734eed7249a78eafd0",
+          "mention:95e91824fde7fc4fb8ddddd3",
+          "mention:ddd730d0b4406682eb538a3c",
+          "wp:en:6596165",
+          "wp:vi:1462810",
+          "wp:vi:817253"
+        ],
+        "central_nodes": [
+          "wp:en:6596165",
+          "wp:vi:817253",
+          "mention:09280b2e89f3d99fe89022b7"
+        ]
+      },
+      {
+        "community": 144,
+        "size": 10,
+        "internal_edges": 9,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5139f39cd0a47b4a7eb3de69",
+          "mention:674e8b0491e4387b1ecf390b",
+          "mention:77879c630ab83dd65d1a1b90",
+          "mention:79dca81808b6ff6d6b1a701b",
+          "mention:7e29bf18bf1bbb2c311bee55",
+          "mention:9e43a25bd15a90f60569c36a",
+          "wp:en:11987957",
+          "wp:en:67317558",
+          "wp:vi:13463635",
+          "wp:vi:19978440"
+        ],
+        "central_nodes": [
+          "wp:en:67317558",
+          "wp:en:11987957",
+          "mention:5139f39cd0a47b4a7eb3de69"
+        ]
+      },
+      {
+        "community": 145,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:de6bf1aa259cba6226d68cf6",
+          "wp:en:68059621"
+        ],
+        "central_nodes": [
+          "mention:de6bf1aa259cba6226d68cf6",
+          "wp:en:68059621"
+        ]
+      },
+      {
+        "community": 146,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:48b577b6a5888024b8d085cd",
+          "mention:81dc778d4ad67ba0bac53d9a",
+          "mention:cbda1912ac4e146a839498fb",
+          "mention:e806ac7acbde4992175be907",
+          "wp:en:68924076",
+          "wp:vi:285937"
+        ],
+        "central_nodes": [
+          "wp:en:68924076",
+          "mention:48b577b6a5888024b8d085cd",
+          "mention:81dc778d4ad67ba0bac53d9a"
+        ]
+      },
+      {
+        "community": 147,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:459e8bc2f6fc963b49fa196e",
+          "mention:c2fb8aae39213ebc84f77f36",
+          "wp:en:71454933"
+        ],
+        "central_nodes": [
+          "wp:en:71454933",
+          "mention:459e8bc2f6fc963b49fa196e",
+          "mention:c2fb8aae39213ebc84f77f36"
+        ]
+      },
+      {
+        "community": 148,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:14029c90e74789b3c91614bd",
+          "mention:30989a2600ef6b82fe2bff62",
+          "mention:7b217fa7a81db10d2aea4b9e",
+          "mention:ca264c39a87193045e1ae533",
+          "mention:e3b942764e1ce26fc5096819",
+          "wp:en:71767149",
+          "wp:en:71870299"
+        ],
+        "central_nodes": [
+          "wp:en:71870299",
+          "mention:14029c90e74789b3c91614bd",
+          "mention:30989a2600ef6b82fe2bff62"
+        ]
+      },
+      {
+        "community": 149,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:00f842fed1ed68ba6b566445",
+          "mention:0476a7953b861ef359b655fc",
+          "wp:en:75954505"
+        ],
+        "central_nodes": [
+          "wp:en:75954505",
+          "mention:00f842fed1ed68ba6b566445",
+          "mention:0476a7953b861ef359b655fc"
+        ]
+      },
+      {
+        "community": 150,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3a7737120d76e5d4a231aa87",
+          "mention:51296ea83d7c88948fc4d663",
+          "mention:a0e1871c1d13c9fe7273d982",
+          "wp:en:76013769",
+          "wp:vi:114167"
+        ],
+        "central_nodes": [
+          "wp:en:76013769",
+          "mention:3a7737120d76e5d4a231aa87",
+          "mention:51296ea83d7c88948fc4d663"
+        ]
+      },
+      {
+        "community": 151,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2169a8efeafd432eddd5bd4b",
+          "wp:en:77246559"
+        ],
+        "central_nodes": [
+          "mention:2169a8efeafd432eddd5bd4b",
+          "wp:en:77246559"
+        ]
+      },
+      {
+        "community": 152,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0b4faba33b345d63e32222d2",
+          "mention:1a428e35a0658ed27baea687",
+          "mention:2e131a411965dd20ecbc5012",
+          "mention:5778c61a90357f59b80f0822",
+          "mention:962e43ff77e752839c956c2c",
+          "mention:c339e788633a316b035be838",
+          "mention:f0295dfaeac875bfd65cfde3",
+          "wp:en:78783100"
+        ],
+        "central_nodes": [
+          "wp:en:78783100",
+          "mention:0b4faba33b345d63e32222d2",
+          "mention:1a428e35a0658ed27baea687"
+        ]
+      },
+      {
+        "community": 153,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8bcb529046adb1973979ed3b",
+          "wp:en:80093"
+        ],
+        "central_nodes": [
+          "mention:8bcb529046adb1973979ed3b",
+          "wp:en:80093"
+        ]
+      },
+      {
+        "community": 154,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:28f027e1a7069804ab770c46",
+          "mention:4f6d45322a43b8332509025c",
+          "wp:en:80096"
+        ],
+        "central_nodes": [
+          "wp:en:80096",
+          "mention:28f027e1a7069804ab770c46",
+          "mention:4f6d45322a43b8332509025c"
+        ]
+      },
+      {
+        "community": 155,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:840e6f9272d3f8f0ee7c612a",
+          "mention:88d4783185ef3ab5f05a4503",
+          "mention:8fc547e9be3f5b90aad93905",
+          "mention:92d32d047f6cb7eb03e19a18",
+          "mention:d5c3bfe0db105ea7fb7a55b2",
+          "wp:en:27753617",
+          "wp:en:81315394"
+        ],
+        "central_nodes": [
+          "wp:en:81315394",
+          "mention:840e6f9272d3f8f0ee7c612a",
+          "mention:88d4783185ef3ab5f05a4503"
+        ]
+      },
+      {
+        "community": 156,
+        "size": 20,
+        "internal_edges": 22,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:19c430566e6b5dd6f41bf178",
+          "mention:304e54bbc3eaf77cf68d8796",
+          "mention:f3da0aa2555141adf1153011",
+          "wp:en:62927182",
+          "wp:en:82321329",
+          "wp:vi:15428702"
+        ],
+        "central_nodes": [
+          "wp:en:62927182",
+          "mention:304e54bbc3eaf77cf68d8796",
+          "mention:7127614b52cae7e77415bd46"
+        ]
+      },
+      {
+        "community": 157,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:750242bbad5dd1df88668b7c",
+          "wp:vi:10442781"
+        ],
+        "central_nodes": [
+          "mention:750242bbad5dd1df88668b7c",
+          "wp:vi:10442781"
+        ]
+      },
+      {
+        "community": 158,
+        "size": 40,
+        "internal_edges": 39,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:03dccd81a234ee6f36e9368c",
+          "mention:2ddd668be0fc5dec7e3dcf79",
+          "mention:30925ae0faaf458e9e269fd5",
+          "mention:3de880704a7e4389d6437289",
+          "mention:56a28d3b088ee10d4c427bf3",
+          "mention:611df404e18e14b662bdce67",
+          "mention:648c8c0e773752fed84ff1d1",
+          "mention:64e280c31ea810e8f8c04989",
+          "mention:68862f2080ab452004c4dbd1",
+          "mention:6cb81f9a071d41d941d5aa9f",
+          "mention:6e9ad94cd747f25019ae7b5c",
+          "mention:76f4a1bec05d7829744de042",
+          "mention:8037a9654fd984edb3cd74e9",
+          "mention:8ec0c60d0941a4163410b6bd",
+          "mention:906e0b21f7da3338b3d05873",
+          "mention:922256d7120d42399a23ba98",
+          "mention:949c067d8361bad8476bc45d",
+          "mention:a0d14fc52fad1056c1ef5d16",
+          "mention:a8a8dc052a26136a04e0f5d7",
+          "mention:abb501ae1453c5fa0024d4eb",
+          "mention:b37b044be806b746451df524",
+          "mention:b819388eb86c3cb979a26759",
+          "mention:b9da257ece21deba6ff80146",
+          "mention:c0e41586a1c2146fb53e98a7",
+          "mention:c31343c33bc7d4157fae25c6",
+          "mention:ceb10494f14c6d05bc64245f",
+          "mention:db7e264bf51a52eb1de9e87c",
+          "mention:de882dbd56215f1fb70b0947",
+          "mention:dfb4ab12c043743f9e161748",
+          "mention:e384ff891fcea153f2433f97",
+          "mention:e41f021b1a88b921216c523f",
+          "mention:f1219c78caec95dcf99f7971",
+          "mention:f25b27d58eb458b204faaa49",
+          "mention:faaaf8edbe02a1c39c495f03",
+          "wp:en:15287318",
+          "wp:en:48594413",
+          "wp:en:79855824",
+          "wp:vi:11763614",
+          "wp:vi:20036906",
+          "wp:vi:2425529"
+        ],
+        "central_nodes": [
+          "wp:en:48594413",
+          "wp:vi:11763614",
+          "wp:vi:2425529"
+        ]
+      },
+      {
+        "community": 159,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2731fee88bcc406f552763a6",
+          "mention:8eaad5c2505feafaaa81aff7",
+          "mention:abc210e03053a3175857379d",
+          "wp:vi:1181026"
+        ],
+        "central_nodes": [
+          "wp:vi:1181026",
+          "mention:2731fee88bcc406f552763a6",
+          "mention:8eaad5c2505feafaaa81aff7"
+        ]
+      },
+      {
+        "community": 160,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:15898a6b95caf98c205f9382",
+          "mention:515e1d90735b1a05194fe42c",
+          "mention:84dedc736e96a5cf417ad290",
+          "mention:add601497cefd5e8f3138fdf",
+          "wp:vi:1239205"
+        ],
+        "central_nodes": [
+          "wp:vi:1239205",
+          "mention:15898a6b95caf98c205f9382",
+          "mention:515e1d90735b1a05194fe42c"
+        ]
+      },
+      {
+        "community": 161,
+        "size": 9,
+        "internal_edges": 8,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0606c8dc8cb3ccf01b4deb46",
+          "mention:164c4305a89b4b1e18ed4dc4",
+          "mention:3221d17591e47c8f338e8e14",
+          "mention:436bec31e4547f5cd7dacc10",
+          "mention:43bf456c0546b32fec71f1d5",
+          "mention:64e2577c64778730ed3c4244",
+          "mention:e1db9616a2a7b671467031f9",
+          "wp:vi:1337223",
+          "wp:vi:1463260"
+        ],
+        "central_nodes": [
+          "wp:vi:1337223",
+          "mention:0606c8dc8cb3ccf01b4deb46",
+          "mention:164c4305a89b4b1e18ed4dc4"
+        ]
+      },
+      {
+        "community": 162,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:374d0f130a913f8035c50dae",
+          "mention:6ffa9df37d3ed4238ee1248c",
+          "mention:949b62114e51442444b1b0f6",
+          "wp:vi:13469235",
+          "wp:vi:13475488"
+        ],
+        "central_nodes": [
+          "wp:vi:13475488",
+          "wp:vi:13469235",
+          "mention:374d0f130a913f8035c50dae"
+        ]
+      },
+      {
+        "community": 163,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:419db93cff9e664cf307cd51",
+          "wp:vi:13481072"
+        ],
+        "central_nodes": [
+          "mention:419db93cff9e664cf307cd51",
+          "wp:vi:13481072"
+        ]
+      },
+      {
+        "community": 164,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:16cbc4447fe626a5b79d46d8",
+          "wp:en:65872838",
+          "wp:vi:136999"
+        ],
+        "central_nodes": [
+          "wp:vi:136999",
+          "mention:16cbc4447fe626a5b79d46d8",
+          "wp:en:65872838"
+        ]
+      },
+      {
+        "community": 165,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5576f029b3a5c91f0737d540",
+          "mention:b356110124e3b4bbcdd9ece8",
+          "wp:vi:13831235"
+        ],
+        "central_nodes": [
+          "wp:vi:13831235",
+          "mention:5576f029b3a5c91f0737d540",
+          "mention:b356110124e3b4bbcdd9ece8"
+        ]
+      },
+      {
+        "community": 166,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:af30d7c94aca5077ddac4fe5",
+          "wp:vi:14060746"
+        ],
+        "central_nodes": [
+          "mention:af30d7c94aca5077ddac4fe5",
+          "wp:vi:14060746"
+        ]
+      },
+      {
+        "community": 167,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:a5fa8b2e66b2c62ff3f33164",
+          "wp:vi:1422451"
+        ],
+        "central_nodes": [
+          "mention:a5fa8b2e66b2c62ff3f33164",
+          "wp:vi:1422451"
+        ]
+      },
+      {
+        "community": 168,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:vi:1422727",
+          "wp:vi:14248868"
+        ],
+        "central_nodes": [
+          "wp:vi:1422727",
+          "wp:vi:14248868"
+        ]
+      },
+      {
+        "community": 169,
+        "size": 15,
+        "internal_edges": 14,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0c772989da22b74b135a7ee9",
+          "mention:0f773cff992036fc36e0147b",
+          "mention:2db586e8d6ce0e42083928b8",
+          "mention:4cb1ed00ade0da93e556d8bf",
+          "mention:84a7a745a33146bb5e05f74a",
+          "mention:8c064964bd49da54bdeb9e84",
+          "mention:9f23b68efc3bbba1a6c4c967",
+          "mention:c090f470e2c7457c9f752f04",
+          "mention:d35195d76bae2e6bded12dc5",
+          "mention:e2ef99ed5d9e8b78fd24175e",
+          "mention:f275331a5f04f1514bcc6809",
+          "mention:f30df10369f80f70f12469f0",
+          "mention:fe217fcca9254533e44f71c6",
+          "wp:vi:1441047",
+          "wp:vi:3162099"
+        ],
+        "central_nodes": [
+          "wp:vi:1441047",
+          "mention:0c772989da22b74b135a7ee9",
+          "mention:0f773cff992036fc36e0147b"
+        ]
+      },
+      {
+        "community": 170,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1b4306086744742f80937863",
+          "mention:c57e4968edd2c0744078dec0",
+          "wp:vi:14590546"
+        ],
+        "central_nodes": [
+          "wp:vi:14590546",
+          "mention:1b4306086744742f80937863",
+          "mention:c57e4968edd2c0744078dec0"
+        ]
+      },
+      {
+        "community": 171,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8acfeb43673481a33478ed01",
+          "wp:vi:1463202"
+        ],
+        "central_nodes": [
+          "mention:8acfeb43673481a33478ed01",
+          "wp:vi:1463202"
+        ]
+      },
+      {
+        "community": 172,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:aedb12a00074c2d190c4d79e",
+          "mention:be3085f99b175a997dd374f8",
+          "mention:dfe90ffed89dac522d207db9",
+          "mention:e2446ff480b49d0c86fb4ec5",
+          "wp:vi:1463227",
+          "wp:vi:19724076",
+          "wp:vi:3424714",
+          "wp:vi:451415"
+        ],
+        "central_nodes": [
+          "wp:vi:19724076",
+          "mention:be3085f99b175a997dd374f8",
+          "wp:vi:1463227"
+        ]
+      },
+      {
+        "community": 173,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7b461c9e8cec19780817719e",
+          "mention:a1fb050ac81a83b18e6cd856",
+          "mention:fc8c36475df1cf97e18da717",
+          "wp:vi:1463355"
+        ],
+        "central_nodes": [
+          "wp:vi:1463355",
+          "mention:7b461c9e8cec19780817719e",
+          "mention:a1fb050ac81a83b18e6cd856"
+        ]
+      },
+      {
+        "community": 174,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8cae3ed88942e5c7f989fe05",
+          "mention:e60c8e4b6b8f9117620e79c9",
+          "wp:vi:1464954"
+        ],
+        "central_nodes": [
+          "wp:vi:1464954",
+          "mention:8cae3ed88942e5c7f989fe05",
+          "mention:e60c8e4b6b8f9117620e79c9"
+        ]
+      },
+      {
+        "community": 175,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:vi:14722808",
+          "wp:vi:452468"
+        ],
+        "central_nodes": [
+          "wp:vi:14722808",
+          "wp:vi:452468"
+        ]
+      },
+      {
+        "community": 176,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:28cf3d7b1330a344f7a96d7a",
+          "wp:vi:14726114"
+        ],
+        "central_nodes": [
+          "mention:28cf3d7b1330a344f7a96d7a",
+          "wp:vi:14726114"
+        ]
+      },
+      {
+        "community": 177,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:6daff62485e5962e931e7838",
+          "wp:vi:14765278"
+        ],
+        "central_nodes": [
+          "mention:6daff62485e5962e931e7838",
+          "wp:vi:14765278"
+        ]
+      },
+      {
+        "community": 178,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2ecb594933debfc2bd861d64",
+          "mention:a53bc06de5d622db47c2d72f",
+          "wp:vi:14801315"
+        ],
+        "central_nodes": [
+          "wp:vi:14801315",
+          "mention:2ecb594933debfc2bd861d64",
+          "mention:a53bc06de5d622db47c2d72f"
+        ]
+      },
+      {
+        "community": 179,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:264ff575a52db78eb30030d9",
+          "mention:6e5592f74b26795de5bc6012",
+          "mention:7cd092f375d71feb40758f7c",
+          "mention:7fc468c3c21c66d1053f1803",
+          "mention:916d442189873ee3416e7838",
+          "mention:c16575c57375d389bece51eb",
+          "mention:f71f445f96fd69e41f47ffb9",
+          "wp:vi:14979754"
+        ],
+        "central_nodes": [
+          "wp:vi:14979754",
+          "mention:264ff575a52db78eb30030d9",
+          "mention:6e5592f74b26795de5bc6012"
+        ]
+      },
+      {
+        "community": 180,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:39750c8831cff3c6224f789f",
+          "mention:9efd7873d71f6a38609d8dc7",
+          "mention:ace14410699ffacf888fd030",
+          "mention:ba04a982fd63cf3d56b44ce4",
+          "mention:cd066e3c01f5b4dd3017f19a",
+          "mention:f2668915e42f03fa9a0965f9",
+          "wp:en:81376107",
+          "wp:vi:15514662"
+        ],
+        "central_nodes": [
+          "wp:en:81376107",
+          "wp:vi:15514662",
+          "mention:39750c8831cff3c6224f789f"
+        ]
+      },
+      {
+        "community": 181,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1f710003ddcf79d311dfea8b",
+          "mention:75bf23d9962851a46df9cfaa",
+          "wp:vi:1644312"
+        ],
+        "central_nodes": [
+          "wp:vi:1644312",
+          "mention:1f710003ddcf79d311dfea8b",
+          "mention:75bf23d9962851a46df9cfaa"
+        ]
+      },
+      {
+        "community": 182,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:68271aefccd63f6849be3ac8",
+          "mention:a982ffae366a1a4205ec35b8",
+          "wp:vi:1739771",
+          "wp:vi:19597988"
+        ],
+        "central_nodes": [
+          "mention:a982ffae366a1a4205ec35b8",
+          "wp:vi:19597988",
+          "mention:68271aefccd63f6849be3ac8"
+        ]
+      },
+      {
+        "community": 183,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1dfac73c85d380b1e38f66b8",
+          "mention:bf2565dabb6309c0a6364da7",
+          "wp:vi:18044912"
+        ],
+        "central_nodes": [
+          "wp:vi:18044912",
+          "mention:1dfac73c85d380b1e38f66b8",
+          "mention:bf2565dabb6309c0a6364da7"
+        ]
+      },
+      {
+        "community": 184,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4312c2bf033ef2f22bf4fa41",
+          "mention:a7308890c462755284886d0b",
+          "wp:vi:19477631"
+        ],
+        "central_nodes": [
+          "wp:vi:19477631",
+          "mention:4312c2bf033ef2f22bf4fa41",
+          "mention:a7308890c462755284886d0b"
+        ]
+      },
+      {
+        "community": 185,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2eba7e72e766009117eeee2f",
+          "mention:5677c8af7804d5c041dd96c6",
+          "mention:b61010fd94044bb3d75092a8",
+          "mention:e5a3b83a4dbc502fddc35351",
+          "mention:edf3ead074cfe9bc4e502628",
+          "wp:vi:19526680"
+        ],
+        "central_nodes": [
+          "wp:vi:19526680",
+          "mention:2eba7e72e766009117eeee2f",
+          "mention:5677c8af7804d5c041dd96c6"
+        ]
+      },
+      {
+        "community": 186,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2b482e65043cbb3f29dd3d7d",
+          "mention:7a57684e02f8ea918120aef1",
+          "wp:vi:19532551"
+        ],
+        "central_nodes": [
+          "wp:vi:19532551",
+          "mention:2b482e65043cbb3f29dd3d7d",
+          "mention:7a57684e02f8ea918120aef1"
+        ]
+      },
+      {
+        "community": 187,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:501905f75e30569d58f7cbda",
+          "wp:vi:19546123"
+        ],
+        "central_nodes": [
+          "mention:501905f75e30569d58f7cbda",
+          "wp:vi:19546123"
+        ]
+      },
+      {
+        "community": 188,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5eba35d937f2e3e34b7bbbde",
+          "mention:afd4fb6c6b26ad970ca5fb1f",
+          "mention:da8379617040aefdb6625f3d",
+          "wp:vi:19561680"
+        ],
+        "central_nodes": [
+          "wp:vi:19561680",
+          "mention:5eba35d937f2e3e34b7bbbde",
+          "mention:afd4fb6c6b26ad970ca5fb1f"
+        ]
+      },
+      {
+        "community": 189,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7325372611f3d1717fdb0027",
+          "mention:c577dd6bfae422747c70fb21",
+          "wp:vi:19623247"
+        ],
+        "central_nodes": [
+          "wp:vi:19623247",
+          "mention:7325372611f3d1717fdb0027",
+          "mention:c577dd6bfae422747c70fb21"
+        ]
+      },
+      {
+        "community": 190,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5afb3cfe7aabcf0d32c16cf0",
+          "mention:d6db0cde35d561bf13e2a03c",
+          "wp:vi:19686012",
+          "wp:vi:3711586"
+        ],
+        "central_nodes": [
+          "wp:vi:19686012",
+          "mention:5afb3cfe7aabcf0d32c16cf0",
+          "mention:d6db0cde35d561bf13e2a03c"
+        ]
+      },
+      {
+        "community": 191,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:vi:19682569",
+          "wp:vi:19735181"
+        ],
+        "central_nodes": [
+          "wp:vi:19682569",
+          "wp:vi:19735181"
+        ]
+      },
+      {
+        "community": 192,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:98e451196a7ae7e4dd527f4e",
+          "wp:vi:19735669"
+        ],
+        "central_nodes": [
+          "mention:98e451196a7ae7e4dd527f4e",
+          "wp:vi:19735669"
+        ]
+      },
+      {
+        "community": 193,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:93eedbe3fbfa1a19ddc249cc",
+          "wp:vi:19736639"
+        ],
+        "central_nodes": [
+          "mention:93eedbe3fbfa1a19ddc249cc",
+          "wp:vi:19736639"
+        ]
+      },
+      {
+        "community": 194,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:40d008a70d62bcad74bf5946",
+          "wp:vi:19767264"
+        ],
+        "central_nodes": [
+          "mention:40d008a70d62bcad74bf5946",
+          "wp:vi:19767264"
+        ]
+      },
+      {
+        "community": 195,
+        "size": 9,
+        "internal_edges": 8,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:09819fa721a9e6a4e48997a7",
+          "mention:2f7a30634bea0fc77952bf38",
+          "mention:382a8be4f48511debbc8b28c",
+          "mention:3d66eea2c5768c170914afdc",
+          "mention:883fc4ce1589af11bddd3bc5",
+          "mention:8db6eb4d9ceee16a252d1804",
+          "mention:b8155036125a3a7e6b5023ae",
+          "mention:f72f00ae8d7ee064d24151f5",
+          "wp:vi:19793122"
+        ],
+        "central_nodes": [
+          "wp:vi:19793122",
+          "mention:09819fa721a9e6a4e48997a7",
+          "mention:2f7a30634bea0fc77952bf38"
+        ]
+      },
+      {
+        "community": 196,
+        "size": 18,
+        "internal_edges": 17,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1cb7d7e578209f18fa631ef2",
+          "mention:298581b3ba7af9445aa5bb1b",
+          "mention:44fa6ab0d629cd7ccd1ab051",
+          "mention:4eff7160467a7b37e4654b1b",
+          "mention:63038e7db273db04726293f2",
+          "mention:6e84f91d1eac5e026335dd44",
+          "mention:71ee8f3426ae7847552350f4",
+          "mention:85b7ae5c4902f08a345c8351",
+          "mention:95d80c04e4007255bf112595",
+          "mention:b15a166591bb0191f8657964",
+          "mention:ba8a8fdad28d5e82db056f2d",
+          "mention:d96848632c870cb51935d66e",
+          "mention:d99240e4f04a4e8cf1c4b2cb",
+          "mention:dbe25fb9092fb54e429fb410",
+          "wp:en:67377",
+          "wp:en:68971841",
+          "wp:en:69272336",
+          "wp:vi:19797518"
+        ],
+        "central_nodes": [
+          "wp:en:69272336",
+          "wp:en:67377",
+          "wp:en:68971841"
+        ]
+      },
+      {
+        "community": 197,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:174e9bad4fdce5b9627d47af",
+          "mention:bdddbe62d6b1d838f0dc8da4",
+          "wp:vi:19807838"
+        ],
+        "central_nodes": [
+          "wp:vi:19807838",
+          "mention:174e9bad4fdce5b9627d47af",
+          "mention:bdddbe62d6b1d838f0dc8da4"
+        ]
+      },
+      {
+        "community": 198,
+        "size": 13,
+        "internal_edges": 12,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:631a454b9adee0ec57b5d7b5",
+          "mention:7632641cff0104816bd0a98c",
+          "mention:856d7b4e6b147170b610a44d",
+          "mention:c16fe5061f5a922939a1694c",
+          "mention:c8d1d0755924de66d84e7d11",
+          "mention:c9c2af2d2d80eac48bd1463c",
+          "mention:cf504b6460310d5ba77d9836",
+          "mention:e70227568f27d29ea58c1e55",
+          "mention:e88345f0e1188281f344adfd",
+          "mention:ef39d1e2adf35dd1f533c005",
+          "wp:vi:14703533",
+          "wp:vi:19724571",
+          "wp:vi:19822604"
+        ],
+        "central_nodes": [
+          "wp:vi:19822604",
+          "wp:vi:19724571",
+          "mention:631a454b9adee0ec57b5d7b5"
+        ]
+      },
+      {
+        "community": 199,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:b77347a55eca90d0e3ad3909",
+          "wp:vi:19856286"
+        ],
+        "central_nodes": [
+          "mention:b77347a55eca90d0e3ad3909",
+          "wp:vi:19856286"
+        ]
+      },
+      {
+        "community": 200,
+        "size": 17,
+        "internal_edges": 16,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:099e3bcbcdfc20e4caaa7328",
+          "mention:22506a9b33f8938d534b50ce",
+          "mention:27a77e48638a2869afeec3df",
+          "mention:2ed2032786b79ed6aa5476da",
+          "mention:4b789ec249e036df0aa52ad6",
+          "mention:56e9ad5ce0f6cdbc177084dc",
+          "mention:7282d0f4e5a4ce5d8b9dea86",
+          "mention:76507c0adf4c07ce0c3f48f3",
+          "mention:832dbdefcab8ac1a167afb51",
+          "mention:a39f896f73413b59c9c02cd1",
+          "mention:e959d5e794a9bf965f57db90",
+          "mention:e9954d41b272b7aa89edf8d5",
+          "mention:f1746cb2a6f4ba35c5fdeafc",
+          "mention:f8a157322584213f270ca104",
+          "mention:ffab050118f3acbefdb447b3",
+          "wp:vi:13464234",
+          "wp:vi:19895362"
+        ],
+        "central_nodes": [
+          "wp:vi:19895362",
+          "mention:099e3bcbcdfc20e4caaa7328",
+          "mention:22506a9b33f8938d534b50ce"
+        ]
+      },
+      {
+        "community": 201,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0eec535d44180659ee33216f",
+          "mention:9323e14f8458aae0809c3b98",
+          "mention:c25643796df7b226e1253449",
+          "mention:d4b94d8ce0faa5fee5ccda9f",
+          "mention:de20ef4e273eed7bef63a031",
+          "wp:vi:19905847"
+        ],
+        "central_nodes": [
+          "wp:vi:19905847",
+          "mention:0eec535d44180659ee33216f",
+          "mention:9323e14f8458aae0809c3b98"
+        ]
+      },
+      {
+        "community": 202,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:cf525827e6fa9ecb2d9961b5",
+          "wp:vi:19916747"
+        ],
+        "central_nodes": [
+          "mention:cf525827e6fa9ecb2d9961b5",
+          "wp:vi:19916747"
+        ]
+      },
+      {
+        "community": 203,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4baf88a75c5908d87f6525b1",
+          "mention:5291ec78772674c9b85863cb",
+          "mention:7de9a5dc3447c4a11f7ad32e",
+          "mention:b40e44fbb3313d153b46c76c",
+          "mention:d4f6d19c3798e6bb8b4fcbb4",
+          "wp:vi:1464702",
+          "wp:vi:19941214",
+          "wp:vi:19941704"
+        ],
+        "central_nodes": [
+          "wp:vi:19941214",
+          "mention:4baf88a75c5908d87f6525b1",
+          "mention:5291ec78772674c9b85863cb"
+        ]
+      },
+      {
+        "community": 204,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:f975375174aadc591a6446b8",
+          "wp:vi:19856403",
+          "wp:vi:19942410"
+        ],
+        "central_nodes": [
+          "wp:vi:19942410",
+          "mention:f975375174aadc591a6446b8",
+          "wp:vi:19856403"
+        ]
+      },
+      {
+        "community": 205,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:395e878db5a7a53b57e7c61b",
+          "wp:en:57962710",
+          "wp:vi:19944143"
+        ],
+        "central_nodes": [
+          "wp:vi:19944143",
+          "mention:395e878db5a7a53b57e7c61b",
+          "wp:en:57962710"
+        ]
+      },
+      {
+        "community": 206,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:354616e9b9b997e81a0ff143",
+          "mention:97ac63ff8ee12757805d7038",
+          "wp:vi:19953389"
+        ],
+        "central_nodes": [
+          "wp:vi:19953389",
+          "mention:354616e9b9b997e81a0ff143",
+          "mention:97ac63ff8ee12757805d7038"
+        ]
+      },
+      {
+        "community": 207,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:6270345d918ba8be80764a77",
+          "mention:78b75bef66721ec9447ca0d4",
+          "mention:d182db5ce4f479b2dfd6bcdd",
+          "wp:vi:19956569"
+        ],
+        "central_nodes": [
+          "wp:vi:19956569",
+          "mention:6270345d918ba8be80764a77",
+          "mention:78b75bef66721ec9447ca0d4"
+        ]
+      },
+      {
+        "community": 208,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:5d65178330ada3747aa0e858",
+          "mention:75855e82a79a539e5e79eda8",
+          "wp:vi:19962779",
+          "wp:vi:646290"
+        ],
+        "central_nodes": [
+          "wp:vi:19962779",
+          "wp:vi:646290",
+          "mention:5d65178330ada3747aa0e858"
+        ]
+      },
+      {
+        "community": 209,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:759208661fa6cd3a341273fc",
+          "wp:vi:19967306"
+        ],
+        "central_nodes": [
+          "mention:759208661fa6cd3a341273fc",
+          "wp:vi:19967306"
+        ]
+      },
+      {
+        "community": 210,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3b978f2f4291e4504c234138",
+          "wp:vi:19969545"
+        ],
+        "central_nodes": [
+          "mention:3b978f2f4291e4504c234138",
+          "wp:vi:19969545"
+        ]
+      },
+      {
+        "community": 211,
+        "size": 15,
+        "internal_edges": 14,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:06c9ef352728b0c3ca1da508",
+          "mention:10b2c4d72bb47daf211d7c0c",
+          "mention:6b2f38948c4dc96aff7ccef5",
+          "mention:72752c873b839708c2885272",
+          "mention:74a6086c1af75633e37d8d4e",
+          "mention:78502ca22e1152531744123d",
+          "mention:a0eefdda4981c68d5ce78713",
+          "mention:a73e91d2213fad0fec4636ea",
+          "mention:aa7d26ea6c49f657bffbd449",
+          "mention:b0d76c9452a4f250649eda22",
+          "mention:c5f562b0f0c7e5a51e7b27d1",
+          "mention:d665b2b7ce2f894edf8bddff",
+          "mention:d6c4bd45c424a7c62e320143",
+          "mention:e896dbec8a56e980019cdad8",
+          "wp:vi:19984754"
+        ],
+        "central_nodes": [
+          "wp:vi:19984754",
+          "mention:06c9ef352728b0c3ca1da508",
+          "mention:10b2c4d72bb47daf211d7c0c"
+        ]
+      },
+      {
+        "community": 212,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:282839f51ba7dfc3d0f73d3a",
+          "mention:e1928cb3df0a343dee7c1a37",
+          "wp:vi:19789879",
+          "wp:vi:20044642"
+        ],
+        "central_nodes": [
+          "mention:e1928cb3df0a343dee7c1a37",
+          "wp:vi:20044642",
+          "mention:282839f51ba7dfc3d0f73d3a"
+        ]
+      },
+      {
+        "community": 213,
+        "size": 49,
+        "internal_edges": 52,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:737bd93e6d58061c112156bc",
+          "wp:en:47365548",
+          "wp:en:49297542",
+          "wp:en:78557595",
+          "wp:vi:1440336",
+          "wp:vi:19943086",
+          "wp:vi:19948494",
+          "wp:vi:20000186",
+          "wp:vi:2384186",
+          "wp:vi:349047"
+        ],
+        "central_nodes": [
+          "wp:en:49297542",
+          "wp:en:47365548",
+          "wp:en:78557595"
+        ]
+      },
+      {
+        "community": 214,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:cbfbfcb249f67ee0feedc066",
+          "wp:vi:239291"
+        ],
+        "central_nodes": [
+          "mention:cbfbfcb249f67ee0feedc066",
+          "wp:vi:239291"
+        ]
+      },
+      {
+        "community": 215,
+        "size": 6,
+        "internal_edges": 5,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:4d14c82b21bdd970eff2fef0",
+          "mention:994323223b2b5e0b961d1625",
+          "mention:dcc7b42695c34bbbfabcfa25",
+          "mention:f78d05d2e69529d8a5da7b3a",
+          "wp:vi:2416715",
+          "wp:vi:3338463"
+        ],
+        "central_nodes": [
+          "wp:vi:2416715",
+          "mention:4d14c82b21bdd970eff2fef0",
+          "mention:994323223b2b5e0b961d1625"
+        ]
+      },
+      {
+        "community": 216,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:6d411d8b69fa3d6cb899e9e4",
+          "mention:dd6228c6dffefc5468662908",
+          "mention:e85f53a0d9a43e1c2eb3caac",
+          "wp:vi:19949803",
+          "wp:vi:2419865"
+        ],
+        "central_nodes": [
+          "wp:vi:2419865",
+          "mention:6d411d8b69fa3d6cb899e9e4",
+          "mention:dd6228c6dffefc5468662908"
+        ]
+      },
+      {
+        "community": 217,
+        "size": 14,
+        "internal_edges": 13,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:213dcfda9a72817aa477e4dd",
+          "mention:2dff8ba0e3a150c03b7614da",
+          "mention:31afaf6a0a4cd3eea462c145",
+          "mention:3b4ccf4156b77a5d96d4754b",
+          "mention:5be15ff581bba2208d9a965a",
+          "mention:62dc62cbb31cc05b28dab0bf",
+          "mention:657a3d56a4f99b210f080b2d",
+          "mention:69187240d9649bd5271bf4ef",
+          "mention:84bf96cd36d10552a9538056",
+          "mention:a5402191ad5487f99a5ddf42",
+          "mention:ba562ffda84d817baab39c27",
+          "mention:be8efd39089c1e5efd623669",
+          "mention:eeca8585a4d2100ac2d82fcc",
+          "wp:vi:27665"
+        ],
+        "central_nodes": [
+          "wp:vi:27665",
+          "mention:213dcfda9a72817aa477e4dd",
+          "mention:2dff8ba0e3a150c03b7614da"
+        ]
+      },
+      {
+        "community": 218,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:vi:19844233",
+          "wp:vi:285413"
+        ],
+        "central_nodes": [
+          "wp:vi:19844233",
+          "wp:vi:285413"
+        ]
+      },
+      {
+        "community": 219,
+        "size": 26,
+        "internal_edges": 25,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:07daeff0f1bfacfc2a98eb69",
+          "mention:0a0b6c24cfd7275066d9e13d",
+          "mention:1d932e48b3c0430a4d8d40c6",
+          "mention:4750769edde5758e95946e0d",
+          "mention:47edab8a6109953065232745",
+          "mention:487c862a034ba22461f192d2",
+          "mention:48df43c19bc296358e40864a",
+          "mention:5748eb705e12f564bd7dbc5f",
+          "mention:5cd7d439768733c3a93efe3d",
+          "mention:6c0dc443caa4641a30b02c93",
+          "mention:6f87b4d2b32f832c4278de43",
+          "mention:7b31dbb3db952903a8954bc0",
+          "mention:7ca7d612ef5dfe57ee56e089",
+          "mention:80b909d23d6171e82fa4060d",
+          "mention:a3c112684b8784882b14fed2",
+          "mention:ba7e149c6fe4ca227ea118a1",
+          "mention:cd0910674d6c519f65eebf79",
+          "mention:d41e89f6b5e15fbcc82eb1da",
+          "mention:e83cc48aed3522cf8ad19042",
+          "mention:e961b015e7ac269d97bf80b5",
+          "mention:ea3b8ffbbbde94564145f331",
+          "mention:ec1474c128f168cb13e6f955",
+          "wp:en:68025815",
+          "wp:vi:19641065",
+          "wp:vi:29888",
+          "wp:vi:3719096"
+        ],
+        "central_nodes": [
+          "wp:vi:29888",
+          "mention:07daeff0f1bfacfc2a98eb69",
+          "mention:0a0b6c24cfd7275066d9e13d"
+        ]
+      },
+      {
+        "community": 220,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:96a7984d8e9c5a5975c75952",
+          "wp:en:56144048",
+          "wp:en:65825771",
+          "wp:vi:1464688",
+          "wp:vi:19774043",
+          "wp:vi:312333",
+          "wp:vi:3693513"
+        ],
+        "central_nodes": [
+          "wp:vi:312333",
+          "mention:96a7984d8e9c5a5975c75952",
+          "wp:en:56144048"
+        ]
+      },
+      {
+        "community": 221,
+        "size": 26,
+        "internal_edges": 25,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:003a0cdf852f4f46821c6e91",
+          "mention:031c38c37e1acbdb7a3cb19e",
+          "mention:100380fe0241923124e7bb5d",
+          "mention:1c7c48e062be462d3e72187b",
+          "mention:27336a6978e607676ab9449d",
+          "mention:27ad465931962f56eadbc9e2",
+          "mention:41c5ac853c97453f9e77d70e",
+          "mention:59293118116f56638e840b58",
+          "mention:681c99fd685b1653799f95e8",
+          "mention:6a78ec412167eee8b72003e4",
+          "mention:7101f6693e85c66ff5ac661d",
+          "mention:74b15d9bfe784d1660cab315",
+          "mention:7ae0c046558315a94c13a3fc",
+          "mention:83b146595363375073d5eaa6",
+          "mention:944cb1eee24bedd63a482ad2",
+          "mention:a92c403c117d08c8b2b49bb7",
+          "mention:af225a83f9baef4367194314",
+          "mention:b2b6cb37dab4c6d2472e3c95",
+          "mention:d4dbc9dde493085fe1ac7df3",
+          "mention:dba03b902db9324919ae54dd",
+          "mention:ddf78de66b861c2869381cd1",
+          "mention:e323cd85560c8a1f903dfad3",
+          "mention:e7e818b2e2bdc11018053e3e",
+          "mention:e9e102f6242f32f1f2bd9992",
+          "mention:ead4df0285e60487ba960d5c",
+          "wp:vi:3147496"
+        ],
+        "central_nodes": [
+          "wp:vi:3147496",
+          "mention:003a0cdf852f4f46821c6e91",
+          "mention:031c38c37e1acbdb7a3cb19e"
+        ]
+      },
+      {
+        "community": 222,
+        "size": 18,
+        "internal_edges": 17,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0df0391172af6a4c92f21893",
+          "mention:0e17e9101dfad6ca3c1e50f8",
+          "mention:4789b88c7795253cf0f175df",
+          "mention:4b71796d8f000ab4b8479fe2",
+          "mention:659d743e9d70c8e4dac36784",
+          "mention:77f315c1161f3a4dc415270d",
+          "mention:9a31293d37a35b418ac7d82a",
+          "mention:a26964946ea604ea3da6b843",
+          "mention:b1073dee3517de457f67244a",
+          "mention:b3f02907c1bf46b1e2599397",
+          "mention:db7ef4c284534143e05c58dc",
+          "mention:eab19c42b2e4678027ee4972",
+          "mention:eb5571f8b42abc716ac23c9a",
+          "mention:ec836f62fa9a826944df99bc",
+          "mention:edfff4aa662701189d2bd915",
+          "mention:f5f80f4d9ef56d3a07454326",
+          "mention:fbf5c06dabf6792aad85c39e",
+          "wp:vi:3147952"
+        ],
+        "central_nodes": [
+          "wp:vi:3147952",
+          "mention:0df0391172af6a4c92f21893",
+          "mention:0e17e9101dfad6ca3c1e50f8"
+        ]
+      },
+      {
+        "community": 223,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3aa05e0b753d4fc3085e2825",
+          "mention:4d13f0ac3240356ec8d95553",
+          "mention:578b8ed97becf4629662d015",
+          "mention:5d283d3f78dd26620e0a5519",
+          "wp:vi:3147966"
+        ],
+        "central_nodes": [
+          "wp:vi:3147966",
+          "mention:3aa05e0b753d4fc3085e2825",
+          "mention:4d13f0ac3240356ec8d95553"
+        ]
+      },
+      {
+        "community": 224,
+        "size": 18,
+        "internal_edges": 17,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:15660a89fa349478a577906b",
+          "mention:179e06175b5901a0186f33fe",
+          "mention:197163611bc92f85c1bd0099",
+          "mention:2e81d7653ca38859b244f049",
+          "mention:3483287d7ebabfc68e92fcc0",
+          "mention:38fb35c0b96c944d259be26e",
+          "mention:41495402bc5845bcaa12c9c0",
+          "mention:473a74c58d21263f1a1f20bb",
+          "mention:4fc14b78d7291e8dc7e6faf2",
+          "mention:64b633f0e3b66447eee44363",
+          "mention:688520f5d705aa104a7b09e4",
+          "mention:6df7ca74190604e189d30609",
+          "mention:6eeb087c8541be0abc7e5a0d",
+          "mention:b98fd6abe98e6fce66f5c4bf",
+          "mention:e13ed119f11fae3e5bbca5d1",
+          "mention:ee9f73266b88737068973f8f",
+          "mention:f91181102f0dc9a1c56e2f80",
+          "wp:vi:3149457"
+        ],
+        "central_nodes": [
+          "wp:vi:3149457",
+          "mention:15660a89fa349478a577906b",
+          "mention:179e06175b5901a0186f33fe"
+        ]
+      },
+      {
+        "community": 225,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:14d16fe5ae0a4702a0364ca0",
+          "mention:f42cdeb293f5dbf02f17c072",
+          "wp:vi:13014966",
+          "wp:vi:3159050"
+        ],
+        "central_nodes": [
+          "wp:vi:3159050",
+          "mention:14d16fe5ae0a4702a0364ca0",
+          "mention:f42cdeb293f5dbf02f17c072"
+        ]
+      },
+      {
+        "community": 226,
+        "size": 22,
+        "internal_edges": 21,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:024f15b8e91b964b491c5e5c",
+          "mention:08918a0c181ef1e80b0aafe8",
+          "mention:0d20fc7c6cfb54aa0729f3d0",
+          "mention:287f1eec6ee481f034a938d1",
+          "mention:377e7c9ce9ebb5cfc22f2285",
+          "mention:40dcfcfe7d881c5d803ea3b8",
+          "mention:42779fa202af2b683a569374",
+          "mention:526227d420f4461b4f325fa3",
+          "mention:61e833b15d288dd19075162e",
+          "mention:68bd1ea839a364f7999a80bb",
+          "mention:75c6926c2557b592063ae73c",
+          "mention:847ec30d42c00b5a7d32c889",
+          "mention:9b6f8bbad88db231c600c01f",
+          "mention:c212b4599acfe8db7a9d030e",
+          "mention:cf8da65e014cb88d3bd8830f",
+          "mention:fc8c8c9122b32ca1faa74314",
+          "wp:en:18019917",
+          "wp:en:18020087",
+          "wp:en:27338840",
+          "wp:vi:15375542",
+          "wp:vi:19978421",
+          "wp:vi:19980834"
+        ],
+        "central_nodes": [
+          "wp:en:18019917",
+          "wp:en:27338840",
+          "mention:fc8c8c9122b32ca1faa74314"
+        ]
+      },
+      {
+        "community": 227,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:45394f20938888af16e67143",
+          "mention:ae3be381518b6797058c5e95",
+          "wp:vi:3171991"
+        ],
+        "central_nodes": [
+          "wp:vi:3171991",
+          "mention:45394f20938888af16e67143",
+          "mention:ae3be381518b6797058c5e95"
+        ]
+      },
+      {
+        "community": 228,
+        "size": 5,
+        "internal_edges": 4,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0b94ee71e1282146df64aa8d",
+          "mention:1c07466d75f4dbcbb9b12209",
+          "mention:bed14e89b14a8c17e5db84cf",
+          "mention:c5a48eb3febcd5e330bc3e39",
+          "wp:vi:319063"
+        ],
+        "central_nodes": [
+          "wp:vi:319063",
+          "mention:0b94ee71e1282146df64aa8d",
+          "mention:1c07466d75f4dbcbb9b12209"
+        ]
+      },
+      {
+        "community": 229,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0a440ec10f2549c77e39f1a2",
+          "mention:114ba92fbfa15647414fb2ff",
+          "mention:252fde7d4b49b452afabe703",
+          "mention:545853dce86257d1cd607de4",
+          "mention:5d1352c20827476ea08339cf",
+          "mention:a5b7b2ea249cfc9a119e11cd",
+          "mention:d6e6cdd4135ad018b2d8a29e",
+          "wp:vi:3197178"
+        ],
+        "central_nodes": [
+          "wp:vi:3197178",
+          "mention:0a440ec10f2549c77e39f1a2",
+          "mention:114ba92fbfa15647414fb2ff"
+        ]
+      },
+      {
+        "community": 230,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:16653e1b0e00d8f16303e499",
+          "wp:vi:3198570"
+        ],
+        "central_nodes": [
+          "mention:16653e1b0e00d8f16303e499",
+          "wp:vi:3198570"
+        ]
+      },
+      {
+        "community": 231,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:cb0853e93773a0ded000e964",
+          "wp:vi:323590"
+        ],
+        "central_nodes": [
+          "mention:cb0853e93773a0ded000e964",
+          "wp:vi:323590"
+        ]
+      },
+      {
+        "community": 232,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:vi:20012741",
+          "wp:vi:3241093"
+        ],
+        "central_nodes": [
+          "wp:vi:20012741",
+          "wp:vi:3241093"
+        ]
+      },
+      {
+        "community": 233,
+        "size": 33,
+        "internal_edges": 32,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0383950d44a696bc86c50187",
+          "mention:05ba7080c162442cc4588249",
+          "mention:1f3f1c3ffa720748c1aab729",
+          "mention:24ce2fab52759d67565ae566",
+          "mention:298d500256bb8910b4586ce9",
+          "mention:2fb14c783ce30d7c93026706",
+          "mention:3579c48f9d4aeee235f33a19",
+          "mention:38ef1d7a692fdaa8d68e1304",
+          "mention:3b761dc041ffafd567cbb300",
+          "mention:3c22faa9570f1696b489c84f",
+          "mention:4362b31afc9ea286c25610ce",
+          "mention:45ccfb7b48d27bedaf3595fa",
+          "mention:484c4d27f754e24c688a6c55",
+          "mention:52fa9a8373892219cef149dc",
+          "mention:5e9870c8adc0f3a4cff4ba89",
+          "mention:6034c1b20119a1145e3450b4",
+          "mention:628544ed0703182308b10170",
+          "mention:6c822bbacaa220de14733d99",
+          "mention:807d932af323c4d51e008260",
+          "mention:a2fd97adea0d373cd03777bf",
+          "mention:a41ef1a67f34b0748edcf8de",
+          "mention:b6cbc5b811faa450d25015b8",
+          "mention:b9792f6e971f304a648d4b8e",
+          "mention:bf015abde7b755f42f6a5375",
+          "mention:cbce4c1cad0391995a4ab4af",
+          "mention:cec446ac06820fea75a4d49e",
+          "mention:e5501e0bbff07b1e5af263fb",
+          "mention:f420573dede9fda3016b6773",
+          "mention:f8f6b53f505e11c4a2fcd0b3",
+          "mention:fa714224097befd87c1a169f",
+          "wp:en:41976480",
+          "wp:en:53849603",
+          "wp:vi:3245607"
+        ],
+        "central_nodes": [
+          "wp:en:53849603",
+          "wp:en:41976480",
+          "wp:vi:3245607"
+        ]
+      },
+      {
+        "community": 234,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:366053d1d5cca911597ab2a1",
+          "wp:vi:325227"
+        ],
+        "central_nodes": [
+          "mention:366053d1d5cca911597ab2a1",
+          "wp:vi:325227"
+        ]
+      },
+      {
+        "community": 235,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:daf684c47b302f02fed29e45",
+          "wp:vi:331183"
+        ],
+        "central_nodes": [
+          "mention:daf684c47b302f02fed29e45",
+          "wp:vi:331183"
+        ]
+      },
+      {
+        "community": 236,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:fb2c9be7fabd1d010998b9a3",
+          "wp:vi:3367848"
+        ],
+        "central_nodes": [
+          "mention:fb2c9be7fabd1d010998b9a3",
+          "wp:vi:3367848"
+        ]
+      },
+      {
+        "community": 237,
+        "size": 4,
+        "internal_edges": 3,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2d26142d8467bcac6391a861",
+          "mention:570b9a540b0bef4a53fb6d36",
+          "wp:vi:19567905",
+          "wp:vi:3436118"
+        ],
+        "central_nodes": [
+          "wp:vi:3436118",
+          "mention:2d26142d8467bcac6391a861",
+          "mention:570b9a540b0bef4a53fb6d36"
+        ]
+      },
+      {
+        "community": 238,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:8e1527299911fbce088b1421",
+          "mention:fce6fd10128f6f1830c73327",
+          "wp:vi:3436146"
+        ],
+        "central_nodes": [
+          "wp:vi:3436146",
+          "mention:8e1527299911fbce088b1421",
+          "mention:fce6fd10128f6f1830c73327"
+        ]
+      },
+      {
+        "community": 239,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:d4fe8aff14fb10e1d1ce77a0",
+          "wp:vi:35900"
+        ],
+        "central_nodes": [
+          "mention:d4fe8aff14fb10e1d1ce77a0",
+          "wp:vi:35900"
+        ]
+      },
+      {
+        "community": 240,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:ae84ac4a65301958c5229ac4",
+          "wp:vi:368792"
+        ],
+        "central_nodes": [
+          "mention:ae84ac4a65301958c5229ac4",
+          "wp:vi:368792"
+        ]
+      },
+      {
+        "community": 241,
+        "size": 91,
+        "internal_edges": 104,
+        "max_local_core": 3,
+        "core_nodes": [
+          "wp:en:39701244",
+          "wp:en:57374624",
+          "wp:en:58580928",
+          "wp:vi:19814121"
+        ],
+        "central_nodes": [
+          "wp:en:57374624",
+          "wp:en:58580928",
+          "wp:en:64148901"
+        ]
+      },
+      {
+        "community": 242,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:f8f217fd8c60201267e40c37",
+          "wp:vi:397320"
+        ],
+        "central_nodes": [
+          "mention:f8f217fd8c60201267e40c37",
+          "wp:vi:397320"
+        ]
+      },
+      {
+        "community": 243,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7b3ee26f3d7dff5ffcea2934",
+          "mention:b64a86192d1d82b9dff620c6",
+          "wp:vi:405704"
+        ],
+        "central_nodes": [
+          "wp:vi:405704",
+          "mention:7b3ee26f3d7dff5ffcea2934",
+          "mention:b64a86192d1d82b9dff620c6"
+        ]
+      },
+      {
+        "community": 244,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:adb58dfc3a00a86f3a96f478",
+          "wp:vi:406112"
+        ],
+        "central_nodes": [
+          "mention:adb58dfc3a00a86f3a96f478",
+          "wp:vi:406112"
+        ]
+      },
+      {
+        "community": 245,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:vi:13583067",
+          "wp:vi:409046"
+        ],
+        "central_nodes": [
+          "wp:vi:13583067",
+          "wp:vi:409046"
+        ]
+      },
+      {
+        "community": 246,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7ec8f61d489e212823ff488d",
+          "mention:fb5305874a2cbe2383e7a0e5",
+          "wp:vi:435846"
+        ],
+        "central_nodes": [
+          "wp:vi:435846",
+          "mention:7ec8f61d489e212823ff488d",
+          "mention:fb5305874a2cbe2383e7a0e5"
+        ]
+      },
+      {
+        "community": 247,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:324c3b666c9950cf84a97ae8",
+          "mention:4464b16b57fd72c2ef031394",
+          "mention:4c40224f3bd12ab48b51f5c6",
+          "mention:7beb1a3a17e9c00770220085",
+          "mention:a6059bbf375910c7845dfa99",
+          "mention:da046686243c43a4cb311a4c",
+          "wp:vi:438343"
+        ],
+        "central_nodes": [
+          "wp:vi:438343",
+          "mention:324c3b666c9950cf84a97ae8",
+          "mention:4464b16b57fd72c2ef031394"
+        ]
+      },
+      {
+        "community": 248,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:9670eff4a01a172af8e58b00",
+          "wp:vi:444414"
+        ],
+        "central_nodes": [
+          "mention:9670eff4a01a172af8e58b00",
+          "wp:vi:444414"
+        ]
+      },
+      {
+        "community": 249,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "wp:vi:19782089",
+          "wp:vi:451410"
+        ],
+        "central_nodes": [
+          "wp:vi:19782089",
+          "wp:vi:451410"
+        ]
+      },
+      {
+        "community": 250,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:7e2c70cbdd13e6afa1f657fa",
+          "wp:vi:4571538"
+        ],
+        "central_nodes": [
+          "mention:7e2c70cbdd13e6afa1f657fa",
+          "wp:vi:4571538"
+        ]
+      },
+      {
+        "community": 251,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:d45d6862ca88b58d88e8e907",
+          "wp:vi:515853"
+        ],
+        "central_nodes": [
+          "mention:d45d6862ca88b58d88e8e907",
+          "wp:vi:515853"
+        ]
+      },
+      {
+        "community": 252,
+        "size": 19,
+        "internal_edges": 18,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:139e5fe05a2731711db7bc0c",
+          "mention:1a1d1d2c33455eaeb8e17f76",
+          "mention:4d91aa3a70383a23fa761c8d",
+          "mention:6254badad402ee516442eca6",
+          "mention:63aa6da72ac9153b78c21f24",
+          "mention:87f0d9e9321cc92ef3276703",
+          "mention:a0fc83f12a642ccc35a9125a",
+          "mention:aadaf48661c6b987e05c726a",
+          "mention:b06ff7a1eeb0433346dfc901",
+          "mention:cbf538f4a6c6754591c6fb6b",
+          "mention:d056597346e5f4a1b1b42b2e",
+          "mention:d2c4873acaeb6b886d4638d3",
+          "mention:f87076baf45fba41d59c327a",
+          "wp:en:37408991",
+          "wp:vi:116137",
+          "wp:vi:19787447",
+          "wp:vi:420601",
+          "wp:vi:586275",
+          "wp:vi:83959"
+        ],
+        "central_nodes": [
+          "wp:en:37408991",
+          "wp:vi:420601",
+          "wp:vi:586275"
+        ]
+      },
+      {
+        "community": 253,
+        "size": 13,
+        "internal_edges": 12,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:106abcb605332822fcc321ad",
+          "mention:1b84ddc3fcc03cdc57f8498e",
+          "mention:1eff234278e4d24308d43900",
+          "mention:21877b35259fb191562f3032",
+          "mention:229595099abc8b2b47b855c1",
+          "mention:243df5ecb32fa4ea92fd1a9c",
+          "mention:58e783358ddafee0bc8da632",
+          "mention:81dd521ec0fd376814db7991",
+          "mention:92be8be8678f240024125c90",
+          "mention:948bf94bec31401bf720ea3b",
+          "wp:en:41730290",
+          "wp:vi:3198566",
+          "wp:vi:586460"
+        ],
+        "central_nodes": [
+          "wp:en:41730290",
+          "wp:vi:586460",
+          "mention:106abcb605332822fcc321ad"
+        ]
+      },
+      {
+        "community": 254,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:1342ef9cdcfab670c2da6e84",
+          "mention:65e0ee6b84c36dea7edbbae6",
+          "wp:vi:7454992"
+        ],
+        "central_nodes": [
+          "wp:vi:7454992",
+          "mention:1342ef9cdcfab670c2da6e84",
+          "mention:65e0ee6b84c36dea7edbbae6"
+        ]
+      },
+      {
+        "community": 255,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:b730666929611fce7e135cab",
+          "wp:vi:7615378"
+        ],
+        "central_nodes": [
+          "mention:b730666929611fce7e135cab",
+          "wp:vi:7615378"
+        ]
+      },
+      {
+        "community": 256,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:756e4607df3eafb7f64788c8",
+          "wp:vi:781962"
+        ],
+        "central_nodes": [
+          "mention:756e4607df3eafb7f64788c8",
+          "wp:vi:781962"
+        ]
+      },
+      {
+        "community": 257,
+        "size": 405,
+        "internal_edges": 404,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:00a6e0101f6dc18a335bc171",
+          "mention:015e76433b2f949e6add6744",
+          "mention:01d383a07372d8ea5feba69c",
+          "mention:020689015c756b99203a37b4",
+          "mention:03553d5f9fafbec878740643",
+          "mention:035fd2da29211303b0b0910f",
+          "mention:057c5004965e6837519d1fca",
+          "mention:06dad2a6ef080a72cb2d4f33",
+          "mention:0856ef09888666f2e57c23a2",
+          "mention:099230c06a55b74426d07087",
+          "mention:09b2216b567d810a1f966304",
+          "mention:09e825015230e9c4e45a1017",
+          "mention:0aba7f4849cfedd935b9d5af",
+          "mention:0b2bced50b9fd602dd81cde0",
+          "mention:0b2e856e101fa23facc4a8ef",
+          "mention:0bc5013a23920e4d6dadb783",
+          "mention:0bd87bfd8df95febb37a7db2",
+          "mention:0befef1a8281ff087b554072",
+          "mention:0d1260b66e30f8900a1bc4ab",
+          "mention:0dc80d3772fefe98fc5d4273",
+          "mention:0fdccb7963f29762f75ebe19",
+          "mention:11283fba3458e0b3cb6b2b83",
+          "mention:121349413b4bb9b7f765e6f2",
+          "mention:12717b3df87d58bee1de61cf",
+          "mention:12da46bb28630d24abf69eaf",
+          "mention:139ef7f78c24d15894d201cb",
+          "mention:13a338427681d8f33daff96d",
+          "mention:13d08844aef347216cd22f5d",
+          "mention:161375b8ee95fc912043f796",
+          "mention:17232962773dbd66e20be558",
+          "mention:177368580490d846802b55df",
+          "mention:184a34796eb275fde612626c",
+          "mention:18c9b99a20ae44a1598e0be8",
+          "mention:1901ce27133f14764a4d880c",
+          "mention:19220bad96263b395ddc4524",
+          "mention:1a1838353d7f5b9de91ef456",
+          "mention:1a19400c010ad5c9575a0fec",
+          "mention:1d5be7c3451333afcd52feb1",
+          "mention:1dd62e1ee981b85c4f7a6678",
+          "mention:1de16aae50d2a979388b642c",
+          "mention:1e2046dbedd4ffaa24333504",
+          "mention:2082c768e91520ab7fafbee6",
+          "mention:2168a3cc43486a5ce600ed6c",
+          "mention:21cfa8ff29fc47a11a5c41c2",
+          "mention:22ee54f3f71c5957ce7c80a8",
+          "mention:22f4542c69c9ffd2010a99f9",
+          "mention:23906ce5d1a9288cecf46bd5",
+          "mention:23d29f1fcfe0576daca08c31",
+          "mention:243147e1c174d6b8bdce703e",
+          "mention:246f1aacef642ff954681489",
+          "mention:249ee3183b7cdc346ee1ea12",
+          "mention:24c72f650e53c9a4f6f044d8",
+          "mention:252202290fd4d36e1b6d3caa",
+          "mention:2674615763f2539fc364abca",
+          "mention:27a42b92ccc3570ec94f1b32",
+          "mention:2837d012920485af0dc2a38e",
+          "mention:291330645606ab22bf359112",
+          "mention:29bee87d7f8f04cd95a0f5ef",
+          "mention:2a71134e7e62a250aa537e66",
+          "mention:2aac17315b40cf28f34b8459",
+          "mention:2b0f1395dca36dcb6c84e044",
+          "mention:2c6e69ae6d089aba95ae60c4",
+          "mention:2d0cc0d88f944048c2f3ec04",
+          "mention:2d1dddac337886ae1a582013",
+          "mention:2de6a1b6ef38251c41810265",
+          "mention:2e7f3d697266be83bf169f38",
+          "mention:2ed96276c79ce6f8a2edc5a0",
+          "mention:2f858ceb05c33458be874eda",
+          "mention:2fbc2461139210abf696311c",
+          "mention:3005f024dbed017a78caedbe",
+          "mention:30f92d68bebeae3ec0f0aad6",
+          "mention:32019c7c6252d48a1c5bab55",
+          "mention:3383de06c67a431f8b0298cb",
+          "mention:3454d79d6a12c70c007a3d57",
+          "mention:37073d47cf9a3ea52df118fd",
+          "mention:37324a1c50819fbf9ba1fd2a",
+          "mention:386b56b10fee12a3ac9c53ce",
+          "mention:38b06776b399e6026e62be19",
+          "mention:392482a82aebc5b9fc02c0ac",
+          "mention:39626a72c0af6e4067cc49d3",
+          "mention:3a6f4fc17d69a82636ac180b",
+          "mention:3b309bd3121edf9e79dab3ec",
+          "mention:3c116bcd65e33c5d20af7c36",
+          "mention:3c66e0129b29a80a02210f48",
+          "mention:3c82e7708fd4adbced46fd57",
+          "mention:3cab9fd5148b232a379e4e40",
+          "mention:3d28af72ab60b565430e319d",
+          "mention:3daad4c36e9c5735025364c0",
+          "mention:3e1c10b1058489ac2f842308",
+          "mention:402a487d2d3cbf02f58db968",
+          "mention:407f737539bce8df70e91993",
+          "mention:420b8d365f48902312c3f465",
+          "mention:4285bfd82b3d0026e29d55fd",
+          "mention:42e36ff9f781cfc409836eec",
+          "mention:43cb0848c81c9e18325e7e77",
+          "mention:4462ea782b7e61ad152240d8",
+          "mention:447c5b669be3315875660d52",
+          "mention:45711dc5730c69fa9d77c6f8",
+          "mention:4638c0a9338a0ffa36708fef",
+          "mention:46cb2538c482aa6c9c6b7f4b",
+          "mention:47646cf851b14c9e55b05651",
+          "mention:48a3d860459c3da28e25ba4a",
+          "mention:48bcb6ce92b9bb9e33876516",
+          "mention:48d16fc001af28baca7f4113",
+          "mention:48dc269ee568d7f98d84d3bf",
+          "mention:4a1013c3347cea0e3667dd0e",
+          "mention:4a98b3cfb84f091d80d152cb",
+          "mention:4aa1f7497dc0c46317362cd8",
+          "mention:4bdcf3399a09a94b2b00d69c",
+          "mention:4cb214289f1e05addfdbdd62",
+          "mention:4dcc276ae63e4800f75d63ff",
+          "mention:4e9b530a8ca0efa8217912b2",
+          "mention:4fe55f5b94642cdab39adff5",
+          "mention:4fefa2f6708692d5a6f0271d",
+          "mention:50325949a5f741215d9465e2",
+          "mention:5041990924012fe0b370e6b6",
+          "mention:50946c583f69fabaa40ee560",
+          "mention:50a3bb6617eab9a4eec4f5c7",
+          "mention:50bdb5585e49fac6753c6981",
+          "mention:50cd3c35cdb5b72f9c5212ad",
+          "mention:520611626fa8d2c5670e3f08",
+          "mention:52bf3164596ed29e403c0816",
+          "mention:5348d20576543da47464687b",
+          "mention:53c0b1c67453ee003af0e318",
+          "mention:547abc5be455b4c2aa30612a",
+          "mention:54c5955537cb277557e90ddd",
+          "mention:5567f006fb0197357936288f",
+          "mention:55e9b3abe195eee7d0c8bd07",
+          "mention:5670cf2efce065e5f7378ba3",
+          "mention:58158fd605c85174c88cd8ce",
+          "mention:5853c1b1cab7a0a2c1dc49d9",
+          "mention:58e8a43e50343f176cdcf145",
+          "mention:5a30d3b1e8b697cf15169be4",
+          "mention:5a50d4e7be9f84403fc1316f",
+          "mention:5bce64325610177e510c4cd8",
+          "mention:5bf7b21173d5f8dda4f1fba2",
+          "mention:5c5c93998b733fb584f8ed0e",
+          "mention:5e4351dfdf0782016ba3b4b7",
+          "mention:5f9d43633f259c107616a9dc",
+          "mention:5fad5625eb18d3bb9ad98e50",
+          "mention:605dccac6eb15c78aab81bb4",
+          "mention:61685a7d9887de19d5397288",
+          "mention:61ed92a9ee7006d88bd8ad77",
+          "mention:6273d09de56c6b22fec8bc2d",
+          "mention:63781a1cb334a245e3e0b204",
+          "mention:63b3d6d5192e43c19dcd2b6f",
+          "mention:640afa5896d76ba86fad5bc3",
+          "mention:641cde63cb84cb0476f5bfc9",
+          "mention:656a4d6ce00504f7b7338c52",
+          "mention:658baab8c98a7b2652de6f8a",
+          "mention:65bb7559ecce9ae6a544dad5",
+          "mention:65ef2871a3cd804f040aef9a",
+          "mention:665a44dfbcd28016827b813b",
+          "mention:67a346395562641b7cfe0c38",
+          "mention:68960159143cc7ccbdb8c43e",
+          "mention:699d59f72e9b5ede126861e3",
+          "mention:6a26db8e6bd3623224601118",
+          "mention:6a2e599eb1ef99d2f0804cd1",
+          "mention:6a8cf797f4096e33210f8624",
+          "mention:6a9810a75750c26304ccc37b",
+          "mention:6ac0751dc1b16b90e7569572",
+          "mention:6b3cd69f4f0bd53f53c9ea6c",
+          "mention:6b556f3f84a87df929e9a1ec",
+          "mention:6b648019343f5bd3446b86fe",
+          "mention:6bbbcacfd7ea68ccde34740c",
+          "mention:6c05ffe2f442075f8d62045d",
+          "mention:6d0d81762966cb2eb5968fdb",
+          "mention:6f2a78acda9c9df26c59a904",
+          "mention:704383f588288af06c553d1b",
+          "mention:70609f8dfed15227d7f76d8c",
+          "mention:709770050f737644557bb82f",
+          "mention:7123b1cd42555db2e384db98",
+          "mention:71a95fcc6b463b7b47104ce1",
+          "mention:744ecce3e8226fb674a6f227",
+          "mention:74697a9dd94dd0cb41ac76d4",
+          "mention:75066a70ccacfc270e9781d9",
+          "mention:7520622ec44dbaf594381184",
+          "mention:755af797bb2730b6bb21f17f",
+          "mention:7596bf683f12a74bde731e0b",
+          "mention:7670985afc5ce49c50bd3641",
+          "mention:76de0a4f251b861d1d56eb2b",
+          "mention:774d758d4c28d6badd4c5096",
+          "mention:78c9c313bf51f4fbc468fa2d",
+          "mention:78dcdd819206362dc2ebdc86",
+          "mention:79bb2fe8f1be526c20045bbb",
+          "mention:79fb2b0fbacb8cbcf08e61ed",
+          "mention:7b676a03ec801b52651dc3ae",
+          "mention:7b89a30579968f791447b1c7",
+          "mention:7cd818d0dbf9634b21d62ae4",
+          "mention:7cdec262cb82474f111b7973",
+          "mention:7e2bfe0e3312fc5bd3c59317",
+          "mention:7e8ecaaec448b2decfa627a1",
+          "mention:7ed624f0f3b04a91b57f9b89",
+          "mention:80960382018707b7fa9d3378",
+          "mention:827a4176626969cbb07f5494",
+          "mention:869590e75e9e7d425b9b4304",
+          "mention:87c8f81d2dbe0e685e9cac35",
+          "mention:89e12d6f832a7930bb7d5142",
+          "mention:8a977df144ee9d198688191d",
+          "mention:8ab3a660106d78392965e357",
+          "mention:8b2b7709a12ed7073a6732ac",
+          "mention:8b593a6a08b7588330ee1d93",
+          "mention:8bcec86cc913e567b92bdf37",
+          "mention:8c693d589355a36d7ecc82b7",
+          "mention:8ca855b77a303d92659c8592",
+          "mention:8cf4b13071ff1f0bd401df03",
+          "mention:8d003be99ffe20a54fc98f21",
+          "mention:8db22eb51d5fc8b62a1e66b8",
+          "mention:8dbc63eff5afa7127a40c095",
+          "mention:8e68209af737d73b60c4bbd0",
+          "mention:8f2fb26d5165257162ed746d",
+          "mention:8fbe883dadecf4800860fd7b",
+          "mention:90341fdd09bc759930068715",
+          "mention:911660f5e45e79a41eabd4b8",
+          "mention:91a8c745a56fcc2b57a21d98",
+          "mention:91d27f755d7137cab03a2c77",
+          "mention:927e7f939cea80f52da3cdef",
+          "mention:93b882c9eb1663457f8bfcb7",
+          "mention:93dec7d16820385bc2301f55",
+          "mention:946bdc5ecb288b1acd2e708a",
+          "mention:9475db069d560427417e9953",
+          "mention:94ee083f108b1b6a961b278d",
+          "mention:94ffa0ba0c203335eee2a626",
+          "mention:96d277b89566ba406190029b",
+          "mention:980fdbbc043ec4e586a5525f",
+          "mention:988136feeb0f70bca5a2b297",
+          "mention:99310f8dd43a16655b7cfa5c",
+          "mention:9ac8f3f1c2b37c9c0a8361c9",
+          "mention:9ad0760d5682140dd6406db4",
+          "mention:9b26a2679956a6a9c0533516",
+          "mention:9bd5a9103107ffc428a27b1d",
+          "mention:9d924b4da644dd8d1387bdbe",
+          "mention:9ed05b7f6211fc49c9d32c78",
+          "mention:9f2695a11cb08833732b0034",
+          "mention:a0769c13eb3975de692bfc9e",
+          "mention:a07b2f20c0253c833041e120",
+          "mention:a2fed1bfdd5cab98275fda6d",
+          "mention:a3f8c210056929efdd194c92",
+          "mention:a4073fa3004cf61592519457",
+          "mention:a434df7a0864114fc67ce78d",
+          "mention:a45a55c0c31878c84f2ccec7",
+          "mention:a4e548172440c495fd087b3b",
+          "mention:a5424e782d9b4028e0128269",
+          "mention:a6bd1432e5a6fef4937f2d9f",
+          "mention:a7356b7853542a2c51312596",
+          "mention:a8974c848fc2fa4fc297b1b0",
+          "mention:a8ed6418cd593cbaad39cf12",
+          "mention:a8f2f54a4ca25cc1b4470428",
+          "mention:a8f95fbd5ff3149b99ab92aa",
+          "mention:a9085abdd31b23b3aee4fd05",
+          "mention:a98b4d8f5ec2c54a6eb82410",
+          "mention:a9cfefbde48318b7fd8c747c",
+          "mention:aa8a92e19bf00a6eb974c71b",
+          "mention:ab4af0acc871f09071282853",
+          "mention:ac4193bd582623082243f9c1",
+          "mention:acc59a0485869aaff3349936",
+          "mention:ad86409c12deaf5914935389",
+          "mention:aea9a336c2ab46f18d1d73cd",
+          "mention:aeed165c38729362c58cdd74",
+          "mention:af3364844a0e3ad07f490d1f",
+          "mention:af55f2c40d41b71e716cc2af",
+          "mention:af6cd24a58367ea60f867a5b",
+          "mention:afcea161b4879dba23aa8c97",
+          "mention:b04cffd4f85092bd1893d738",
+          "mention:b098f3d097697fdffe93fe9e",
+          "mention:b0e05184376b4d559edac9b4",
+          "mention:b1fc712ebe1be3d2858f6079",
+          "mention:b2cb36c635a7d7d8dc530d25",
+          "mention:b343e6e9d19d441248972ae8",
+          "mention:b3bdc4d9b967b2d7dcf6ab3f",
+          "mention:b43c4c87070284f0ff66dcba",
+          "mention:b4686d6c15acd5823c051e93",
+          "mention:b48713ae9012795f8060d545",
+          "mention:b5bc5f544379a520bc2fc3cf",
+          "mention:b6e3692424a002942665b371",
+          "mention:b7667d3cb1ab772b3136d032",
+          "mention:b7ad9072775ed5299f9a7145",
+          "mention:b7b705d01dc97021b1ee20e6",
+          "mention:b7e36dc0671f1955549f6b6e",
+          "mention:b86dbd4de0ffcd743ea301b5",
+          "mention:b8a843cf53361d9b6ee0dd7f",
+          "mention:b9a7f8e69e923b6d77630d52",
+          "mention:b9b12424f5f57a617705eeb5",
+          "mention:baa6dd9af90ed24556bdb118",
+          "mention:bab933d80db2ad28044d8ad3",
+          "mention:baeec3f405def70e0a2eb931",
+          "mention:baf8d5431598298ecb330e6a",
+          "mention:bb325873e3348e1c34146231",
+          "mention:bb7a45c8a01ac67761344033",
+          "mention:bb93314b2d08c877bd94aab6",
+          "mention:bc2e8347c71a5bf9d96527f6",
+          "mention:bd560e40d1fd5a9b59c83e08",
+          "mention:bd677eddf43c824c72fe9b7b",
+          "mention:bdc80bd6edb4764230b474e4",
+          "mention:bf61f3179c791ec398459a32",
+          "mention:c0b668581c6b3223e44b3751",
+          "mention:c11964969b9d030c5bc8e917",
+          "mention:c125bde380f02ecb4139b6e1",
+          "mention:c259dc6a4975fc6473706506",
+          "mention:c3272b496dc2b74b0a9dd098",
+          "mention:c444b978edd3248389505c77",
+          "mention:c4e6459a0fce2c68afbe89ba",
+          "mention:c58841947f038a2fbaef3948",
+          "mention:c65d573a0f7066f1a73412de",
+          "mention:c691756b0dc646b78a1bae8a",
+          "mention:c6dcbcc50f1806044af6d386",
+          "mention:c6f7e7f530d9042fdedde96a",
+          "mention:c70c6fbb519acf4eabf96925",
+          "mention:c73a2be40501d9ebcf46f093",
+          "mention:c7401bc12892f693f19028fc",
+          "mention:c7f06da8133ca1856cce34d1",
+          "mention:c84703bc622cf0328199d842",
+          "mention:c85d4d469ef5859691488084",
+          "mention:ca2142851956ee0d211e672d",
+          "mention:ca9a0372d9d522c98b7c383c",
+          "mention:cafe2c29d3892f2fed0fa653",
+          "mention:cbe0a1fd1e871a40dfcdb045",
+          "mention:cc0c4c07d6a9a8f61a6363da",
+          "mention:cc4f6feddeb5a5fe4575a62e",
+          "mention:cdbb7d88689be169caeb8bda",
+          "mention:cef5936c138d9ff8529f1815",
+          "mention:cfdd6cf58db6335649a8672e",
+          "mention:d051ae4000e1cfb48f8b93df",
+          "mention:d1098005e472fb10a9de75c9",
+          "mention:d3153862876f1b00c62cc8e7",
+          "mention:d327e888fd04899980c4bff1",
+          "mention:d352e3ead91f46754b26fc61",
+          "mention:d38033db937b7c3f677bf1d9",
+          "mention:d41b4854c1e79f0483325026",
+          "mention:d425925355ce63172e26fab8",
+          "mention:d53c84256fcc7643e9f0e49a",
+          "mention:d53d45f60ed21cafab0b4055",
+          "mention:d5664442c11b3c92803e2b8d",
+          "mention:d6f9bc6a240f897b13cf8d06",
+          "mention:d70162280123cd622ec48f5f",
+          "mention:d7441b4249183e7bb955fc34",
+          "mention:d768e3fc9a972af819604656",
+          "mention:d77214501deb6540a3445c1a",
+          "mention:d86a991a258becda078053dd",
+          "mention:d8abd2bbe9831239e1281aa4",
+          "mention:da3451685e8fa3cc17155aa4",
+          "mention:daa6531bebac7a0ff6f6d1c9",
+          "mention:daaf29d95faa2bf9f91a7a90",
+          "mention:dbe4d2b2f4fdbce9859acdb3",
+          "mention:dcd2b6c5d085ea364de65b20",
+          "mention:dd09c7b5a0630c5bf9d77aa9",
+          "mention:de03b9ba166d3669b972fa59",
+          "mention:de165059a75fab512ec2d863",
+          "mention:de64ff181df6b79e99dff7db",
+          "mention:df6e237c969506d577985c1f",
+          "mention:df8471df13c2e680da736bd2",
+          "mention:e000a7e067c06f76d254f26a",
+          "mention:e2ade5fb82acf16a925b8acf",
+          "mention:e35798238911a97f47ba4ff8",
+          "mention:e398af30f85aed8ecba387b9",
+          "mention:e3fcf5930aff85e700cde371",
+          "mention:e40f3a5c6cb0d35ce0676bb0",
+          "mention:e5fad55fa46f176444a6ec21",
+          "mention:e62329d7ff77d09206c5fcef",
+          "mention:e74fbad7dc876403c7d68ff8",
+          "mention:e78cd663666f66081c200898",
+          "mention:e8a9e697ef91dd9ac13e84f7",
+          "mention:e911e0db40905c71ae869dc8",
+          "mention:ea4708766463f09ea4453805",
+          "mention:ea8f3d068351b5ce46ab915d",
+          "mention:eafedb53c127a26834f745fb",
+          "mention:eb210e126997dad825b612d0",
+          "mention:ec482cb63684c8cb2d8ce155",
+          "mention:ec7cd96175183d7e0a5ad431",
+          "mention:ed744ee762b7f6e87a939f61",
+          "mention:edcac4c0a2373ffc6537aa21",
+          "mention:ee22e1017a74e20722b099f8",
+          "mention:ee65b9613eafcb30ac1dff9e",
+          "mention:ef8c0c23c917775597886891",
+          "mention:efe51e5e02d4a5f6547eb1db",
+          "mention:f163dc628dd4f71cc743640d",
+          "mention:f1d6b997a93599550b283dfc",
+          "mention:f238e55d3872f4f96d42802d",
+          "mention:f255ae65c0a66be9740afdc5",
+          "mention:f2d3fdaba82afd4b4359ff4c",
+          "mention:f363ce27b750845494ece512",
+          "mention:f37852afab6264a02f6ccaf1",
+          "mention:f3bc5204dbd351da47a86cca",
+          "mention:f3c7a18b749d32b66f8991e4",
+          "mention:f3ec629378604f90a93cbc1e",
+          "mention:f41a3f6d8edf61458ac8ea18",
+          "mention:f42b7273c87693bcaa479f76",
+          "mention:f440ffa5e8849217613c2e96",
+          "mention:f5d831be0822eab6a48c8ba5",
+          "mention:f5e8962f692c9d555b7ca645",
+          "mention:f7644885d2363311426ca06d",
+          "mention:f807ca8fa4f2d0b164456591",
+          "mention:f8edd7392da309940a69d74c",
+          "mention:f91d384fa92db8dd034ce625",
+          "mention:f9c32a8615702e1d63d8b365",
+          "mention:f9f403dcd70ac3b622a7b27f",
+          "mention:fca0387cf9bd6890f57695c4",
+          "mention:fca7d0e00e380c7791b1ef6a",
+          "mention:feb33d7db52f8f6f6865201c",
+          "mention:ff3a7999275b390714b232b8",
+          "wp:vi:14096842",
+          "wp:vi:1763538",
+          "wp:vi:192943",
+          "wp:vi:3698148",
+          "wp:vi:79580"
+        ],
+        "central_nodes": [
+          "wp:vi:79580",
+          "wp:vi:1763538",
+          "mention:00a6e0101f6dc18a335bc171"
+        ]
+      },
+      {
+        "community": 258,
+        "size": 7,
+        "internal_edges": 6,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:2493f343ff477bd6ce14a523",
+          "mention:269cdaafe892d9ed2b70a26c",
+          "mention:4767599b8c9e5dddd68df73f",
+          "mention:557f11548122623da5936aa3",
+          "mention:a634f7faa47c028e737488d1",
+          "mention:cd3c3f5e341dd740c8930751",
+          "wp:vi:812677"
+        ],
+        "central_nodes": [
+          "wp:vi:812677",
+          "mention:2493f343ff477bd6ce14a523",
+          "mention:269cdaafe892d9ed2b70a26c"
+        ]
+      },
+      {
+        "community": 259,
+        "size": 15,
+        "internal_edges": 14,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:05dbed282d2621944594b456",
+          "mention:100c78936bda11528b5d0bbd",
+          "mention:3e20791c3a6d01bdd82133bc",
+          "mention:639aa3a0f150dac8bd5fc13a",
+          "mention:7f8c47e69c41e76d26fe3942",
+          "mention:7f9d17304b22fe3b4712f892",
+          "mention:87dc3a23d3b56fe7c7b36a28",
+          "mention:966e4f948d692960c8b2338d",
+          "mention:ad4552db604d8c2a4f4c6525",
+          "mention:b83096e78d1bdaf6626305b8",
+          "mention:c74be9a6c693100ef7f1fda2",
+          "mention:ddf1575ca0b282178d605b56",
+          "mention:f1f0fad7ac8703c9dc3f943f",
+          "wp:vi:3167683",
+          "wp:vi:821118"
+        ],
+        "central_nodes": [
+          "wp:vi:821118",
+          "wp:vi:3167683",
+          "mention:05dbed282d2621944594b456"
+        ]
+      },
+      {
+        "community": 260,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:d2046fa50aa3b7233b7fd0f0",
+          "wp:vi:11094180",
+          "wp:vi:83564"
+        ],
+        "central_nodes": [
+          "wp:vi:83564",
+          "mention:d2046fa50aa3b7233b7fd0f0",
+          "wp:vi:11094180"
+        ]
+      },
+      {
+        "community": 261,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0a572d1a8c73e1718a2c063d",
+          "mention:8182e8455f7618b8ace20405",
+          "wp:vi:8902470"
+        ],
+        "central_nodes": [
+          "wp:vi:8902470",
+          "mention:0a572d1a8c73e1718a2c063d",
+          "mention:8182e8455f7618b8ace20405"
+        ]
+      },
+      {
+        "community": 262,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:3fe182599e73bbabb0c698c3",
+          "wp:vi:93189"
+        ],
+        "central_nodes": [
+          "mention:3fe182599e73bbabb0c698c3",
+          "wp:vi:93189"
+        ]
+      }
+    ],
+    "small_world": {
+      "method": "connected_degree_preserving_edge_swap",
+      "scope": "largest_connected_component",
+      "reference_samples": 10,
+      "swap_attempts_per_sample": 16290,
+      "observed_clustering": 0.009099372290015192,
+      "observed_average_path_length": 4.702080300996971,
+      "random_mean_clustering": 0.0040468157061026855,
+      "random_mean_path_length": 3.616060037219184,
+      "gamma": 2.248526483746997,
+      "lambda": 1.3003324758437795,
+      "sigma": 1.729193514364808,
+      "reference_results": [
+        {
+          "seed": 20261110,
+          "successful_swaps": 5713,
+          "changed_edges": 1439,
+          "clustering": 0.003203809220480297,
+          "average_path_length": 3.602922395163939
+        },
+        {
+          "seed": 20261111,
+          "successful_swaps": 5692,
+          "changed_edges": 1413,
+          "clustering": 0.002566027034094528,
+          "average_path_length": 3.58286457974352
+        },
+        {
+          "seed": 20261112,
+          "successful_swaps": 5875,
+          "changed_edges": 1412,
+          "clustering": 0.005029965635238323,
+          "average_path_length": 3.598516097905103
+        },
+        {
+          "seed": 20261113,
+          "successful_swaps": 5780,
+          "changed_edges": 1444,
+          "clustering": 0.003934281839658887,
+          "average_path_length": 3.5878320028218464
+        },
+        {
+          "seed": 20261114,
+          "successful_swaps": 5926,
+          "changed_edges": 1430,
+          "clustering": 0.003497707431315745,
+          "average_path_length": 3.581323105490843
+        },
+        {
+          "seed": 20261115,
+          "successful_swaps": 5867,
+          "changed_edges": 1427,
+          "clustering": 0.002445732254679869,
+          "average_path_length": 3.6109946603850847
+        },
+        {
+          "seed": 20261116,
+          "successful_swaps": 5866,
+          "changed_edges": 1433,
+          "clustering": 0.005308523726678788,
+          "average_path_length": 3.6999752682984184
+        },
+        {
+          "seed": 20261117,
+          "successful_swaps": 5879,
+          "changed_edges": 1404,
+          "clustering": 0.0033880125540636584,
+          "average_path_length": 3.734483695321654
+        },
+        {
+          "seed": 20261118,
+          "successful_swaps": 5777,
+          "changed_edges": 1437,
+          "clustering": 0.006309495845713145,
+          "average_path_length": 3.576591647171869
+        },
+        {
+          "seed": 20261119,
+          "successful_swaps": 5789,
+          "changed_edges": 1435,
+          "clustering": 0.004784601519103613,
+          "average_path_length": 3.585096919889559
+        }
+      ],
+      "status": "comparison_available"
+    }
+  },
+  "top_pagerank_person": [
+    {
+      "id": "mention:b3db4bec8ac16264932c1a96",
+      "name": "Tran Kinh Doanh",
+      "type": "Person",
+      "pagerank": 0.0011122537217990469,
+      "rank": 99,
+      "community": 213,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:vi:1440336",
+      "name": "Trương Đình Anh",
+      "type": "Person",
+      "pagerank": 0.0010296101641268695,
+      "rank": 114,
+      "community": 213,
+      "degree": 2,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "mention:004911809576fcc32ce46d44",
+      "name": "Nguyễn Quốc Hưng",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 636,
+      "community": 97,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:0059d2b11bf08a5886529d40",
+      "name": "Nguyễn Hữu Lệ",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 637,
+      "community": 128,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:00f842fed1ed68ba6b566445",
+      "name": "Ân Thanh Sơn",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 640,
+      "community": 149,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:0120c52d2a9410b67d852d24",
+      "name": "Neo Gim Siong Bennett",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 641,
+      "community": 121,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:0124fec43ab4ef06d95a0b1b",
+      "name": "Phạm Như Ánh",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 642,
+      "community": 108,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:01367957540ca7e88fd2fc8d",
+      "name": "Đỗ Thị Thanh Hương",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 643,
+      "community": 0,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:01eb56ea8c1b426106e90cad",
+      "name": "Trần Quý Thanh",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 647,
+      "community": 1,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:03d4d2d9e9966dccb2c8cad6",
+      "name": "Lê Thu Thủy",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 657,
+      "community": 70,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:03dccd81a234ee6f36e9368c",
+      "name": "Đỗ Việt Hùng",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 659,
+      "community": 158,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:03f3dcd860c0786cdc2d51c3",
+      "name": "Elizabeth Fong",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 661,
+      "community": 124,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:041ddad4745da68b3762cde9",
+      "name": "Nguyễn Quốc Thập",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 662,
+      "community": 113,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:054dc321200c1f59b31721d8",
+      "name": "Yosuke Masuko",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 665,
+      "community": 2,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:05dbed282d2621944594b456",
+      "name": "Võ Thị Tố Châu",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 668,
+      "community": 259,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:063eede76a773d180a8dc372",
+      "name": "Thu Nguyễn",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 673,
+      "community": 3,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:06e8926d7fb138f4dc53edb7",
+      "name": "Phạm Văn Tài",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 677,
+      "community": 56,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:0768fd89eb50cccf53af2ed5",
+      "name": "Đỗ Vũ Phương Anh",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 679,
+      "community": 4,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:08918a0c181ef1e80b0aafe8",
+      "name": "Tô Dũng Thái",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 685,
+      "community": 226,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:08b3ad6f27045c8865a645b5",
+      "name": "Le Quang Doanh",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 686,
+      "community": 117,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    }
+  ],
+  "top_pagerank_organization": [
+    {
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "type": "Organization",
+      "pagerank": 0.06805464970077792,
+      "rank": 1,
+      "community": 257,
+      "degree": 430,
+      "core_number": 2,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:vi:79577",
+      "name": "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "type": "Organization",
+      "pagerank": 0.06585290420745679,
+      "rank": 2,
+      "community": 118,
+      "degree": 351,
+      "core_number": 2,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:375019",
+      "name": "Vietnam Airlines",
+      "type": "Organization",
+      "pagerank": 0.017335091612581066,
+      "rank": 3,
+      "community": 123,
+      "degree": 78,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:49637952",
+      "name": "Công ty cổ phần Tập đoàn Trường Hải",
+      "type": "Organization",
+      "pagerank": 0.01646072916036393,
+      "rank": 4,
+      "community": 56,
+      "degree": 21,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "mention:0de1339ab53cf69dfde58b98",
+      "name": "Công ty Trách nhiệm hữu hạn THACO AUTO",
+      "type": "Organization",
+      "pagerank": 0.010504304658276292,
+      "rank": 5,
+      "community": 56,
+      "degree": 71,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:2790846",
+      "name": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+      "type": "Organization",
+      "pagerank": 0.010183481691645948,
+      "rank": 6,
+      "community": 113,
+      "degree": 50,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:37983022",
+      "name": "PetroVietnam Insurance",
+      "type": "Organization",
+      "pagerank": 0.008837345118242728,
+      "rank": 7,
+      "community": 113,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:57374624",
+      "name": "Tập đoàn Vingroup",
+      "type": "Organization",
+      "pagerank": 0.00838572397671013,
+      "rank": 8,
+      "community": 241,
+      "degree": 28,
+      "core_number": 3,
+      "local_core_number": 3
+    },
+    {
+      "id": "wp:en:19998253",
+      "name": "Tập đoàn Điện lực Việt Nam",
+      "type": "Organization",
+      "pagerank": 0.007262477883355125,
+      "rank": 9,
+      "community": 101,
+      "degree": 29,
+      "core_number": 2,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:14551237",
+      "name": "VietJet Air",
+      "type": "Organization",
+      "pagerank": 0.007077614260438146,
+      "rank": 10,
+      "community": 5,
+      "degree": 33,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:21232586",
+      "name": "Tập đoàn Xăng dầu Việt Nam",
+      "type": "Organization",
+      "pagerank": 0.006984529082014118,
+      "rank": 11,
+      "community": 105,
+      "degree": 12,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:917031f4b718a516b58da78b",
+      "name": "Tổng Công ty Điện lực miền Bắc",
+      "type": "Organization",
+      "pagerank": 0.006353157416912226,
+      "rank": 12,
+      "community": 101,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:817cf673fc22286e1068d51b",
+      "name": "Petrolimex Group Commercial Joint Stock Bank",
+      "type": "Organization",
+      "pagerank": 0.0057694633775376095,
+      "rank": 13,
+      "community": 105,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:27338840",
+      "name": "Tập đoàn Bưu chính Viễn thông Việt Nam",
+      "type": "Organization",
+      "pagerank": 0.005708996584635162,
+      "rank": 14,
+      "community": 226,
+      "degree": 9,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:18020087",
+      "name": "VinaPhone",
+      "type": "Organization",
+      "pagerank": 0.004864871852874193,
+      "rank": 15,
+      "community": 226,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:25568858",
+      "name": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "type": "Organization",
+      "pagerank": 0.004599729760086761,
+      "rank": 16,
+      "community": 108,
+      "degree": 35,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:81376107",
+      "name": "Ngân hàng Thương mại cổ phần Việt Nam Thịnh Vượng",
+      "type": "Organization",
+      "pagerank": 0.004102821822774428,
+      "rank": 17,
+      "community": 180,
+      "degree": 5,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:vi:29888",
+      "name": "Thông tấn xã Việt Nam",
+      "type": "Organization",
+      "pagerank": 0.0039382104932332365,
+      "rank": 18,
+      "community": 219,
+      "degree": 25,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:vi:3147496",
+      "name": "Tổng Công ty 319, Bộ Quốc phòng",
+      "type": "Organization",
+      "pagerank": 0.0039382104932332365,
+      "rank": 19,
+      "community": 221,
+      "degree": 25,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:vi:76607",
+      "name": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+      "type": "Organization",
+      "pagerank": 0.0039382104932332365,
+      "rank": 20,
+      "community": 101,
+      "degree": 26,
+      "core_number": 1,
+      "local_core_number": 1
+    }
+  ]
 }

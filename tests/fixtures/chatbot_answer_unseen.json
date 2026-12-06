@@ -1,0 +1,13 @@
+[
+  {"id":"U01","question":"Theo dữ liệu đồ thị, ai từng sáng lập BHD?","reference":"02"},
+  {"id":"U02","question":"Phạm Kim Hùng là nhà sáng lập của những doanh nghiệp nào?","reference":"03"},
+  {"id":"U03","question":"ANA là tổ chức nào trong đồ thị này?","reference":"04"},
+  {"id":"U04","question":"Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.","reference":"05"},
+  {"id":"U05","question":"Ai là nhà sáng lập của Vietnam Airlines theo dữ liệu đang có?","reference":"01"},
+  {"id":"U06","question":"Đếm số nút Person trong toàn bộ đồ thị.","reference":"07A"},
+  {"id":"U07","question":"Có bao nhiêu công ty con khác nhau được ghi nhận trong đồ thị?","reference":"07C"},
+  {"id":"U08","question":"Ai đang giữ chức chủ tịch của Tập đoàn Thế Giới Di Động?","reference":"08"},
+  {"id":"U09","question":"Bà ấy đang điều hành doanh nghiệp nào vậy?","reference":"09B"},
+  {"id":"U10","question":"Chỉ tôi cách nấu món bún riêu cua.","reference":"09C"},
+  {"id":"U11","question":"Tìm đường đi từ Bách Hóa Xanh tới Nguyễn Đức Tài, tối đa 3 bước.","reference":"06B"}
+]

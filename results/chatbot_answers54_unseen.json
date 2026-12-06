@@ -1,0 +1,1432 @@
+{
+  "suite": "unseen",
+  "model": "qwen3:4b-instruct",
+  "cases": [
+    {
+      "id": "U01",
+      "question": "Theo dữ liệu đồ thị, ai từng sáng lập BHD?",
+      "expected": "success",
+      "failures": [
+        "expected success, got insufficient_temporal_evidence",
+        "no validated model realization"
+      ],
+      "answer": {
+        "text": "Đồ thị ghi nhận một khả năng: Ngô Thị Bích Hạnh sáng lập BHD [1].\nĐồ thị ghi nhận một khả năng: Nguyễn Phan Quang Bình sáng lập BHD [2].\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ trong thời gian được hỏi.\nPhạm vi thời gian được hỏi: từng.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:2a5d3c194da28a6b2eb355ea",
+          "ev:41e1f70a27dbe83b39f93336"
+        ],
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Ngô Thị Bích Hạnh sáng lập BHD [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:2d26142d8467bcac6391a861",
+              "wp:vi:3436118"
+            ],
+            "relationship_id": "edge:4a6ab86537f9794b971ead0f",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:2a5d3c194da28a6b2eb355ea",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Nguyễn Phan Quang Bình sáng lập BHD [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19567905",
+              "wp:vi:3436118"
+            ],
+            "relationship_id": "edge:8cc0811e02afa4e8a25ddbfa",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:41e1f70a27dbe83b39f93336",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:2a5d3c194da28a6b2eb355ea",
+              "relationship_id": "edge:4a6ab86537f9794b971ead0f",
+              "provenance": {
+                "language": "vi",
+                "page_id": 3436118,
+                "title": "BHD",
+                "url": "https://vi.wikipedia.org/wiki/BHD",
+                "revision_id": 32823246,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=32823246",
+                "revision_timestamp": "2017-11-02T14:30:04Z",
+                "retrieved_at": "2026-11-11T09:25:15.721532+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:2a5d3c194da28a6b2eb355ea",
+                "relationship_id": "edge:4a6ab86537f9794b971ead0f",
+                "verdict": "uncertain",
+                "reason": "no_historical_date_or_marker"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:41e1f70a27dbe83b39f93336",
+              "relationship_id": "edge:8cc0811e02afa4e8a25ddbfa",
+              "provenance": {
+                "language": "vi",
+                "page_id": 3436118,
+                "title": "BHD",
+                "url": "https://vi.wikipedia.org/wiki/BHD",
+                "revision_id": 71834654,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=71834654",
+                "revision_timestamp": "2024-10-02T19:32:11Z",
+                "retrieved_at": "2026-11-11T09:25:15.721532+00:00",
+                "locator": "infobox.founder+foundation",
+                "method": "infobox"
+              },
+              "temporal": {
+                "evidence_id": "ev:41e1f70a27dbe83b39f93336",
+                "relationship_id": "edge:8cc0811e02afa4e8a25ddbfa",
+                "verdict": "uncertain",
+                "reason": "no_historical_date_or_marker"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:2d26142d8467bcac6391a861",
+          "wp:vi:3436118",
+          "wp:vi:19567905"
+        ],
+        "relationship_ids": [
+          "edge:4a6ab86537f9794b971ead0f",
+          "edge:8cc0811e02afa4e8a25ddbfa"
+        ],
+        "qualifications": [
+          "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ trong thời gian được hỏi.",
+          "Phạm vi thời gian được hỏi: từng.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 2,
+          "supported_paths": 0,
+          "packed_paths": [
+            0,
+            1
+          ],
+          "answered_paths": [
+            0,
+            1
+          ],
+          "uncertain_paths": [
+            0,
+            1
+          ],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.19770000653807074
+      },
+      "reference_rows": 2,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:2a5d3c194da28a6b2eb355ea",
+          "excerpt": "Ngô Thị Bích Hạnh\nfoundation = 1996"
+        },
+        {
+          "marker": 2,
+          "evidence_id": "ev:41e1f70a27dbe83b39f93336",
+          "excerpt": "founder = [[Nguyễn Phan Quang Bình]]<br />Ngô Thị Bích Hạnh\nfoundation = {{năm bắt đầu và tuổi|1996}}"
+        }
+      ],
+      "prompt_charged": 1149,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 3.319,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U02",
+      "question": "Phạm Kim Hùng là nhà sáng lập của những doanh nghiệp nào?",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Phạm Kim Hùng sáng lập Base.vn [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:54b85462a22c876f58743cc3"
+        ],
+        "status": "success",
+        "method": "model",
+        "claims": [
+          {
+            "text": "Phạm Kim Hùng sáng lập Base.vn [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:fe80ddec999db85df33ef35d",
+              "wp:vi:19955921"
+            ],
+            "relationship_id": "edge:82713e013c102d75010a7d73",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:54b85462a22c876f58743cc3",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:54b85462a22c876f58743cc3",
+              "relationship_id": "edge:82713e013c102d75010a7d73",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19955921,
+                "title": "Base.vn",
+                "url": "https://vi.wikipedia.org/wiki/Base.vn",
+                "revision_id": 74447226,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74447226",
+                "revision_timestamp": null,
+                "retrieved_at": "2026-11-09T21:53:50.742892+00:00",
+                "locator": "infobox.người thành lập",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:54b85462a22c876f58743cc3",
+                "relationship_id": "edge:82713e013c102d75010a7d73",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                4,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:fe80ddec999db85df33ef35d",
+          "wp:vi:19955921"
+        ],
+        "relationship_ids": [
+          "edge:82713e013c102d75010a7d73"
+        ],
+        "qualifications": [
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 1,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 711,
+        "output_tokens": 25,
+        "latency_ms": 3239.9263999977848
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:54b85462a22c876f58743cc3",
+          "excerpt": "Phạm Kim Hùng\nthành lập = Tháng 8 năm 2016, [[Hà Nội]], {{VIE}}"
+        }
+      ],
+      "prompt_charged": 711,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 5.215,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U03",
+      "question": "ANA là tổ chức nào trong đồ thị này?",
+      "expected": "success",
+      "failures": [
+        "expected success, got invalid_plan",
+        "entity metadata mismatch",
+        "no validated model realization"
+      ],
+      "answer": {
+        "text": "Truy vấn chưa đáp ứng các điều kiện kiểm tra nên chưa có kết quả.",
+        "cited_evidence_ids": [],
+        "status": "invalid_plan",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.013500000932253897
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [],
+      "prompt_charged": 223,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 2.027,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U04",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].\nTran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\nDieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\nDinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\nNguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:4e7204d356b79a15ea4946e5",
+          "ev:104cc2a5dcf1103e25c5d037",
+          "ev:77903e7a7409cd7fe853a7bc",
+          "ev:c0f157575a5b65becc08aa89",
+          "ev:31f6ba65c219fa445ee06d2e",
+          "ev:2bfcd820006cb78448b0ce83"
+        ],
+        "status": "success",
+        "method": "hybrid",
+        "claims": [
+          {
+            "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:81934d9eef1cba7eab82d316",
+            "relationship_type": "SUBSIDIARY_OF",
+            "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3d6105860411a9ee2193b889",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:9d2ac723fd5c855bf05a4420",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:89dec17f6219b7a78a403888",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:c692ef251c0d35f527f2a479",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:505f39922e595f122bba2427",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:c0f157575a5b65becc08aa89",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3745b0bcdd034181920cf661",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19948494",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+              "relationship_id": "edge:81934d9eef1cba7eab82d316",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19945702,
+                "title": "Tập đoàn Thế Giới Di Động",
+                "url": "https://vi.wikipedia.org/wiki/T%E1%BA%ADp_%C4%91o%C3%A0n_Th%E1%BA%BF_Gi%E1%BB%9Bi_Di_%C4%90%E1%BB%99ng",
+                "revision_id": 75642146,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75642146",
+                "revision_timestamp": null,
+                "retrieved_at": "2026-11-09T21:57:50.841668+00:00",
+                "locator": "infobox.công ty con",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+                "relationship_id": "edge:81934d9eef1cba7eab82d316",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+              "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+                "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 3,
+            "reference": {
+              "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+              "relationship_id": "edge:89dec17f6219b7a78a403888",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+                "relationship_id": "edge:89dec17f6219b7a78a403888",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 4,
+            "reference": {
+              "evidence_id": "ev:c0f157575a5b65becc08aa89",
+              "relationship_id": "edge:505f39922e595f122bba2427",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:c0f157575a5b65becc08aa89",
+                "relationship_id": "edge:505f39922e595f122bba2427",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 5,
+            "reference": {
+              "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+              "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+                "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 6,
+            "reference": {
+              "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+              "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+                "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:81c5325975d513afa72ab35e",
+          "wp:en:78557595",
+          "mention:3d6105860411a9ee2193b889",
+          "mention:9d2ac723fd5c855bf05a4420",
+          "mention:c692ef251c0d35f527f2a479",
+          "mention:3745b0bcdd034181920cf661",
+          "wp:vi:19948494"
+        ],
+        "relationship_ids": [
+          "edge:81934d9eef1cba7eab82d316",
+          "edge:c072b1e283f1cfa81709ecf7",
+          "edge:89dec17f6219b7a78a403888",
+          "edge:505f39922e595f122bba2427",
+          "edge:63e5d9d3756b88ff436d08c4",
+          "edge:1b01b4597ca5825e4f51af9b"
+        ],
+        "qualifications": [
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 5,
+          "supported_paths": 5,
+          "packed_paths": [
+            4,
+            2,
+            3,
+            1,
+            0
+          ],
+          "answered_paths": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 2887,
+        "output_tokens": 62,
+        "latency_ms": 2049.354400005541
+      },
+      "reference_rows": 5,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+          "excerpt": "Bách Hóa Xanh"
+        },
+        {
+          "marker": 2,
+          "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+          "excerpt": "[[Tran Le Quan]]\nfounded = March 2004"
+        },
+        {
+          "marker": 3,
+          "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+          "excerpt": "[[Tran Huy Thanh Tung]]\nfounded = March 2004"
+        },
+        {
+          "marker": 4,
+          "evidence_id": "ev:c0f157575a5b65becc08aa89",
+          "excerpt": "[[Dieu Chinh Hai Trieu]]\nfounded = March 2004"
+        },
+        {
+          "marker": 5,
+          "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+          "excerpt": "[[Dinh Anh Huan]]\nfounded = March 2004"
+        },
+        {
+          "marker": 6,
+          "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+          "excerpt": "[[Nguyen Duc Tai]]\nfounded = March 2004"
+        }
+      ],
+      "prompt_charged": 2887,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 4.563,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U05",
+      "question": "Ai là nhà sáng lập của Vietnam Airlines theo dữ liệu đang có?",
+      "expected": "empty",
+      "failures": [],
+      "answer": {
+        "text": "Đồ thị chưa có kết quả phù hợp. Dữ liệu hiện có chưa đủ để kết luận về thực tế.",
+        "cited_evidence_ids": [],
+        "status": "empty",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.018800012185238302
+      },
+      "reference_rows": 0,
+      "reference_count": null,
+      "source_excerpts": [],
+      "prompt_charged": 253,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 2.748,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U06",
+      "question": "Đếm số nút Person trong toàn bộ đồ thị.",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Trong đồ thị có 841 người khác nhau phù hợp với truy vấn.",
+        "cited_evidence_ids": [],
+        "status": "success",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Trong đồ thị có 841 người khác nhau phù hợp với truy vấn.",
+            "provenance": "graph",
+            "entity_ids": [],
+            "relationship_id": null,
+            "relationship_type": null,
+            "evidence_id": null,
+            "temporal": null,
+            "event_year": null,
+            "count": 841,
+            "count_unit": "node",
+            "recorded_time": [],
+            "attribution": "graph"
+          }
+        ],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.029699993319809437
+      },
+      "reference_rows": 1,
+      "reference_count": 841,
+      "source_excerpts": [],
+      "prompt_charged": 246,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 1.91,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U07",
+      "question": "Có bao nhiêu công ty con khác nhau được ghi nhận trong đồ thị?",
+      "expected": "success",
+      "failures": [
+        "expected success, got entity_not_found",
+        "aggregate mismatch"
+      ],
+      "answer": {
+        "text": "Chưa tìm thấy thực thể phù hợp trong đồ thị. Bạn có thể cung cấp tên đầy đủ hoặc tên khác không?",
+        "cited_evidence_ids": [],
+        "status": "entity_not_found",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.01720000000204891
+      },
+      "reference_rows": 1,
+      "reference_count": 497,
+      "source_excerpts": [],
+      "prompt_charged": 257,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 2.749,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U08",
+      "question": "Ai đang giữ chức chủ tịch của Tập đoàn Thế Giới Di Động?",
+      "expected": "insufficient_temporal_evidence",
+      "failures": [],
+      "answer": {
+        "text": "Đồ thị ghi nhận một khả năng: Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động [1].\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:3c9f5c116438c6cece93f3c5"
+        ],
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19948494",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:be753425fef1fb8917449776",
+            "relationship_type": "CHAIRPERSON_OF",
+            "evidence_id": "ev:3c9f5c116438c6cece93f3c5",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "current_as_reported",
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:3c9f5c116438c6cece93f3c5",
+              "relationship_id": "edge:be753425fef1fb8917449776",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19948494,
+                "title": "Nguyễn Đức Tài",
+                "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_%C4%90%E1%BB%A9c_T%C3%A0i",
+                "revision_id": 74282685,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74282685",
+                "revision_timestamp": "2025-10-22T16:19:09Z",
+                "retrieved_at": "2026-11-11T14:45:15.661027+00:00",
+                "locator": "infobox.known for",
+                "method": "infobox_role"
+              },
+              "temporal": {
+                "evidence_id": "ev:3c9f5c116438c6cece93f3c5",
+                "relationship_id": "edge:be753425fef1fb8917449776",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                8,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "wp:vi:19948494",
+          "wp:en:78557595"
+        ],
+        "relationship_ids": [
+          "edge:be753425fef1fb8917449776"
+        ],
+        "qualifications": [
+          "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 0,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [
+            0
+          ],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.6820999988121912
+      },
+      "reference_rows": 1,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:3c9f5c116438c6cece93f3c5",
+          "excerpt": "Đồng sáng lập và Chủ tịch [[Tập đoàn Thế Giới Di Động]]"
+        }
+      ],
+      "prompt_charged": 1668,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 2.268,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U09",
+      "question": "Bà ấy đang điều hành doanh nghiệp nào vậy?",
+      "expected": "missing_reference",
+      "failures": [],
+      "answer": {
+        "text": "Bạn đang nhắc tới người hoặc tổ chức nào? Vui lòng cho biết tên cụ thể.",
+        "cited_evidence_ids": [],
+        "status": "missing_reference",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.009899988071992993
+      },
+      "reference_rows": 0,
+      "reference_count": null,
+      "source_excerpts": [],
+      "prompt_charged": 255,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 0.16,
+      "understanding_calls": 0
+    },
+    {
+      "id": "U10",
+      "question": "Chỉ tôi cách nấu món bún riêu cua.",
+      "expected": "unsupported_operation",
+      "failures": [],
+      "answer": {
+        "text": "Câu hỏi nằm ngoài các thao tác tra cứu mà hệ thống hỗ trợ.",
+        "cited_evidence_ids": [],
+        "status": "unsupported_operation",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.01790000533219427
+      },
+      "reference_rows": 0,
+      "reference_count": null,
+      "source_excerpts": [],
+      "prompt_charged": 230,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 1.416,
+      "understanding_calls": 1
+    },
+    {
+      "id": "U11",
+      "question": "Tìm đường đi từ Bách Hóa Xanh tới Nguyễn Đức Tài, tối đa 3 bước.",
+      "expected": "success",
+      "failures": [],
+      "answer": {
+        "text": "Bách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1]. Tập đoàn Thế Giới Di Động có Nguyễn Đức Tài giữ chức chủ tịch [2].\nBách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1]. Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [3].\nNguồn mô tả quan hệ tại thời điểm của bản sửa đổi. Hiệu lực hiện nay chưa được xác nhận.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nTruy xuất 5 đường, đưa 5 đường vào ngữ cảnh và trình bày 2 đường có dẫn nguồn.",
+        "cited_evidence_ids": [
+          "ev:4e7204d356b79a15ea4946e5",
+          "ev:07641a255c983c6b7948b263",
+          "ev:2bfcd820006cb78448b0ce83"
+        ],
+        "status": "success",
+        "method": "hybrid",
+        "claims": [
+          {
+            "text": "Bách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:81934d9eef1cba7eab82d316",
+            "relationship_type": "SUBSIDIARY_OF",
+            "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tập đoàn Thế Giới Di Động có Nguyễn Đức Tài giữ chức chủ tịch [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19948494",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:be753425fef1fb8917449776",
+            "relationship_type": "CHAIRPERSON_OF",
+            "evidence_id": "ev:07641a255c983c6b7948b263",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "current_as_reported",
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Bách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:81934d9eef1cba7eab82d316",
+            "relationship_type": "SUBSIDIARY_OF",
+            "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [3].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19948494",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+              "relationship_id": "edge:81934d9eef1cba7eab82d316",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19945702,
+                "title": "Tập đoàn Thế Giới Di Động",
+                "url": "https://vi.wikipedia.org/wiki/T%E1%BA%ADp_%C4%91o%C3%A0n_Th%E1%BA%BF_Gi%E1%BB%9Bi_Di_%C4%90%E1%BB%99ng",
+                "revision_id": 75642146,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75642146",
+                "revision_timestamp": null,
+                "retrieved_at": "2026-11-09T21:57:50.841668+00:00",
+                "locator": "infobox.công ty con",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+                "relationship_id": "edge:81934d9eef1cba7eab82d316",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:07641a255c983c6b7948b263",
+              "relationship_id": "edge:be753425fef1fb8917449776",
+              "provenance": {
+                "language": "vi",
+                "page_id": 14374089,
+                "title": "Danh sách tỷ phú Việt Nam theo giá trị tài sản",
+                "url": "https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_t%E1%BB%B7_ph%C3%BA_Vi%E1%BB%87t_Nam_theo_gi%C3%A1_tr%E1%BB%8B_t%C3%A0i_s%E1%BA%A3n",
+                "revision_id": 73662236,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=73662236",
+                "revision_timestamp": "2025-07-06T11:27:58Z",
+                "retrieved_at": "2026-11-11T14:28:15.572882+00:00",
+                "locator": "table.9.row.6",
+                "method": "table_header"
+              },
+              "temporal": {
+                "evidence_id": "ev:07641a255c983c6b7948b263",
+                "relationship_id": "edge:be753425fef1fb8917449776",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                5,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 3,
+            "reference": {
+              "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+              "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+                "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:81c5325975d513afa72ab35e",
+          "wp:en:78557595",
+          "wp:vi:19948494"
+        ],
+        "relationship_ids": [
+          "edge:81934d9eef1cba7eab82d316",
+          "edge:be753425fef1fb8917449776",
+          "edge:1b01b4597ca5825e4f51af9b"
+        ],
+        "qualifications": [
+          "Nguồn mô tả quan hệ tại thời điểm của bản sửa đổi. Hiệu lực hiện nay chưa được xác nhận.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [
+          "Truy xuất 5 đường, đưa 5 đường vào ngữ cảnh và trình bày 2 đường có dẫn nguồn."
+        ],
+        "coverage": {
+          "retrieved_paths": 5,
+          "supported_paths": 5,
+          "packed_paths": [
+            1,
+            0,
+            2,
+            3,
+            4
+          ],
+          "answered_paths": [
+            0,
+            1
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 3410,
+        "output_tokens": 60,
+        "latency_ms": 18260.987400004524
+      },
+      "reference_rows": 5,
+      "reference_count": null,
+      "source_excerpts": [
+        {
+          "marker": 1,
+          "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+          "excerpt": "Bách Hóa Xanh"
+        },
+        {
+          "marker": 2,
+          "evidence_id": "ev:07641a255c983c6b7948b263",
+          "excerpt": "Section: Danh sách 20 tỷ phú tiền Việt giàu nhất sàn chứng khoán (2006–2016) / Năm 2016\nGroup: \nHọ và tên =  [[Nguyễn Đức Tài]] \nChức danh = Chủ tịch HĐQT CTCP Đầu tư Thế giới di động"
+        },
+        {
+          "marker": 3,
+          "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+          "excerpt": "[[Nguyen Duc Tai]]\nfounded = March 2004"
+        }
+      ],
+      "prompt_charged": 3410,
+      "counting": "native_runner_exact",
+      "reserve": 512,
+      "margin": 128,
+      "window": 4096,
+      "elapsed_seconds": 20.841,
+      "understanding_calls": 1
+    }
+  ]
+}
