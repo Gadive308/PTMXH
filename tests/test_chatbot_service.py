@@ -126,3 +126,81 @@ def test_partial_graph_marks_limit_and_missing_evidence(core):
     assert len(reply.graph.paths) == 2 and not reply.graph.coverage.answered_paths
     assert reply.graph.evidence_issues and not reply.graph.citations
     assert reply.answer.status == "insufficient_evidence"
+
+@pytest.mark.parametrize("word, demonstrative", [
+    ("công ty", "đó"),
+    ("công ti", "đó"),
+    ("cong ty", "do"),
+    ("cong ti", "do"),
+])
+def test_company_spelling_followup(word, demonstrative):
+    organization = SessionEntity(
+        "org-1", "VinFast", ("Organization",)
+    )
+
+    person = SessionEntity(
+        "person-1", "Phạm Nhật Vượng", ("Person",)
+    )
+
+    turn = SessionTurn(
+        "Ai sáng lập VinFast?",
+        ("org-1",),
+        (),
+        None,
+        "direct_relationship",
+        (organization, person),
+        ("VinFast",),
+    )
+
+    question = (
+        f"{word} {demonstrative} là "
+        f"{word} con của {word} nào?"
+    )
+
+    resolver = SessionResolver()
+    result = resolver.resolve(question, (turn,))
+
+    assert result.clarification is None
+    assert result.text == (
+        f"VinFast là {word} con của {word} nào?"
+    )
+    assert result.bindings == (organization,)
+
+    # Without history, do not invent a referenced entity.
+    assert resolver.resolve(question, ()).clarification
+
+
+@pytest.mark.parametrize("word", ["công ty", "công ti"])
+@pytest.mark.parametrize("role, expected", [
+    ("mẹ", "me"),
+    ("con", "con"),
+])
+def test_company_spelling_ownership_role(
+    word, role, expected
+):
+    from vnbizgraph.chatbot.question_forms import (
+        fold,
+        names_company_owner,
+        ownership_count_role,
+        population,
+    )
+
+    question = f"Có bao nhiêu {word} {role} của VinFast?"
+    wording = fold(question)
+
+    assert names_company_owner(wording)
+    assert ownership_count_role(wording) == expected
+
+    # A named query must never become a global count.
+    assert population(
+        question,
+        ("Person", "Organization"),
+        {"SUBSIDIARY_OF": r"cong t[yi] (?:me|con)"},
+    ) is None
+
+
+def test_company_spelling_preserves_name_folding():
+    from vnbizgraph.chatbot.question_forms import fold
+
+    assert fold("Công ti ABC") == "cong ti abc"
+    assert fold("Công ty ABC") == "cong ty abc"

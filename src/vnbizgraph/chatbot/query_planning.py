@@ -62,7 +62,7 @@ def _count_target(request, wording, patterns, steps):
              "APPOINTED": "bo nhiem", "DISMISSED": "mien nhiem"}
     if len(request.relationship_hints) == 1 and (verb := verbs.get(request.relationship_hints[0])):
         role = re.search(r"\b(?:bao nhieu|so luong|tong so|dem|so) (?:cac )?"
-                         r"(?:cong ty|doanh nghiep|to chuc|nguoi|doanh nhan) (?:da |tung )?"
+                         r"(?:cong t[yi]|doanh nghiep|to chuc|nguoi|doanh nhan) (?:da |tung )?"
                          r"(?:(bi|duoc) )?(?:" + verb + r")\b", wording)
         if role:
             return "target" if role[1] else "source"
@@ -125,7 +125,7 @@ class QueryPlanner:
                              clarification_kind=(kind or "missing_constraints") if state=="clarification" else None,
                              count_target=count_target,
                              distinct_endpoints=template == "aggregate" and not ids and hints == ("SUBSIDIARY_OF",)
-                             and bool(re.search(r"\bcua (?:(?:mot|cac|nhung) )?(?:cong ty|doanh nghiep|to chuc) khac\b", wording)),
+                             and bool(re.search(r"\bcua (?:(?:mot|cac|nhung) )?(?:cong t[yi]|doanh nghiep|to chuc) khac\b", wording)),
                              entity_ids=ids, steps=steps, max_hops=hops, limit=limit, links=links,
                              allowed_patterns=patterns, path_direction="both" if template == "bounded_path" or
                              (count_target == "path" and not steps) else None)
@@ -200,10 +200,10 @@ class QueryPlanner:
             return result("clarification", "Cần xác định vai trò của từng thực thể.")
         target = links[1].resolved.labels if len(ids) == 2 else ()
         paths = []
-        parent = bool(re.search(r"\bcong ty me cua\b", wording))
-        child = bool(re.search(r"\bcong ty con cua\b", wording))
+        parent = bool(re.search(r"\bcong t[yi] me cua\b", wording))
+        child = bool(re.search(r"\bcong t[yi] con cua\b", wording))
         anchor_is_role = bool(re.search(re.escape(normalize(request.mentions[0].text))
-                                        + r" (?:co phai )?la cong ty (?:me|con) cua\b", wording))
+                                        + r" (?:co phai )?la cong t[yi] (?:me|con) cua\b", wording))
         acquisition = _verb_direction(wording, request.mentions[0].text, r"mua lai|thau tom")
         for order in permutations(hints):
             partial = [(links[0].resolved.labels, ())]

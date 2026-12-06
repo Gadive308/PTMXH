@@ -22,3 +22,16 @@ def runtime():
 def test_answer_against_independent_reference(runtime, case):
     row = run_case(*runtime, case)
     assert not row["failures"], (row["failures"], row["answer"]["validation"], row["answer"]["text"])
+
+
+@pytest.mark.parametrize("word", ["công ty", "công ti"])
+def test_company_spelling_end_to_end(runtime, word):
+    _, core = runtime
+
+    question = f"VinFast là {word} con của {word} nào?"
+    result = core.answer(question)
+
+    assert result.status == "success"
+    assert result.answer.status == "success"
+    assert "SUBSIDIARY_OF" in result.understanding.relationship_hints
+    assert "Tập đoàn Vingroup" in result.answer.text

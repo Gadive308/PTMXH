@@ -19,7 +19,7 @@ Metric = Literal["pagerank", "degree", "clustering", "average_path_length", "com
 # Language cues select relevant entries from the active schema, never graph facts.
 _CUES = {
     "FOUNDED": r"sang lap|thanh lap|khoi lap|founder",
-    "SUBSIDIARY_OF": r"cong ty (?:me|con)|subsidiary",
+    "SUBSIDIARY_OF": r"cong t[yi] (?:me|con)|subsidiary",
     "OWNS": r"so huu|co dong|nam giu co phan",
     "CEO_OF": r"(?<!pho )tong giam doc|(?<!deputy )ceo",
     "DEPUTY_CEO_OF": r"pho tong giam doc|deputy ceo",
@@ -29,7 +29,7 @@ _CUES = {
     "DIRECTOR_OF": r"(?<!tong )(?<!pho )giam doc(?! tai chinh| van hanh)",
     "ACQUIRED": r"mua lai(?! co phan)|thau tom", "MERGED_INTO": r"sap nhap",
     "ACQUIRED_STAKE_IN": r"mua co phan|mua lai co phan", "DIVESTED": r"thoai von",
-    "MEMBER_COMPANY_OF": r"cong ty thanh vien", "CODESHARES_WITH": r"lien danh chuyen bay",
+    "MEMBER_COMPANY_OF": r"cong t[yi] thanh vien", "CODESHARES_WITH": r"lien danh chuyen bay",
     "LISTED_ON": r"niem yet", "APPOINTED": r"bo nhiem", "PRESIDENT_OF": r"president",
     "DISMISSED": r"mien nhiem", "RESIGNED_FROM": r"tu nhiem|tu chuc",
 }
@@ -275,7 +275,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
             # These intents return a path, a metric, or a clarification rather than an entity.
             if values["intent"] in ("path_search", "network_metrics", "ambiguous", "out_of_scope"):
                 values["expected_label"] = None
-            generic = {"ai", "nhung ai", "nguoi nao", "ong ay", "ba ay", "nguoi do", "nguoi nay", "ho", "cong ty", "cong ty do",
+            generic = {"ai", "nhung ai", "nguoi nao", "ong ay", "ba ay", "nguoi do", "nguoi nay", "ho", "cong ty", "cong ti", "cong ty do", "cong ti do",
                        "doanh nghiep", "to chuc", "pagerank", "hdqt", "hoi dong quan tri", "k-core"}
             role_or_date = r"(?:" + "|".join(_CUES.values()) + r")(?: hdqt| hoi dong quan tri)?|(?:nam )?\d{4}"
             quoted = {_fold(x) for x in re.findall(r'["“«]([^"”»]+)["”»]', question)}
@@ -295,7 +295,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
             if values["intent"] == "network_metrics" and len(metrics) == 1:
                 values["intent"] = {"k_core": "network_core", "community": "community"}.get(metrics[0], "network_metrics")
             if values["intent"] in ("network_core", "community", "ranking", "multi_hop", "direct_relationship"):
-                for label, cue in (("Organization", r"(?:cong ty|doanh nghiep|to chuc) nao"),
+                for label, cue in (("Organization", r"(?:cong t[yi]|doanh nghiep|to chuc) nao"),
                                    ("Person", r"ai|(?:nguoi|doanh nhan) nao")):
                     if self.schema.has_label(label) and re.match(r"^(?:(?:cac|nhung) )?" + "(?:" + cue + r")\b", folded):
                         values["expected_label"] = label
@@ -315,7 +315,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
             if values["limit"] is not None and not re.search(r"\b"+str(values["limit"])+r"\b", folded):
                 raise ValueError("Unsupported numeric limit")
             if (values["intent"] in ("direct_relationship", "multi_hop") and "SUBSIDIARY_OF" in hints
-                    and len(hints) > 1 and re.search(r"\bcong ty (?:me|con) cua\b", folded)):
+                    and len(hints) > 1 and re.search(r"\bcong t[yi] (?:me|con) cua\b", folded)):
                 values.update(intent="multi_hop", hops=max(2, values["hops"] or 0), relationship_hints=sorted(hints))
             values["temporal"] = _temporal(question, values["temporal"])
             names = [m["text"] for m in values["mentions"]]
@@ -341,7 +341,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                 values.update(intent="aggregation", aggregation="count", expected_label=None,
                               hops=depth if depth and depth<=4 else None)
             if values["intent"] == "ranking" and values["aggregation"] == "count" and not re.search(
-                    r"\b(?:so luong|so (?:cong ty|doanh nghiep|nguoi|canh|nut)|bao nhieu|dem|nhieu .*nhat)\b", folded):
+                    r"\b(?:so luong|so (?:cong t[yi]|doanh nghiep|nguoi|canh|nut)|bao nhieu|dem|nhieu .*nhat)\b", folded):
                 values["aggregation"] = "none"
             if values["intent"] == "direct_relationship" and re.search(r"\b(?:khong|chua)\s*[?!.]*$", folded):
                 values.update(asks_existence=True, expected_label=None)
