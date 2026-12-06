@@ -1,0 +1,2361 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VN BizGraph API",
+    "description": "GraphRAG and Network Analytics",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "summary": "Chat",
+        "operationId": "chat_api_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/reset": {
+      "post": {
+        "summary": "Reset Session",
+        "operationId": "reset_session_api_session_reset_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics": {
+      "get": {
+        "summary": "Analytics",
+        "operationId": "analytics_api_analytics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics/nodes": {
+      "get": {
+        "summary": "Analytics Nodes",
+        "operationId": "analytics_nodes_api_analytics_nodes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodeAnalyticsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entities/search": {
+      "get": {
+        "summary": "Search Entities",
+        "operationId": "search_entities_api_entities_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntitySearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/graph/neighbors": {
+      "get": {
+        "summary": "Graph Neighbors",
+        "operationId": "graph_neighbors_api_graph_neighbors_get",
+        "parameters": [
+          {
+            "name": "entity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "title": "Entity Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 30,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "relationship_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Relationship Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NeighborsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/graph/evidence": {
+      "get": {
+        "summary": "Graph Evidence",
+        "operationId": "graph_evidence_api_graph_evidence_get",
+        "parameters": [
+          {
+            "name": "relationship_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "title": "Relationship Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphEvidenceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyticsResponse": {
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "snapshot": {
+            "type": "string",
+            "title": "Snapshot"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "projection": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Projection"
+          },
+          "nodes": {
+            "type": "integer",
+            "title": "Nodes"
+          },
+          "edges": {
+            "type": "integer",
+            "title": "Edges"
+          },
+          "simple_directed_edges": {
+            "type": "integer",
+            "title": "Simple Directed Edges"
+          },
+          "undirected_adjacencies": {
+            "type": "integer",
+            "title": "Undirected Adjacencies"
+          },
+          "components": {
+            "type": "integer",
+            "title": "Components"
+          },
+          "component_sizes": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Component Sizes"
+          },
+          "communities": {
+            "type": "integer",
+            "title": "Communities"
+          },
+          "community_sizes": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Community Sizes"
+          },
+          "top_degree_neo4j": {
+            "items": {
+              "$ref": "#/components/schemas/DegreeEntry"
+            },
+            "type": "array",
+            "title": "Top Degree Neo4J"
+          },
+          "top_pagerank": {
+            "items": {
+              "$ref": "#/components/schemas/PageRankEntry"
+            },
+            "type": "array",
+            "title": "Top Pagerank"
+          },
+          "example_path": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Example Path"
+          },
+          "neo4j_shortest_path": {
+            "$ref": "#/components/schemas/ShortestPath"
+          },
+          "structural_metrics": {
+            "$ref": "#/components/schemas/StructuralMetrics"
+          },
+          "top_pagerank_person": {
+            "items": {
+              "$ref": "#/components/schemas/NodeMetric"
+            },
+            "type": "array",
+            "title": "Top Pagerank Person"
+          },
+          "top_pagerank_organization": {
+            "items": {
+              "$ref": "#/components/schemas/NodeMetric"
+            },
+            "type": "array",
+            "title": "Top Pagerank Organization"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "generated_at",
+          "snapshot",
+          "source",
+          "projection",
+          "nodes",
+          "edges",
+          "simple_directed_edges",
+          "undirected_adjacencies",
+          "components",
+          "component_sizes",
+          "communities",
+          "community_sizes",
+          "top_degree_neo4j",
+          "top_pagerank",
+          "example_path",
+          "neo4j_shortest_path",
+          "structural_metrics",
+          "top_pagerank_person",
+          "top_pagerank_organization"
+        ],
+        "title": "AnalyticsResponse"
+      },
+      "AnswerCitation": {
+        "properties": {
+          "marker": {
+            "type": "integer",
+            "title": "Marker"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          }
+        },
+        "type": "object",
+        "required": [
+          "marker",
+          "reference"
+        ],
+        "title": "AnswerCitation"
+      },
+      "AnswerClaim": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "graph",
+              "evidence"
+            ],
+            "title": "Provenance"
+          },
+          "entity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Entity Ids"
+          },
+          "relationship_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relationship Id"
+          },
+          "relationship_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relationship Type"
+          },
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Id"
+          },
+          "temporal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temporal"
+          },
+          "event_year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Year"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "count_unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count Unit"
+          },
+          "recorded_time": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recorded Time",
+            "default": []
+          },
+          "attribution": {
+            "type": "string",
+            "enum": [
+              "graph",
+              "source_record",
+              "unresolved_subject"
+            ],
+            "title": "Attribution",
+            "default": "graph"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "provenance",
+          "entity_ids"
+        ],
+        "title": "AnswerClaim"
+      },
+      "AnswerCoverage": {
+        "properties": {
+          "retrieved_paths": {
+            "type": "integer",
+            "title": "Retrieved Paths",
+            "default": 0
+          },
+          "supported_paths": {
+            "type": "integer",
+            "title": "Supported Paths",
+            "default": 0
+          },
+          "packed_paths": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Packed Paths",
+            "default": []
+          },
+          "answered_paths": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Answered Paths",
+            "default": []
+          },
+          "uncertain_paths": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Uncertain Paths",
+            "default": []
+          },
+          "row_limit": {
+            "type": "boolean",
+            "title": "Row Limit",
+            "default": false
+          },
+          "unresolved_subject_paths": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Unresolved Subject Paths",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "AnswerCoverage"
+      },
+      "ChatRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Session Id"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "question"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "resolved_question": {
+            "type": "string",
+            "title": "Resolved Question"
+          },
+          "answer": {
+            "$ref": "#/components/schemas/GroundedAnswer"
+          },
+          "graph": {
+            "$ref": "#/components/schemas/GraphView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "resolved_question",
+          "answer",
+          "graph"
+        ],
+        "title": "ChatResponse"
+      },
+      "CommunityMetric": {
+        "properties": {
+          "community": {
+            "type": "integer",
+            "title": "Community"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "internal_edges": {
+            "type": "integer",
+            "title": "Internal Edges"
+          },
+          "max_local_core": {
+            "type": "integer",
+            "title": "Max Local Core"
+          },
+          "core_nodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Core Nodes"
+          },
+          "central_nodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Central Nodes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "community",
+          "size",
+          "internal_edges",
+          "max_local_core",
+          "core_nodes",
+          "central_nodes"
+        ],
+        "title": "CommunityMetric"
+      },
+      "DegreeEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "degree": {
+            "type": "integer",
+            "title": "Degree"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "degree"
+        ],
+        "title": "DegreeEntry"
+      },
+      "EdgeEvidence": {
+        "properties": {
+          "relationship_id": {
+            "type": "string",
+            "title": "Relationship Id"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "target_id": {
+            "type": "string",
+            "title": "Target Id"
+          },
+          "relationship_type": {
+            "type": "string",
+            "title": "Relationship Type"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Status"
+          },
+          "unresolved_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved Ids"
+          },
+          "unlisted_reference_count": {
+            "type": "integer",
+            "title": "Unlisted Reference Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relationship_id",
+          "source_id",
+          "target_id",
+          "relationship_type",
+          "review_status",
+          "unresolved_ids",
+          "unlisted_reference_count"
+        ],
+        "title": "EdgeEvidence"
+      },
+      "EdgeRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "event_year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Year"
+          },
+          "temporal_status": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temporal Status"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Status"
+          },
+          "evidence_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "source",
+          "target",
+          "event_year",
+          "temporal_status",
+          "review_status",
+          "evidence_ids"
+        ],
+        "title": "EdgeRecord"
+      },
+      "EntitySearchResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NodeRecord"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "total",
+          "limit",
+          "has_more",
+          "items"
+        ],
+        "title": "EntitySearchResponse"
+      },
+      "EvidenceIssue": {
+        "properties": {
+          "relationship_id": {
+            "type": "string",
+            "title": "Relationship Id"
+          },
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "malformed",
+              "inconsistent",
+              "temporal_conflict",
+              "incomplete_provenance",
+              "limit",
+              "lookup_error"
+            ],
+            "title": "Kind"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relationship_id",
+          "evidence_id",
+          "kind",
+          "detail"
+        ],
+        "title": "EvidenceIssue"
+      },
+      "EvidenceItem": {
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "title": "Evidence Id"
+          },
+          "relationship_id": {
+            "type": "string",
+            "title": "Relationship Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "default": ""
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Attributes"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "relationship_id",
+          "source",
+          "excerpt"
+        ],
+        "title": "EvidenceItem"
+      },
+      "EvidenceReference": {
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "title": "Evidence Id"
+          },
+          "relationship_id": {
+            "type": "string",
+            "title": "Relationship Id"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "temporal": {
+            "$ref": "#/components/schemas/TemporalAssessment"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Status"
+          },
+          "score": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Score"
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "selected",
+              "duplicate",
+              "same_article",
+              "selection_limit",
+              "inconsistent_binding"
+            ],
+            "title": "Disposition"
+          },
+          "representative_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Representative Id"
+          },
+          "extra_id_occurrences": {
+            "type": "integer",
+            "title": "Extra Id Occurrences"
+          },
+          "extra_identical_records": {
+            "type": "integer",
+            "title": "Extra Identical Records"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "relationship_id",
+          "provenance",
+          "temporal",
+          "review_status",
+          "score",
+          "disposition",
+          "representative_id",
+          "extra_id_occurrences",
+          "extra_identical_records"
+        ],
+        "title": "EvidenceReference"
+      },
+      "ExplorerRelationship": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target",
+          "type"
+        ],
+        "title": "ExplorerRelationship"
+      },
+      "GraphEvidenceResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version"
+          },
+          "relationship": {
+            "$ref": "#/components/schemas/EdgeRecord"
+          },
+          "evidence_state": {
+            "type": "string",
+            "title": "Evidence State"
+          },
+          "selected_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceItem"
+            },
+            "type": "array",
+            "title": "Selected Evidence"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "evidence_issues": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceIssue"
+            },
+            "type": "array",
+            "title": "Evidence Issues"
+          },
+          "edge_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EdgeEvidence"
+            },
+            "type": "array",
+            "title": "Edge Evidence"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "evaluated_at": {
+            "type": "string",
+            "title": "Evaluated At"
+          },
+          "temporal_scope": {
+            "type": "string",
+            "title": "Temporal Scope"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_version",
+          "relationship",
+          "evidence_state",
+          "selected_evidence",
+          "references",
+          "evidence_issues",
+          "edge_evidence",
+          "limitations",
+          "evaluated_at",
+          "temporal_scope",
+          "limit"
+        ],
+        "title": "GraphEvidenceResponse"
+      },
+      "GraphView": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/NodeRecord"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "relationships": {
+            "items": {
+              "$ref": "#/components/schemas/EdgeRecord"
+            },
+            "type": "array",
+            "title": "Relationships"
+          },
+          "paths": {
+            "items": {
+              "$ref": "#/components/schemas/PathIds"
+            },
+            "type": "array",
+            "title": "Paths"
+          },
+          "uncertain_paths": {
+            "items": {
+              "$ref": "#/components/schemas/PathIds"
+            },
+            "type": "array",
+            "title": "Uncertain Paths"
+          },
+          "at_row_limit": {
+            "type": "boolean",
+            "title": "At Row Limit"
+          },
+          "graph_status": {
+            "type": "string",
+            "title": "Graph Status"
+          },
+          "evidence_state": {
+            "type": "string",
+            "title": "Evidence State"
+          },
+          "path_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/PathEvidence"
+            },
+            "type": "array",
+            "title": "Path Evidence"
+          },
+          "selected_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceItem"
+            },
+            "type": "array",
+            "title": "Selected Evidence"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerCitation"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/AnswerCoverage"
+          },
+          "context_truncated": {
+            "type": "boolean",
+            "title": "Context Truncated"
+          },
+          "evidence_limits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Limits"
+          },
+          "evidence_issues": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceIssue"
+            },
+            "type": "array",
+            "title": "Evidence Issues"
+          },
+          "edge_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EdgeEvidence"
+            },
+            "type": "array",
+            "title": "Edge Evidence"
+          },
+          "context_outcome": {
+            "type": "string",
+            "title": "Context Outcome"
+          },
+          "row_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row Limit"
+          },
+          "max_hops": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Hops"
+          },
+          "binding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Binding Ids"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "count_unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count Unit"
+          },
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "nodes",
+          "relationships",
+          "paths",
+          "uncertain_paths",
+          "at_row_limit",
+          "graph_status",
+          "evidence_state",
+          "path_evidence",
+          "selected_evidence",
+          "references",
+          "citations",
+          "coverage",
+          "context_truncated",
+          "evidence_limits",
+          "evidence_issues",
+          "edge_evidence",
+          "context_outcome",
+          "row_limit",
+          "max_hops",
+          "binding_ids",
+          "count",
+          "count_unit"
+        ],
+        "title": "GraphView"
+      },
+      "GroundedAnswer": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "cited_evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cited Evidence Ids"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "success"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "deterministic",
+              "model",
+              "hybrid",
+              "fallback"
+            ],
+            "title": "Method",
+            "default": "deterministic"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerClaim"
+            },
+            "type": "array",
+            "title": "Claims",
+            "default": []
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerCitation"
+            },
+            "type": "array",
+            "title": "Citations",
+            "default": []
+          },
+          "entity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Entity Ids",
+            "default": []
+          },
+          "relationship_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relationship Ids",
+            "default": []
+          },
+          "qualifications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Qualifications",
+            "default": []
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "default": []
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/AnswerCoverage"
+          },
+          "validation": {
+            "type": "string",
+            "title": "Validation",
+            "default": "deterministic"
+          },
+          "answer_model_calls": {
+            "type": "integer",
+            "title": "Answer Model Calls",
+            "default": 0
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Tokens"
+          },
+          "latency_ms": {
+            "type": "number",
+            "title": "Latency Ms",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "cited_evidence_ids"
+        ],
+        "title": "GroundedAnswer"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "neo4j": {
+            "type": "boolean",
+            "title": "Neo4J"
+          },
+          "ollama_model_available": {
+            "type": "boolean",
+            "title": "Ollama Model Available"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "neo4j",
+          "ollama_model_available",
+          "model",
+          "api_version"
+        ],
+        "title": "HealthResponse"
+      },
+      "NeighborsResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version"
+          },
+          "center_id": {
+            "type": "string",
+            "title": "Center Id"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/NodeRecord"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "relationships": {
+            "items": {
+              "$ref": "#/components/schemas/ExplorerRelationship"
+            },
+            "type": "array",
+            "title": "Relationships"
+          },
+          "relationship_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relationship Type"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_version",
+          "center_id",
+          "nodes",
+          "relationships",
+          "relationship_type",
+          "limit",
+          "has_more"
+        ],
+        "title": "NeighborsResponse"
+      },
+      "NodeAnalyticsResponse": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "title": "Snapshot"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/NodeMetric"
+            },
+            "type": "array",
+            "title": "Nodes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "nodes"
+        ],
+        "title": "NodeAnalyticsResponse"
+      },
+      "NodeMetric": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "pagerank": {
+            "type": "number",
+            "title": "Pagerank"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "community": {
+            "type": "integer",
+            "title": "Community"
+          },
+          "degree": {
+            "type": "integer",
+            "title": "Degree"
+          },
+          "core_number": {
+            "type": "integer",
+            "title": "Core Number"
+          },
+          "local_core_number": {
+            "type": "integer",
+            "title": "Local Core Number"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "pagerank",
+          "rank",
+          "community",
+          "degree",
+          "core_number",
+          "local_core_number"
+        ],
+        "title": "NodeMetric"
+      },
+      "NodeRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "aliases": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aliases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "labels"
+        ],
+        "title": "NodeRecord"
+      },
+      "PageRankEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "pagerank": {
+            "type": "number",
+            "title": "Pagerank"
+          },
+          "neighbors": {
+            "type": "integer",
+            "title": "Neighbors"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "pagerank",
+          "neighbors"
+        ],
+        "title": "PageRankEntry"
+      },
+      "PathEvidence": {
+        "properties": {
+          "node_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Node Ids"
+          },
+          "relationship_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relationship Ids"
+          },
+          "graph_uncertain": {
+            "type": "boolean",
+            "title": "Graph Uncertain"
+          },
+          "structurally_complete": {
+            "type": "boolean",
+            "title": "Structurally Complete"
+          },
+          "temporal": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "excluded",
+              "uncertain"
+            ],
+            "title": "Temporal"
+          },
+          "presentation_complete": {
+            "type": "boolean",
+            "title": "Presentation Complete"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node_ids",
+          "relationship_ids",
+          "graph_uncertain",
+          "structurally_complete",
+          "temporal",
+          "presentation_complete"
+        ],
+        "title": "PathEvidence"
+      },
+      "PathIds": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "relationships": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relationships"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nodes",
+          "relationships"
+        ],
+        "title": "PathIds"
+      },
+      "Provenance": {
+        "properties": {
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "revision_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Id"
+          },
+          "revision_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Url"
+          },
+          "revision_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Timestamp"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "locator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locator"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          }
+        },
+        "type": "object",
+        "title": "Provenance"
+      },
+      "RandomReference": {
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "successful_swaps": {
+            "type": "integer",
+            "title": "Successful Swaps"
+          },
+          "changed_edges": {
+            "type": "integer",
+            "title": "Changed Edges"
+          },
+          "clustering": {
+            "type": "number",
+            "title": "Clustering"
+          },
+          "average_path_length": {
+            "type": "number",
+            "title": "Average Path Length"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "seed",
+          "successful_swaps",
+          "changed_edges",
+          "clustering",
+          "average_path_length"
+        ],
+        "title": "RandomReference"
+      },
+      "ResetResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "session_id"
+        ],
+        "title": "ResetResponse"
+      },
+      "SessionRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Session Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "SessionRequest"
+      },
+      "ShortestPath": {
+        "properties": {
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Names"
+          },
+          "hops": {
+            "type": "integer",
+            "title": "Hops"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "names",
+          "hops"
+        ],
+        "title": "ShortestPath"
+      },
+      "SmallWorldMetric": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "reference_samples": {
+            "type": "integer",
+            "title": "Reference Samples"
+          },
+          "swap_attempts_per_sample": {
+            "type": "integer",
+            "title": "Swap Attempts Per Sample"
+          },
+          "observed_clustering": {
+            "type": "number",
+            "title": "Observed Clustering"
+          },
+          "observed_average_path_length": {
+            "type": "number",
+            "title": "Observed Average Path Length"
+          },
+          "random_mean_clustering": {
+            "type": "number",
+            "title": "Random Mean Clustering"
+          },
+          "random_mean_path_length": {
+            "type": "number",
+            "title": "Random Mean Path Length"
+          },
+          "gamma": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gamma"
+          },
+          "lambda": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lambda"
+          },
+          "sigma": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sigma"
+          },
+          "reference_results": {
+            "items": {
+              "$ref": "#/components/schemas/RandomReference"
+            },
+            "type": "array",
+            "title": "Reference Results"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "method",
+          "scope",
+          "reference_samples",
+          "swap_attempts_per_sample",
+          "observed_clustering",
+          "observed_average_path_length",
+          "random_mean_clustering",
+          "random_mean_path_length",
+          "gamma",
+          "lambda",
+          "sigma",
+          "reference_results",
+          "status"
+        ],
+        "title": "SmallWorldMetric"
+      },
+      "StructuralMetrics": {
+        "properties": {
+          "networkx_version": {
+            "type": "string",
+            "title": "Networkx Version"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "removed_self_loops": {
+            "type": "integer",
+            "title": "Removed Self Loops"
+          },
+          "nodes": {
+            "type": "integer",
+            "title": "Nodes"
+          },
+          "edges": {
+            "type": "integer",
+            "title": "Edges"
+          },
+          "isolates": {
+            "type": "integer",
+            "title": "Isolates"
+          },
+          "components": {
+            "type": "integer",
+            "title": "Components"
+          },
+          "largest_component_size": {
+            "type": "integer",
+            "title": "Largest Component Size"
+          },
+          "largest_component_coverage": {
+            "type": "number",
+            "title": "Largest Component Coverage"
+          },
+          "reachable_pairs": {
+            "type": "integer",
+            "title": "Reachable Pairs"
+          },
+          "reachable_pair_fraction": {
+            "type": "number",
+            "title": "Reachable Pair Fraction"
+          },
+          "average_shortest_path_reachable_pairs": {
+            "type": "number",
+            "title": "Average Shortest Path Reachable Pairs"
+          },
+          "average_shortest_path_lcc": {
+            "type": "number",
+            "title": "Average Shortest Path Lcc"
+          },
+          "diameter_lcc": {
+            "type": "integer",
+            "title": "Diameter Lcc"
+          },
+          "average_clustering": {
+            "type": "number",
+            "title": "Average Clustering"
+          },
+          "transitivity": {
+            "type": "number",
+            "title": "Transitivity"
+          },
+          "modularity": {
+            "type": "number",
+            "title": "Modularity"
+          },
+          "max_core": {
+            "type": "integer",
+            "title": "Max Core"
+          },
+          "max_core_nodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Max Core Nodes"
+          },
+          "communities": {
+            "items": {
+              "$ref": "#/components/schemas/CommunityMetric"
+            },
+            "type": "array",
+            "title": "Communities"
+          },
+          "small_world": {
+            "$ref": "#/components/schemas/SmallWorldMetric"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "networkx_version",
+          "seed",
+          "removed_self_loops",
+          "nodes",
+          "edges",
+          "isolates",
+          "components",
+          "largest_component_size",
+          "largest_component_coverage",
+          "reachable_pairs",
+          "reachable_pair_fraction",
+          "average_shortest_path_reachable_pairs",
+          "average_shortest_path_lcc",
+          "diameter_lcc",
+          "average_clustering",
+          "transitivity",
+          "modularity",
+          "max_core",
+          "max_core_nodes",
+          "communities",
+          "small_world"
+        ],
+        "title": "StructuralMetrics"
+      },
+      "TemporalAssessment": {
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "title": "Evidence Id"
+          },
+          "relationship_id": {
+            "type": "string",
+            "title": "Relationship Id"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "excluded",
+              "uncertain"
+            ],
+            "title": "Verdict"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "relationship_id",
+          "verdict",
+          "reason"
+        ],
+        "title": "TemporalAssessment"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
