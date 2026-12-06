@@ -23,6 +23,7 @@ import type { ThemePreference } from '../../hooks/useTheme'
 import { useHealth } from '../../hooks/useHealth'
 import { ChatPage } from '../../features/chat/ChatPage'
 import { useChat } from '../../features/chat/useChat'
+import { ExplorerPage } from '../../features/explorer/ExplorerPage'
 
 const navigation = [
   {
@@ -212,12 +213,7 @@ export function AppShell() {
 
             <Route
               path="/explorer"
-              element={
-                <PendingPage
-                  title="Khám phá đồ thị"
-                  description="Tìm kiếm thực thể, mở rộng quan hệ và xem chứng cứ."
-                />
-              }
+              element={<ExplorerPage theme={theme.resolvedTheme} />}
             />
 
             <Route

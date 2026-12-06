@@ -84,7 +84,7 @@ export const api = {
   nodeAnalytics: () =>
     request<NodeAnalyticsResponse>('/api/analytics/nodes'),
 
-  search: (query: string, limit = 20) => {
+  search: (query: string, limit = 20, signal?: AbortSignal) => {
     const params = new URLSearchParams({
       q: query,
       limit: String(limit),
@@ -92,6 +92,7 @@ export const api = {
 
     return request<EntitySearchResponse>(
       `/api/entities/search?${params}`,
+      { signal: boundedSignal(signal) },
     )
   },
 
@@ -99,6 +100,7 @@ export const api = {
     entityId: string,
     limit = 30,
     relationshipType?: string,
+    signal?: AbortSignal,
   ) => {
     const params = new URLSearchParams({
       entity_id: entityId,
@@ -111,10 +113,11 @@ export const api = {
 
     return request<NeighborsResponse>(
       `/api/graph/neighbors?${params}`,
+      { signal: boundedSignal(signal) },
     )
   },
 
-  evidence: (relationshipId: string, limit = 12) => {
+  evidence: (relationshipId: string, limit = 12, signal?: AbortSignal) => {
     const params = new URLSearchParams({
       relationship_id: relationshipId,
       limit: String(limit),
@@ -122,6 +125,11 @@ export const api = {
 
     return request<GraphEvidenceResponse>(
       `/api/graph/evidence?${params}`,
+      { signal: boundedSignal(signal) },
     )
   },
+}
+
+function boundedSignal(signal?: AbortSignal) {
+  return signal && AbortSignal.any([signal, AbortSignal.timeout(30000)])
 }

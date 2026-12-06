@@ -1,14 +1,19 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 import cytoscape from 'cytoscape'
 import type { Core } from 'cytoscape'
 import { Plus, Minus, Scan } from 'lucide-react'
-import type { GraphView } from '../../api/client'
+import type { GraphView, NeighborsResponse } from '../../api/client'
 
 type Props = {
-  graph: GraphView
+  graph: Pick<NeighborsResponse, 'nodes' | 'relationships'> &
+    Partial<Pick<GraphView, 'paths' | 'uncertain_paths'>>
   theme: 'light' | 'dark'
   highlightedEdges: string[]
   onEdgeSelect: (id: string | null) => void
+  onNodeSelect?: (id: string) => void
+  selectedNode?: string
+  relationshipType?: string
+  centerId?: string
 }
 
 export function GraphCanvas({
@@ -16,9 +21,15 @@ export function GraphCanvas({
   theme,
   highlightedEdges,
   onEdgeSelect,
+  onNodeSelect,
+  selectedNode,
+  relationshipType,
+  centerId,
 }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const instance = useRef<Core | null>(null)
+  const selectEdge = useEffectEvent(onEdgeSelect)
+  const selectNode = useEffectEvent((id: string) => onNodeSelect?.(id))
 
   useEffect(() => {
     if (!container.current || !graph.nodes.length) return
@@ -30,11 +41,11 @@ export function GraphCanvas({
     const uncertain = dark ? '#FBBF24' : '#B45309'
 
     const supportedIds = new Set(
-      graph.paths.flatMap((path) => path.relationships),
+      graph.paths?.flatMap((path) => path.relationships),
     )
 
     const uncertainIds = new Set(
-      graph.uncertain_paths.flatMap(
+      graph.uncertain_paths?.flatMap(
         (path) => path.relationships,
       ),
     )
@@ -147,7 +158,7 @@ export function GraphCanvas({
           },
         },
         {
-          selector: 'node:selected',
+          selector: 'node:selected, node.focused',
           style: {
             'border-width': 3,
             'border-color': primary,
@@ -172,12 +183,14 @@ export function GraphCanvas({
     instance.current = cy
 
     cy.on('tap', 'edge', (event) => {
-      onEdgeSelect(event.target.id())
+      selectEdge(event.target.id())
     })
+
+    cy.on('tap', 'node', (event) => selectNode(event.target.id()))
 
     cy.on('tap', (event) => {
       if (event.target === cy) {
-        onEdgeSelect(null)
+        selectEdge(null)
       }
     })
 
@@ -189,7 +202,27 @@ export function GraphCanvas({
       cy.destroy()
       instance.current = null
     }
-  }, [graph, theme, onEdgeSelect])
+  }, [graph, theme])
+
+  useEffect(() => {
+    const cy = instance.current
+    if (!cy || !centerId) return
+    cy.batch(() => {
+      cy.elements().removeStyle('display')
+      if (!relationshipType) return
+      const matching = cy.edges().filter(edge => edge.data('label') === relationshipType)
+      const visible = matching.union(matching.connectedNodes()).union(cy.getElementById(centerId))
+      cy.elements().difference(visible).style('display', 'none')
+    })
+    cy.fit(cy.elements(':visible'), 40)
+  }, [graph, theme, relationshipType, centerId])
+
+  useEffect(() => {
+    const cy = instance.current
+    if (!cy || !centerId) return
+    cy.nodes().removeClass('focused')
+    if (selectedNode) cy.getElementById(selectedNode).addClass('focused')
+  }, [graph, theme, selectedNode, centerId])
 
   useEffect(() => {
     const cy = instance.current
@@ -246,7 +279,7 @@ export function GraphCanvas({
           title="Căn chỉnh"
           onClick={() => {
             const cy = instance.current
-            if (cy) cy.fit(cy.elements(), 30)
+            if (cy) cy.fit(cy.elements(':visible'), 30)
           }}
         >
           <Scan size={16} />
