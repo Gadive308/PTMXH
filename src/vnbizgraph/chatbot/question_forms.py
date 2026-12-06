@@ -12,11 +12,11 @@ _COUNT = r"(?:dem(?: so luong| tong so| so)?|(?:co )?bao nhieu|(?:tong )?so luon
 _GRAPH_SCOPE = r"(?:trong|cua|tren)\s+(?:toan bo |toan )?(?:mang(?: luoi)?|do thi)(?: doanh nghiep| doanh nhan)?(?: nay)?"
 _PLACE = rf"(?:\s+{_GRAPH_SCOPE})?"
 _CLASS = {"nguoi": "Person", "doanh nhan": "Person", "to chuc": "Organization",
-          "doanh nghiep": "Organization", "cong ty": "Organization"}
-_ORG = r"(?:to chuc|doanh nghiep|cong ty)"
+          "doanh nghiep": "Organization", "cong ty": "Organization", "cong ti": "Organization"}
+_ORG = r"(?:to chuc|doanh nghiep|cong t[yi])"
 _DETERMINER = r"(?:mot|cac|nhung)"
 _INDEFINITE_ORG = rf"(?:{_DETERMINER} {_ORG}|(?:{_DETERMINER} )?{_ORG} (?:khac|bat ky|bat ki|nao do))"
-_OWNERSHIP_ROLE = rf"(?:{_ORG} (?:la|dong vai tro) )?cong ty (me|con)"
+_OWNERSHIP_ROLE = rf"(?:{_ORG} (?:la|dong vai tro) )?cong t[yi] (me|con)"
 
 
 def population(question, labels, cues):
@@ -41,14 +41,14 @@ def population(question, labels, cues):
             return "Organization", ["SUBSIDIARY_OF"]
         for rel, pattern in cues.items():
             if re.fullmatch(pattern, subject):
-                return ("Organization" if subject.startswith("cong ty ") else None), [rel]
+                return ("Organization" if subject.startswith(("cong ty ", "cong ti ")) else None), [rel]
     return None
 
 
 def references(question):
     """Return verbatim referential spans and their grammatical number."""
     wording = fold(question)
-    pattern = (r"\b(?:(?:(?:cac|nhung) )?(?:ong|ba|anh|chi|nguoi|doanh nghiep|cong ty|to chuc)"
+    pattern = (r"\b(?:(?:(?:cac|nhung) )?(?:ong|ba|anh|chi|nguoi|doanh nghiep|cong t[yi]|to chuc)"
                r" (?:ay|do|nay)|(?:bon|nhom) ho|ca hai(?: nguoi)?|chung (?:ho|no)|"
                r"(?:ho|no|chung)(?=\s+(?:dang|da|se|la|co|giu|thuoc|lam|cung|tung|sang lap|so huu|lien quan)\b|[?!.]*$))\b")
     result = []
@@ -65,9 +65,9 @@ def references(question):
 
 
 def names_company_owner(wording):
-    binding = re.search(r"\bcong ty (?:me|con) (cua\b.*)", wording.strip(" ?!."))
+    binding = re.search(r"\bcong t[yi] (?:me|con) (cua\b.*)", wording.strip(" ?!."))
     return bool(binding and not re.fullmatch(_GRAPH_SCOPE, binding[1])
-                and not population(wording, (), {"SUBSIDIARY_OF": r"cong ty (?:me|con)"}))
+                and not population(wording, (), {"SUBSIDIARY_OF": r"cong t[yi] (?:me|con)"}))
 
 
 def ownership_count_role(wording):
@@ -128,8 +128,8 @@ def _mask_names(wording, mentions):
 def identity_subject(wording, mentions):
     """Recognize a definition only if the entire subject is a verbatim mention."""
     wording = re.sub(r"^" + _GRAPH_SCOPE + r",?\s+", "", wording.strip(" ?!."))
-    query = (r"(?:(?:hay )?cho (?:toi )?biet )?(?:(?:to chuc|cong ty|doanh nghiep) )?@ la "
-             r"(?:ai|gi|(?:to chuc|doanh nghiep|cong ty|nguoi|doanh nhan) nao)" + _PLACE)
+    query = (r"(?:(?:hay )?cho (?:toi )?biet )?(?:(?:to chuc|cong t[yi]|doanh nghiep) )?@ la "
+             r"(?:ai|gi|(?:to chuc|doanh nghiep|cong t[yi]|nguoi|doanh nhan) nao)" + _PLACE)
     for mention in mentions:
         if re.fullmatch(query, _mask_names(wording, [mention["text"]])):
             return mention
