@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: `.dark` is toggled on <html> by the theme provider. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic neutral scale used by every slate utility. One ramp, two themes:
+   light mode gets darker muted text, dark mode gets lighter muted text. */
+:root {
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #71717a;
+  --color-slate-500: #5b5b62;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #09090b;
+
+  /* Porcelain light theme */
+  --accent: #18181b;
+  --accent-hover: #27272a;
+  --accent-fg: #fafafa;
+  --accent-soft: rgb(24 24 27 / 0.06);
+  --app-bg: #f7f6f3;
+  --surface: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  /* Larger separation between muted text and borders on graphite surfaces. */
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #8b8b93;
+  --color-slate-600: #71717a;
+
+  /* Graphite dark theme */
+  --accent: #f4f4f5;
+  --accent-hover: #ffffff;
+  --accent-fg: #18181b;
+  --accent-soft: rgb(244 244 245 / 0.12);
+  --app-bg: #0d0d0f;
+  --surface: #17171a;
+  color-scheme: dark;
+}
+
+html {
+  /* One notch larger overall UI: Tailwind sizes are rem-based. */
+  font-size: 18px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  background-color: var(--app-bg);
+  color: #18181b;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dark body {
+  background-color: var(--app-bg);
+  color: #e4e4e7;
+}
+
+/* Visible, consistent keyboard focus on top of the active accent. */
+:where(button, a, input, select, textarea, summary, [role='button']):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+}
+
+/* Display wordmark for the empty conversation. */
+.empty-brand {
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  background-image: linear-gradient(135deg, var(--color-slate-900), var(--color-slate-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .empty-brand {
+  background-image: linear-gradient(135deg, #fafafa, #a1a1aa);
+}
+
+@media (forced-colors: active) {
+  .empty-brand {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* Graph canvas fills its container. */
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Chat graph box: recessive gray tinted with the active accent. The dot grid
+   lives on its own layer so it can follow the graph's pan/zoom. */
+.graph-surface {
+  background-color: color-mix(in oklab, var(--accent) 4%, #f0efeb);
+}
+
+.graph-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent) 18%, #8b8b93) 1px,
+    transparent 1.2px
+  );
+  background-size: 26px 26px;
+  background-position: 0 0;
+}
+
+.dark .graph-surface {
+  background-color: color-mix(in oklab, var(--accent) 6%, #121214);
+}
+
+.dark .graph-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent) 18%, #52525b) 1px,
+    transparent 1.2px
+  );
+}
+
+/* Simple scrollbars for panels. */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark .thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #52525b;
+}
+
+/* Recharts tooltip cursor and default text follow the theme. */
+.dark .recharts-default-tooltip {
+  background-color: #17171a !important;
+  border-color: #3f3f46 !important;
+  color: #e4e4e7 !important;
+}
+
+/* Gentle colour fade while switching light/dark. */
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    fill 280ms ease,
+    stroke 280ms ease !important;
+}

@@ -48,6 +48,19 @@ def test_whole_directed_chain(hops):
         assert cite.reference.provenance.revision_url and f"[{cite.marker}]" in claim.text
 
 
+def test_conflicting_bindings_report_evidence_failure_for_undated_question():
+    result = relation_result()
+    bundle = result.evidence
+    result.evidence = replace(bundle, selected=(),
+                              paths=tuple(replace(p, structurally_complete=False, presentation_complete=False,
+                                                  temporal="uncertain") for p in bundle.paths),
+                              references=tuple(replace(r, disposition="inconsistent_binding") for r in bundle.references))
+    answer = generate(result)
+    assert answer.status == "insufficient_evidence"
+    assert not answer.claims and not answer.coverage.uncertain_paths
+    assert "mã chứng cứ" in answer.text and "thời gian" not in answer.text
+
+
 def wrong_content(reply, body, case):
     key = "buoc_1"
     if case == "json":

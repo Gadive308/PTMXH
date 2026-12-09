@@ -2063,7 +2063,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 304
+      "count": 299
     },
     {
       "source_labels": [
@@ -2075,7 +2075,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 9
+      "count": 8
     },
     {
       "source_labels": [
@@ -2087,7 +2087,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 333
+      "count": 330
     },
     {
       "source_labels": [
@@ -2123,7 +2123,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 230
+      "count": 229
     },
     {
       "source_labels": [
@@ -2135,7 +2135,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 73
+      "count": 72
     },
     {
       "source_labels": [
@@ -2159,7 +2159,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 139
+      "count": 137
     },
     {
       "source_labels": [
@@ -2219,7 +2219,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 10
+      "count": 9
     },
     {
       "source_labels": [
@@ -2243,7 +2243,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 12
+      "count": 7
     },
     {
       "source_labels": [
@@ -2255,7 +2255,7 @@
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 530
+      "count": 526
     },
     {
       "source_labels": [
@@ -2276,14 +2276,14 @@
         "VNBusinessEntity",
         "Person"
       ],
-      "count": 841
+      "count": 834
     },
     {
       "labels": [
         "VNBusinessEntity",
         "Organization"
       ],
-      "count": 1821
+      "count": 1806
     }
   ]
 }

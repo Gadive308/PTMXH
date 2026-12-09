@@ -1,154 +1,74 @@
-# Hệ thống thực nghiệm mạng doanh nhân – doanh nghiệp
+# VN BizGraph
 
-Mã nguồn, bộ thu thập Wikipedia vi/en, NLP theo luật, Neo4j, đánh giá và phân tích
-mạng có thể chạy lại. **Đọc số liệu thực chạy và các yêu cầu chưa đạt trong
-[results/STATUS.md](results/STATUS.md). Không mặc định đã đạt quy mô hoặc Precision.**
+Ứng dụng Windows tra cứu mạng doanh nhân và doanh nghiệp liên quan đến Việt Nam. Bạn có thể hỏi bằng tiếng Việt, lần theo từng bước suy luận đến bản sửa đổi Wikipedia, khám phá các nút lân cận và xem số liệu mạng. Giao diện React và API FastAPI dùng chung địa chỉ **http://127.0.0.1:8000**.
 
-## Các đầu ra
+## Dữ liệu của bản bàn giao 8.2.1
 
-- `data/raw/{vi,en}/`: bài gốc với mã trang, phiên bản, thời gian, SHA256.
-- `data/cache/`: phản hồi API để chạy tiếp không tải lại; `data/manifests/`: phạm vi khảo sát.
-- `data/processed/{nodes,edges,evidence}.jsonl` và CSV: dữ liệu đã chấp nhận theo luật.
-- `data/processed/candidates.jsonl`: tất cả đề xuất, gồm cả trạng thái chờ kiểm tra.
-- `data/processed/entity_merges.json`: từng phép nối bài vi/en và nguồn chứng minh.
-- `data/processed/mention_identity_audit.json`: hợp nhất/cách ly tên không có bài riêng.
-- `data/processed/input_snapshot.json` và `data/raw_revisions/`: tập phiên bản cố định để chạy lại trên máy khác.
-- `data/evaluation/review.html`: bộ kiểm duyệt mở trực tiếp bằng trình duyệt.
-- `results/`: thống kê, kiểm tra Neo4j, thuật toán, biểu đồ, bảng đối chiếu yêu cầu.
-- `docs/METHODS.md`: phạm vi, schema, cách đếm, đánh giá và giới hạn NLP.
-- `queries/analysis.cypher`: truy vấn có thể dùng trong Neo4j Browser.
+| Đại lượng | Giá trị |
+|---|---:|
+| Thực thể | 2.640 (834 cá nhân, 1.806 tổ chức) |
+| Quan hệ có hướng | 2.731 thuộc 20 loại |
+| Bản ghi chứng cứ | 12.530 |
+| Thành phần liên thông trong phép chiếu vô hướng | 229 |
+| Nút trong thành phần lớn nhất | 1.562 |
+| Cộng đồng Louvain | 260 |
 
-## Cài đặt trên Windows / PowerShell
+Các bài viết và bản sửa đổi từ Wikipedia tiếng Việt và tiếng Anh cung cấp tên, bí danh, trường infobox và đoạn văn làm căn cứ. Trong 12.530 bản ghi, 12.504 là bản ghi nguồn ban đầu và 26 bản ghi gắn lại cùng đoạn nguồn với một cạnh khác. Khi kiểm tra mức độ độc lập của nguồn, dùng `source_evidence_id` nếu có và đối chiếu bài cùng mã phiên bản. Một số quan sát được lưu để truy vết dù quan hệ đã bị loại. Mã snapshot trong báo cáo Neo4j và các tệp analytics là `e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3`.
 
-Đã dùng Python 3.14, Neo4j Community 5.26.33 và Java 21 trong lần thực nghiệm.
-Dùng Python 3.14 để khớp `requirements.lock.txt`; các bản Python khác chưa được
-kiểm chứng với bộ khóa phụ thuộc này. Cần mạng tới Wikipedia, kho gói Python và nhà phân phối
-Neo4j/Java; dữ liệu nghiên cứu vẫn chỉ lấy từ Wikipedia.
+## Cài đặt lần đầu trên Windows
 
-Mở PowerShell tại thư mục chứa `pyproject.toml` sau khi giải nén hai gói.
+Giải nén toàn bộ bản bàn giao vào một thư mục có quyền ghi. Bản bàn giao gồm mã ứng dụng, giao diện đã build, dữ liệu và tệp khóa phụ thuộc. Runtime, thư viện đã cài, cơ sở dữ liệu đang chạy và trọng số mô hình cần được chuẩn bị trên máy đích.
+
+1. Cài **Python 3.14 x64** và **Node.js 24.x từ 24.15 trở lên** kèm npm. Mở PowerShell mới, kiểm tra `python --version`, `node --version` và `npm.cmd --version`.
+2. Giải nén **Neo4j Community 5.26.33** từ kho tải Community của Neo4j và **Java 21 x64** (ví dụ bản Temurin của Eclipse Adoptium). Đặt `NEO4J_HOME` và `JAVA_HOME` trỏ tới hai thư mục đã giải nén, lần lượt chứa `lib` và `bin\java.exe`. Cũng có thể đặt chúng ngay dưới `.runtime\neo4j-community-5.26.33` và `.runtime\jdk-21...` trong thư mục ứng dụng. Dùng một bản Neo4j dành riêng cho ứng dụng.
+3. Cài **Ollama for Windows**, chạy Ollama và kiểm tra `ollama list`. Nếu thiếu mô hình, chạy `ollama pull qwen3:4b-instruct`. Lần đầu cần kết nối mạng để lấy các gói còn thiếu và mô hình. Các lần hỏi sau chạy qua Ollama trên máy.
+4. Từ PowerShell tại thư mục vừa giải nén, chạy lệnh dưới đây. Có thể thêm `-Python 'đường-dẫn-đến-python.exe'` để chọn đúng trình thông dịch.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-.\.venv\Scripts\python.exe -m pip install --no-deps -e .
-.\.venv\Scripts\python.exe scripts\bootstrap_neo4j.py
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1
 ```
 
-Bootstrap tải bản Community và JRE vào `.runtime/`, kiểm checksum Java, lưu hash
-và URL phần mềm. Không cài service hệ thống. Neo4j chỉ lắng nghe loopback:
-`bolt://127.0.0.1:17687`, Browser `http://127.0.0.1:17474`. Runtime thử nghiệm này
-tắt xác thực và không dùng cho dịch vụ công khai. Thông tin bí mật không nằm trong
-mã nguồn. Khi dùng server khác, đặt biến môi trường theo `.env.example`; chương
-trình đọc biến môi trường, không tự đọc tệp `.env`.
+Setup tạo `.venv`, cài phiên bản Python từ `requirements.lock.txt`, cài frontend từ `frontend/package-lock.json` và build lại giao diện. Sau đó Setup kiểm tra dữ liệu, model và schema. Với database `neo4j` trống, Setup nhập ba tệp JSONL từ `data/processed`. Với database có dữ liệu, Setup kiểm tra mã snapshot và số lượng trước khi tiếp tục. Dữ liệu khởi tạo bằng bộ thư viện Neo4j bên ngoài được lưu ở `.launcher/neo4j-data`; bản Neo4j đặt dưới `.runtime` dùng thư mục `data` của chính bản đó.
 
-## Chạy lại đúng bản dữ liệu đã bàn giao
+## Khởi động, cấu hình và dừng
 
-Giải nén `source-and-results.zip` và `wikipedia-data.zip` vào cùng thư mục dự án,
-cài đặt như trên, rồi chạy:
+Nhấp đúp **Start.bat** để mở Chat. Khi cần chạy mà không mở trình duyệt, dùng lệnh thứ nhất. Sau khi sử dụng, dùng lệnh thứ hai. Stop đối chiếu danh tính tiến trình do launcher khởi chạy. Dịch vụ Ollama đã mở từ trước tiếp tục phục vụ ứng dụng khác.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest_cache\workspace-tmp --junitxml=results\tests.xml
-.\.venv\Scripts\python.exe scripts\finalize_dataset.py --snapshot data\processed\input_snapshot.json
-.\.venv\Scripts\python.exe -m vnbizgraph.audit
-.\.venv\Scripts\python.exe -m vnbizgraph.evaluate
-.\.venv\Scripts\python.exe -m vnbizgraph.database
-.\.venv\Scripts\python.exe -m vnbizgraph.analysis
-.\.venv\Scripts\python.exe scripts\build_report.py
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Run.ps1 -NoBrowser
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Stop.ps1
 ```
 
-Không coi việc chạy hết các lệnh là thành công nếu một lệnh trả mã lỗi. Script
-PowerShell dừng ngay khi lỗi; đóng gói cũng yêu cầu test/audit đạt và số liệu
-Neo4j, phân tích, trích xuất khớp nhau. Bộ thu thập ghi riêng tiêu đề không hợp
-lệ/không tồn tại; phản hồi API thiếu `pageid` không làm dừng cả đợt.
+| Dịch vụ | Địa chỉ mặc định |
+|---|---|
+| Ứng dụng và API | http://127.0.0.1:8000/chat |
+| Trạng thái | http://127.0.0.1:8000/api/health |
+| Tài liệu API | http://127.0.0.1:8000/docs |
+| Neo4j Bolt / Browser | bolt://127.0.0.1:17687 / http://127.0.0.1:17474 |
+| Ollama | http://127.0.0.1:11434 |
 
-Để kiểm tra tái tạo sau khi cố định mã và manifest phát triển, chạy
-`python scripts/verify_replay.py` bằng Python trong `.venv`. Script chạy lại đúng
-snapshot ở tiến trình có seed băm khác, so sánh nút, cạnh, bằng chứng, ứng viên và
-thống kê sau khi chuẩn hóa thứ tự danh sách; kết quả nằm trong
-`results/replay_verification.json`. Đây là kiểm tra trên cùng máy, không thay thế
-kiểm tra độc lập trên máy khác. Sau đó chạy lại audit/import/analysis để đồng bộ.
+Cấu hình mẫu ở `.env.example`. Dùng `Copy-Item .env.example .env` khi chưa có `.env` và cần điều chỉnh thông số như timeout hoặc giới hạn kết quả. Biến môi trường ưu tiên hơn giá trị trong tệp. Launcher dùng các địa chỉ loopback trong bảng, model `qwen3:4b-instruct`, context 4.096 token và database `neo4j`. Neo4j của launcher tắt xác thực và chỉ lắng nghe trên máy cục bộ. Giao diện production dùng các đường dẫn API cùng origin.
 
-## Thu thập mới từ đầu
+## Tra cứu và đọc kết quả
 
-Đợt mở rộng độ phủ có panel phát triển 160 trang tại
-`data/manifests/coverage-trial.json` và kết quả trước/sau trong
-`results/coverage_trial/`. Có thể thu thêm các phiên bản Wikipedia cũ bằng
-`scripts/historical_expand.py --limit 120` từ môi trường Python của dự án.
-Sau khi thu xong, thêm `--historical` vào lệnh `scripts/finalize_dataset.py`
-để gộp bằng chứng theo phiên bản. Snapshot xuất ra lưu danh sách phiên bản
-đã dùng. Khi tái chạy chính snapshot ấy, chỉ cần `--snapshot`.
+- **Chat** — Thử “Ai là nhà sáng lập Emotiv?”, “Những ai là nhà sáng lập của BHD?” hoặc “Những ai đã sáng lập công ty mẹ của Bách Hóa Xanh?”. Mở dẫn nguồn cho từng bước để xem đoạn trích, loại quan hệ, hướng, bài và phiên bản. Bạn có thể tiếp tục hỏi trong cùng cuộc hội thoại hoặc tạo phiên mới.
+- **Graph Explorer** — Tìm thực thể theo tên hoặc bí danh, chọn kết quả, mở rộng các nút lân cận và lọc quan hệ. Chọn cạnh để đọc hướng liên kết, thông tin thời gian và chứng cứ gắn với cạnh đó.
+- **Analytics** — Xem phân bố quan hệ, thành phần liên thông, cộng đồng, độ dài đường đi và bảng xếp hạng nút theo bậc hoặc PageRank. Các số liệu đọc từ snapshot đã phân tích trong `results/`.
 
-```powershell
-.\.venv\Scripts\python.exe -m vnbizgraph.collect pilot
-.\.venv\Scripts\python.exe -m vnbizgraph.extract --pilot
-.\.venv\Scripts\python.exe -m vnbizgraph.collect neighbors --limit 1000
-.\.venv\Scripts\python.exe -m vnbizgraph.extract --pilot
-.\.venv\Scripts\python.exe -m vnbizgraph.collect expand --depth 3 --limit 1500
-.\.venv\Scripts\python.exe -m vnbizgraph.extract
-.\.venv\Scripts\python.exe -m vnbizgraph.collect neighbors --limit 1500
-.\.venv\Scripts\python.exe -m vnbizgraph.collect remainder
-.\.venv\Scripts\python.exe scripts\target_expand.py categories --depth 5 --limit 4000
-.\.venv\Scripts\python.exe scripts\target_expand.py search --per-query 150
-.\.venv\Scripts\python.exe scripts\target_expand.py neighbors --limit 2500
-.\.venv\Scripts\python.exe scripts\finalize_dataset.py
-.\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest_cache\workspace-tmp --junitxml=results\tests.xml
-.\.venv\Scripts\python.exe -m vnbizgraph.audit
-.\.venv\Scripts\python.exe -m vnbizgraph.evaluate
-.\.venv\Scripts\python.exe -m vnbizgraph.database
-.\.venv\Scripts\python.exe -m vnbizgraph.analysis
-.\.venv\Scripts\python.exe scripts\build_report.py
-```
+FastAPI nhận câu hỏi và ngữ cảnh phiên. Mô hình nhỏ qua Ollama diễn giải thành cấu trúc có kiểm tra. Bộ liên kết thực thể và bộ lập kế hoạch chọn truy vấn Cypher đọc có tham số, theo đúng hướng cạnh trong Neo4j. Bộ chọn chứng cứ kiểm tra liên kết, đánh giá điều kiện thời gian và đóng gói các đường phù hợp với ngân sách ngữ cảnh. Câu trả lời chỉ sử dụng các phát biểu có thể gắn lại với đường và dẫn nguồn; hệ thống có thể yêu cầu làm rõ hoặc báo chưa đủ chứng cứ.
 
-Hoặc dùng `scripts/run_pipeline.ps1 -Collect -StartDatabase`. Để chạy lại với dữ
-liệu đã tải, bỏ `-Collect`; để giữ đúng tập phiên bản, thêm `-Snapshot data\processed\input_snapshot.json`.
-Chạy lại collector dùng phản hồi cache; không mặc định
-lấy bản Wikipedia mới nhất. Muốn làm đợt thu thập mới, sao lưu toàn bộ `data/`
-rồi dùng thư mục dự án mới hoặc di chuyển cache có chủ đích. Không trộn kết quả
-từ nhiều phiên bản mà không chạy lại extractor và audit.
+## Giới hạn và xử lý sự cố
 
-Bộ thu thập dùng hàng đợi thể loại, cache từng truy vấn, chờ giữa request, retry
-HTTP lỗi/429 có Retry-After. Khi gián đoạn, chạy lại cùng lệnh; truy vấn đã hoàn
-thành được đọc từ đĩa. Có thể tăng `--depth`, `--limit`; số bài tìm thấy không phải
-ước lượng tuyến tính số nút/cạnh cuối cùng. Không tự thêm dữ liệu ngoài Wikipedia.
+Đây là đồ thị trích xuất từ một tập bài và phiên bản hữu hạn. Kết quả trống có thể do thiếu dữ liệu, cách gọi thực thể hoặc cách hệ thống diễn giải câu hỏi. Vai trò điều hành và tỷ lệ sở hữu trong bản lưu trữ có thể đã thay đổi. Khi hỏi “hiện nay”, kiểm tra thời điểm của nguồn và thông báo về hiệu lực. Chất lượng tổng quát của chatbot và độ chính xác trích xuất độc lập trên snapshot này chưa được xác lập. Điểm benchmark cũ thuộc phiên bản được ghi trong từng phép đo.
 
-## Chấm và tính Precision
+| Triệu chứng | Cách kiểm tra |
+|---|---|
+| Không tìm thấy Python, npm, Java hoặc Neo4j | Kiểm tra phiên bản, biến môi trường và cấu trúc thư mục ở bước cài đặt. Mở PowerShell mới sau khi đổi PATH. |
+| Thiếu frontend hoặc gói | Chạy lại Setup và đọc bước đầu tiên trả lỗi. Kiểm tra kết nối với kho gói Python và npm. |
+| Thiếu model hoặc trạng thái chưa sẵn sàng | Kiểm tra `ollama list`, Ollama ở cổng 11434, sau đó xem `/api/health`. |
+| Cổng đang dùng | Chạy `Get-NetTCPConnection -State Listen -LocalPort 8000,17474,17687,11434` và tra PID qua `Get-Process -Id <PID>`. Dừng dịch vụ gây xung đột bằng công cụ quản lý của dịch vụ đó nếu bạn sở hữu nó. |
+| Database khác snapshot | Chọn một cài đặt Neo4j dành riêng với database trống, giữ nguyên dữ liệu hiện có và chạy Setup. Nhật ký tiến trình do launcher mở nằm trong `.launcher/`. |
 
-Mở `data/evaluation/review.html`, điền người kiểm tra, nhãn đúng/sai, lý do và
-nhãn sửa; bấm tải CSV. Lưu CSV tải về vào `data/evaluation/review_labels.csv`:
+## Giấy phép và ghi công
 
-```powershell
-.\.venv\Scripts\python.exe -m vnbizgraph.evaluate --labels data\evaluation\review_labels.csv
-```
-
-Khi chưa có nhãn người kiểm tra: **chưa xác nhận Precision độc lập**. Công cụ
-không chấp nhận ID lạ, ID trùng, nhãn ngoài 0/1 hoặc sửa nội dung mẫu. Chạy lại
-lệnh tạo mẫu sẽ đặt lại kết quả Precision chưa chấm; cần giữ CSV nhãn đã tải.
-Trang HTML không tự lưu khi đóng trình duyệt; tải CSV trước khi đóng.
-
-## Neo4j và kiểm chứng nhập lặp
-
-Importer dùng constraint ID duy nhất và MERGE. Mỗi lần chạy nhập cùng snapshot
-hai lần, so sánh số nút/cạnh/phân bố loại với JSONL rồi ghi
-`results/neo4j_verification.json`. Nó chỉ cập nhật/prune dữ liệu mang namespace
-`VNBusinessEntity`/`vnbizgraph`, không xóa đồ thị không liên quan.
-Thuật toán NetworkX chạy trên dữ liệu đọc ngược từ Neo4j; GDS là tùy chọn, không
-được tuyên bố là đã cài hoặc đã chạy. Degree và đường đi được chạy bằng Cypher.
-
-## Chuẩn bị GitHub
-
-Mã nguồn và tài liệu dùng MIT; văn bản Wikipedia giữ giấy phép nguồn, xem
-`DATA_LICENSE.md`. `.gitignore` loại venv, runtime, cache, dữ liệu lớn và nhãn
-người kiểm tra. `scripts/package_release.py` tạo ZIP dữ liệu và mã nguồn kèm
-SHA256 để gắn GitHub Release. Không có thao tác tạo repository hoặc push từ xa.
-Khi công bố, kèm `STATUS.md` để không che các chỉ tiêu chưa đạt.
-
-Sau khi chạy lại cùng snapshot, kiểm toán và nhập Neo4j, dùng hai lệnh dưới đây
-để đóng gói và kiểm tra bản bàn giao. Lệnh kiểm tra đọc lại hai ZIP, đối chiếu
-SHA256, CRC, mã nguồn đã chạy, danh sách phiên bản và đồ thị đã nhập.
-
-```powershell
-.\.venv\Scripts\python.exe scripts\package_release.py
-.\.venv\Scripts\python.exe scripts\verify_release.py
-```
-
-`release/package_verification.json` ghi kết quả kiểm tra gói.
+Mã dự án dùng giấy phép MIT. Văn bản, tiêu đề và đoạn trích Wikipedia giữ điều kiện sử dụng của từng bài. Khi phân phối lại, giữ URL bản sửa đổi và thông tin giúp tìm lịch sử tác giả. Thông báo giấy phép của các thành phần frontend đã đóng gói nằm cùng bản build. Neo4j, Java, Ollama và mô hình tải riêng theo điều khoản của nhà cung cấp. [Giấy phép mã](LICENSE) · [Nguồn và quyền sử dụng dữ liệu](DATA_LICENSE.md) · [Thông báo frontend](frontend/dist/THIRD_PARTY_LICENSES.md)

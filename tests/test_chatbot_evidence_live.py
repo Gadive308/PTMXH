@@ -31,12 +31,12 @@ def app():
 
 @pytest.mark.parametrize("question,uncertain,samples", [
     ("Những ai là nhà sáng lập của BHD?", False, [
-        (337950, "edge:4a6ab86537f9794b971ead0f", 10233843, "ev:2a5d3c194da28a6b2eb355ea")]),
+        (335666, "edge:4a6ab86537f9794b971ead0f", 10233843, "ev:2a5d3c194da28a6b2eb355ea")]),
     ("Những ai đã sáng lập công ty mẹ của Bách Hóa Xanh?", False, [
-        (619796, "edge:81934d9eef1cba7eab82d316", 2080524, "ev:4e7204d356b79a15ea4946e5"),
-        (123430, "edge:1b01b4597ca5825e4f51af9b", 5885674, "ev:2bfcd820006cb78448b0ce83")]),
+        (614594, "edge:81934d9eef1cba7eab82d316", 2080524, "ev:4e7204d356b79a15ea4946e5"),
+        (121912, "edge:1b01b4597ca5825e4f51af9b", 5885674, "ev:2bfcd820006cb78448b0ce83")]),
     ("Hiện nay ai là tổng giám đốc của TNI King Coffee?", True, [
-        (1190279, "edge:fb94440de97ccf500eebd952", 5797845, "ev:02da98541425a74b2cf30abc")]),
+        (1087039, "edge:e7d80b5dcf45f36c5822a032", 5797845, "ev:02da98541425a74b2cf30abc")]),
 ], ids=["direct", "two_hops", "current"])
 def test_live_evidence_against_processed_files(app, question, uncertain, samples):
     result = app.run(question)
@@ -55,7 +55,8 @@ def test_live_evidence_against_processed_files(app, question, uncertain, samples
         assert ref in edge["evidence_ids"]
         assert (binding.source_id, binding.target_id, binding.relationship_type) == (
             edge["source"], edge["target"], edge["type"])
-        assert item.review_status == edge["review_status"] == "accepted_rule_unreviewed"
+        expected_review = "source_reviewed_phase82" if eid == "edge:e7d80b5dcf45f36c5822a032" else "accepted_rule_unreviewed"
+        assert item.review_status == edge["review_status"] == expected_review
         assert item.excerpt == source["raw_excerpt"] and item.text == source["text"]
         assert item.attributes == source["attributes"]
         for field in ("language", "title", "page_id", "revision_id", "url", "revision_url", "locator", "method", "retrieved_at"):

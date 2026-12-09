@@ -588,5 +588,190 @@ Known limitations:
 
 Next: Phase 7 — Frontend implementation and end-to-end integration.
 
+## Phase 8.2 — Sửa dữ liệu trước bàn giao (09/12/2026)
 
+Đã xác minh snapshot trên nhánh `main`, từ baseline `4e174eae`. Dấu vân tay nội dung theo importer chuyển từ `9121b006443f3c7d2b7483155599ec6dfba96ecbf7ab4f2cbe9c2dc2fe74a9f8` sang **`7ee9ea08c1ac48d2db3823ab0b90ab3daad636c3e0c4bf6a4021d38119346020`**.
+
+| Chỉ số | Gốc | Phase 8.2 |
+| --- | ---: | ---: |
+| Nút | 2.662 | 2.640 |
+| Person / Organization | 841 / 1.821 | 834 / 1.806 |
+| Cạnh / loại quan hệ quan sát được | 2.754 / 20 | 2.731 / 20 |
+| Bản ghi chứng cứ | 12.504 | 12.504 |
+| Chứng cứ có cạnh tham chiếu | 9.381 | 9.341 |
+
+**Các sửa đổi đã kiểm tra**
+
+- Ở Tâm Sinh Nghĩa, câu nguồn gọi đích danh Ngô Xuân Tiệc là tổng giám đốc và ghi nơi thường trú tại TP.HCM. Đã chuyển cạnh CEO từ Hồ Chí Minh sang người có tên trong câu. Đã loại chức vụ tổng thống, chủ tịch ủy ban và các nút tổ chức sinh ra từ cụm địa danh hoặc tham chiếu mục. [Bản sửa đổi 75589429](https://vi.wikipedia.org/w/index.php?oldid=75589429)
+- Bài về Lê Hoàng Diệp Thảo gán hai chức vụ ở TNI King Coffee cho bà. Đã chuyển CEO và chairwoman về bà, giữ dấu thời gian của từng quan sát. Ở Trung Nguyên, đã tách phần mô tả người đồng sáng lập khỏi các chức vụ được câu nguồn gán cho Đặng Lê Nguyên Vũ. [Bản sửa đổi 1106085851](https://en.wikipedia.org/w/index.php?oldid=1106085851)
+- Techcombank ghi Hoàng Quang Vinh ở trường sáng lập. SHB ghi Đỗ Quang Vinh ở chức phó tổng giám đốc. Hai quan sát được chuyển khỏi nút ca sĩ Quang Vinh. Ở VinFast, đã gộp hai cách viết tên CFO vào định danh gắn với VinFast, bỏ liên kết theo tên với bài nhà báo. Đã hợp nhất James, James Benjamin và Jim DeLuca nhờ liên kết tên đầy đủ, trường CEO và chú thích ảnh cùng kỳ. [Techcombank](https://vi.wikipedia.org/w/index.php?oldid=75701889) · [CFO VinFast](https://en.wikipedia.org/w/index.php?oldid=1330442155) · [DeLuca tại VinFast](https://en.wikipedia.org/w/index.php?oldid=874764285)
+- Tách ba công ty con trong trường của ACB. Tách Sovico Holdings và HDBank thành hai chủ sở hữu VietJet theo câu nguồn. Loại hai cạnh công ty mẹ sinh từ danh sách nhiều cổ đông, giữ quan sát Sovico riêng biệt. Các sửa tên và hợp nhất khác gồm HDBank, Đặng Thị Hoàng Yến, FPT Group, Angkor Dairy, AVG và các cụm lẫn tên hội đồng hoặc chức vụ. [ACB](https://en.wikipedia.org/w/index.php?oldid=1381322909) · [VietJet](https://en.wikipedia.org/w/index.php?oldid=1380186044)
+- Thêm Geoff Mackellar đồng sáng lập Emotiv bằng đúng chứng cứ chứa tên ông. Giữ cạnh của Tan Le và phân biệt công ty Emotiv Systems. Riêng với Emotiv, bản sửa dùng hai cơ sở hoạt động tại Hà Nội và TP.HCM ghi trong cùng bản nguồn làm căn cứ phạm vi Việt Nam. Trụ sở chính vẫn được nguồn ghi ở Hoa Kỳ. [Emotiv](https://en.wikipedia.org/w/index.php?oldid=1359502921)
+
+**Dấu vết và tính toàn vẹn.** Thêm 5 ID nút, rút 27 ID, sửa 10 nút giữ ID. Trong 27 ID đã rút có 9 ID được hợp nhất. Thêm 12 ID cạnh, rút 35 ID, sửa 15 cạnh giữ ID. Có 17 thao tác chuyển cạnh nhập chứng cứ vào cạnh đã tồn tại. SHA-256 của toàn bộ tệp chứng cứ giữ nguyên. Có 3.123 chứng cứ ngoài tập cạnh được chấp nhận từ trước, cộng thêm 40 sau khi loại cạnh. Đã đối chiếu cả 40 với nhật ký loại cạnh. Kiểm tra ID duy nhất, ID theo bộ đầu nguồn–loại–đích–năm, nhãn hai đầu, trích dẫn, quan hệ có đầu thuộc phạm vi Việt Nam và nút cô lập đều đạt. [Nhật ký thay đổi và danh sách ID](../results/phase82_remediation.json)
+
+**Định danh và nguồn lịch sử.** Không có `identity_anchor` hay `identity_cautions[].article_entity_id` nào trỏ đến 27 ID vừa rút. Trong 2.098 giá trị `identity_anchor`, 563 là nút hiện hành, 1.477 là quy ước `exact_corporate_name`, 57 là ngữ cảnh trang nguồn và một là ID bài nằm ngoài đồ thị được chấp nhận từ baseline. Bốn cảnh báo trùng bí danh cũng tham chiếu các bài ngoài đồ thị từ trước. Chín `merged_ids` lưu ID vừa hợp nhất. Một `mentions[].anchor` lưu `wp:en:67377` để định vị bài Hồ Chí Minh ở bản sửa đổi 75689330. Các giá trị lịch sử này không tham gia duyệt cạnh.
+
+**Ba cạnh đối chiếu cuối.** Cả ba khớp từng trường với backup. Đã kiểm tra sáu bản ghi chứng cứ liên quan với nội dung và SHA-256 của các bản Wikipedia lưu cục bộ.
+
+| Cạnh | Kết quả |
+| --- | --- |
+| `edge:9c36feffff3c611a89aa995b` | FPT Software – RWE IT Slovakia. Câu mua lại gọi đối tượng là “IT Business Unit”, bảng cùng bài liệt kê là công ty con. Giữ quan sát năm 2014, để ngỏ phạm vi pháp nhân của thương vụ. [Nguồn](https://en.wikipedia.org/w/index.php?oldid=1263365611) |
+| `edge:2e1a798ec128a32615024e8e` | Thegioididong.com xuất hiện trong trường công ty con của MWG qua hai bản sửa đổi. Bài riêng gọi đây là thương hiệu. Giữ hai ID và hoãn kết luận về quan hệ pháp nhân. [Trường công ty con](https://vi.wikipedia.org/w/index.php?oldid=75642146) · [Bài riêng](https://vi.wikipedia.org/w/index.php?oldid=75652906) |
+| `edge:0237cfcc951fba7db4db2d39` | MobiFone – Grundig. Một infobox lưu trữ ghi đích danh Grundig ở trường parent. Các mốc khác ghi chủ thể khác. Giữ quan sát lưu trữ, chưa xác nhận sở hữu thực tế hay hiệu lực hiện tại. [Bản lưu trữ](https://en.wikipedia.org/w/index.php?oldid=1259669104) · [Bản muộn hơn](https://en.wikipedia.org/w/index.php?oldid=1359597058) |
+
+Nguồn Techcombank chỉ ghi tên công ty quản lý nợ như trong snapshot nên chưa mở rộng tên pháp lý. Cạnh sáng lập công ty truyền hình miền Nam gán cho Hồ Chí Minh đã loại. Câu nguồn nhắc hai đài, định danh pháp nhân lịch sử để thêm cạnh thay thế còn bỏ ngỏ. Kết quả benchmark, replay trích xuất, `results/metrics.json` và kiểm toán toàn tập của baseline là hồ sơ của bản gốc. Hồi quy cuối do người vận hành thực hiện. Độ chính xác độc lập của revision mới chưa được đo.
+
+**Neo4j và analytics.** Hai lần nhập qua importer cho cùng kết quả. Lượt kiểm tra chỉ đọc cuối đã so tên, bí danh, nhãn, ID và hướng từng cạnh, năm, trạng thái và nội dung chứng cứ nhúng. Schema xuất, báo cáo import, JSON analytics, bảng CSV và phân cộng đồng khớp snapshot. Phép chiếu vô hướng có 2.482 cạnh đơn, 229 thành phần, thành phần lớn nhất 1.562 nút, khoảng cách trung bình trong thành phần này 4,704 và đường kính 13. Louvain có 260 cộng đồng, modularity 0,912757. Core lớn nhất bằng 3, sigma của phép đối chứng small-world bằng 2,027828. Tổng PageRank đạt kiểm tra chuẩn hóa. [Kết quả import](../results/neo4j_verification.json) · [Phân tích mạng](../results/network_analysis.json)
+
+**Tệp bàn giao.** Quy tắc và công cụ nằm ở `scripts/phase82_rules.py`, `scripts/remediate_phase82.py` và `scripts/verify_phase82_runtime.py`. Các tệp dữ liệu cập nhật là `data/processed/{nodes,edges}.{jsonl,csv}`. Trong `results/` có nhật ký Phase 8.2, `neo4j_verification.json`, `chatbot_schema.json`, `network_analysis.json`, `node_metrics.{json,csv}`, `community_membership.jsonl` và ba hình trong `figures/`. Backup chứa đủ sáu tệp JSONL/CSV gốc, kiểm lại SHA-256 đạt 6/6. [Manifest backup cục bộ](../checkpoints/phase82-backend-baseline-474/sha256.json)
+
+**Kiểm thử.** Phiên bản cuối của `tests/test_phase82_remediation.py` có SHA-256 `fdd5ac7c7a98dbe1b34b70bb268b7483284b8a2a6ccac70e45bb1488627435df`. Pytest đạt **11 passed, 0 failed, 0 skipped** trong 0,38 giây. Đã phát lại remediation từ backup với cùng hash đầu ra. Kiểm tra thủ công chỉ đọc dữ liệu bằng PowerShell từ thư mục dự án, với Neo4j đang chạy.
+
+~~~powershell
+Set-Location F:\Project\ptmxh
+.\.venv\Scripts\python.exe -m scripts.remediate_phase82 --verify
+.\.venv\Scripts\python.exe -m scripts.verify_phase82_runtime
+.\.venv\Scripts\python.exe -m pytest -q tests/test_phase82_remediation.py --basetemp=.pytest_cache/phase82-manual
+~~~
+
+
+
+## Phase 8.2.1 và bàn giao ứng dụng Windows — 09/12/2026
+
+### Snapshot và chứng cứ
+
+| Chỉ tiêu | Baseline | Phase 8.2 | Phase 8.2.1 |
+|---|---:|---:|---:|
+| Nút / cạnh / loại quan hệ | 2.662 / 2.754 / 20 | 2.640 / 2.731 / 20 | 2.640 / 2.731 / 20 |
+| Cá nhân / tổ chức | 841 / 1.821 | 834 / 1.806 | 834 / 1.806 |
+| Bản ghi chứng cứ | 12.504 | 12.504 | 12.530 |
+| ID chứng cứ được nhiều cạnh dùng chung | 0 | 19 | 0 |
+
+Trong 8.2.1 có 9.367 ID được cạnh sử dụng và 3.163 bản ghi lưu trữ. Mười chín bản ghi nguồn liên quan đến chín cạnh. Đã tạo 14 liên kết cho ACB, 10 cho VietJet, 1 cho King Coffee và 1 cho Emotiv. Khi cạnh gốc còn sử dụng chứng cứ, nó giữ ID gốc. Nếu cạnh đó đã nghỉ dùng, cạnh có ID nhỏ nhất theo thứ tự từ điển giữ ID. Các liên kết bổ sung có ID tính từ ID nguồn và cạnh, giữ nguyên toàn bộ nội dung, phiên bản, thời gian và trỏ lại `source_evidence_id`. Đếm nguồn độc lập cần đối chiếu bài và bản sửa đổi.
+
+Đã kiểm tra SHA-256 của 6/6 tệp baseline và 7/7 tệp trong checkpoint 8.2 gồm ba cặp JSONL/CSV và báo cáo. Khi phát lại từ baseline, cả sáu tệp xuất và báo cáo đều trùng từng byte với lượt trước. Toàn bộ 12.504 bản ghi cũ giữ thứ tự và nội dung. Đối chiếu từng cạnh với phiên bản 8.2 xác nhận hướng, đầu mút, loại, năm, thuộc tính thời gian và các trường khác đều khớp sau khi quy ID dẫn xuất về ID nguồn. [26 ánh xạ trong `binding_mappings`](../results/phase82_remediation.json) · [Checkpoint 8.2](../checkpoints/phase82-pre-bindings/sha256.json) · [Checkpoint baseline](../checkpoints/phase82-backend-baseline-474/sha256.json)
+
+**Mã snapshot 8.2.1** `e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3`. Hai lượt import cùng mã. Đã tái tạo analytics và chạy `scripts.verify_phase82_runtime` qua Neo4j ở chế độ chỉ đọc. Dữ liệu nhúng theo cạnh, schema, kết quả import, JSON/CSV theo nút và phân cộng đồng khớp. Phép chiếu có 2.482 cạnh đơn, 229 thành phần và 260 cộng đồng. Toàn bộ bảng chỉ số từng nút có cùng SHA-256 chuẩn hóa như Phase 8.2 (`680d4d27cc59eafd3268e105f4dbf6dc4d5b614876951b66cdb3d6e0ed501e53`). [Báo cáo Neo4j](../results/neo4j_verification.json) · [Analytics](../results/network_analysis.json)
+
+### Kiểm thử và nghiệm thu live
+
+Ba mô-đun pytest chạy với `--basetemp=.pytest_cache/phase821-focused` gồm `test_phase82_remediation.py`, `test_chatbot_answers.py`, `test_chatbot_evidence.py`. Kết quả **75 passed, 0 failed, 0 skipped**. Đã đối chiếu trực tiếp cả bốn cặp vị trí byte và ID trong test chứng cứ live. Khi câu hỏi không có ràng buộc thời gian và nguồn bị loại vì ID dùng chung, chẩn đoán trả về thiếu chứng cứ và giải thích xung đột liên kết.
+
+Bộ chọn chứng cứ thật lấy đủ **47/47 cặp cạnh–ID trên 9/9 cạnh**, không có lỗi liên kết. Kết quả dưới đây ghi riêng câu hỏi qua Ollama `qwen3:4b-instruct` và nguồn đã đối chiếu trong Neo4j.
+
+| Ca | Truy xuất và chứng cứ | Diễn giải của chatbot |
+|---|---|---|
+| Emotiv | 2 đường sáng lập được hỗ trợ, đóng gói và trả lời, 2 ID dẫn nguồn | Ghi đúng Geoff Mackellar và Lê Thị Thái Tần |
+| ACB | 3 đường công ty con có đủ nguồn | Ghi đúng ACB Leasing, ACB Securities và ACB Real Estate |
+| VietJet | Neo4j và bộ chọn chứng cứ xác nhận HDBank và Sovico Holdings, phân biệt được liên kết trên hai cạnh `OWNS` | “Những tổ chức nào sở hữu VietJet Air?” trả về yêu cầu làm rõ, chưa lập truy vấn. Nguồn là quan sát lưu trữ |
+| King Coffee | Đúng thực thể King Coffee, cạnh sáng lập và CEO có hai ID dẫn nguồn riêng | Trả Lê Hoàng Diệp Thảo với lưu ý đoạn trích dùng đại từ; câu hỏi CEO hiện nay trả thiếu chứng cứ thời gian. Với thực thể riêng TNI King Coffee, câu hỏi sáng lập trả rỗng và câu hỏi CEO hiện nay có dẫn nguồn kèm bảo lưu |
+| BHD | 2/2 đường sáng lập có dẫn nguồn | Trả Ngô Thị Bích Hạnh và Nguyễn Phan Quang Bình |
+| Bách Hóa Xanh | 5/5 đường hai bước có dẫn nguồn; 6 cạnh được trích dẫn, dùng chung bước công ty mẹ | Trả Tập đoàn Thế Giới Di Động và năm người sáng lập theo đồ thị |
+
+### Bản phát hành và tính di động
+
+Thư mục bàn giao là `F:\Project\ptmxh-release`. Cơ chế đóng gói sử dụng 126 đường dẫn tường minh, 8 tài nguyên theo manifest Vite và 1 tệp kiểm kê, tổng cộng **135 tệp, 20.057.409 byte**. Đã chạy chế độ chuẩn bị và `--verify-only`, so từng SHA-256 với mã nguồn. SHA-256 của chính `release-sha256.json` là `f942c400fc0d8e8abe287fc39e94bc3eebeff6ca29bc751fa5773027b5a5202a`. Kiểm tra toàn bộ gói không tìm thấy đường dẫn cài đặt của repository hoặc tài khoản phát triển.
+
+Đã sửa cách launcher truyền đường dẫn cho Java và khai báo thư mục dữ liệu trong cấu hình Neo4j sau khi phát hiện ký tự tiếng Việt bị biến đổi trên Windows. Bản đóng gói cùng manifest đã được thử ở thư mục chứa dấu và khoảng trắng bằng runtime và các gói đã cài trên máy phát triển. Neo4j 5.26.33 thử nghiệm dùng riêng cổng 27687/27474. Database ban đầu có 0 nút, đã nhập đủ snapshot và kiểm tra schema bằng mã của bản release. Đã xác minh vị trí các thư mục database/transaction, nguồn module Python, nội dung ba trang SPA, các asset trong manifest, OpenAPI và hai API analytics. Đã dừng tiến trình thử và Neo4j do phiên này mở. Các cổng web/Neo4j đã đóng, trạng thái launcher là `{}`, Ollama có sẵn vẫn lắng nghe trên 11434.
+
+Người vận hành đã nghiệm thu typecheck, lint (0 lỗi/cảnh báo), Vitest (27/27), build production, pip check, cú pháp và vòng đời launcher trước điều chỉnh đường dẫn. Lượt này kiểm tra trực tiếp thay đổi đường dẫn. Việc cài từ đầu trên máy Windows sạch, hồi quy toàn backend và xuất bản vẫn thuộc bước nghiệm thu của người vận hành. [Hướng dẫn sử dụng](../README.md) · [Danh sách đóng gói](../scripts/release-files.txt)
+
+### Lệnh hồi quy toàn backend dành cho người vận hành
+
+Từ máy phát triển, dùng cửa sổ PowerShell riêng. Lệnh sau chạy toàn bộ thư mục tests với Neo4j và Ollama thật. Thư mục tạm mới tránh ghi đè biên bản cũ. Mã thoát pytest và số pass/fail/skip dùng làm kết quả hồi quy phát hành.
+
+~~~powershell
+Set-Location 'F:\Project\ptmxh'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Run.ps1 -NoBrowser
+if ($LASTEXITCODE -ne 0) { throw 'Run.ps1 failed' }
+try {
+    $env:CHATBOT_LIVE_TESTS = '1'
+    $runId = Get-Date -Format 'yyyyMMdd-HHmmss'
+    .\.venv\Scripts\python.exe -m pytest -q tests --tb=short -ra "--basetemp=.pytest_cache/phase821-full-$runId"
+    if ($LASTEXITCODE -ne 0) { throw "pytest exit $LASTEXITCODE" }
+} finally {
+    Remove-Item Env:CHATBOT_LIVE_TESTS -ErrorAction SilentlyContinue
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Stop.ps1
+}
+~~~
+
+### Nghiệm thu bản đóng gói trên máy đích
+
+1. Tại repo, chạy lệnh dưới đây trước khi chuyển giao. Trên máy đích, sao chép toàn bộ gói vào một thư mục có quyền ghi. Kiểm manifest trước lần Setup đầu tiên vì Setup sẽ tạo thêm tệp và build giao diện.
+
+~~~powershell
+Set-Location 'F:\Project\ptmxh'
+.\.venv\Scripts\python.exe scripts\prepare_app_release.py --verify-only --output 'F:\Project\ptmxh-release'
+~~~
+
+2. Trong thư mục bản sao trên máy đích, kiểm hash manifest và từng tệp như sau.
+
+~~~powershell
+$expected = 'F942C400FC0D8E8ABE287FC39E94BC3EEBEFF6CA29BC751FA5773027B5A5202A'
+if ((Get-FileHash -LiteralPath 'release-sha256.json').Hash -ne $expected) { throw 'Manifest mismatch' }
+$files = Get-Content -Raw -Encoding UTF8 -LiteralPath 'release-sha256.json' | ConvertFrom-Json
+foreach ($file in $files.PSObject.Properties) {
+    if ((Get-FileHash -LiteralPath $file.Name).Hash -ne $file.Value) { throw $file.Name }
+}
+~~~
+
+3. Chuẩn bị Python, Node, Java, Neo4j và Ollama theo README. Dùng database trống riêng và các cổng mặc định. Chạy từ thư mục bản sao.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1
+if ($LASTEXITCODE -ne 0) { throw 'Setup.ps1 failed' }
+.\Start.bat
+(Invoke-RestMethod 'http://127.0.0.1:8000/api/health').status
+~~~
+
+4. Xác nhận health là `ready`. Hỏi “Ai là nhà sáng lập Emotiv?”, kiểm hai tên và mở hai dẫn nguồn. Hỏi câu Bách Hóa Xanh ở bảng trên và kiểm bước công ty mẹ. Trong Explorer, chọn một cạnh để đọc nguồn và thời gian. Trong Analytics, kiểm 2.640 nút, 2.731 cạnh và 260 cộng đồng. Sau đó chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Stop.ps1`.
+
+### Đề xuất staging và commit sau nghiệm thu
+
+Từ repo trên nhánh main, kiểm tra danh sách stage sẵn có trước. Nếu có thay đổi đã stage từ trước, người vận hành cần xem chúng trước khi lập commit. Danh sách frontend lấy từ cây mã nguồn giao diện chính thức, tránh đưa cache, build cục bộ và kết quả benchmark vào commit. Các CSV dữ liệu có thể tái tạo bằng script, tuân theo quy tắc bỏ qua hiện hành. Bản build đi trong gói phát hành.
+
+~~~powershell
+Set-Location 'F:\Project\ptmxh'
+git status --short --branch
+git diff --cached --name-status
+$paths = @(
+  '.gitignore','README.md','docs/PROGRESS.md','requirements.txt','requirements.lock.txt',
+  'Setup.ps1','Run.ps1','Stop.ps1','Start.bat',
+  'scripts/launcher.py','scripts/windows_process.py','scripts/prepare_app_release.py','scripts/release-files.txt',
+  'scripts/phase82_rules.py','scripts/remediate_phase82.py','scripts/verify_phase82_runtime.py',
+  'src/vnbizgraph/web.py','src/vnbizgraph/chatbot/answers.py',
+  'tests/test_phase82_remediation.py','tests/test_chatbot_answers.py','tests/test_chatbot_evidence_live.py',
+  'data/processed/nodes.jsonl','data/processed/edges.jsonl','data/processed/evidence.jsonl',
+  'results/phase82_remediation.json','results/chatbot_schema.json','results/neo4j_verification.json',
+  'results/network_analysis.json','results/node_metrics.csv','results/node_metrics.json','results/community_membership.jsonl',
+  'results/figures/largest_component.png','results/figures/relation_distribution.png','results/figures/top_degree.png'
+)
+$frontend = @(git ls-tree -r --name-only 873751f -- frontend)
+if ($LASTEXITCODE -ne 0 -or $frontend.Count -eq 0) { throw 'Frontend tree unavailable' }
+git add -- @paths @frontend
+if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+git diff --cached --check
+git diff --cached --name-status
+git diff --cached --stat
+~~~
+
+Sau khi xem diff đã stage và chấp nhận kết quả hồi quy, lệnh commit đề xuất là `git commit -m "Fix relationship evidence bindings and prepare the Windows application release"`.
+
+## Final release acceptance - 2026-12-09
+
+- Application regression: 488/488 passed, with live tests enabled.
+- Historical semantic evaluator: 29/29 passed separately against the verified original snapshot.
+- Frontend regression: 27/27 passed.
+- Launcher startup, warm start and shutdown verified on the development machine.
+- Launcher path normalization hotfix applied and startup reverified.
+- Final snapshot: e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3
+- Final release: ptmxh-release-final
+- Release inventory: 135 files, 20057368 bytes.
+- Release SHA-256 verification: PASS.
+- Final manifest SHA-256: 24AB7BDDE29F493DE8D1A45D76FF1F482BEF5FD3180D1BF76795838E5DEF8124
+
+The final manifest supersedes the previous release manifest.
+
+Fresh Windows installation and local runtime paths containing Unicode characters after the launcher hotfix remain unverified.
 

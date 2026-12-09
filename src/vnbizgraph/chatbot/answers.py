@@ -288,7 +288,12 @@ class HybridAnswerGenerator:
                 lines.append(" ".join(phrases))
         d = ctx.diagnostics
         paths = result.evidence.paths
-        uncertain = tuple(i for i,p in enumerate(paths) if p.graph_uncertain or p.temporal == "uncertain")
+        binding_conflicts = {r.relationship_id for r in result.evidence.references
+                             if r.disposition == "inconsistent_binding"}
+        uncertain = tuple(i for i, p in enumerate(paths) if p.graph_uncertain or
+                          (p.temporal == "uncertain" and (p.structurally_complete or
+                           result.understanding.temporal.mode != "unspecified" or
+                           binding_conflicts.isdisjoint(p.relationship_ids))))
         unresolved = tuple(i for i, group in groups.items() if any(
             s.claim.attribution == "unresolved_subject" for s in group))
         coverage = AnswerCoverage(len(paths), d.supported_paths, d.retained_paths, tuple(groups), uncertain,
@@ -319,6 +324,8 @@ class HybridAnswerGenerator:
         if not lines:
             status = "insufficient_evidence" if status == "success" else status
             lines.append(_STATES[status])
+            if binding_conflicts:
+                qualifications.append("Có mã chứng cứ trỏ tới nhiều quan hệ. Các liên kết đó chưa thể dùng để dẫn nguồn.")
         elif status == "success" and groups and not any(i not in uncertain for i in groups):
             status = "insufficient_temporal_evidence"
         elif status == "success" and groups and all(i in unresolved for i in groups):

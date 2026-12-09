@@ -1,0 +1,1239 @@
+{
+  "revision": "phase82.1",
+  "parent_sha256": {
+    "nodes.jsonl": "d96dd9e98b2ce5fc23aa4159c086e164e2f476ec723722d36fd2dcd26ddec49d",
+    "edges.jsonl": "1e01dd8e360f0697524f53c9df8e6009f2fb36ff7ac0bc24b13e9893e02dba55",
+    "evidence.jsonl": "6612cfbcca0c785876028a9f3c3ae4c958082881de8d3476458f0f476aebf90d"
+  },
+  "sha256": {
+    "edges.csv": "a8917e197486fbdb1da8db1fdc5edf617fd5ef35f5321b20cc4e7e5df2e2c0af",
+    "edges.jsonl": "414eb8a099e3397d2f25a7ef8db81df76e724e35efab6816b195905a53a0ea23",
+    "evidence.csv": "4f730de582a64cfb8ae66172fb8648778511f948e2f35e6357c4896f93448b7c",
+    "evidence.jsonl": "c3a45c5ad05d3be7e7bbdafd95a098ff31d4fd98920278f41452937abe8f78e9",
+    "nodes.csv": "6fe3b30c30992738f127003c372c49f00b277ee2917023ad05eeb46ce979c252",
+    "nodes.jsonl": "0d0f6d1b9ef800981754753d79c067ccb20b9ab77cf328356a9fc7004717929f"
+  },
+  "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+  "before": {
+    "nodes": 2662,
+    "labels": {
+      "Organization": 1821,
+      "Person": 841
+    },
+    "edges": 2754,
+    "types": {
+      "CHAIRPERSON_OF": 333,
+      "LISTED_ON": 778,
+      "SUBSIDIARY_OF": 530,
+      "FOUNDED": 191,
+      "CEO_OF": 304,
+      "DEPUTY_CEO_OF": 230,
+      "BOARD_MEMBER_OF": 42,
+      "VICE_CHAIRPERSON_OF": 66,
+      "MEMBER_COMPANY_OF": 54,
+      "DIRECTOR_OF": 73,
+      "OWNS": 90,
+      "MERGED_INTO": 1,
+      "PRESIDENT_OF": 12,
+      "ACQUIRED_STAKE_IN": 5,
+      "CODESHARES_WITH": 25,
+      "DIVESTED": 3,
+      "CFO_OF": 9,
+      "COO_OF": 5,
+      "APPOINTED": 2,
+      "ACQUIRED": 1
+    },
+    "evidence": 12504,
+    "referenced_evidence": 9381
+  },
+  "after": {
+    "nodes": 2640,
+    "labels": {
+      "Organization": 1806,
+      "Person": 834
+    },
+    "edges": 2731,
+    "types": {
+      "CHAIRPERSON_OF": 330,
+      "LISTED_ON": 778,
+      "SUBSIDIARY_OF": 526,
+      "FOUNDED": 189,
+      "CEO_OF": 299,
+      "DEPUTY_CEO_OF": 229,
+      "BOARD_MEMBER_OF": 42,
+      "VICE_CHAIRPERSON_OF": 66,
+      "MEMBER_COMPANY_OF": 54,
+      "DIRECTOR_OF": 72,
+      "OWNS": 89,
+      "MERGED_INTO": 1,
+      "PRESIDENT_OF": 7,
+      "ACQUIRED_STAKE_IN": 5,
+      "CODESHARES_WITH": 25,
+      "DIVESTED": 3,
+      "CFO_OF": 8,
+      "COO_OF": 5,
+      "APPOINTED": 2,
+      "ACQUIRED": 1
+    },
+    "evidence": 12530,
+    "referenced_evidence": 9367
+  },
+  "nodes": {
+    "added": [
+      "mention:5f8a3b924213bf96ffcdbe56",
+      "mention:68d6c55ae58b2122db998be4",
+      "mention:7cac939a4a4a1c822311634e",
+      "mention:91e646696e6c66ea95632594",
+      "mention:d8ba531884b2cc9e1696f75b"
+    ],
+    "removed": [
+      "mention:0d944affc9ebd23bf9621130",
+      "mention:1308c732cc3b95cf9a45a213",
+      "mention:1342ef9cdcfab670c2da6e84",
+      "mention:166ca446be58e0358c45809f",
+      "mention:22b3dc0afcd3870960d7961f",
+      "mention:2ecb594933debfc2bd861d64",
+      "mention:34441bfe5f98223e79131d80",
+      "mention:3abe130f9f66824ea3a389a4",
+      "mention:444bd528f25571404c0cb036",
+      "mention:4eff7160467a7b37e4654b1b",
+      "mention:5ba7a6097b60d7f902d3decd",
+      "mention:6107579b176ba377d2b521f1",
+      "mention:6e84f91d1eac5e026335dd44",
+      "mention:869680ddb13aaee37642d041",
+      "mention:8722512e1ff5b93c4a257787",
+      "mention:a43297451904d8cd974f7683",
+      "mention:aee568f7725834bc0c3326a5",
+      "mention:baebb42b2bbb516f16ffd16f",
+      "mention:c9d4aaf38d1ed4f1ccf8f460",
+      "mention:d96058273525c978f965c47f",
+      "mention:e04ca57031c474a101eeda5d",
+      "mention:fc8c8c9122b32ca1faa74314",
+      "wp:en:5725878",
+      "wp:en:67377",
+      "wp:en:80063",
+      "wp:vi:14076766",
+      "wp:vi:242981"
+    ],
+    "modified": [
+      "mention:0d4758ff8fb63b917cc6d52f",
+      "mention:3958e9d235995fdd46de8a19",
+      "mention:87ba4e8b70c421987b588eac",
+      "mention:9136052e694f47d352244380",
+      "mention:a53bc06de5d622db47c2d72f",
+      "mention:aa0f0111410e5eb7233c6722",
+      "wp:en:33158192",
+      "wp:en:47365548",
+      "wp:en:50965028",
+      "wp:vi:438343"
+    ]
+  },
+  "edges": {
+    "added": [
+      "edge:0ebb834b7c0f1b69c1793c68",
+      "edge:28799afcc387be73ec259f02",
+      "edge:30bba9bfd3ebb908a24b99a0",
+      "edge:69dbe3c95089898aaad64173",
+      "edge:869019328517c27266ab81b8",
+      "edge:9a16028c5082722f43def63d",
+      "edge:9bf05cbae09a6edb23d4a9d3",
+      "edge:add778821257fe8199842282",
+      "edge:c0f4b53170c2bde2499d16f1",
+      "edge:cc43d34e6ab7f5988cda1905",
+      "edge:d8acf30921cceecdc65966e5",
+      "edge:e7d80b5dcf45f36c5822a032"
+    ],
+    "removed": [
+      "edge:056bd5fe5f5ab4fbd458ce34",
+      "edge:12a2b703d0c9374a2e2e8855",
+      "edge:1424714ac0ac1fc652ddd95c",
+      "edge:16d419ffb3fac9a8fec25507",
+      "edge:19af2950e75796883c799a9f",
+      "edge:280f9cd24e885e2142faf05c",
+      "edge:28947707a6be83f37065662c",
+      "edge:38627f0811a451b59045a34f",
+      "edge:476840242e534a9161c27bca",
+      "edge:4ada14c7e01744be2c872d85",
+      "edge:4e3d2535419213c3ebf96216",
+      "edge:5a7de3f12e6fcd61c6f493fc",
+      "edge:5d490d07d9e9842419235ba9",
+      "edge:5dd04aa76b70e959ca325aa6",
+      "edge:5df148257de4094835eb8a6e",
+      "edge:5fc699d9f5b4976da46f630b",
+      "edge:6a4b59153acc794845010460",
+      "edge:70335dcb98042e666ad723d7",
+      "edge:84ff7f72c7f6a8efc900f0bc",
+      "edge:894462a0a55c811dffb0317b",
+      "edge:8ee616f63cf8d06bc58ab125",
+      "edge:92b3bda2be16d7ddcc7419b2",
+      "edge:9fbffe28e05ca94639b90939",
+      "edge:a04d303ef8a8b5166229a60a",
+      "edge:b659dd35c6308839b6ef3558",
+      "edge:be719be6cbadbd8d44edb063",
+      "edge:bf6a2bac520e2bf4ad53de0c",
+      "edge:c15d805ce2fb228a8e8b4bfb",
+      "edge:c74fc95c5fd110bef77f871b",
+      "edge:c823080a3027fc01fb8b3617",
+      "edge:dba4da1a3c72bb50eb549dd7",
+      "edge:e1ba96618ccb0b9b068fe722",
+      "edge:e728b1f53396ad86ac939f41",
+      "edge:fb94440de97ccf500eebd952",
+      "edge:fc850169c7860b0a0bc468c8"
+    ],
+    "modified": [
+      "edge:0d35e02fb42bbc87a6be29a3",
+      "edge:29f9263b4ca3c374983c5409",
+      "edge:2ff348e6a8a03f82486d6842",
+      "edge:57aab8a9cdc6aee5c4bf1606",
+      "edge:58c2d1adbcd62cfa3a8affa5",
+      "edge:58eb7ad1ae726c038f1628b0",
+      "edge:8654067c799aad63a4136e21",
+      "edge:a5af1277d7d31aa37b382b1a",
+      "edge:a9615209ce58babb40be6ece",
+      "edge:aa8949812a4f66bc2c0f3411",
+      "edge:b8b9ca0070bd5732d920ae0d",
+      "edge:c5aacf0a1cb3940fc2ec0739",
+      "edge:cf2d1695476a2b494d6184c2",
+      "edge:d05e88f5cf726cbd1f4dbc63",
+      "edge:f12781d4782ac0eee15724f7"
+    ]
+  },
+  "retired_nodes": {
+    "mention:0d944affc9ebd23bf9621130": "FPT Group",
+    "mention:1308c732cc3b95cf9a45a213": "ACB Securities, ACB Leasing, ACB Real Estate",
+    "mention:1342ef9cdcfab670c2da6e84": "HDBank",
+    "mention:166ca446be58e0358c45809f": "Sovico, HDBank",
+    "mention:22b3dc0afcd3870960d7961f": "thường trực HĐQT HDBank",
+    "mention:2ecb594933debfc2bd861d64": "AVG trong thương vụ Mobifone mua AVG",
+    "mention:34441bfe5f98223e79131d80": "Mme. Dang Thi Hoang Yen",
+    "mention:3abe130f9f66824ea3a389a4": "Vietnam from 2006 to 2011",
+    "mention:444bd528f25571404c0cb036": "the People's Committee of Hồ Chí Minh City (equivalent to a mayor) from 1978 to 1985",
+    "mention:4eff7160467a7b37e4654b1b": "Công ty TNHH Truyền hình kĩ thuật số miền Nam",
+    "mention:5ba7a6097b60d7f902d3decd": "the People's Committee of Da Nang City",
+    "mention:6107579b176ba377d2b521f1": "Angkor Dairy Products Co., LTD, Phmon Penh, Cambodia. Producter of major Cambodian dairy brand Angkormilk",
+    "mention:6e84f91d1eac5e026335dd44": "công thương Liên khu 3-4",
+    "mention:869680ddb13aaee37642d041": "Angkor Dairy Products Co., LTD, Phmon Penh, Cambodia. Producer of major Cambodian dairy brand Angkormilk",
+    "mention:8722512e1ff5b93c4a257787": "Nguyễn Việt Quang.",
+    "mention:a43297451904d8cd974f7683": "Vietnam from 2011 to 2016",
+    "mention:aee568f7725834bc0c3326a5": "See § Subsidiaries",
+    "mention:baebb42b2bbb516f16ffd16f": "Jim DeLuca",
+    "mention:c9d4aaf38d1ed4f1ccf8f460": "James Benjamin DeLuca",
+    "mention:d96058273525c978f965c47f": "Boeing Commercial Airplanes Ray Conner đại diện ký kết",
+    "mention:e04ca57031c474a101eeda5d": "Sovico Holdings, HDBank",
+    "mention:fc8c8c9122b32ca1faa74314": "HĐTV Mobifone",
+    "wp:en:5725878": "Nguyễn Minh Triết",
+    "wp:en:67377": "Hồ Chí Minh",
+    "wp:en:80063": "Lê Đức Thọ",
+    "wp:vi:14076766": "Nguyễn Thị Lan Anh (nhà báo)",
+    "wp:vi:242981": "Quang Vinh (ca sĩ)"
+  },
+  "evidence_changes": 26,
+  "binding_mappings": [
+    {
+      "source_evidence_id": "ev:06c19fb20345c3ef1a06b330",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:22066e31d890f5501e944637",
+      "edge_id": "edge:9bf05cbae09a6edb23d4a9d3"
+    },
+    {
+      "source_evidence_id": "ev:06c19fb20345c3ef1a06b330",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:1b9f8ed08801962cda8cc3bf",
+      "edge_id": "edge:cc43d34e6ab7f5988cda1905"
+    },
+    {
+      "source_evidence_id": "ev:0981e5e88c38728562b2beb7",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:f08a1a9c9eb7f9ba412dd47e",
+      "edge_id": "edge:9bf05cbae09a6edb23d4a9d3"
+    },
+    {
+      "source_evidence_id": "ev:0981e5e88c38728562b2beb7",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:a240dc1303646acae6e3f2c4",
+      "edge_id": "edge:cc43d34e6ab7f5988cda1905"
+    },
+    {
+      "source_evidence_id": "ev:11aa81e1c0b07977883187b1",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:bd2c0aa1ea66d4984415a85e",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:11d14f71eaef0c72efb2c3b6",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:a317fb5817593b1697cb7230",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:13a85e6b4dcc17049b8387c1",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:aacd4293c89b9721e62df08b",
+      "edge_id": "edge:9bf05cbae09a6edb23d4a9d3"
+    },
+    {
+      "source_evidence_id": "ev:13a85e6b4dcc17049b8387c1",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:8f688576c6a5ffc238d30a5f",
+      "edge_id": "edge:cc43d34e6ab7f5988cda1905"
+    },
+    {
+      "source_evidence_id": "ev:22b81a0fba6fc136dcd0cc7f",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:3a9089b973733b6d1cdde35c",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:268bce445b20619fb7936a30",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:042612005faa812be4a20d9c",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:2ddf5c03459abc622570a7df",
+      "original_id_owner": "edge:e1a1b4fd6a06f419f1002c92",
+      "binding_id": "ev:dec95d4aac58bb21768c48d5",
+      "edge_id": "edge:869019328517c27266ab81b8"
+    },
+    {
+      "source_evidence_id": "ev:38bf7d1d39b36b1d9eaf2ff8",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:1c8f584e6c322359b906274c",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:3d150a92c3c4ab4305399ead",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:e61e3415dcf2353797f8f5d0",
+      "edge_id": "edge:9bf05cbae09a6edb23d4a9d3"
+    },
+    {
+      "source_evidence_id": "ev:3d150a92c3c4ab4305399ead",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:f0f2c66bc4b3912010a6e8be",
+      "edge_id": "edge:cc43d34e6ab7f5988cda1905"
+    },
+    {
+      "source_evidence_id": "ev:5910f3f524dad318707c39ae",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:f8b203f9032d6b85e50b3685",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:6a04a8aa848b28fb885a2f91",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:1e55757d4dfc862d95641845",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:9173a3aad623d226dc990a83",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:f8e69991f5a05c3e3e26106d",
+      "edge_id": "edge:9bf05cbae09a6edb23d4a9d3"
+    },
+    {
+      "source_evidence_id": "ev:9173a3aad623d226dc990a83",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:a1304a13a85b5f7b3a39dc94",
+      "edge_id": "edge:cc43d34e6ab7f5988cda1905"
+    },
+    {
+      "source_evidence_id": "ev:9a96d979fa704c442fd28f7a",
+      "original_id_owner": "edge:fec94aa6e4d7a12a14c4a52a",
+      "binding_id": "ev:c63056792f0474aaaa08e319",
+      "edge_id": "edge:c0f4b53170c2bde2499d16f1"
+    },
+    {
+      "source_evidence_id": "ev:d5eca1fe66cfab79010541c6",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:d8139a18012c92b7290443ac",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:d623e67876622fa828f7d2f9",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:fc8671bd85ccf3a2ed18a3d2",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:e73acc7f9d178f7ec1c35a0b",
+      "original_id_owner": "edge:28799afcc387be73ec259f02",
+      "binding_id": "ev:219c4293f0bd093fbacd6749",
+      "edge_id": "edge:c5aacf0a1cb3940fc2ec0739"
+    },
+    {
+      "source_evidence_id": "ev:f0f204e8a9a9588603ee8e6f",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:dcf081624feacb84e793c0b3",
+      "edge_id": "edge:9bf05cbae09a6edb23d4a9d3"
+    },
+    {
+      "source_evidence_id": "ev:f0f204e8a9a9588603ee8e6f",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:9876976eea9191c5e6d7005c",
+      "edge_id": "edge:cc43d34e6ab7f5988cda1905"
+    },
+    {
+      "source_evidence_id": "ev:fb1009ac75bcec088b747c22",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:006e8c77f89d21d38380a923",
+      "edge_id": "edge:9bf05cbae09a6edb23d4a9d3"
+    },
+    {
+      "source_evidence_id": "ev:fb1009ac75bcec088b747c22",
+      "original_id_owner": "edge:0ebb834b7c0f1b69c1793c68",
+      "binding_id": "ev:f5c187cd6f762b1aba1f1402",
+      "edge_id": "edge:cc43d34e6ab7f5988cda1905"
+    }
+  ],
+  "newly_unreferenced_archived_evidence": [
+    "ev:021583ab48c6583174507c5a",
+    "ev:04f428d12ac42cd7f25f9f6b",
+    "ev:05a9f2836df4d104f14df009",
+    "ev:0e4b7987d546a3e80dc2bd2d",
+    "ev:0e9f6cccd502c80282360122",
+    "ev:120d0eaa81419ffde04ad861",
+    "ev:13b0d6bf41065b3708b391ba",
+    "ev:18aa0a511a3578d78f488005",
+    "ev:2533faad31b4670d63cabf5e",
+    "ev:29f529c0bf258f2a9c3ba45f",
+    "ev:372bba89f7c5a5010cc3a1cf",
+    "ev:3ef6f3e2db539b52fe780d77",
+    "ev:488f014d2314f6b1239fc280",
+    "ev:5470ddc01531d50c552bd484",
+    "ev:624cb234f50c0f19511142bb",
+    "ev:67c67541dc2709d5b874f447",
+    "ev:6dcaff916804c32fcbe37a54",
+    "ev:70ee299018f27916c7476ee6",
+    "ev:735348d333471e5ae2147d7a",
+    "ev:7739c3f5e39980aab02af669",
+    "ev:7d9e7c61b058fcab223a34bd",
+    "ev:80ca2af27138aa81a2d9655d",
+    "ev:835ec4a7d935bd233b31cf89",
+    "ev:876b5b5ed99c8abe304f524a",
+    "ev:8796665cc388bb043194e96c",
+    "ev:8c0d1a70678f879f5c9d027c",
+    "ev:9abe4aea47f3314f14465659",
+    "ev:a62f61599cd9cc76ce924b20",
+    "ev:a6871f00f2425a159c9a7028",
+    "ev:a7892a7dbeeecc5c2dac5a31",
+    "ev:ade37cbe570f9a69e89b0fed",
+    "ev:b01d66a8a59993425872dbe2",
+    "ev:b8c7df45130230bda0d72a7a",
+    "ev:bcc237792a8f5ca6332b565a",
+    "ev:c209d5b09ff233b0d2f52e1d",
+    "ev:d2b688b0c95fe7d62b2484ca",
+    "ev:dec133470d2c5a6b3e06892f",
+    "ev:e103a50cb7627d34383ff7a8",
+    "ev:f96cc18b7920a13b42a4abf5",
+    "ev:fafe20383afe321266eec966"
+  ],
+  "operations": [
+    {
+      "old_edge": "edge:1424714ac0ac1fc652ddd95c",
+      "old_triple": [
+        "wp:en:30542159",
+        "PRESIDENT_OF",
+        "mention:a43297451904d8cd974f7683"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:120d0eaa81419ffde04ad861"
+      ],
+      "reason": "President of Vietnam, 2011–2016."
+    },
+    {
+      "old_edge": "edge:5fc699d9f5b4976da46f630b",
+      "old_triple": [
+        "wp:en:5725878",
+        "PRESIDENT_OF",
+        "mention:3abe130f9f66824ea3a389a4"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:372bba89f7c5a5010cc3a1cf",
+        "ev:e103a50cb7627d34383ff7a8",
+        "ev:fafe20383afe321266eec966"
+      ],
+      "reason": "President of Vietnam, 2006–2011."
+    },
+    {
+      "old_edge": "edge:4e3d2535419213c3ebf96216",
+      "old_triple": [
+        "wp:en:15269295",
+        "PRESIDENT_OF",
+        "mention:5ba7a6097b60d7f902d3decd"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:b8c7df45130230bda0d72a7a",
+        "ev:0e4b7987d546a3e80dc2bd2d"
+      ],
+      "reason": "President of the Da Nang People's Committee."
+    },
+    {
+      "old_edge": "edge:280f9cd24e885e2142faf05c",
+      "old_triple": [
+        "wp:en:80063",
+        "CHAIRPERSON_OF",
+        "mention:444bd528f25571404c0cb036"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:67c67541dc2709d5b874f447",
+        "ev:8c0d1a70678f879f5c9d027c",
+        "ev:624cb234f50c0f19511142bb",
+        "ev:7739c3f5e39980aab02af669",
+        "ev:04f428d12ac42cd7f25f9f6b",
+        "ev:488f014d2314f6b1239fc280",
+        "ev:b01d66a8a59993425872dbe2",
+        "ev:6dcaff916804c32fcbe37a54"
+      ],
+      "reason": "City committee chair; the passage names Mai Chí Thọ."
+    },
+    {
+      "old_edge": "edge:b659dd35c6308839b6ef3558",
+      "old_triple": [
+        "wp:en:67377",
+        "OWNS",
+        "wp:vi:19797518"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:c209d5b09ff233b0d2f52e1d",
+        "ev:a7892a7dbeeecc5c2dac5a31",
+        "ev:2533faad31b4670d63cabf5e"
+      ],
+      "reason": "Owner field names the municipal People's Committee. This is a public body."
+    },
+    {
+      "old_edge": "edge:c823080a3027fc01fb8b3617",
+      "old_triple": [
+        "wp:en:67377",
+        "DIRECTOR_OF",
+        "mention:6e84f91d1eac5e026335dd44"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:ade37cbe570f9a69e89b0fed",
+        "ev:735348d333471e5ae2147d7a",
+        "ev:70ee299018f27916c7476ee6",
+        "ev:3ef6f3e2db539b52fe780d77"
+      ],
+      "reason": "Government office held by Vũ Đình Huỳnh; Hồ Chí Minh is mentioned as his superior."
+    },
+    {
+      "old_edge": "edge:70335dcb98042e666ad723d7",
+      "old_triple": [
+        "wp:en:67377",
+        "FOUNDED",
+        "mention:4eff7160467a7b37e4654b1b"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:bcc237792a8f5ca6332b565a"
+      ],
+      "reason": "Two broadcasters founded the company. The city is part of a broadcaster's name."
+    },
+    {
+      "old_edge": "edge:e728b1f53396ad86ac939f41",
+      "old_triple": [
+        "mention:aee568f7725834bc0c3326a5",
+        "SUBSIDIARY_OF",
+        "wp:en:57374624"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:9abe4aea47f3314f14465659",
+        "ev:d2b688b0c95fe7d62b2484ca",
+        "ev:876b5b5ed99c8abe304f524a",
+        "ev:29f529c0bf258f2a9c3ba45f"
+      ],
+      "reason": "Infobox points to an article section. It supplies no subsidiary name."
+    },
+    {
+      "old_edge": "edge:8ee616f63cf8d06bc58ab125",
+      "old_triple": [
+        "wp:en:14551237",
+        "SUBSIDIARY_OF",
+        "mention:166ca446be58e0358c45809f"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:7d9e7c61b058fcab223a34bd",
+        "ev:835ec4a7d935bd233b31cf89",
+        "ev:a6871f00f2425a159c9a7028"
+      ],
+      "reason": "Multi-owner parent field does not establish individual control."
+    },
+    {
+      "old_edge": "edge:bf6a2bac520e2bf4ad53de0c",
+      "old_triple": [
+        "wp:en:14551237",
+        "SUBSIDIARY_OF",
+        "mention:e04ca57031c474a101eeda5d"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:0e9f6cccd502c80282360122",
+        "ev:05a9f2836df4d104f14df009",
+        "ev:80ca2af27138aa81a2d9655d",
+        "ev:8796665cc388bb043194e96c",
+        "ev:f96cc18b7920a13b42a4abf5",
+        "ev:dec133470d2c5a6b3e06892f",
+        "ev:021583ab48c6583174507c5a",
+        "ev:18aa0a511a3578d78f488005",
+        "ev:5470ddc01531d50c552bd484",
+        "ev:13b0d6bf41065b3708b391ba"
+      ],
+      "reason": "Multi-owner parent field does not establish individual control."
+    },
+    {
+      "old_edge": "edge:92b3bda2be16d7ddcc7419b2",
+      "old_triple": [
+        "wp:en:36620183",
+        "PRESIDENT_OF",
+        "wp:en:2692786"
+      ],
+      "replacement_edges": [],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:a62f61599cd9cc76ce924b20"
+      ],
+      "reason": "Gérald Marie's biography describes the European division presidency only."
+    },
+    {
+      "node": "mention:91e646696e6c66ea95632594",
+      "reason": "New typed name in cited relationship field or sentence.",
+      "evidence": [
+        "ev:ff758c304f3b67a7ac877d96"
+      ]
+    },
+    {
+      "old_edge": "edge:056bd5fe5f5ab4fbd458ce34",
+      "old_triple": [
+        "wp:en:67377",
+        "CEO_OF",
+        "mention:b15a166591bb0191f8657964"
+      ],
+      "replacement_edges": [
+        "edge:d8acf30921cceecdc65966e5"
+      ],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:ff758c304f3b67a7ac877d96"
+      ],
+      "reason": "The sentence identifies the resident of HCMC as Ngô Xuân Tiệc and names his CEO role. HCMC occurs in his address."
+    },
+    {
+      "old_edge": "edge:894462a0a55c811dffb0317b",
+      "old_triple": [
+        "wp:en:67377",
+        "FOUNDED",
+        "mention:71ee8f3426ae7847552350f4"
+      ],
+      "replacement_edges": [
+        "edge:8654067c799aad63a4136e21"
+      ],
+      "coalesced_into": [
+        "edge:8654067c799aad63a4136e21"
+      ],
+      "evidence": [
+        "ev:507c8e5b930c32ee7dd4834a",
+        "ev:5871299c88b26575f9ec1d2e",
+        "ev:be98f82ad1930ea20fdacbdc",
+        "ev:d1e36a72594160891685a1ff",
+        "ev:4a6a182dfdcd24c14fd44567"
+      ],
+      "reason": "Bùi Thành Nhơn's biography and the existing named founder observation identify him."
+    },
+    {
+      "old_edge": "edge:5dd04aa76b70e959ca325aa6",
+      "old_triple": [
+        "wp:en:49925133",
+        "CEO_OF",
+        "mention:d96058273525c978f965c47f"
+      ],
+      "replacement_edges": [
+        "edge:0d35e02fb42bbc87a6be29a3"
+      ],
+      "coalesced_into": [
+        "edge:0d35e02fb42bbc87a6be29a3"
+      ],
+      "evidence": [
+        "ev:218ebf4d246322a3fb46963c"
+      ],
+      "reason": "The signing sentence pairs Nguyễn Thị Phương Thảo with Vietjet and Ray Conner with Boeing."
+    },
+    {
+      "old_edge": "edge:fb94440de97ccf500eebd952",
+      "old_triple": [
+        "wp:en:48995515",
+        "CEO_OF",
+        "mention:77e5bb7609d631c996e2d7b8"
+      ],
+      "replacement_edges": [
+        "edge:e7d80b5dcf45f36c5822a032"
+      ],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:2ead99c286fdc1a0c73e17de",
+        "ev:02da98541425a74b2cf30abc",
+        "ev:d740b1c2a2fc45820ae31d34"
+      ],
+      "reason": "She refers to Lê Hoàng Diệp Thảo in her biography. Her spouse is named separately."
+    },
+    {
+      "old_edge": "edge:fc850169c7860b0a0bc468c8",
+      "old_triple": [
+        "wp:en:48995515",
+        "CHAIRPERSON_OF",
+        "mention:77e5bb7609d631c996e2d7b8"
+      ],
+      "replacement_edges": [
+        "edge:add778821257fe8199842282"
+      ],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:5d3a594343f656ea6ebedc7a",
+        "ev:4db6dea3b8f08fb5db83b63c"
+      ],
+      "reason": "She refers to Lê Hoàng Diệp Thảo in her biography. Her spouse is named separately."
+    },
+    {
+      "old_edge": "edge:12a2b703d0c9374a2e2e8855",
+      "old_triple": [
+        "wp:en:67630733",
+        "CEO_OF",
+        "wp:en:27635305"
+      ],
+      "replacement_edges": [
+        "edge:aa8949812a4f66bc2c0f3411"
+      ],
+      "coalesced_into": [
+        "edge:aa8949812a4f66bc2c0f3411"
+      ],
+      "evidence": [
+        "ev:043dc737760b51a8fcd35d3a",
+        "ev:e3041180de8298026af3d3b3",
+        "ev:74d0beeed39cf2dd9857dc84",
+        "ev:2e9f628ada34f64a6d0aae5c"
+      ],
+      "reason": "He refers to Đặng Lê Nguyên Vũ. His spouse appears in a parenthetical about co-founding."
+    },
+    {
+      "old_edge": "edge:5a7de3f12e6fcd61c6f493fc",
+      "old_triple": [
+        "wp:en:67630733",
+        "PRESIDENT_OF",
+        "wp:en:27635305"
+      ],
+      "replacement_edges": [
+        "edge:b8b9ca0070bd5732d920ae0d"
+      ],
+      "coalesced_into": [
+        "edge:b8b9ca0070bd5732d920ae0d"
+      ],
+      "evidence": [
+        "ev:2a4a3637e929d7180360d328",
+        "ev:d7fc3d2cfb0cd69d91d67601",
+        "ev:3b5a115dd982603035496d8c",
+        "ev:7b81b2477a9655415ccd8142"
+      ],
+      "reason": "He refers to Đặng Lê Nguyên Vũ. His spouse appears in a parenthetical about co-founding."
+    },
+    {
+      "add_edge": "edge:869019328517c27266ab81b8",
+      "reason": "Her biography explicitly says founder and CEO of King Coffee.",
+      "evidence": [
+        "ev:2ddf5c03459abc622570a7df"
+      ]
+    },
+    {
+      "old_edge": "edge:28947707a6be83f37065662c",
+      "old_triple": [
+        "wp:vi:242981",
+        "FOUNDED",
+        "wp:en:64148901"
+      ],
+      "replacement_edges": [
+        "edge:a5af1277d7d31aa37b382b1a"
+      ],
+      "coalesced_into": [
+        "edge:a5af1277d7d31aa37b382b1a"
+      ],
+      "evidence": [
+        "ev:5290be68b3c4298bb661334f",
+        "ev:8259f82edfb9210147816361",
+        "ev:dfbd7049b7b14ef8a3fe6ccd",
+        "ev:bc27667ba27f4764dbcdf181",
+        "ev:7505fd9e9165ffd154740fb4"
+      ],
+      "reason": "Techcombank founder field links Hoàng Quang Vinh. The singer's page names Trần Quang Vinh."
+    },
+    {
+      "old_edge": "edge:e1ba96618ccb0b9b068fe722",
+      "old_triple": [
+        "wp:vi:242981",
+        "DEPUTY_CEO_OF",
+        "wp:vi:19679867"
+      ],
+      "replacement_edges": [
+        "edge:29f9263b4ca3c374983c5409"
+      ],
+      "coalesced_into": [
+        "edge:29f9263b4ca3c374983c5409"
+      ],
+      "evidence": [
+        "ev:4745d6be3b910a3645de77fc"
+      ],
+      "reason": "The linked name and SHB's own leadership list agree on Đỗ Quang Vinh."
+    },
+    {
+      "node": "mention:aa0f0111410e5eb7233c6722",
+      "old_name": "Nguyen Thị Lan Anh",
+      "name": "Nguyễn Thị Lan Anh",
+      "reason": "Normalize the name to its sourced spelling and boundaries.",
+      "source_revisions": [
+        "https://en.wikipedia.org/w/index.php?oldid=1383076464"
+      ]
+    },
+    {
+      "old_edge": "edge:476840242e534a9161c27bca",
+      "old_triple": [
+        "wp:vi:14076766",
+        "CFO_OF",
+        "wp:en:58580928"
+      ],
+      "replacement_edges": [
+        "edge:58eb7ad1ae726c038f1628b0"
+      ],
+      "coalesced_into": [
+        "edge:58eb7ad1ae726c038f1628b0"
+      ],
+      "evidence": [
+        "ev:c68fb839a710c84b87b40d7b"
+      ],
+      "reason": "Two revisions of VinFast's CFO field differ only in the spelling of Nguyễn. Neither identifies the journalist."
+    },
+    {
+      "old_edge": "edge:c15d805ce2fb228a8e8b4bfb",
+      "old_triple": [
+        "mention:c9d4aaf38d1ed4f1ccf8f460",
+        "CEO_OF",
+        "wp:en:58580928"
+      ],
+      "replacement_edges": [
+        "edge:58c2d1adbcd62cfa3a8affa5"
+      ],
+      "coalesced_into": [
+        "edge:58c2d1adbcd62cfa3a8affa5"
+      ],
+      "evidence": [
+        "ev:3f34a8ac587f7e7f616e8651"
+      ],
+      "reason": "VinFast links [[James Benjamin DeLuca|James Deluca]]."
+    },
+    {
+      "merged_node": "mention:c9d4aaf38d1ed4f1ccf8f460",
+      "canonical_node": "mention:0d4758ff8fb63b917cc6d52f",
+      "reason": "VinFast links [[James Benjamin DeLuca|James Deluca]]."
+    },
+    {
+      "old_edge": "edge:84ff7f72c7f6a8efc900f0bc",
+      "old_triple": [
+        "mention:baebb42b2bbb516f16ffd16f",
+        "CEO_OF",
+        "wp:en:58580928"
+      ],
+      "replacement_edges": [
+        "edge:58c2d1adbcd62cfa3a8affa5"
+      ],
+      "coalesced_into": [
+        "edge:58c2d1adbcd62cfa3a8affa5"
+      ],
+      "evidence": [
+        "ev:7f788d67c94ced8e281e06f6",
+        "ev:3ee8252ff310a76fdb9e0e28"
+      ],
+      "reason": "VinFast revision 874764285 names Jim DeLuca as CEO and James DeLuca as general director in the 2018 caption."
+    },
+    {
+      "merged_node": "mention:baebb42b2bbb516f16ffd16f",
+      "canonical_node": "mention:0d4758ff8fb63b917cc6d52f",
+      "reason": "VinFast revision 874764285 names Jim DeLuca as CEO and James DeLuca as general director in the 2018 caption."
+    },
+    {
+      "old_edge": "edge:c74fc95c5fd110bef77f871b",
+      "old_triple": [
+        "mention:34441bfe5f98223e79131d80",
+        "FOUNDED",
+        "wp:en:32850338"
+      ],
+      "replacement_edges": [
+        "edge:cf2d1695476a2b494d6184c2"
+      ],
+      "coalesced_into": [
+        "edge:cf2d1695476a2b494d6184c2"
+      ],
+      "evidence": [
+        "ev:6bcf68830ed30f1faea376ca",
+        "ev:259869c6e945294b9f105fc9",
+        "ev:d7cdbd3aa5a04a43e110787e",
+        "ev:f35963f40ebcee1514d6faa0",
+        "ev:20e6d0aa71f73ae6d421a9cb",
+        "ev:74a34eed57985c39c135372e",
+        "ev:9d58484cad7f52f07100915d",
+        "ev:647ac9f63ce9fd1a53ca5dce"
+      ],
+      "reason": "The founder field links Dang Thi Hoang Yen. Mme. is an honorific."
+    },
+    {
+      "merged_node": "mention:34441bfe5f98223e79131d80",
+      "canonical_node": "wp:en:33158192",
+      "reason": "The founder field links Dang Thi Hoang Yen. Mme. is an honorific."
+    },
+    {
+      "old_edge": "edge:5d490d07d9e9842419235ba9",
+      "old_triple": [
+        "wp:vi:7454992",
+        "SUBSIDIARY_OF",
+        "mention:1342ef9cdcfab670c2da6e84"
+      ],
+      "replacement_edges": [
+        "edge:9a16028c5082722f43def63d"
+      ],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:4af09883487ef43a5614561a",
+        "ev:b22761efd81adc852100feb4",
+        "ev:090b4adc990c0d125bd19406",
+        "ev:7844d5fe073d9c901a1aa439",
+        "ev:1ace58700ff9fb028b1ebf11",
+        "ev:e7f741a4cabe6575f268039d"
+      ],
+      "reason": "HDBank appears in the legal-name node's sourced alias."
+    },
+    {
+      "merged_node": "mention:1342ef9cdcfab670c2da6e84",
+      "canonical_node": "wp:vi:438343",
+      "reason": "HDBank appears in the legal-name node's sourced alias."
+    },
+    {
+      "old_edge": "edge:dba4da1a3c72bb50eb549dd7",
+      "old_triple": [
+        "wp:en:49297542",
+        "SUBSIDIARY_OF",
+        "mention:0d944affc9ebd23bf9621130"
+      ],
+      "replacement_edges": [
+        "edge:a9615209ce58babb40be6ece"
+      ],
+      "coalesced_into": [
+        "edge:a9615209ce58babb40be6ece"
+      ],
+      "evidence": [
+        "ev:f98414c904ad1516ece64c81",
+        "ev:b034a2b3c2bb51c1100f6923",
+        "ev:d2a574c73d5d26d4f7ad9187",
+        "ev:f8fffacfdd726e69175e6533",
+        "ev:47d1e41717e17e01ac17b5c9"
+      ],
+      "reason": "FPT Software revision 746169389 directly links [[FPT Group|FPT Corporation]]."
+    },
+    {
+      "merged_node": "mention:0d944affc9ebd23bf9621130",
+      "canonical_node": "wp:en:47365548",
+      "reason": "FPT Software revision 746169389 directly links [[FPT Group|FPT Corporation]]."
+    },
+    {
+      "old_edge": "edge:38627f0811a451b59045a34f",
+      "old_triple": [
+        "mention:8722512e1ff5b93c4a257787",
+        "CEO_OF",
+        "wp:en:57374624"
+      ],
+      "replacement_edges": [
+        "edge:57aab8a9cdc6aee5c4bf1606"
+      ],
+      "coalesced_into": [
+        "edge:57aab8a9cdc6aee5c4bf1606"
+      ],
+      "evidence": [
+        "ev:adc17b068ed2944c7a7eb292",
+        "ev:7dd8eb533dbd8e90a6ef2c65",
+        "ev:6b4a1008fe9aee03aa4f9173",
+        "ev:ef770be0c9f6866c8cd456e9",
+        "ev:3598c466bfd4a358fcf1efa2"
+      ],
+      "reason": "The Vingroup CEO list puts the period outside the Nguyễn Việt Quang wikilink."
+    },
+    {
+      "merged_node": "mention:8722512e1ff5b93c4a257787",
+      "canonical_node": "mention:87ba4e8b70c421987b588eac",
+      "reason": "The Vingroup CEO list puts the period outside the Nguyễn Việt Quang wikilink."
+    },
+    {
+      "old_edge": "edge:9fbffe28e05ca94639b90939",
+      "old_triple": [
+        "wp:en:49925133",
+        "VICE_CHAIRPERSON_OF",
+        "mention:22b3dc0afcd3870960d7961f"
+      ],
+      "replacement_edges": [
+        "edge:69dbe3c95089898aaad64173"
+      ],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:369f4bf7fe10981d1653e206"
+      ],
+      "reason": "Phó Chủ tịch thường trực HĐQT is the title. The organization link is HDBank."
+    },
+    {
+      "old_edge": "edge:be719be6cbadbd8d44edb063",
+      "old_triple": [
+        "mention:e04ca57031c474a101eeda5d",
+        "OWNS",
+        "wp:en:14551237"
+      ],
+      "replacement_edges": [
+        "edge:c5aacf0a1cb3940fc2ec0739",
+        "edge:28799afcc387be73ec259f02"
+      ],
+      "coalesced_into": [
+        "edge:c5aacf0a1cb3940fc2ec0739"
+      ],
+      "evidence": [
+        "ev:6a04a8aa848b28fb885a2f91",
+        "ev:38bf7d1d39b36b1d9eaf2ff8",
+        "ev:11d14f71eaef0c72efb2c3b6",
+        "ev:5910f3f524dad318707c39ae",
+        "ev:22b81a0fba6fc136dcd0cc7f",
+        "ev:268bce445b20619fb7936a30",
+        "ev:d623e67876622fa828f7d2f9",
+        "ev:d5eca1fe66cfab79010541c6",
+        "ev:e73acc7f9d178f7ec1c35a0b",
+        "ev:11aa81e1c0b07977883187b1"
+      ],
+      "reason": "The ownership sentence lists Sovico Holdings and HDBank separately, without percentages."
+    },
+    {
+      "node": "mention:5f8a3b924213bf96ffcdbe56",
+      "reason": "New typed name in cited relationship field or sentence.",
+      "evidence": [
+        "ev:f0f204e8a9a9588603ee8e6f"
+      ]
+    },
+    {
+      "node": "mention:d8ba531884b2cc9e1696f75b",
+      "reason": "New typed name in cited relationship field or sentence.",
+      "evidence": [
+        "ev:f0f204e8a9a9588603ee8e6f"
+      ]
+    },
+    {
+      "node": "mention:68d6c55ae58b2122db998be4",
+      "reason": "New typed name in cited relationship field or sentence.",
+      "evidence": [
+        "ev:f0f204e8a9a9588603ee8e6f"
+      ]
+    },
+    {
+      "old_edge": "edge:16d419ffb3fac9a8fec25507",
+      "old_triple": [
+        "mention:1308c732cc3b95cf9a45a213",
+        "SUBSIDIARY_OF",
+        "wp:en:6596165"
+      ],
+      "replacement_edges": [
+        "edge:0ebb834b7c0f1b69c1793c68",
+        "edge:9bf05cbae09a6edb23d4a9d3",
+        "edge:cc43d34e6ab7f5988cda1905"
+      ],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:f0f204e8a9a9588603ee8e6f",
+        "ev:06c19fb20345c3ef1a06b330",
+        "ev:9173a3aad623d226dc990a83",
+        "ev:0981e5e88c38728562b2beb7",
+        "ev:13a85e6b4dcc17049b8387c1",
+        "ev:fb1009ac75bcec088b747c22",
+        "ev:3d150a92c3c4ab4305399ead"
+      ],
+      "reason": "The ACB subsidiaries field enumerates three distinctly named companies."
+    },
+    {
+      "old_edge": "edge:19af2950e75796883c799a9f",
+      "old_triple": [
+        "mention:6107579b176ba377d2b521f1",
+        "SUBSIDIARY_OF",
+        "wp:en:10079515"
+      ],
+      "replacement_edges": [
+        "edge:d05e88f5cf726cbd1f4dbc63"
+      ],
+      "coalesced_into": [
+        "edge:d05e88f5cf726cbd1f4dbc63"
+      ],
+      "evidence": [
+        "ev:a910246efaa6de1a3db29369",
+        "ev:9b588c77d35347a236043b53"
+      ],
+      "reason": "Vinamilk lists the same legal name, plant and Angkormilk brand across revisions."
+    },
+    {
+      "merged_node": "mention:6107579b176ba377d2b521f1",
+      "canonical_node": "mention:9136052e694f47d352244380",
+      "reason": "Vinamilk lists the same legal name, plant and Angkormilk brand across revisions."
+    },
+    {
+      "old_edge": "edge:5df148257de4094835eb8a6e",
+      "old_triple": [
+        "mention:869680ddb13aaee37642d041",
+        "SUBSIDIARY_OF",
+        "wp:en:10079515"
+      ],
+      "replacement_edges": [
+        "edge:d05e88f5cf726cbd1f4dbc63"
+      ],
+      "coalesced_into": [
+        "edge:d05e88f5cf726cbd1f4dbc63"
+      ],
+      "evidence": [
+        "ev:e39cae97b5d7ca42bb8b0915",
+        "ev:f9d4a4f9f68883ac7e87c5ed"
+      ],
+      "reason": "Vinamilk lists the same legal name, plant and Angkormilk brand across revisions."
+    },
+    {
+      "merged_node": "mention:869680ddb13aaee37642d041",
+      "canonical_node": "mention:9136052e694f47d352244380",
+      "reason": "Vinamilk lists the same legal name, plant and Angkormilk brand across revisions."
+    },
+    {
+      "node": "mention:9136052e694f47d352244380",
+      "old_name": "Angkor Dairy Products Co., LTD, Phnom Penh, Cambodia. Producer of major Cambodian dairy brand Angkormilk",
+      "name": "Angkor Dairy Products Co., LTD",
+      "reason": "Normalize the name to its sourced spelling and boundaries.",
+      "source_revisions": [
+        "https://en.wikipedia.org/w/index.php?oldid=1127976185",
+        "https://en.wikipedia.org/w/index.php?oldid=1177768629",
+        "https://en.wikipedia.org/w/index.php?oldid=1256761267",
+        "https://en.wikipedia.org/w/index.php?oldid=1323481315",
+        "https://en.wikipedia.org/w/index.php?oldid=1383542423",
+        "https://en.wikipedia.org/w/index.php?oldid=861390388",
+        "https://en.wikipedia.org/w/index.php?oldid=926374505",
+        "https://en.wikipedia.org/w/index.php?oldid=997227740"
+      ]
+    },
+    {
+      "old_edge": "edge:a04d303ef8a8b5166229a60a",
+      "old_triple": [
+        "wp:vi:14801315",
+        "CHAIRPERSON_OF",
+        "mention:2ecb594933debfc2bd861d64"
+      ],
+      "replacement_edges": [
+        "edge:f12781d4782ac0eee15724f7"
+      ],
+      "coalesced_into": [
+        "edge:f12781d4782ac0eee15724f7"
+      ],
+      "evidence": [
+        "ev:5eb5b436e9523e2fa998e5c1",
+        "ev:ae52967f47528f3d62d922be"
+      ],
+      "reason": "The AVG company article supplies its full name and abbreviation; both chair records name Phạm Nhật Vũ."
+    },
+    {
+      "merged_node": "mention:2ecb594933debfc2bd861d64",
+      "canonical_node": "mention:a53bc06de5d622db47c2d72f",
+      "reason": "The AVG company article supplies its full name and abbreviation; both chair records name Phạm Nhật Vũ."
+    },
+    {
+      "node": "mention:a53bc06de5d622db47c2d72f",
+      "old_name": "công ty Nghe nhìn Toàn cầu (AVG) bị khởi tố",
+      "name": "Công ty Cổ phần Nghe nhìn Toàn cầu",
+      "reason": "Normalize the name to its sourced spelling and boundaries.",
+      "source_revisions": [
+        "https://vi.wikipedia.org/w/index.php?oldid=74308526",
+        "https://vi.wikipedia.org/w/index.php?oldid=74666987",
+        "https://vi.wikipedia.org/w/index.php?oldid=75347595"
+      ]
+    },
+    {
+      "node": "mention:3958e9d235995fdd46de8a19",
+      "old_name": "Công ty Cổ phần cà phê hòa tan Trung Nguyên đứng tên",
+      "name": "Công ty Cổ phần cà phê hòa tan Trung Nguyên",
+      "reason": "Normalize the name to its sourced spelling and boundaries.",
+      "source_revisions": [
+        "https://vi.wikipedia.org/w/index.php?oldid=75685581"
+      ]
+    },
+    {
+      "old_edge": "edge:4ada14c7e01744be2c872d85",
+      "old_triple": [
+        "wp:vi:19978421",
+        "CHAIRPERSON_OF",
+        "mention:fc8c8c9122b32ca1faa74314"
+      ],
+      "replacement_edges": [
+        "edge:30bba9bfd3ebb908a24b99a0"
+      ],
+      "coalesced_into": [],
+      "evidence": [
+        "ev:f65c49bb4a39e6ccb3a44e07"
+      ],
+      "reason": "HĐTV identifies the council of MobiFone in the chair title."
+    },
+    {
+      "old_edge": "edge:6a4b59153acc794845010460",
+      "old_triple": [
+        "wp:vi:15375542",
+        "CHAIRPERSON_OF",
+        "mention:fc8c8c9122b32ca1faa74314"
+      ],
+      "replacement_edges": [
+        "edge:2ff348e6a8a03f82486d6842"
+      ],
+      "coalesced_into": [
+        "edge:2ff348e6a8a03f82486d6842"
+      ],
+      "evidence": [
+        "ev:d12b60f4d65107acdec03996",
+        "ev:3ad29911c8b366a55cac04b7"
+      ],
+      "reason": "HĐTV identifies the council of MobiFone in the chair title."
+    },
+    {
+      "node": "wp:en:50965028",
+      "reason": "Reviewed local operating sites for Emotiv founder coverage.",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359502921",
+      "excerpt": "with facilities in [[Sydney]], [[Hanoi]] and [[Ho Chi Minh City]]"
+    },
+    {
+      "node": "mention:7cac939a4a4a1c822311634e",
+      "reason": "New typed name in cited relationship field or sentence.",
+      "evidence": [
+        "ev:9a96d979fa704c442fd28f7a"
+      ]
+    },
+    {
+      "add_edge": "edge:c0f4b53170c2bde2499d16f1",
+      "reason": "Emotiv lists Tan Le and Geoff Mackellar in founder. Emotiv Systems is separately described.",
+      "evidence": [
+        "ev:9a96d979fa704c442fd28f7a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "generated_at": "2026-12-06T09:34:51.470216+00:00",
+  "snapshot": "9121b006443f3c7d2b7483155599ec6dfba96ecbf7ab4f2cbe9c2dc2fe74a9f8",
+  "source": "read back from running Neo4j",
+  "projection": {
+    "edges": "all accepted relation types",
+    "time": "historical aggregate; not a simultaneous present-day network",
+    "components_communities_paths": "undirected, parallel relation types collapse to one adjacency; self-loops excluded",
+    "pagerank": "directed according to stored relation direction, unweighted; not interpreted as economic power",
+    "derived_edges_counted_in_dataset": false
+  },
+  "nodes": 2662,
+  "edges": 2754,
+  "simple_directed_edges": 2552,
+  "undirected_adjacencies": 2502,
+  "components": 231,
+  "component_sizes": [
+    1571,
+    140,
+    26,
+    26,
+    26,
+    20,
+    18,
+    18,
+    17,
+    15,
+    15,
+    14,
+    13,
+    13,
+    13,
+    11,
+    10,
+    10,
+    10,
+    10
+  ],
+  "communities": 263,
+  "community_sizes": [
+    405,
+    336,
+    117,
+    102,
+    99,
+    91,
+    71,
+    62,
+    54,
+    49,
+    40,
+    33,
+    26,
+    26,
+    26,
+    26,
+    23,
+    22,
+    20,
+    20
+  ],
+  "top_degree_neo4j": [
+    {
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "degree": 430
+    },
+    {
+      "id": "wp:vi:79577",
+      "name": "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "degree": 351
+    },
+    {
+      "id": "wp:en:375019",
+      "name": "Vietnam Airlines",
+      "degree": 104
+    },
+    {
+      "id": "mention:0de1339ab53cf69dfde58b98",
+      "name": "Công ty Trách nhiệm hữu hạn THACO AUTO",
+      "degree": 71
+    },
+    {
+      "id": "wp:en:2790846",
+      "name": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+      "degree": 55
+    },
+    {
+      "id": "wp:en:14551237",
+      "name": "VietJet Air",
+      "degree": 53
+    },
+    {
+      "id": "wp:en:25568858",
+      "name": "Tập đoàn Công nghiệp – Viễn thông Quân đội",
+      "degree": 38
+    },
+    {
+      "id": "wp:en:57374624",
+      "name": "Tập đoàn Vingroup",
+      "degree": 36
+    },
+    {
+      "id": "wp:en:48594413",
+      "name": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+      "degree": 33
+    },
+    {
+      "id": "wp:en:19998253",
+      "name": "Tập đoàn Điện lực Việt Nam",
+      "degree": 30
+    }
+  ],
+  "top_pagerank": [
+    {
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "pagerank": 0.06805464970077792,
+      "neighbors": 430
+    },
+    {
+      "id": "wp:vi:79577",
+      "name": "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "pagerank": 0.06585290420745679,
+      "neighbors": 351
+    },
+    {
+      "id": "wp:en:375019",
+      "name": "Vietnam Airlines",
+      "pagerank": 0.017335091612581066,
+      "neighbors": 78
+    },
+    {
+      "id": "wp:en:49637952",
+      "name": "Công ty cổ phần Tập đoàn Trường Hải",
+      "pagerank": 0.01646072916036393,
+      "neighbors": 21
+    },
+    {
+      "id": "mention:0de1339ab53cf69dfde58b98",
+      "name": "Công ty Trách nhiệm hữu hạn THACO AUTO",
+      "pagerank": 0.010504304658276292,
+      "neighbors": 71
+    },
+    {
+      "id": "wp:en:2790846",
+      "name": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+      "pagerank": 0.010183481691645948,
+      "neighbors": 50
+    },
+    {
+      "id": "wp:en:37983022",
+      "name": "PetroVietnam Insurance",
+      "pagerank": 0.008837345118242728,
+      "neighbors": 1
+    },
+    {
+      "id": "wp:en:57374624",
+      "name": "Tập đoàn Vingroup",
+      "pagerank": 0.00838572397671013,
+      "neighbors": 28
+    },
+    {
+      "id": "wp:en:19998253",
+      "name": "Tập đoàn Điện lực Việt Nam",
+      "pagerank": 0.007262477883355125,
+      "neighbors": 29
+    },
+    {
+      "id": "wp:en:14551237",
+      "name": "VietJet Air",
+      "pagerank": 0.007077614260438146,
+      "neighbors": 33
+    }
+  ],
+  "example_path": [
+    "Tim Evans",
+    "HSBC (Việt Nam)",
+    "HSBC",
+    "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+    "Nguyễn Đăng Quang (doanh nhân)",
+    "Masan Group",
+    "Tập đoàn Vingroup",
+    "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+    "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+    "Nguyễn Mạnh Hùng (thiếu tướng)",
+    "Tổng công ty Viễn thông MobiFone",
+    "Tập đoàn Bưu chính Viễn thông Việt Nam",
+    "Lương Hồng Khanh",
+    "VNPT VinaPhone"
+  ],
+  "neo4j_shortest_path": {
+    "names": [
+      "Tim Evans",
+      "HSBC (Việt Nam)",
+      "HSBC",
+      "Ngân hàng thương mại cổ phần Kỹ Thương Việt Nam",
+      "Nguyễn Đăng Quang (doanh nhân)",
+      "Masan Group",
+      "Tập đoàn Vingroup",
+      "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "Ngân hàng thương mại cổ phần Quân đội",
+      "Nguyễn Mạnh Hùng (thiếu tướng)",
+      "Tổng công ty Viễn thông MobiFone",
+      "Tập đoàn Bưu chính Viễn thông Việt Nam",
+      "Lương Hồng Khanh",
+      "VNPT VinaPhone"
+    ],
+    "hops": 13
+  },
+  "structural_metrics": {
+    "networkx_version": "3.7",
+    "seed": 20261110,
+    "removed_self_loops": 0,
+    "nodes": 2662,
+    "edges": 2502,
+    "isolates": 0,
+    "components": 231,
+    "largest_component_size": 1571,
+    "largest_component_coverage": 0.5901577761081893,
+    "reachable_pairs": 1246380,
+    "reachable_pair_fraction": 0.3519067048281505,
+    "average_shortest_path_reachable_pairs": 4.681750349010734,
+    "average_shortest_path_lcc": 4.702080300996971,
+    "diameter_lcc": 13,
+    "average_clustering": 0.007967860308276712,
+    "transitivity": 0.000551555624088154,
+    "modularity": 0.912994224923818,
+    "max_core": 3,
+    "max_core_nodes": [
+      "wp:en:39701244",
+      "wp:en:57374624",
+      "wp:en:58580928",
+      "wp:vi:19814121"
+    ],
+    "communities": [
+      {
+        "community": 0,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:01367957540ca7e88fd2fc8d",
+          "mention:909099c51c1515ff1b3b429a",
+          "wp:vi:14832125"
+        ],
+        "central_nodes": [
+          "wp:vi:14832125",
+          "mention:01367957540ca7e88fd2fc8d",
+          "mention:909099c51c1515ff1b3b429a"
+        ]
+      },
+      {
+        "community": 1,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:01eb56ea8c1b426106e90cad",
+          "mention:485bbc532ead4b91380421d8",
+          "wp:en:56648108"
+        ],
+        "central_nodes": [
+          "wp:en:56648108",
+          "mention:01eb56ea8c1b426106e90cad",
+          "mention:485bbc532ead4b91380421d8"
+        ]
+      },
+      {
+        "community": 2,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:054dc321200c1f59b31721d8",
+          "wp:en:77014335"
+        ],
+        "central_nodes": [
+          "mention:054dc321200c1f59b31721d8",
+          "wp:en:77014335"
+        ]
+      },
+      {
+        "community": 3,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:063eede76a773d180a8dc372",
+          "wp:en:66584841"
+        ],
+        "central_nodes": [
+          "mention:063eede76a773d180a8dc372",
+          "wp:en:66584841"
+        ]
+      },
+      {
+        "community": 4,
+        "size": 11,
+        "internal_edges": 10,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0768fd89eb50cccf53af2ed5",
+          "mention:099b5bf407a4261bd41c1e02",
+          "mention:427438a76d7c2a72c8c48120",
+          "mention:8d56b1d3022ca769b642d706",
+          "mention:8e1675e03e0d652e1aca7f18",
+          "mention:90367aec06e816ed1432de8e",
+          "mention:ab265a9d3f19c088e620f557",
+          "mention:ac2767f3eef997adbaffae7e",
+          "mention:b9aececed444b7b64bd1aa7b",
+          "mention:e3988f236bbdc80aa0ac08d7",
+          "wp:vi:19793130"
+        ],
+        "central_nodes": [
+          "wp:vi:19793130",
+          "mention:0768fd89eb50cccf53af2ed5",
+          "mention:099b5bf407a4261bd41c1e02"
+        ]
+      },
+      {
+        "community": 5,
+        "size": 62,
+        "internal_edges": 62,
+        "max_local_core": 2,
+        "core_nodes": [
+          "mention:ad11c552097618e02f61057b",
+          "wp:en:14551237",
+          "wp:en:49925133"
+        ],
+        "central_nodes": [
+          "wp:en:14551237",
+          "wp:vi:19681524",
+          "wp:en:66218930"
+        ]
+      },
+      {
+        "community": 6,
+        "size": 2,
+        "internal_edges": 1,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0af5314ea81c254f545ed00c",
+          "wp:vi:19683492"
+        ],
+        "central_nodes": [
+          "mention:0af5314ea81c254f545ed00c",
+          "wp:vi:19683492"
+        ]
+      },
+      {
+        "community": 7,
+        "size": 10,
+        "internal_edges": 9,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:0e2266a12cdec21213af8279",
+          "mention:2e0457aca34af08ab8d25f22",
+          "mention:569dd1d7437ca5216c108312",
+          "mention:59eba646d30622332543b601",
+          "mention:7b2000faa470994b255a47dd",
+          "mention:8f96b2a1c40110d39782c14a",
+          "mention:a1b3d7867d63bda2f4c69fa8",
+          "mention:c1e4ff72e6decb5e633ff677",
+          "mention:cbbe4423913f73b5e29129a1",
+          "wp:vi:1314627"
+        ],
+        "central_nodes": [
+          "wp:vi:1314627",
+          "mention:0e2266a12cdec21213af8279",
+          "mention:2e0457aca34af08ab8d25f22"
+        ]
+      },
+      {
+        "community": 8,
+        "size": 3,
+        "internal_edges": 2,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:11e07b773c9637542855fd59",
+          "mention:d9d0db99b1b290bc60cb7491",
+          "wp:vi:16453467"
+        ],
+        "central_nodes": [
+          "wp:vi:16453467",
+          "mention:11e07b773c9637542855fd59",
+          "mention:d9d0db99b1b290bc60cb7491"
+        ]
+      },
+      {
+        "community": 9,
+        "size": 8,
+        "internal_edges": 7,
+        "max_local_core": 1,
+        "core_nodes": [
+          "mention:134bb8a78674c277ebadded0",
+          "mention:15ab85f1210330d589ea08e0",
+          "mention:192e76e5f1523dc081dbe76e",
+          "mention:2f91a3d3ca07d39b77164f84",
+          "mention:510b9ae4a9fce6878c7abbee",
+          "mention:9ec599f23a77c02f9047f61d",
+          "mention:f051663ff7bf6e4ebdb63466",
+          "wp:en:3813032"
+        ],
+        "central_nodes": [
+          "wp:en:3813032",
+          "mention:134bb8a78674c277ebadded0",
+          "mention:15ab85f1210330d589ea08e0"
+        ]
+      }
+    ],
+    "small_world": {
+      "method": "connected_degree_preserving_edge_swap",
+      "scope": "largest_connected_component",
+      "reference_samples": 10,
+      "swap_attempts_per_sample": 16290,
+      "observed_clustering": 0.009099372290015192,
+      "observed_average_path_length": 4.702080300996971,
+      "random_mean_clustering": 0.0040468157061026855,
+      "random_mean_path_length": 3.616060037219184,
+      "gamma": 2.248526483746997,
+      "lambda": 1.3003324758437795,
+      "sigma": 1.729193514364808,
+      "reference_results": [
+        {
+          "seed": 20261110,
+          "successful_swaps": 5713,
+          "changed_edges": 1439,
+          "clustering": 0.003203809220480297,
+          "average_path_length": 3.602922395163939
+        },
+        {
+          "seed": 20261111,
+          "successful_swaps": 5692,
+          "changed_edges": 1413,
+          "clustering": 0.002566027034094528,
+          "average_path_length": 3.58286457974352
+        },
+        {
+          "seed": 20261112,
+          "successful_swaps": 5875,
+          "changed_edges": 1412,
+          "clustering": 0.005029965635238323,
+          "average_path_length": 3.598516097905103
+        },
+        {
+          "seed": 20261113,
+          "successful_swaps": 5780,
+          "changed_edges": 1444,
+          "clustering": 0.003934281839658887,
+          "average_path_length": 3.5878320028218464
+        },
+        {
+          "seed": 20261114,
+          "successful_swaps": 5926,
+          "changed_edges": 1430,
+          "clustering": 0.003497707431315745,
+          "average_path_length": 3.581323105490843
+        }
+      ],
+      "status": "comparison_available"
+    }
+  },
+  "top_pagerank_person": [
+    {
+      "id": "mention:b3db4bec8ac16264932c1a96",
+      "name": "Tran Kinh Doanh",
+      "type": "Person",
+      "pagerank": 0.0011122537217990469,
+      "rank": 99,
+      "community": 213,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:vi:1440336",
+      "name": "Trương Đình Anh",
+      "type": "Person",
+      "pagerank": 0.0010296101641268695,
+      "rank": 114,
+      "community": 213,
+      "degree": 2,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "mention:004911809576fcc32ce46d44",
+      "name": "Nguyễn Quốc Hưng",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 636,
+      "community": 97,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:0059d2b11bf08a5886529d40",
+      "name": "Nguyễn Hữu Lệ",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 637,
+      "community": 128,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:00f842fed1ed68ba6b566445",
+      "name": "Ân Thanh Sơn",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 640,
+      "community": 149,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:0120c52d2a9410b67d852d24",
+      "name": "Neo Gim Siong Bennett",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 641,
+      "community": 121,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:0124fec43ab4ef06d95a0b1b",
+      "name": "Phạm Như Ánh",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 642,
+      "community": 108,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:01367957540ca7e88fd2fc8d",
+      "name": "Đỗ Thị Thanh Hương",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 643,
+      "community": 0,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:01eb56ea8c1b426106e90cad",
+      "name": "Trần Quý Thanh",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 647,
+      "community": 1,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "mention:03d4d2d9e9966dccb2c8cad6",
+      "name": "Lê Thu Thủy",
+      "type": "Person",
+      "pagerank": 0.00017694542324131458,
+      "rank": 657,
+      "community": 70,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    }
+  ],
+  "top_pagerank_organization": [
+    {
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "type": "Organization",
+      "pagerank": 0.06805464970077792,
+      "rank": 1,
+      "community": 257,
+      "degree": 430,
+      "core_number": 2,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:vi:79577",
+      "name": "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+      "type": "Organization",
+      "pagerank": 0.06585290420745679,
+      "rank": 2,
+      "community": 118,
+      "degree": 351,
+      "core_number": 2,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:375019",
+      "name": "Vietnam Airlines",
+      "type": "Organization",
+      "pagerank": 0.017335091612581066,
+      "rank": 3,
+      "community": 123,
+      "degree": 78,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:49637952",
+      "name": "Công ty cổ phần Tập đoàn Trường Hải",
+      "type": "Organization",
+      "pagerank": 0.01646072916036393,
+      "rank": 4,
+      "community": 56,
+      "degree": 21,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "mention:0de1339ab53cf69dfde58b98",
+      "name": "Công ty Trách nhiệm hữu hạn THACO AUTO",
+      "type": "Organization",
+      "pagerank": 0.010504304658276292,
+      "rank": 5,
+      "community": 56,
+      "degree": 71,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:2790846",
+      "name": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam",
+      "type": "Organization",
+      "pagerank": 0.010183481691645948,
+      "rank": 6,
+      "community": 113,
+      "degree": 50,
+      "core_number": 2,
+      "local_core_number": 2
+    },
+    {
+      "id": "wp:en:37983022",
+      "name": "PetroVietnam Insurance",
+      "type": "Organization",
+      "pagerank": 0.008837345118242728,
+      "rank": 7,
+      "community": 113,
+      "degree": 1,
+      "core_number": 1,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:57374624",
+      "name": "Tập đoàn Vingroup",
+      "type": "Organization",
+      "pagerank": 0.00838572397671013,
+      "rank": 8,
+      "community": 241,
+      "degree": 28,
+      "core_number": 3,
+      "local_core_number": 3
+    },
+    {
+      "id": "wp:en:19998253",
+      "name": "Tập đoàn Điện lực Việt Nam",
+      "type": "Organization",
+      "pagerank": 0.007262477883355125,
+      "rank": 9,
+      "community": 101,
+      "degree": 29,
+      "core_number": 2,
+      "local_core_number": 1
+    },
+    {
+      "id": "wp:en:14551237",
+      "name": "VietJet Air",
+      "type": "Organization",
+      "pagerank": 0.007077614260438146,
+      "rank": 10,
+      "community": 5,
+      "degree": 33,
+      "core_number": 2,
+      "local_core_number": 2
+    }
+  ]
+}
