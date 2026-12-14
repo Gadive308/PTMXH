@@ -471,3 +471,81 @@ def graph_evidence(
         "temporal_scope": "unspecified",
         "limit": limit,
     })
+
+# Entity Profile API
+
+from .portrait import (
+    NodePortraitResponse,
+    PortraitOverviewResponse,
+    build_overview,
+    build_portrait,
+)
+
+
+@app.get(
+    "/api/graph/portrait",
+    response_model=NodePortraitResponse,
+)
+def graph_portrait(
+    request: Request,
+    entity_id: str = Query(
+        ..., min_length=1, max_length=256
+    ),
+    relationship_limit: int = Query(200, ge=1, le=500),
+    hops: int = Query(3, ge=1, le=4),
+):
+    graph = request.app.state.graph
+
+    try:
+        summary, node_data = load_analytics()
+        return build_portrait(
+            graph,
+            entity_id,
+            node_data["nodes"],
+            summary,
+            relationship_limit=relationship_limit,
+            hops=hops,
+        )
+    except LookupError:
+        raise HTTPException(
+            status_code=404,
+            detail="Entity not found",
+        )
+    except (Neo4jError, DriverError, OSError):
+        raise HTTPException(
+            status_code=503,
+            detail="Graph database unavailable",
+        )
+
+
+@app.get(
+    "/api/graph/portrait/overview",
+    response_model=PortraitOverviewResponse,
+)
+def graph_portrait_overview(
+    request: Request,
+    entity_id: str = Query(
+        ..., min_length=1, max_length=256
+    ),
+):
+    graph = request.app.state.graph
+
+    try:
+        summary, node_data = load_analytics()
+        return build_overview(
+            graph,
+            entity_id,
+            node_data["nodes"],
+            summary,
+            request.app.state.settings,
+        )
+    except LookupError:
+        raise HTTPException(
+            status_code=404,
+            detail="Entity not found",
+        )
+    except (Neo4jError, DriverError, OSError):
+        raise HTTPException(
+            status_code=503,
+            detail="Graph database unavailable",
+        )

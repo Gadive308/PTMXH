@@ -182,3 +182,16 @@ html.theme-transition *::after {
     fill 280ms ease,
     stroke 280ms ease !important;
 }
+
+/* Entity portrait panel: full width on small screens, resizable on desktop. */
+.portrait-panel {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .portrait-panel {
+    width: var(--portrait-width, 520px);
+    /* Keep part of the graph visible after the window is resized. */
+    max-width: 85vw;
+  }
+}

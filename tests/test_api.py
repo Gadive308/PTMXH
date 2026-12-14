@@ -101,6 +101,12 @@ def test_openapi_contract(client):
         "/api/graph/evidence": (
             "get", "GraphEvidenceResponse"
         ),
+        "/api/graph/portrait": (
+            "get", "NodePortraitResponse"
+        ),
+        "/api/graph/portrait/overview": (
+            "get", "PortraitOverviewResponse"
+        ),
     }
 
     response = c.get("/openapi.json")
@@ -409,3 +415,14 @@ def test_missing_graph_resource(client, path, params):
     graph._read.return_value = []
 
     assert c.get(path, params=params).status_code == 404
+
+def test_portrait_unknown_entity(client):
+    c, graph, _ = client
+    graph._read.return_value = []
+
+    response = c.get(
+        "/api/graph/portrait",
+        params={"entity_id": "missing"},
+    )
+
+    assert response.status_code == 404

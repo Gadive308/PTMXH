@@ -60,6 +60,10 @@ Neo4j and Ollama must be available for full chatbot functionality.
 
 | GET | /api/graph/evidence | Relationship evidence |
 
+| GET | /api/graph/portrait | Entity profile (identity, metrics, relationships, multi-hop, community, timeline, data quality) |
+
+| GET | /api/graph/portrait/overview | SLM-generated overview from profile evidence |
+
 
 
 All eight successful response schemas are defined in OpenAPI.
