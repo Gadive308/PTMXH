@@ -8,6 +8,7 @@ from typing import Protocol
 
 from requests import RequestException
 
+from .analytics import answer_analytics
 from .contracts import AnswerCitation, AnswerClaim, AnswerCoverage, GroundedAnswer
 from .entity_linking import normalize
 
@@ -40,17 +41,17 @@ _VERBS = {
     "RESIGNED_FROM": "từ nhiệm khỏi",
 }
 _RELATION_NOUNS = {
-    "FOUNDED": "quan hệ sáng lập", "CEO_OF": "quan hệ tổng giám đốc",
-    "CHAIRPERSON_OF": "quan hệ chủ tịch", "PRESIDENT_OF": "quan hệ chủ tịch",
-    "VICE_CHAIRPERSON_OF": "quan hệ phó chủ tịch", "DEPUTY_CEO_OF": "quan hệ phó tổng giám đốc",
-    "DIRECTOR_OF": "quan hệ giám đốc", "CFO_OF": "quan hệ giám đốc tài chính",
-    "COO_OF": "quan hệ giám đốc vận hành", "BOARD_MEMBER_OF": "quan hệ thành viên HĐQT",
-    "SUBSIDIARY_OF": "quan hệ công ty con", "MEMBER_COMPANY_OF": "quan hệ thành viên tập đoàn",
-    "OWNS": "quan hệ sở hữu", "LISTED_ON": "quan hệ niêm yết", "ACQUIRED": "quan hệ mua lại",
-    "ACQUIRED_STAKE_IN": "quan hệ mua cổ phần", "DIVESTED": "quan hệ thoái vốn",
-    "MERGED_INTO": "quan hệ sáp nhập", "APPOINTED": "quan hệ bổ nhiệm",
-    "DISMISSED": "quan hệ miễn nhiệm", "RESIGNED_FROM": "quan hệ từ nhiệm",
-    "CODESHARES_WITH": "quan hệ liên danh",
+    "FOUNDED": "kết quả sáng lập", "CEO_OF": "kết quả tổng giám đốc",
+    "CHAIRPERSON_OF": "kết quả chủ tịch", "PRESIDENT_OF": "kết quả chủ tịch",
+    "VICE_CHAIRPERSON_OF": "kết quả phó chủ tịch", "DEPUTY_CEO_OF": "kết quả phó tổng giám đốc",
+    "DIRECTOR_OF": "kết quả giám đốc", "CFO_OF": "kết quả giám đốc tài chính",
+    "COO_OF": "kết quả giám đốc vận hành", "BOARD_MEMBER_OF": "kết quả thành viên HĐQT",
+    "SUBSIDIARY_OF": "kết quả công ty con", "MEMBER_COMPANY_OF": "kết quả thành viên tập đoàn",
+    "OWNS": "kết quả sở hữu", "LISTED_ON": "kết quả niêm yết", "ACQUIRED": "kết quả mua lại",
+    "ACQUIRED_STAKE_IN": "kết quả mua cổ phần", "DIVESTED": "kết quả thoái vốn",
+    "MERGED_INTO": "kết quả sáp nhập", "APPOINTED": "kết quả bổ nhiệm",
+    "DISMISSED": "kết quả miễn nhiệm", "RESIGNED_FROM": "kết quả từ nhiệm",
+    "CODESHARES_WITH": "kết quả liên danh",
 }
 _STATES = {
     "empty": "Đồ thị chưa có kết quả phù hợp. Dữ liệu hiện có chưa đủ để kết luận về thực tế.",
@@ -80,14 +81,15 @@ def readings(edge, nodes, marker, uncertain, unresolved_subject=False):
         variants = [f"{s} {_VERBS[kind]} {t}"]
     else:
         variants = [f"{s} có quan hệ {kind} hướng tới {t}"]
+    year_note = f" vào năm {edge['event_year']}" if edge.get("event_year") else ""
     if unresolved_subject:
         role = {"CEO_OF": "tổng giám đốc", "CHAIRPERSON_OF": "chủ tịch", "DIRECTOR_OF": "giám đốc",
                 "CFO_OF": "giám đốc tài chính", "COO_OF": "giám đốc vận hành"}.get(kind)
         if role:
-            return (f"Đồ thị gợi ý {s} cho chức {role} tại {t} [{marker}].",)
-        return (f"Đồ thị gợi ý {s} cho quan hệ {kind} với {t} [{marker}].",)
+            return (f"Đồ thị gợi ý {s} cho chức {role} tại {t}{year_note} [{marker}].",)
+        return (f"Đồ thị gợi ý {s} cho quan hệ {kind} với {t}{year_note} [{marker}].",)
     prefix = "Đồ thị ghi nhận một khả năng: " if uncertain else ""
-    return tuple(prefix + v + f" [{marker}]." for v in variants)
+    return tuple(prefix + v + year_note + f" [{marker}]." for v in variants)
 
 
 @dataclass
@@ -217,12 +219,20 @@ def _path_slots(result, doc):
     return groups, citations
 
 
+def _similar_entity_name(a, b):
+    if a == b:
+        return True
+    ta, tb = set(a.split()), set(b.split())
+    return (len(ta) >= 2 and len(tb) >= 2 and len(ta & tb) >= 2
+            and (ta <= tb or tb <= ta))
+
+
 def _summary_line(result, result_count, claims):
-    if result_count <= 1:
-        return None
     template = getattr(result.plan, "template", None)
     if template == "bounded_path":
         return f"Đồ thị ghi nhận {result_count} đường đi phù hợp."
+    if template == "entity_by_id" or result_count <= 1:
+        return None
     types = {claim.relationship_type for claim in claims if claim.relationship_type}
     names = [
         link.resolved.name for link in getattr(result.plan, "links", ())
@@ -240,6 +250,109 @@ def _summary_line(result, result_count, claims):
     if template in ("neighbors", "typed_path", "shared_neighbor", "bounded_path"):
         return f"Đồ thị ghi nhận {result_count} kết quả phù hợp với truy vấn."
     return None
+
+
+_ROLE_TITLES = {
+    "CEO_OF": "tổng giám đốc", "CHAIRPERSON_OF": "chủ tịch", "PRESIDENT_OF": "chủ tịch",
+    "VICE_CHAIRPERSON_OF": "phó chủ tịch", "DEPUTY_CEO_OF": "phó tổng giám đốc",
+    "DIRECTOR_OF": "giám đốc", "CFO_OF": "giám đốc tài chính", "COO_OF": "giám đốc vận hành",
+    "BOARD_MEMBER_OF": "thành viên HĐQT",
+}
+
+
+def _join_natural(items):
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} và {items[1]}"
+    return ", ".join(items[:-1]) + f" và {items[-1]}"
+
+
+def _marker(claim):
+    match = re.search(r"\[(\d+)\]", claim.text)
+    return match[1] if match else None
+
+
+def _natural_direct(claims, node_names):
+    """Render parallel single-hop results as one natural sentence."""
+    if len(claims) < 2 or len(claims) > 8:
+        return None
+    if any(len(c.entity_ids) != 2 or not c.relationship_type for c in claims):
+        return None
+    names = [(node_names.get(c.entity_ids[0], c.entity_ids[0]),
+              node_names.get(c.entity_ids[1], c.entity_ids[1])) for c in claims]
+    markers = [_marker(c) for c in claims]
+    if not all(markers):
+        return None
+    if all(c.relationship_type in _ROLE_TITLES for c in claims):
+        sources = {c.entity_ids[0] for c in claims}
+        targets = {c.entity_ids[1] for c in claims}
+        if len(sources) == 1 and len(targets) == 1:
+            person, org = names[0]
+            roles = []
+            for index, (claim, marker) in enumerate(zip(claims, markers)):
+                title = _ROLE_TITLES[claim.relationship_type]
+                claims[index] = replace(claim, text=f"{title} [{marker}]")
+                roles.append(claims[index].text)
+            return (f"{person} giữ các chức danh tại {org}: "
+                    f"{_join_natural(roles)}."), claims
+    kinds = {c.relationship_type for c in claims}
+    if len(kinds) != 1:
+        return None
+    kind = next(iter(kinds))
+    sources = {c.entity_ids[0] for c in claims}
+    targets = {c.entity_ids[1] for c in claims}
+    if len(targets) == 1 and len(sources) == len(claims):
+        orientation, anchor_idx, item_idx = "incoming", 1, 0
+    elif len(sources) == 1 and len(targets) == len(claims):
+        orientation, anchor_idx, item_idx = "outgoing", 0, 1
+    else:
+        return None
+    anchor = names[0][anchor_idx]
+    items = []
+    for index, (claim, marker) in enumerate(zip(claims, markers)):
+        item_name = node_names.get(claim.entity_ids[item_idx], claim.entity_ids[item_idx])
+        clause = f"{item_name} [{marker}]"
+        claims[index] = replace(claim, text=clause)
+        items.append(clause)
+    anchor_phrases = {
+        ("FOUNDED", "incoming"): f"{anchor} do {len(items)} người sáng lập",
+        ("FOUNDED", "outgoing"): f"{anchor} sáng lập {len(items)} tổ chức",
+        ("SUBSIDIARY_OF", "incoming"): f"{anchor} có {len(items)} công ty con",
+        ("MEMBER_COMPANY_OF", "incoming"): f"{anchor} có {len(items)} công ty thành viên",
+        ("LISTED_ON", "incoming"): f"{anchor} có {len(items)} doanh nghiệp niêm yết",
+        ("OWNS", "incoming"): f"{anchor} có {len(items)} chủ thể sở hữu",
+        ("ACQUIRED", "incoming"): f"{anchor} được {len(items)} tổ chức mua lại",
+        ("ACQUIRED", "outgoing"): f"{anchor} mua lại {len(items)} tổ chức",
+        ("DIVESTED", "outgoing"): f"{anchor} thoái vốn khỏi {len(items)} tổ chức",
+    }
+    phrase = anchor_phrases.get((kind, orientation))
+    if phrase is None and kind in _ROLE_TITLES and orientation == "incoming":
+        phrase = f"{anchor} có {len(items)} {_ROLE_TITLES[kind]}"
+    if phrase is None:
+        return None
+    return f"{phrase}: {_join_natural(items)}.", claims
+
+
+def _path_lead(result, data, line_groups, node_names):
+    names = [link.resolved.name for link in (result.plan.links if result.plan else ())
+             if link.resolved]
+    if len(names) != 2:
+        return None
+    parts = [f"Có {len(line_groups)} đường đi giữa {names[0]} và {names[1]}"]
+    endpoints = {link.resolved.id for link in result.plan.links if link.resolved}
+    paths = data.paths if data else []
+    if paths:
+        node_ids = {n["id"] for n in (data.nodes if data else [])}
+        node_ids.update(n["id"] for p in data.uncertain_paths for n in p.get("nodes", []))
+        common = None
+        for path in paths:
+            middle = {nid for nid in path.get("nodes", []) if nid not in endpoints}
+            common = middle if common is None else common & middle
+        if common:
+            names_mid = [node_names.get(i, i) for i in sorted(common)]
+            parts.append("cùng qua " + ", ".join(names_mid))
+    return ", ".join(parts) + ":"
 
 
 def _aggregate(result):
@@ -271,6 +384,9 @@ class HybridAnswerGenerator:
     def _answer(self, result):
         ctx, data = result.context, result.retrieval
         status = result.status
+        if (status == "deferred_analytics" and result.plan is not None
+                and result.plan.template == "analytics"):
+            return answer_analytics(result.plan.request)
         if ctx.diagnostics.outcome == "insufficient_context_budget":
             status = "insufficient_context_budget"
         if status not in ("success", "insufficient_temporal_evidence"):
@@ -287,9 +403,12 @@ class HybridAnswerGenerator:
             claim = _aggregate(result)
             return GroundedAnswer(claim.text, (), claims=(claim,), entity_ids=claim.entity_ids)
         doc = json.loads(ctx.text)
+        identity_units = []
         if result.plan.template == "entity_by_id":
             slots = []
-            for n in data.nodes:
+            target_ids = set(result.plan.entity_ids)
+            target_nodes = [n for n in data.nodes if n["id"] in target_ids] or data.nodes
+            for n in target_nodes:
                 label = "một tổ chức" if "Organization" in n["labels"] else "một cá nhân" if "Person" in n["labels"] else "một thực thể"
                 name = n["name"]
                 aliases = []
@@ -305,9 +424,16 @@ class HybridAnswerGenerator:
                             f"Đồ thị ghi nhận {name} là {label}.{alias_note}")
                 slots.append(_Slot(AnswerClaim(variants[0], "graph", (n["id"],)), variants,
                                    doc.get("nodes", {}).get(n["id"]) == {"name": name, "labels": n["labels"]}))
-            groups, citations = {}, {}
-            all_slots = slots
-            model_slots = [s for s in slots if s.packed][:1]
+            identity_units = [slots] if slots else []
+            if getattr(data, "paths", None):
+                groups, citations = _path_slots(result, doc)
+            else:
+                groups, citations = {}, {}
+            all_slots = slots + [s for group in groups.values() for s in group]
+            if groups:
+                model_slots = next((g for g in groups.values() if all(s.packed for s in g)), [])
+            else:
+                model_slots = [s for s in slots if s.packed][:1]
         else:
             groups, citations = _path_slots(result, doc)
             all_slots = [s for group in groups.values() for s in group]
@@ -320,8 +446,16 @@ class HybridAnswerGenerator:
             method = ("model" if len(model_slots) == len(all_slots) else "hybrid") if lines else "fallback"
             realized = {id(s): v for s, v in zip(model_slots, lines)}
         line_groups = []
-        units = groups.values() if groups else ([s] for s in all_slots)
+        units = list(identity_units) + list(groups.values())
+        if not units:
+            units = [[s] for s in all_slots]
+        node_names = {}
+        if data:
+            node_names.update((n["id"], n.get("name", n["id"])) for n in data.nodes)
+            for path in data.uncertain_paths:
+                node_names.update((n["id"], n.get("name", n["id"])) for n in path.get("nodes", []))
         shared = set()
+        seen_entity_claims = []
         for group in units:
             phrases = []
             for slot in group:
@@ -331,20 +465,53 @@ class HybridAnswerGenerator:
                 if fact in shared:
                     continue
                 shared.add(fact)
+                if claim.relationship_type and len(claim.entity_ids) == 2:
+                    pair = tuple(normalize(node_names.get(i, i)) for i in claim.entity_ids)
+                    duplicate = any(
+                        rtype == claim.relationship_type and (
+                            (_similar_entity_name(pair[0], left) and pair[1] == right)
+                            or (pair[0] == left and _similar_entity_name(pair[1], right)))
+                        for rtype, left, right in seen_entity_claims)
+                    if duplicate:
+                        continue
+                    seen_entity_claims.append((claim.relationship_type, *pair))
                 claims.append(claim)
                 phrases.append(claim.text)
             if phrases:
                 line_groups.append(" ".join(phrases))
         lines = []
-        result_count = len(groups) if groups else len(all_slots)
-        if line_groups:
-            summary = _summary_line(result, result_count, claims)
-            if summary:
-                lines.append(summary)
-            if len(line_groups) > 1:
-                lines.extend(f"- {line}" for line in line_groups)
-            else:
+        result_count = len(line_groups) if line_groups else len(all_slots)
+        template = getattr(result.plan, "template", None)
+        natural_lead = None
+        if template in ("neighbors", "typed_path") and claims:
+            natural = _natural_direct(claims, node_names)
+            if natural:
+                natural_lead, claims = natural
+        if line_groups or natural_lead:
+            if natural_lead:
+                lines.append(natural_lead)
+            elif template == "bounded_path":
+                lead = _path_lead(result, data, line_groups, node_names)
+                if lead:
+                    lines.append(lead)
+                if len(line_groups) > 1:
+                    lines.extend(f"- {line}" for line in line_groups)
+                elif line_groups:
+                    lines.append(f"- {line_groups[0]}")
+            elif identity_units:
                 lines.append(line_groups[0])
+                lines.extend(f"- {line}" for line in line_groups[1:])
+            else:
+                summary = _summary_line(result, result_count, claims)
+                if summary:
+                    lines.append(summary)
+                if len(line_groups) > 1:
+                    lines.extend(f"- {line}" for line in line_groups)
+                else:
+                    lines.append(line_groups[0])
+            request = getattr(result.plan, "request", None)
+            if getattr(request, "asks_existence", False):
+                lines.insert(0, "Có.")
         d = ctx.diagnostics
         paths = result.evidence.paths
         binding_conflicts = {r.relationship_id for r in result.evidence.references
@@ -389,6 +556,25 @@ class HybridAnswerGenerator:
             status = "insufficient_temporal_evidence"
         elif status == "success" and groups and all(i in unresolved for i in groups):
             status = "insufficient_evidence"
+        if citations:
+            used = []
+            for claim in claims:
+                if (claim.evidence_id and claim.evidence_id in citations
+                        and claim.evidence_id not in used):
+                    used.append(claim.evidence_id)
+            remap = {citations[eid].marker: index for index, eid in enumerate(used, 1)}
+            if used and (len(used) != len(citations)
+                         or any(old != new for old, new in remap.items())):
+                def renumber(text):
+                    return re.sub(r"\[(\d+)\]",
+                                  lambda m: f"[{remap.get(int(m.group(1)), m.group(1))}]",
+                                  text)
+                claims = [replace(c, text=renumber(c.text)) for c in claims]
+                lines = [renumber(line) for line in lines]
+                citations = {
+                    eid: AnswerCitation(remap[citations[eid].marker], citations[eid].reference)
+                    for eid in used
+                }
         return GroundedAnswer("\n".join(lines), tuple(citations), status, method, tuple(claims),
                               tuple(citations.values()), tuple(dict.fromkeys(n for c in claims for n in c.entity_ids)),
                               tuple(dict.fromkeys(c.relationship_id for c in claims if c.relationship_id)),

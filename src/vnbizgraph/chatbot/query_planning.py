@@ -205,6 +205,7 @@ class QueryPlanner:
         anchor_is_role = bool(re.search(re.escape(normalize(request.mentions[0].text))
                                         + r" (?:co phai )?la cong t[yi] (?:me|con) cua\b", wording))
         acquisition = _verb_direction(wording, request.mentions[0].text, r"mua lai|thau tom")
+        merge = _verb_direction(wording, request.mentions[0].text, r"sap nhap vao")
         for order in permutations(hints):
             partial = [(links[0].resolved.labels, ())]
             for rel in order:
@@ -214,6 +215,8 @@ class QueryPlanner:
                         if rel == "SUBSIDIARY_OF" and parent != child and (direction == "outgoing") != (parent != anchor_is_role):
                             continue
                         if rel == "ACQUIRED" and acquisition and direction != acquisition:
+                            continue
+                        if rel == "MERGED_INTO" and merge and direction != merge:
                             continue
                         for current, steps in partial:
                             if set(start) == set(current):

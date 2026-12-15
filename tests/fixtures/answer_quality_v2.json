@@ -1,0 +1,94 @@
+[
+  {
+    "id": "Q01",
+    "category": "entity_info",
+    "question": "VinFast là tổ chức nào?",
+    "expected_status": "success",
+    "must_contain": ["VinFast"],
+    "min_citations": 1,
+    "claims_in_text": true
+  },
+  {
+    "id": "Q02",
+    "category": "direct_list",
+    "question": "Ai sáng lập Elite Model Management?",
+    "expected_status": "success",
+    "must_contain": ["Elite Model Management"],
+    "min_citations": 2,
+    "claims_in_text": true
+  },
+  {
+    "id": "Q03",
+    "category": "direct_role",
+    "question": "Ai là tổng giám đốc của VinFast?",
+    "expected_status": "success",
+    "must_contain": ["VinFast"],
+    "min_citations": 1,
+    "claims_in_text": true
+  },
+  {
+    "id": "Q04",
+    "category": "count_scoped",
+    "question": "Có bao nhiêu công ty mẹ của VinFast?",
+    "expected_status": "success",
+    "has_number": true
+  },
+  {
+    "id": "Q05",
+    "category": "count_global",
+    "question": "Có bao nhiêu công ty con riêng biệt được ghi nhận trong mạng?",
+    "expected_status": "success",
+    "has_number": true
+  },
+  {
+    "id": "Q06",
+    "category": "multi_hop",
+    "question": "Ai sáng lập công ty mẹ của Bách Hóa Xanh?",
+    "expected_status": "success",
+    "min_citations": 1,
+    "claims_in_text": true
+  },
+  {
+    "id": "Q07",
+    "category": "path_search",
+    "question": "Bách Hóa Xanh và Nguyễn Đức Tài có liên hệ gì với nhau trong đồ thị?",
+    "expected_status": "success",
+    "min_citations": 1,
+    "claims_in_text": true
+  },
+  {
+    "id": "Q08",
+    "category": "yes_no",
+    "question": "VinFast có phải là công ty con của Tập đoàn Vingroup không?",
+    "expected_status": "success",
+    "starts_with": "Có.",
+    "min_citations": 1,
+    "claims_in_text": true
+  },
+  {
+    "id": "Q09",
+    "category": "temporal_current",
+    "question": "Hiện nay ai là tổng giám đốc của TNI King Coffee?",
+    "expected_status": "insufficient_temporal_evidence",
+    "caveat_present": true,
+    "claims_in_text": true
+  },
+  {
+    "id": "Q10",
+    "category": "not_found",
+    "question": "Tra cứu doanh nghiệp Lưu Ly QXTR.",
+    "expected_status": "entity_not_found"
+  },
+  {
+    "id": "Q11",
+    "category": "out_of_scope",
+    "question": "Cách nấu canh chua như thế nào?",
+    "expected_status": "unsupported_operation"
+  },
+  {
+    "id": "Q12",
+    "category": "missing_reference",
+    "question": "Ông ấy là ai?",
+    "expected_status": "missing_reference"
+  }
+]

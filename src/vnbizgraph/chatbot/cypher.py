@@ -201,8 +201,33 @@ class ControlledCypher:
                 return Compiled(statement + " RETURN count(n) AS value, 0 AS unknown", params)
             _require(ids, "Entity lookup requires IDs")
             params["bindings"] = [{"id": l.resolved.id, "labels": l.resolved.labels} for l in plan.links]
-            statement += " AND any(b IN $bindings WHERE n.id=b.id AND all(x IN b.labels WHERE x IN labels(n)))"
-            return Compiled(statement + " RETURN [n{.id,.name,.aliases,labels:labels(n)}] AS nodes LIMIT $limit", params)
+            base = (statement + " AND any(b IN $bindings WHERE n.id=b.id "
+                    "AND all(x IN b.labels WHERE x IN labels(n)))")
+            node_return = base + (" RETURN true AS supported, null AS priority, "
+                                  "[n{.id,.name,.aliases,labels:labels(n)}] AS nodes, null AS edges")
+            if req.intent != "entity_info" or hints or plan.steps:
+                return Compiled(node_return, params)
+            params["first_labels"] = list(plan.links[0].resolved.labels)
+            params["highlight_limit"] = 8
+            highlight = (
+                "MATCH (a:VNBusinessEntity)-[r]-(m:VNBusinessEntity) "
+                "WHERE a.id=$ids[0] AND all(x IN $first_labels WHERE x IN labels(a)) "
+                "AND r.dataset='vnbizgraph' "
+                "WITH a, r, m, CASE type(r) WHEN 'CEO_OF' THEN 0 "
+                "WHEN 'CHAIRPERSON_OF' THEN 1 WHEN 'FOUNDED' THEN 2 "
+                "WHEN 'SUBSIDIARY_OF' THEN 3 WHEN 'OWNS' THEN 4 "
+                "WHEN 'LISTED_ON' THEN 5 ELSE 10 END AS priority "
+                "ORDER BY priority, r.id "
+                "WITH a, type(r) AS rel, priority, collect({r: r, m: m})[0..2] AS pairs "
+                "UNWIND pairs AS pair "
+                "WITH a, priority, pair.r AS r, pair.m AS m "
+                "RETURN true AS supported, priority, "
+                "[a{.id,.name,.aliases,labels:labels(a)}, m{.id,.name,labels:labels(m)}] AS nodes, "
+                "[r{.id,type:type(r),source:startNode(r).id,target:endNode(r).id,"
+                ".event_year,.temporal_status,.review_status,.evidence_ids}] AS edges "
+                "ORDER BY priority, r.id LIMIT $highlight_limit"
+            )
+            return Compiled(node_return + " UNION ALL " + highlight, params)
 
         conditions = ["all(r IN relationships(p) WHERE r.dataset='vnbizgraph')", expected]
         if plan.distinct_endpoints:
@@ -347,12 +372,14 @@ class ControlledCypher:
                     return Retrieval("insufficient_temporal_evidence", "Cannot establish an exact count")
                 return Retrieval("success", aggregation={"count": row["value"]})
             if row.get("supported", True) is None:
-                uncertain_paths.append({"nodes": row["nodes"], "relationships": row["edges"]})
+                uncertain_paths.append({"nodes": row["nodes"], "relationships": row["edges"] or []})
                 continue
             nodes.update((n["id"], n) for n in row["nodes"])
-            edges.update((r["id"], r) for r in row.get("edges", []))
-            if "edges" in row:
-                paths.append({"nodes": [n["id"] for n in row["nodes"]], "relationships": [r["id"] for r in row["edges"]]})
+            row_edges = row.get("edges") or []
+            edges.update((r["id"], r) for r in row_edges)
+            if row_edges:
+                paths.append({"nodes": [n["id"] for n in row["nodes"]],
+                              "relationships": [r["id"] for r in row_edges]})
         status = "success" if nodes else "insufficient_temporal_evidence" if uncertain_paths else "empty"
         reason = "Some candidate paths lack temporal support" if uncertain_paths else ""
         if status == "empty":

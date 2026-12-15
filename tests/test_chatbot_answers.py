@@ -207,7 +207,7 @@ def test_summary_line_and_relation_phrasing():
         SimpleNamespace(relationship_type="FOUNDED"),
     ]
     assert _summary_line(result, 2, claims) == (
-        "Đồ thị ghi nhận 2 quan hệ sáng lập liên quan đến Elite."
+        "Đồ thị ghi nhận 2 kết quả sáng lập liên quan đến Elite."
     )
     assert _summary_line(result, 1, claims) is None
     assert _summary_line(
@@ -227,3 +227,44 @@ def test_answer_text_excludes_qualifications_and_limitations():
     for text in (*answer.qualifications, *answer.limitations):
         assert text not in answer.text
     assert answer.qualifications or answer.limitations
+
+
+def test_readings_include_known_event_year():
+    from vnbizgraph.chatbot.answers import readings
+
+    edge = {"type": "ACQUIRED", "source": "a", "target": "b", "event_year": "2014"}
+    nodes = {"a": {"name": "FPT Software"}, "b": {"name": "RWE IT Slovakia"}}
+    variants = readings(edge, nodes, 1, False)
+    assert variants[0] == "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1]."
+    uncertain = readings(edge, nodes, 2, True)
+    assert uncertain[0].startswith("Đồ thị ghi nhận một khả năng: ")
+    assert "vào năm 2014 [2]." in uncertain[0]
+
+
+def test_natural_group_templates_keep_markers():
+    from vnbizgraph.chatbot.answers import _natural_direct
+    from vnbizgraph.chatbot.contracts import AnswerClaim
+
+    def claim(text, ids, kind):
+        return AnswerClaim(text, "evidence", ids, "r", kind, "e", "supported")
+
+    names = {"p1": "John Casablancas", "p2": "Alain Kittler", "o1": "Elite Model Management",
+             "c1": "VinFast", "c2": "VinES", "parent": "Vingroup"}
+    founders = [claim("John Casablancas sáng lập Elite Model Management [1].", ("p1", "o1"), "FOUNDED"),
+                claim("Alain Kittler sáng lập Elite Model Management [2].", ("p2", "o1"), "FOUNDED")]
+    lead, claims = _natural_direct(founders, names)
+    assert lead == ("Elite Model Management do 2 người sáng lập: "
+                    "John Casablancas [1] và Alain Kittler [2].")
+    assert all(c.text in lead for c in claims) and all(f"[{i}]" in c.text for i, c in enumerate(claims, 1))
+
+    subsidiaries = [claim("VinFast là công ty con của Vingroup [1].", ("c1", "parent"), "SUBSIDIARY_OF"),
+                    claim("VinES là công ty con của Vingroup [2].", ("c2", "parent"), "SUBSIDIARY_OF")]
+    lead, _ = _natural_direct(subsidiaries, names)
+    assert lead == "Vingroup có 2 công ty con: VinFast [1] và VinES [2]."
+
+    roles = [claim("John Casablancas giữ chức tổng giám đốc của Elite [1].", ("p1", "o1"), "CEO_OF"),
+             claim("John Casablancas giữ chức chủ tịch của Elite [2].", ("p1", "o1"), "CHAIRPERSON_OF")]
+    lead, role_claims = _natural_direct(roles, {**names, "o1": "Elite"})
+    assert lead == ("John Casablancas giữ các chức danh tại Elite: "
+                    "tổng giám đốc [1] và chủ tịch [2].")
+    assert [c.text for c in role_claims] == ["tổng giám đốc [1]", "chủ tịch [2]"]

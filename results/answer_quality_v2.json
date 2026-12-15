@@ -1,0 +1,308 @@
+{
+  "summary": {
+    "model": "gpt-6-luna",
+    "context_length": 32768,
+    "total": 12,
+    "passed": 12,
+    "by_method": {
+      "deterministic": 6,
+      "hybrid": 5,
+      "model": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "entity_info",
+      "question": "VinFast là tổ chức nào?",
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "citations": 8,
+      "claims": 9,
+      "latency_seconds": 7.149,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "must_contain": true,
+        "claims_in_text": true
+      },
+      "failures": [],
+      "text": "VinFast là một tổ chức trong đồ thị. Tên khác: Công ty cổ phần sản xuất và kinh doanh VinFast, Công ty trách nhiệm hữu hạn Sản xuất và Kinh doanh VinFast, VinFast Auto Ltd.\n- Kevin Yardley giữ chức tổng giám đốc của VinFast [1].\n- James DeLuca giữ chức tổng giám đốc của VinFast [2].\n- Phạm Nhật Quân Anh giữ chức chủ tịch của VinFast [3].\n- Phạm Nhật Vượng giữ chức chủ tịch của VinFast [4].\n- Phạm Nhật Vượng sáng lập VinFast [5].\n- VinFast là công ty con của Tập đoàn Vingroup [6].\n- VinES sáp nhập vào VinFast [7].\n- Nguyễn Thị Lan Anh (nhà báo) giữ chức giám đốc tài chính của VinFast [8].",
+      "qualifications": [
+        "Dữ liệu có ghi nhận lịch sử. Các quan hệ được liệt kê có thể thuộc những thời điểm khác nhau.",
+        "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "Q02",
+      "category": "direct_list",
+      "question": "Ai sáng lập Elite Model Management?",
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "citations": 2,
+      "claims": 2,
+      "latency_seconds": 3.109,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "must_contain": true,
+        "claims_in_text": true
+      },
+      "failures": [],
+      "text": "Đồ thị ghi nhận 2 quan hệ sáng lập liên quan đến Elite Model Management.\n- John Casablancas sáng lập Elite Model Management [1].\n- Alain Kittler sáng lập Elite Model Management [2].",
+      "qualifications": [
+        "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "Q03",
+      "category": "direct_role",
+      "question": "Ai là tổng giám đốc của VinFast?",
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "citations": 8,
+      "claims": 8,
+      "latency_seconds": 4.724,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "must_contain": true,
+        "claims_in_text": true
+      },
+      "failures": [],
+      "text": "Đồ thị ghi nhận 8 quan hệ tổng giám đốc liên quan đến VinFast.\n- James Benjamin DeLuca giữ chức tổng giám đốc của VinFast [1].\n- James DeLuca giữ chức tổng giám đốc của VinFast [2].\n- Lê Thị Thu Thủy giữ chức tổng giám đốc của VinFast [3].\n- Kevin Yardley giữ chức tổng giám đốc của VinFast [4].\n- Jim DeLuca giữ chức tổng giám đốc của VinFast [5].\n- Lê Thanh Hải giữ chức tổng giám đốc của VinFast [6].\n- Phạm Nhật Quân Anh giữ chức tổng giám đốc của VinFast [7].\n- Phạm Nhật Vượng giữ chức tổng giám đốc của VinFast [8].",
+      "qualifications": [
+        "Dữ liệu có ghi nhận lịch sử. Các quan hệ được liệt kê có thể thuộc những thời điểm khác nhau.",
+        "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "Q04",
+      "category": "count_scoped",
+      "question": "Có bao nhiêu công ty mẹ của VinFast?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "citations": 0,
+      "claims": 1,
+      "latency_seconds": 2.273,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "has_number": true
+      },
+      "failures": [],
+      "text": "Trong đồ thị có 1 công ty mẹ khác nhau (VinFast) phù hợp với truy vấn.",
+      "qualifications": [],
+      "limitations": []
+    },
+    {
+      "id": "Q05",
+      "category": "count_global",
+      "question": "Có bao nhiêu công ty con riêng biệt được ghi nhận trong mạng?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "citations": 0,
+      "claims": 1,
+      "latency_seconds": 2.277,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "has_number": true
+      },
+      "failures": [],
+      "text": "Trong đồ thị có 497 công ty con khác nhau phù hợp với truy vấn.",
+      "qualifications": [],
+      "limitations": []
+    },
+    {
+      "id": "Q06",
+      "category": "multi_hop",
+      "question": "Ai sáng lập công ty mẹ của Bách Hóa Xanh?",
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "citations": 6,
+      "claims": 6,
+      "latency_seconds": 4.323,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "claims_in_text": true
+      },
+      "failures": [],
+      "text": "Đồ thị ghi nhận 5 kết quả phù hợp với truy vấn.\n- Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. Tập đoàn Thế Giới Di Động do Nguyễn Đức Tài sáng lập [2].\n- Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [3].\n- Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\n- Tran Le Quan sáng lập Tập đoàn Thế Giới Di Động [5].\n- Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [6].",
+      "qualifications": [
+        "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "Q07",
+      "category": "path_search",
+      "question": "Bách Hóa Xanh và Nguyễn Đức Tài có liên hệ gì với nhau trong đồ thị?",
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "citations": 3,
+      "claims": 3,
+      "latency_seconds": 4.557,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "claims_in_text": true
+      },
+      "failures": [],
+      "text": "Đồ thị ghi nhận 2 đường đi phù hợp.\n- Bách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1]. Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [2].\n- Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động [3].",
+      "qualifications": [
+        "Nguồn mô tả quan hệ tại thời điểm của bản sửa đổi. Hiệu lực hiện nay chưa được xác nhận.",
+        "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+      ],
+      "limitations": [
+        "Truy xuất 17 đường, đưa 17 đường vào ngữ cảnh và trình bày 2 đường có dẫn nguồn."
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "yes_no",
+      "question": "VinFast có phải là công ty con của Tập đoàn Vingroup không?",
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "citations": 1,
+      "claims": 1,
+      "latency_seconds": 3.643,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "starts_with": true,
+        "claims_in_text": true
+      },
+      "failures": [],
+      "text": "Có.\nVinFast là công ty con của Tập đoàn Vingroup [1].",
+      "qualifications": [
+        "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "Q09",
+      "category": "temporal_current",
+      "question": "Hiện nay ai là tổng giám đốc của TNI King Coffee?",
+      "status": "insufficient_temporal_evidence",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "citations": 1,
+      "claims": 1,
+      "latency_seconds": 2.33,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "claims_in_text": true,
+        "caveat_present": true
+      },
+      "failures": [],
+      "text": "Đồ thị gợi ý Đặng Lê Nguyên Vũ cho chức tổng giám đốc tại TNI King Coffee [1].",
+      "qualifications": [
+        "Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.",
+        "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.",
+        "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "Q10",
+      "category": "not_found",
+      "question": "Tra cứu doanh nghiệp Lưu Ly QXTR.",
+      "status": "entity_not_found",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "citations": 0,
+      "claims": 0,
+      "latency_seconds": 2.085,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true
+      },
+      "failures": [],
+      "text": "Chưa tìm thấy thực thể phù hợp trong đồ thị. Bạn có thể cung cấp tên đầy đủ hoặc tên khác không?",
+      "qualifications": [],
+      "limitations": []
+    },
+    {
+      "id": "Q11",
+      "category": "out_of_scope",
+      "question": "Cách nấu canh chua như thế nào?",
+      "status": "unsupported_operation",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "citations": 0,
+      "claims": 0,
+      "latency_seconds": 1.695,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true
+      },
+      "failures": [],
+      "text": "Câu hỏi nằm ngoài các thao tác tra cứu mà hệ thống hỗ trợ.",
+      "qualifications": [],
+      "limitations": []
+    },
+    {
+      "id": "Q12",
+      "category": "missing_reference",
+      "question": "Ông ấy là ai?",
+      "status": "missing_reference",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "citations": 0,
+      "claims": 0,
+      "latency_seconds": 0.0,
+      "checks": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true
+      },
+      "failures": [],
+      "text": "Bạn đang nói đến ai hoặc tổ chức nào khi dùng “Ông ấy”? Vui lòng cho biết tên.",
+      "qualifications": [],
+      "limitations": []
+    }
+  ]
+}
