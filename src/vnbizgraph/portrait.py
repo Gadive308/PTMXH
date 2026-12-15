@@ -280,8 +280,9 @@ def _hop_rows(graph, entity_id: str, hops: int):
     return _read(graph, f"""
     MATCH (a:VNBusinessEntity {{id: $entity_id}})
     MATCH (b:VNBusinessEntity)
-    WHERE b <> a
     MATCH p = shortestPath((a)-[*1..{hops}]-(b))
+    WHERE b <> a
+      AND all(r IN relationships(p) WHERE r.dataset = 'vnbizgraph')
     RETURN length(p) AS hop, count(*) AS count
     ORDER BY hop
     """, {"entity_id": entity_id})
