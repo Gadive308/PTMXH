@@ -11,6 +11,8 @@ class Settings(BaseModel):
     model_provider: str = Field(default="ollama", min_length=1)
     model_name: str = Field(default="qwen3:4b-instruct", min_length=1)
     ollama_base_url: str = Field(default="http://127.0.0.1:11434", pattern=r"^https?://[^/\s]+/?$")
+    openai_base_url: str | None = Field(default=None, pattern=r"^https?://[^\s]+$")
+    openai_api_key: SecretStr = SecretStr("")
     model_context_length: int = Field(default=4096, gt=0)
     answer_output_reserve: int = Field(default=512, gt=0)
     context_safety_margin: int = Field(default=128, ge=1)
@@ -31,5 +33,9 @@ class Settings(BaseModel):
     @classmethod
     def load(cls, env_file: Path | None = None):
         path = env_file if env_file is not None else Path(__file__).resolve().parents[3] / ".env"
-        values = {**dotenv_values(path), **os.environ}
+        values = {str(k).upper(): v for k, v in {**dotenv_values(path), **os.environ}.items()}
+        if "OPENAI_BASE_URL" not in values and "MODEL_BASE_URL" in values:
+            values["OPENAI_BASE_URL"] = values["MODEL_BASE_URL"]
+        if "OPENAI_API_KEY" not in values and "MODEL_API_KEY" in values:
+            values["OPENAI_API_KEY"] = values["MODEL_API_KEY"]
         return cls(**{key: values[key.upper()] for key in cls.model_fields if key.upper() in values})

@@ -80,3 +80,87 @@ def test_parameter_binding_and_cleanup_on_failure():
         assert params == {"name": name, "limit": 3} and query.timeout == 15
         connect.return_value.session.return_value.__exit__.assert_called_once()
         connect.return_value.close.assert_called_once()
+
+
+def openai_reply(content, finish="stop", prompt=12, completion=4):
+    reply = Mock()
+    reply.json.return_value = {
+        "choices": [{"message": {"content": content}, "finish_reason": finish}],
+        "usage": {"prompt_tokens": prompt, "completion_tokens": completion},
+    }
+    return reply
+
+
+def test_openai_compatible_provider_contract():
+    settings = Settings(
+        model_provider="openai-compatible",
+        model_name="local-model",
+        openai_base_url="http://localhost:1234/v1",
+        openai_api_key="secret",
+        model_timeout_seconds=9,
+    )
+    models = response({"data": [{"id": "local-model"}]})
+    replies = [
+        openai_reply("hello"),
+        openai_reply('{"number": 1}'),
+        openai_reply('{"buoc_1": "ok"}', prompt=20, completion=3),
+    ]
+    with patch("requests.get", return_value=models) as get, patch(
+        "requests.post", side_effect=replies
+    ) as post:
+        model = create_model(settings)
+        assert model.health_check()
+        assert get.call_args.args[0] == "http://localhost:1234/v1/models"
+        assert get.call_args.kwargs["headers"]["Authorization"] == "Bearer secret"
+        assert model.generate_text("Hi") == "hello"
+        assert model.generate_json("Number?", Number).number == 1
+        schema = {"type": "object"}
+        reply = model.answer_chat([{"role": "user", "content": "x"}], schema, 64)
+        assert reply["prompt_eval_count"] == 20
+        assert reply["eval_count"] == 3
+        assert reply["done"] is True and reply["done_reason"] == "stop"
+        payload = post.call_args.kwargs["json"]
+        assert post.call_args.args[0].endswith("/v1/chat/completions")
+        assert payload["model"] == "local-model"
+        assert payload["max_tokens"] == 64 and payload["temperature"] == 0
+        assert payload["response_format"]["type"] == "json_schema"
+        assert post.call_args.kwargs["timeout"] == 9
+
+
+def test_openai_provider_reuses_ollama_base_url_without_v1():
+    settings = Settings(model_provider="openai", model_name="local-model")
+    with patch("requests.get", return_value=response({"data": [{"id": "local-model"}]})) as get:
+        model = create_model(settings)
+        assert model.health_check()
+        assert get.call_args.args[0] == "http://127.0.0.1:11434/v1/models"
+
+
+def test_openai_provider_enforces_model_list_and_size():
+    too_large = response({
+        "data": [{"id": "big", "parameter_count": 9_000_000_001}]
+    })
+    with patch("requests.get", return_value=too_large):
+        model = create_model(Settings(model_provider="openai", model_name="big"))
+        assert not model.health_check()
+        with pytest.raises(ValueError, match="9B"):
+            model.generate_text("hello")
+
+    missing = response({"data": [{"id": "other"}]})
+    with patch("requests.get", return_value=missing):
+        assert not create_model(
+            Settings(model_provider="openai", model_name="local-model")
+        ).health_check()
+
+
+def test_openai_env_aliases(tmp_path, monkeypatch):
+    path = tmp_path / ".env"
+    path.write_text(
+        "MODEL_PROVIDER=openai\n"
+        "MODEL_BASE_URL=http://localhost:9000/v1\n"
+        "MODEL_API_KEY=from-model-key\n"
+    )
+    for key in ("OPENAI_BASE_URL", "OPENAI_API_KEY", "MODEL_BASE_URL", "MODEL_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    settings = Settings.load(path)
+    assert settings.openai_base_url == "http://localhost:9000/v1"
+    assert settings.openai_api_key.get_secret_value() == "from-model-key"

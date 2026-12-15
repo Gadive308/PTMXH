@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .storage import ROOT
 from .chatbot.config import Settings
 from .chatbot.database import GraphConnection
+from .chatbot.models import OPENAI_PROVIDERS, create_model
 from .chatbot.orchestrator import GraphRAGOrchestrator
 from .chatbot.service import ChatbotService, ChatResponse
 from .api_models import (
@@ -92,6 +93,17 @@ app.add_middleware(
 
 def model_available(settings):
     try:
+        if settings.model_provider.casefold() in OPENAI_PROVIDERS:
+            health_settings = settings.model_copy(
+                update={
+                    "model_timeout_seconds": min(
+                        3.0,
+                        settings.model_timeout_seconds,
+                    )
+                }
+            )
+            return create_model(health_settings).health_check()
+
         url = (
             settings.ollama_base_url.rstrip("/")
             + "/api/tags"
