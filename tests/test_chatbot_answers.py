@@ -255,7 +255,8 @@ def test_natural_group_templates_keep_markers():
     lead, claims = _natural_direct(founders, names)
     assert lead == ("Elite Model Management do 2 người sáng lập: "
                     "John Casablancas [1] và Alain Kittler [2].")
-    assert all(c.text in lead for c in claims) and all(f"[{i}]" in c.text for i, c in enumerate(claims, 1))
+    assert all(c.text.endswith(f"[{i}].") for i, c in enumerate(claims, 1))
+    assert all(f"[{i}]" in lead for i in (1, 2))
 
     subsidiaries = [claim("VinFast là công ty con của Vingroup [1].", ("c1", "parent"), "SUBSIDIARY_OF"),
                     claim("VinES là công ty con của Vingroup [2].", ("c2", "parent"), "SUBSIDIARY_OF")]
@@ -267,4 +268,4 @@ def test_natural_group_templates_keep_markers():
     lead, role_claims = _natural_direct(roles, {**names, "o1": "Elite"})
     assert lead == ("John Casablancas giữ các chức danh tại Elite: "
                     "tổng giám đốc [1] và chủ tịch [2].")
-    assert [c.text for c in role_claims] == ["tổng giám đốc [1]", "chủ tịch [2]"]
+    assert all(c.text == original.text for c, original in zip(role_claims, roles))

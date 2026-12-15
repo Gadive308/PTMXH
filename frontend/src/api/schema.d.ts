@@ -594,6 +594,10 @@ export interface components {
             ollama_model_available: boolean;
             /** Model */
             model: string;
+            /** Display Model */
+            display_model?: string | null;
+            /** Model Size Verified */
+            model_size_verified?: boolean;
             /** Api Version */
             api_version: string;
         };

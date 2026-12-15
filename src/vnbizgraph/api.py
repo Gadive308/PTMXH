@@ -124,12 +124,33 @@ def model_available(settings):
         return False
 
 
+def _model_size_verified(settings, available):
+    if not available:
+        return False
+    provider = str(getattr(settings, "model_provider", "ollama")).casefold()
+    if provider not in OPENAI_PROVIDERS:
+        return True
+    try:
+        probe = create_model(settings.model_copy(update={
+            "model_timeout_seconds": min(
+                3.0, getattr(settings, "model_timeout_seconds", 3.0)
+            )
+        }))
+        probe.health_check()
+        return bool(getattr(probe, "size_verified", False))
+    except Exception:
+        return False
+
+
 @app.get("/api/health", response_model=HealthResponse, responses={503: {"model": HealthResponse}})
 def health(request: Request):
     settings = request.app.state.settings
 
     neo4j_ok = request.app.state.graph.health_check()
     ollama_ok = model_available(settings)
+    size_verified = _model_size_verified(settings, ollama_ok)
+    model = getattr(settings, "model_name", "")
+    display_model = getattr(settings, "model_display_name", None) or model
 
     ready = neo4j_ok and ollama_ok
 
@@ -139,7 +160,9 @@ def health(request: Request):
             "status": "ready" if ready else "degraded",
             "neo4j": neo4j_ok,
             "ollama_model_available": ollama_ok,
-            "model": getattr(settings, "model_display_name", None) or settings.model_name,
+            "model": model,
+            "display_model": display_model,
+            "model_size_verified": size_verified,
             "api_version": "1.0.0",
         },
     )

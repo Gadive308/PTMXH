@@ -97,7 +97,7 @@ export function ChatPage() {
                     onRetry={retry}
                     onInspect={setInspect}
                     onRegenerate={regenerate}
-                    model={data?.model}
+                    model={data?.display_model ?? data?.model}
                     busy={sending}
                   />
                 </div>

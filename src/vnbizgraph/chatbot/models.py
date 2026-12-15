@@ -131,6 +131,7 @@ class OpenAICompatibleModel:
         base = (settings.openai_base_url or settings.ollama_base_url).rstrip("/")
         self.base_url = base if base.endswith("/v1") else base + "/v1"
         self._verified = False
+        self.size_verified = False
 
     def _headers(self) -> dict[str, str]:
         headers = {
@@ -186,6 +187,7 @@ class OpenAICompatibleModel:
 
     def _check_model(self):
         self._verified = False
+        self.size_verified = False
         data = self._request("GET", "/models")
         models = data.get("data")
         if not isinstance(models, list):
@@ -201,6 +203,7 @@ class OpenAICompatibleModel:
         size = _parameter_count(entry)
         if size is not None and not 0 < size <= 9_000_000_000:
             raise ValueError("Model requires a verified parameter count of at most 9B")
+        self.size_verified = size is not None
         self._verified = True
 
     def health_check(self) -> bool:

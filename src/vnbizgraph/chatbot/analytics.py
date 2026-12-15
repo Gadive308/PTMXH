@@ -11,6 +11,11 @@ def _load_results():
     nodes = json.loads((ROOT / "results/node_metrics.json").read_text(encoding="utf-8-sig"))
     if not summary.get("snapshot") or summary["snapshot"] != nodes.get("snapshot"):
         raise ValueError("Analytics snapshot mismatch")
+    verification = ROOT / "results/neo4j_verification.json"
+    if verification.exists():
+        verified = json.loads(verification.read_text(encoding="utf-8-sig"))
+        if verified.get("snapshot") and verified["snapshot"] != summary["snapshot"]:
+            raise ValueError("Analytics snapshot does not match verified graph snapshot")
     return summary, nodes
 
 

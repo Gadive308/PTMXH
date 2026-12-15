@@ -1,6 +1,7 @@
 """Answer-quality rubric checks against a live GraphRAG orchestrator."""
 import argparse
 import json
+import re
 from pathlib import Path
 from time import perf_counter
 
@@ -40,7 +41,12 @@ def check_answer(case, answer):
     if case.get("has_number"):
         check("has_number", any(char.isdigit() for char in answer.text))
     if case.get("claims_in_text"):
-        check("claims_in_text", bool(answer.claims) and all(c.text in answer.text for c in answer.claims))
+        markers = [
+            match[1] for claim in answer.claims
+            for match in [re.search(r"\[(\d+)\]", claim.text)] if match
+        ]
+        check("claims_in_text", bool(answer.claims) and bool(markers)
+              and all(f"[{marker}]" in answer.text for marker in markers))
     if case.get("caveat_present"):
         check("caveat_present", bool(answer.qualifications))
     return checks

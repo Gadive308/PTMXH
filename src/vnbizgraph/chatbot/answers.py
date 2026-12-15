@@ -289,11 +289,10 @@ def _natural_direct(claims, node_names):
         targets = {c.entity_ids[1] for c in claims}
         if len(sources) == 1 and len(targets) == 1:
             person, org = names[0]
-            roles = []
-            for index, (claim, marker) in enumerate(zip(claims, markers)):
-                title = _ROLE_TITLES[claim.relationship_type]
-                claims[index] = replace(claim, text=f"{title} [{marker}]")
-                roles.append(claims[index].text)
+            roles = [
+                f"{_ROLE_TITLES[claim.relationship_type]} [{marker}]"
+                for claim, marker in zip(claims, markers)
+            ]
             return (f"{person} giữ các chức danh tại {org}: "
                     f"{_join_natural(roles)}."), claims
     kinds = {c.relationship_type for c in claims}
@@ -310,11 +309,9 @@ def _natural_direct(claims, node_names):
         return None
     anchor = names[0][anchor_idx]
     items = []
-    for index, (claim, marker) in enumerate(zip(claims, markers)):
+    for claim, marker in zip(claims, markers):
         item_name = node_names.get(claim.entity_ids[item_idx], claim.entity_ids[item_idx])
-        clause = f"{item_name} [{marker}]"
-        claims[index] = replace(claim, text=clause)
-        items.append(clause)
+        items.append(f"{item_name} [{marker}]")
     anchor_phrases = {
         ("FOUNDED", "incoming"): f"{anchor} do {len(items)} người sáng lập",
         ("FOUNDED", "outgoing"): f"{anchor} sáng lập {len(items)} tổ chức",
@@ -449,11 +446,15 @@ class HybridAnswerGenerator:
         units = list(identity_units) + list(groups.values())
         if not units:
             units = [[s] for s in all_slots]
-        node_names = {}
+        node_names, node_labels = {}, {}
         if data:
             node_names.update((n["id"], n.get("name", n["id"])) for n in data.nodes)
+            node_labels.update((n["id"], n.get("labels") or []) for n in data.nodes)
             for path in data.uncertain_paths:
-                node_names.update((n["id"], n.get("name", n["id"])) for n in path.get("nodes", []))
+                for node in path.get("nodes", []):
+                    node_names[node["id"]] = node.get("name", node["id"])
+                    node_labels[node["id"]] = node.get("labels") or []
+        person_ids = {nid for nid, labels in node_labels.items() if "Person" in labels}
         shared = set()
         seen_entity_claims = []
         for group in units:
@@ -465,7 +466,8 @@ class HybridAnswerGenerator:
                 if fact in shared:
                     continue
                 shared.add(fact)
-                if claim.relationship_type and len(claim.entity_ids) == 2:
+                if (claim.relationship_type and len(claim.entity_ids) == 2
+                        and any(i in person_ids for i in claim.entity_ids)):
                     pair = tuple(normalize(node_names.get(i, i)) for i in claim.entity_ids)
                     duplicate = any(
                         rtype == claim.relationship_type and (

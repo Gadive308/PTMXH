@@ -33,3 +33,22 @@ def test_similar_entity_name_only_merges_name_variants():
     assert _similar_entity_name("nguyen van a", "nguyen van a")
     assert not _similar_entity_name("james deluca", "kevin yardley")
     assert not _similar_entity_name("cong ty abc", "cong ty xyz")
+
+
+def test_analytics_rejects_snapshot_mismatch(tmp_path, monkeypatch):
+    import json
+    from vnbizgraph.chatbot import analytics
+
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "network_analysis.json").write_text(
+        json.dumps({"snapshot": "new", "structural_metrics": {}}), encoding="utf-8"
+    )
+    (tmp_path / "results" / "node_metrics.json").write_text(
+        json.dumps({"snapshot": "new", "nodes": []}), encoding="utf-8"
+    )
+    (tmp_path / "results" / "neo4j_verification.json").write_text(
+        json.dumps({"snapshot": "old"}), encoding="utf-8"
+    )
+    monkeypatch.setattr(analytics, "ROOT", tmp_path)
+    answer = answer_analytics(req("network_metrics", ["small_world"]))
+    assert answer.status == "deferred_analytics"

@@ -70,7 +70,7 @@ def validate_paths(graph, case, result, rows, check):
         check(edge and cite and (edge["source"], edge["target"]) == c.entity_ids and
               c.relationship_type == edge["type"] and c.evidence_id in edge["evidence_ids"] and
               cite.reference.relationship_id == edge["id"] and f"[{cite.marker}]" in c.text and
-              all(nodes[n] in a.text for n in c.entity_ids) and c.text in a.text,
+              all(nodes[n] in a.text for n in c.entity_ids) and f"[{cite.marker}]" in a.text,
               "incorrect directed claim or citation")
     examples = []
     if citations:

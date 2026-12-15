@@ -98,7 +98,7 @@ function SidebarSettings({ active }: { active: boolean }) {
     }
   }, [open])
 
-  const model = data?.model ?? '—'
+  const model = data?.display_model ?? data?.model ?? '—'
 
   return (
     <div>
