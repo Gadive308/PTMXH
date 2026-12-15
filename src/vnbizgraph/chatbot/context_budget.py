@@ -39,13 +39,13 @@ def estimate_input(system, user):
     return _size(system) + _size(user) + len(FRAME) + 1
 
 
-def _history_suffix(rows, limit, counter, fits):
+def _history_suffix(rows, limit, counter, fits, profile=None):
     """Choose the newest complete turns. Explicit free text is one indivisible unit."""
     low, high = 0, len(rows)
     while low < high:
         n = (low + high + 1) // 2
         text = "\n".join(rows[-n:])
-        size = _size(text)
+        size = profile.estimate(text) if profile else _size(text)
         if (size <= limit or (counter and size < MAX_TEXT_BYTES - len(FRAME) and counter(text) <= limit)) and fits(text):
             low = n
         else:
@@ -228,18 +228,17 @@ class BoundedContextManager:
         self.tokenizer = tokenizer
 
     def _budget(self, token_budget, reserved_output_tokens):
-        window = self.settings.model_context_length
-        if token_budget is not None:
-            if type(token_budget) is not int or token_budget < 1:
-                raise ValueError("token_budget must be a positive integer")
-            window = min(window, token_budget)
-        reserve = self.settings.answer_output_reserve if reserved_output_tokens is None else reserved_output_tokens
-        if type(reserve) is not int or reserve < 1:
-            raise ValueError("reserved_output_tokens must be a positive integer")
-        return window, reserve, window - reserve - self.settings.context_safety_margin
+        return self.settings.budget("answer", token_budget, reserved_output_tokens)
 
-    def understanding_prompt(self, prompt, rows, token_budget=None):
-        _, _, available = self._budget(token_budget, self.settings.understanding_output_reserve)
+    def _answer_size(self, system, user, reserve):
+        if not self.settings.remote:
+            return estimate_input(system, user)
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        # The final per-slot enum schema is budgeted again before submission.
+        return self.settings.estimate(messages, None, reserve, "answer")
+
+    def understanding_prompt(self, prompt, rows, token_budget=None, schema=None):
+        _, reserve, available = self.settings.budget("understanding", token_budget)
 
         def render(history):
             data = history.replace("<", "\\u003c").replace(">", "\\u003e")
@@ -249,10 +248,14 @@ class BoundedContextManager:
         def pack(counter):
             def fits(text):
                 candidate = render(text)
+                if self.settings.remote:
+                    messages = [{"role": "user", "content": candidate}]
+                    return self.settings.estimate(messages, schema, reserve, "understanding") <= available
                 size = _size(render_prompt(candidate)) + 1
                 return size <= available or (counter and size <= MAX_TEXT_BYTES and counter(candidate) <= available)
 
-            history, kept = _history_suffix(rows, self.settings.memory_budget_tokens, counter, fits)
+            history, kept = _history_suffix(rows, self.settings.memory_budget_tokens, counter, fits,
+                                            self.settings.openai_capability_profile if self.settings.remote else None)
             return (render(history) if history else prompt), kept
 
         if self.tokenizer:
@@ -266,11 +269,11 @@ class BoundedContextManager:
         return pack(None)
 
     def mandatory_overflow(self, question, *, token_budget, reserved_output_tokens, system_instructions):
-        _, _, available = self._budget(token_budget, reserved_output_tokens)
-        if len(question) + len(system_instructions) > MAX_TEXT_BYTES:
+        _, reserve, available = self._budget(token_budget, reserved_output_tokens)
+        if not self.settings.remote and len(question) + len(system_instructions) > MAX_TEXT_BYTES:
             return True
         system, text = _system(system_instructions), _json({"question": question})
-        if estimate_input(system, text) <= available:
+        if self._answer_size(system, text, reserve) <= available:
             return False
         if self.tokenizer is not None:
             try:
@@ -318,11 +321,13 @@ class BoundedContextManager:
         system = _system(system_instructions)
         def fits(new_paths, new_nodes, new_cites, history=""):
             proposal = p.project(new_paths, new_nodes, new_cites, history)
-            size = envelope + _size(proposal)
+            size = self._answer_size(system, proposal, reserve)
             if size <= available:
                 return True
             return counter is not None and size <= MAX_TEXT_BYTES and counter(system, proposal) <= available
 
+        if self.settings.remote:
+            mandatory = self._answer_size(system, p.project([], [], []), reserve)
         if mandatory > available and (counter is None or mandatory > MAX_TEXT_BYTES or not fits([], [], [])):
             outcome = "insufficient_context_budget"
             omitted = dict.fromkeys(range(len(p.paths)), "mandatory_content_overflow")
@@ -367,7 +372,8 @@ class BoundedContextManager:
                     cites.append(eid)
             memory, kept = _history_suffix(rows, self.settings.memory_budget_tokens,
                                           (lambda text: counter("", text)) if counter else None,
-                                          lambda text: fits(paths, nodes, cites, text))
+                                          lambda text: fits(paths, nodes, cites, text),
+                                          self.settings.openai_capability_profile if self.settings.remote else None)
             if kept < len(rows):
                 reasons.add("memory_reduced" if kept else "memory_omitted")
             reasons.update(omitted.values())
@@ -377,13 +383,14 @@ class BoundedContextManager:
                 reasons.add("evidence_omitted")
             outcome = "partial" if reasons else "packed"
             text = p.project(paths, nodes, cites, memory)
-        count = envelope + _size(text) if text else 0
+        count = self._answer_size(system, text, reserve) if text else 0
         exact = counter(system, text) if counter is not None and text else None
         charged = count if exact is None else exact
         if text and charged > available:
             raise ValueError("Final envelope exceeds the input allowance")
         diagnostics = ContextDiagnostics(
-            outcome, window, self.settings.model_context_length, "native_runner_exact" if exact is not None else METHOD,
+            outcome, window, self.settings.model_context_length, "native_runner_exact" if exact is not None else (
+                "estimated_profile_bytes" if self.settings.remote else METHOD),
             before, mandatory, count, reserve, self.settings.context_safety_margin, available-charged, p.original_count, p.graph_reference_count,
             p.selected_count, len(cites), tuple(paths), omitted,
             len(p.entity_ids)-len(nodes), tuple(sorted(reasons)),

@@ -100,7 +100,7 @@ def stop(state, names):
         save(state)
 
 
-def neo_command():
+def neo_command(env):
     local = ROOT / ".runtime"
     homes = ([Path(os.environ["NEO4J_HOME"])] if os.getenv("NEO4J_HOME") else [])
     homes.extend(sorted(local.glob("neo4j-community-5.26*")))
@@ -116,7 +116,7 @@ def neo_command():
         candidates.append(Path(shutil.which("java")))
     import re
     java = next((p for p in candidates if p.is_file() and re.search(r'version "21[."]',
-                 subprocess.run([p, "-version"], capture_output=True, text=True, timeout=8).stderr)), None)
+                 subprocess.run([p, "-version"], env=env, capture_output=True, text=True, timeout=8).stderr)), None)
     if java is None:
         raise RuntimeError("Install/extract Java 21 x64 and set JAVA_HOME or use .runtime/jdk-*. See README.")
     conf = STATE / "neo4j-conf"
@@ -182,13 +182,14 @@ def check_database(driver, setup):
 
 def services(mode, state, started):
     from neo4j import GraphDatabase
-    from vnbizgraph.chatbot.config import Settings
+    from vnbizgraph.chatbot.config import Settings, local_environment
     settings = Settings.load()
-    if (settings.neo4j_uri, settings.neo4j_database, settings.ollama_base_url.rstrip("/"),
-        settings.model_name, settings.model_provider) != (
-            BOLT, "neo4j", OLLAMA, MODEL, "ollama"):
-        raise RuntimeError("Launcher requires the local service configuration in .env.example.")
-    env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "PYTHONUTF8": "1"}
+    if (settings.neo4j_uri, settings.neo4j_database) != (BOLT, "neo4j"):
+        raise RuntimeError("Launcher requires the local Neo4j configuration.")
+    if not settings.remote and (settings.ollama_base_url.rstrip("/") != OLLAMA
+                                or settings.model_provider.casefold() != "ollama"):
+        raise RuntimeError("Launcher requires local Ollama or a verified remote profile.")
+    env = {**local_environment(), "PYTHONPATH": str(ROOT / "src"), "PYTHONUTF8": "1"}
     if not (ROOT / "frontend/dist/index.html").is_file():
         raise RuntimeError("Missing production frontend. Run Setup.ps1.")
     if mode == "run" and listening(8000):
@@ -200,29 +201,45 @@ def services(mode, state, started):
         if not listening(17687):
             if listening(17474):
                 raise RuntimeError("Neo4j HTTP port 17474 is already occupied.")
-            record = launch("neo4j", neo_command(), env, state, started)
+            record = launch("neo4j", neo_command(env), env, state, started)
             wait_until(lambda: driver.verify_connectivity() is None, "Neo4j", 90, record)
         driver.verify_connectivity()
         check_database(driver, mode == "setup")
-    if not listening(11434):
-        exe = shutil.which("ollama")
-        if not exe:
-            raise RuntimeError("Install Ollama for Windows and reopen PowerShell. See README.")
-        record = launch("ollama", [exe, "serve"], {**env, "OLLAMA_HOST": "127.0.0.1:11434",
-                        "OLLAMA_CONTEXT_LENGTH": str(settings.model_context_length)}, state, started)
-        wait_until(lambda: get(OLLAMA + "/api/version").get("version"), "Ollama", 40, record)
-    if not get(OLLAMA + "/api/version").get("version"):
-        raise RuntimeError("Port 11434 did not identify as Ollama.")
-    if MODEL not in {m.get("name") for m in get(OLLAMA + "/api/tags")["models"]}:
-        raise RuntimeError("Missing model. Run: ollama pull qwen3:4b-instruct")
+    if settings.remote:
+        if mode == "setup":
+            from vnbizgraph.api import model_available
+            if not model_available(settings)["parameter_policy_passed"]:
+                raise RuntimeError("Remote model is not ready.")
+    else:
+        if not listening(11434):
+            exe = shutil.which("ollama")
+            if not exe:
+                raise RuntimeError("Install Ollama for Windows and reopen PowerShell. See README.")
+            record = launch("ollama", [exe, "serve"], {**env, "OLLAMA_HOST": "127.0.0.1:11434",
+                            "OLLAMA_CONTEXT_LENGTH": str(settings.model_context_length)}, state, started)
+            wait_until(lambda: get(OLLAMA + "/api/version").get("version"), "Ollama", 40, record)
+        if not get(OLLAMA + "/api/version").get("version"):
+            raise RuntimeError("Port 11434 did not identify as Ollama.")
+        if settings.model_name not in {m.get("name") for m in get(OLLAMA + "/api/tags")["models"]}:
+            raise RuntimeError("Missing configured local model.")
     if mode == "run":
         if not listening(8000):
+            if settings.remote:
+                from vnbizgraph.chatbot.config import API_KEYS
+                env.update({k: os.environ[k] for k in os.environ if k.upper() in API_KEYS})
             env["VNBIZGRAPH_INSTANCE"] = secrets.token_hex(16)
             launch("web", [sys.executable, "-m", "uvicorn", "vnbizgraph.web:app", "--host",
                            "127.0.0.1", "--port", "8000"], env, state, started)
         record = state["web"]
-        wait_until(lambda: get(URL + "/_launcher").get("instance") == record["instance"]
-                   and get(URL + "/api/health").get("status") == "ready", "Web application", 60, record)
+        def ready():
+            if get(URL + "/_launcher").get("instance") != record["instance"]:
+                return False
+            health = get(URL + "/api/health")
+            return (health.get("status") == "ready" and health.get("model") == settings.model_name
+                    and health.get("provider") == settings.model_provider
+                    and health.get("effective_context_length") == settings.model_context_length
+                    and health.get("enforce_parameter_limit") == settings.enforce_parameter_limit)
+        wait_until(ready, "Web application", 60, record)
         print(URL + "/chat")
 
 

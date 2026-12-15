@@ -17,6 +17,20 @@ class HealthResponse(BaseModel):
     ollama_model_available: bool
     model: str
     api_version: str
+    provider: str = "ollama"
+    model_available: bool = False
+    enforce_parameter_limit: bool | None = None
+    max_model_parameters: int | None = None
+    parameter_count: int | None = None
+    parameter_count_verified: bool = False
+    parameter_policy_passed: bool = False
+    academic_compliant: bool | None = None
+    configured_context_length: int | None = None
+    advertised_context: int | None = None
+    verified_endpoint_context: int | None = None
+    effective_context_length: int | None = None
+    capabilities_verified: bool = False
+    failure_reason: str | None = None
 
 
 class ResetResponse(BaseModel):

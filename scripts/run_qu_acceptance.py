@@ -41,7 +41,8 @@ def historical(output):
 def development(output):
     settings = runner.Settings.load()
     base = settings.ollama_base_url.rstrip("/")
-    if settings.model_context_length != 16384 or base != "http://127.0.0.1:11434":
+    if (settings.remote or settings.model_provider.casefold() != "ollama" or settings.model_context_length != 16384
+            or base != "http://127.0.0.1:11434" or settings.model_name != "qwen3:4b-instruct"):
         raise ValueError("Requires the local 16K runtime")
     files = [*sorted(Path("src/vnbizgraph/chatbot").glob("*.py")), Path("scripts/launcher.py"),
              Path("src/vnbizgraph/analysis.py"), Path("src/vnbizgraph/network_metrics.py"),

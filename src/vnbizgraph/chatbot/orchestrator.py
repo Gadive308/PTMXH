@@ -14,7 +14,7 @@ from .cypher import ControlledCypher, Execution, Retrieval, RetrievalStatus
 from .evidence import GraphEvidenceManager
 from .database import GraphConnection
 from .entity_linking import EntityLinker, Link, normalize
-from .models import LanguageModel, OllamaModel, create_model
+from .models import LanguageModel, ModelAdapter, create_model
 from .query_planning import QueryPlan, QueryPlanner
 from .schema import SchemaManager
 from .understanding import Interpretation, InterpretationError, QuestionUnderstanding, clarify_reference
@@ -76,7 +76,7 @@ class GraphRAGOrchestrator:
         self.planner = QueryPlanner(linker, self.schema, settings)
         self.compiler = ControlledCypher(self.schema, settings)
         self.evidence_manager = GraphEvidenceManager(graph)
-        tokenizer = self.understanding.model.tokenizer if isinstance(self.understanding.model, OllamaModel) else None
+        tokenizer = self.understanding.model.tokenizer if isinstance(self.understanding.model, ModelAdapter) else None
         self.context_manager = BoundedContextManager(settings, tokenizer=tokenizer)
 
     def answer(self, question: str, *, token_budget: int | None = None, reserved_output_tokens: int | None = None,
@@ -102,13 +102,13 @@ class GraphRAGOrchestrator:
                 interpreted = clarify_reference(question, resolution.clarification)
             elif isinstance(memory, tuple) and memory:
                 result.history_available = len(memory)
-                def prepare(prompt):
+                def prepare(prompt, schema):
                     text, result.understanding_history_used = self.context_manager.understanding_prompt(
-                        prompt, memory, token_budget)
+                        prompt, memory, token_budget, schema)
                     return text
-                interpreted = self.understanding.interpret(question, prepare_prompt=prepare)
+                interpreted = self.understanding.interpret(question, prepare_prompt=prepare, token_budget=token_budget)
             else:
-                interpreted = self.understanding.interpret(question)
+                interpreted = self.understanding.interpret(question, token_budget=token_budget)
             result.understanding = interpreted
             result.latency_ms[stage] = (perf_counter() - started) * 1000
             stage, started = "linking", perf_counter()

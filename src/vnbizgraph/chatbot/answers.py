@@ -10,6 +10,7 @@ from requests import RequestException
 
 from .contracts import AnswerCitation, AnswerClaim, AnswerCoverage, GroundedAnswer
 from .entity_linking import normalize
+from .models import ModelAdapter
 from .question_forms import MANAGEMENT_ROLE, PARENT_OR_MANAGER
 
 
@@ -106,14 +107,23 @@ def _realize(model, context, slots):
             raise ValueError("prompt_budget")
         if not callable(getattr(model, "answer_chat", None)):
             raise ValueError("adapter_unavailable")
+        messages = context.messages()
+        charged = context.token_count
+        kwargs = {}
+        if isinstance(model, ModelAdapter):
+            kwargs = {"token_budget": d.context_window, "exact": d.exact_input_tokens}
+            if model.settings.remote:
+                charged = model.settings.estimate(messages, schema, d.reserved_output_tokens, "answer")
+                if charged > model.settings.budget("answer", d.context_window, d.reserved_output_tokens)[2]:
+                    raise ValueError("prompt_budget")
         calls = 1
-        reply = model.answer_chat(context.messages(), schema, d.reserved_output_tokens)
+        reply = model.answer_chat(messages, schema, d.reserved_output_tokens, **kwargs)
         if not isinstance(reply, dict):
             raise ValueError("invalid_response")
         prompt, output = reply.get("prompt_eval_count"), reply.get("eval_count")
         if reply.get("done") is not True or reply.get("done_reason") != "stop":
             raise ValueError("incomplete_generation")
-        if (type(prompt) is not int or not 0 < prompt <= context.token_count or
+        if (type(prompt) is not int or not 0 < prompt <= charged or
                 (d.exact_input_tokens is not None and prompt != d.exact_input_tokens) or
                 type(output) is not int or not 0 < output <= d.reserved_output_tokens):
             raise ValueError("token_mismatch")
@@ -125,7 +135,10 @@ def _realize(model, context, slots):
             raise ValueError("ungrounded_clause")
         return [obj[k] for k in fields], "validated", calls, prompt, output
     except (RequestException, ValueError, RecursionError, OSError) as exc:
-        error = str(exc) if type(exc) is ValueError else type(exc).__name__
+        safe = {"prompt_budget", "adapter_unavailable", "invalid_response", "incomplete_generation",
+                "token_mismatch", "invalid_message", "duplicate_field", "ungrounded_clause", "missing_usage",
+                "invalid_usage", "authentication_failed", "provider_http_error", "provider_unreachable"}
+        error = str(exc) if type(exc) is ValueError and str(exc) in safe else type(exc).__name__
         return [], error, calls, prompt if type(prompt) is int else None, output if type(output) is int else None
 
 

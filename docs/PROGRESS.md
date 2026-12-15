@@ -793,3 +793,7 @@ Fresh Windows installation and local runtime paths containing Unicode characters
 - Development khóa 48 ca giữ 45 khớp đủ ngữ nghĩa, 46 truy xuất hoặc dừng đúng, 42 đầu cuối. Không thực thi kế hoạch sai trong lượt đo. Giữ nguyên hai đối chứng Emotiv lệch snapshot, một thiếu trường ở adapter chấm và ba câu cần duyệt diễn đạt. Chưa có bộ 32 ca độc lập được khóa.
 - [Báo cáo và danh mục tệp](QU_FINAL_ACCEPTANCE.md) · [Hợp đồng tích hợp](QU_INTEGRATION_CONTRACT.md) · [Số liệu](../results/qu_verified_metrics.json) · [Hồi quy](../results/qu_verified_backend.xml). Dừng tại nghiệm thu, chưa tích hợp hay phát hành.
 
+
+## 15/12/2026 — Milestone 9.6 · Nghiệm thu tích hợp đa provider
+
+Ollama 16K và hợp đồng đa provider trên mock đạt nghiệm thu kỹ thuật. Backend 668/668, giữ đủ 599 ca gốc gồm 74 live. Evaluator lịch sử 29/29. Development giữ 45/48 ngữ nghĩa, 46/48 truy xuất hoặc dừng đúng, 42/48 đầu cuối, 0/43 kế hoạch sai đã biên dịch. Hai đối chứng lệch snapshot giữ nguyên. Remote thật và holdout độc lập còn chờ. Merge trên integration/v2 đã giải quyết xung đột, chưa commit. Dừng tại [báo cáo nghiệm thu 9.6](MILESTONE_9_6_ACCEPTANCE.md).

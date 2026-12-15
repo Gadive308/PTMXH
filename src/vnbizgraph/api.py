@@ -1,7 +1,6 @@
 import json
 import logging
 from contextlib import asynccontextmanager
-from urllib.request import urlopen
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
@@ -12,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .storage import ROOT
 from .chatbot.config import Settings
 from .chatbot.database import GraphConnection
+from .chatbot.models import create_model
 from .chatbot.orchestrator import GraphRAGOrchestrator
 from .chatbot.service import ChatbotService, ChatResponse
 from .api_models import (
@@ -91,25 +91,12 @@ app.add_middleware(
 
 
 def model_available(settings):
-    try:
-        url = (
-            settings.ollama_base_url.rstrip("/")
-            + "/api/tags"
-        )
-
-        with urlopen(url, timeout=3) as response:
-            data = json.load(response)
-
-        return any(
-            settings.model_name in (
-                model.get("name"),
-                model.get("model"),
-            )
-            for model in data.get("models", [])
-        )
-
-    except Exception:
-        return False
+    probe = create_model(settings.model_copy(update={
+        "model_timeout_seconds": min(settings.model_health_timeout_seconds, settings.model_timeout_seconds),
+        "model_max_retries": 0,
+    }))
+    probe.health_check()
+    return probe.diagnostics()
 
 
 @app.get("/api/health", response_model=HealthResponse, responses={503: {"model": HealthResponse}})
@@ -117,15 +104,21 @@ def health(request: Request):
     settings = request.app.state.settings
 
     neo4j_ok = request.app.state.graph.health_check()
-    ollama_ok = model_available(settings)
-
-    ready = neo4j_ok and ollama_ok
+    status = model_available(settings)
+    # Accept legacy boolean probes as well as full provider diagnostics.
+    if isinstance(status, bool):
+        status = dict(provider="ollama", model_available=status, parameter_policy_passed=status)
+    ollama_ok = status["provider"].casefold() == "ollama" and status["model_available"]
+    ready = neo4j_ok and status["model_available"] and status["parameter_policy_passed"]
+    if not neo4j_ok and not status.get("failure_reason"):
+        status["failure_reason"] = "database_unavailable"
 
     return JSONResponse(
         status_code=200 if ready else 503,
         content={
             "status": "ready" if ready else "degraded",
             "neo4j": neo4j_ok,
+            **status,
             "ollama_model_available": ollama_ok,
             "model": settings.model_name,
             "api_version": "1.0.0",
@@ -144,12 +137,12 @@ def chat(payload: ChatRequest, request: Request):
         return jsonable_encoder(result.to_dict())
 
     except Exception:
-        logger.exception("Chat request failed")
+        logger.error("Chat request failed")
 
         raise HTTPException(
             status_code=500,
             detail="Chatbot processing failed",
-        )
+        ) from None
 
 
 @app.post("/api/session/reset", response_model=ResetResponse)

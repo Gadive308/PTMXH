@@ -9,6 +9,8 @@ from urllib.parse import urlsplit
 
 import requests
 
+from .config import local_environment
+
 
 # Compatibility profile for the verified no-tools generation and chat envelopes.
 TEMPLATE_SHA = "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
@@ -56,7 +58,7 @@ class RunnerTokens:
                    "{ Write-Output ($_.ExecutablePath + '|' + $Matches[1]) } }")
         proc = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
                               capture_output=True, text=True, timeout=5, check=True,
-                              creationflags=subprocess.CREATE_NO_WINDOW)
+                              env=local_environment(), creationflags=subprocess.CREATE_NO_WINDOW)
         for line in proc.stdout.splitlines():
             path, _, port = line.rpartition("|")
             if Path(path) == executable and port.isdecimal() and 0 < int(port) <= 65535:

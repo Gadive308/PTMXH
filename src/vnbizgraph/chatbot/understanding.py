@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 
-from .models import LanguageModel
+from .models import LanguageModel, ModelAdapter
 from . import question_forms as forms
 from .schema import SchemaManager
 
@@ -316,7 +316,7 @@ class QuestionUnderstanding:
         self.mention_type = create_model("NamedMention", __base__=Mention, label=(label | None, None))
         self.label_type = label
 
-    def interpret(self, question: str, *, prepare_prompt=None) -> Interpretation:
+    def interpret(self, question: str, *, prepare_prompt=None, token_budget=None) -> Interpretation:
         question = unicodedata.normalize("NFC", question).strip()
         if len(question) > 2000:
             raise ValueError("Question exceeds 2000 characters")
@@ -361,8 +361,9 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
         prompt += "\nCâu hỏi: " + json.dumps(question, ensure_ascii=False)
         try:
             if prepare_prompt:
-                prompt = prepare_prompt(prompt)
-            draft = self.model.generate_json(prompt, draft_type)
+                prompt = prepare_prompt(prompt, draft_type.model_json_schema())
+            options = {"token_budget": token_budget} if token_budget is not None else {}
+            draft = self.model.generate_json(prompt, draft_type, **options)
             values = draft_type.model_validate(draft.model_dump() if isinstance(draft, BaseModel) else draft).model_dump()
             if not hints and not metrics and values["intent"] != "out_of_scope":
                 subject = forms.identity_subject(folded, values["mentions"])
@@ -481,7 +482,9 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                     raise
                 prompt = ("Câu hỏi có yêu cầu tra cứu doanh nhân, doanh nghiệp hoặc phân tích mạng quan hệ "
                           "của họ không? Chỉ phân loại yêu cầu thực tế. Câu hỏi: " + json.dumps(question, ensure_ascii=False))
-                scope = self.model.generate_json(prompt, _Scope)
+                if isinstance(self.model, ModelAdapter):
+                    options["stage"] = "auxiliary"
+                scope = self.model.generate_json(prompt, _Scope, **options)
                 if _Scope.model_validate(scope).in_scope:
                     raise
                 return _outside()

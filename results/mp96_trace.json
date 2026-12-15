@@ -1,0 +1,973 @@
+{
+  "source": {
+    "src\\vnbizgraph\\chatbot\\__init__.py": "9a17cd8ff814e61705e712e47cee633f59a6f52f2055327a8e802dd07f4dd0d4",
+    "src\\vnbizgraph\\chatbot\\answers.py": "fa3e1a2285f2af4934f443953a5af0a939d5832a957cbca29d5cd59b463f5bb1",
+    "src\\vnbizgraph\\chatbot\\config.py": "70634227438ef302b9908bba31dc834d43438d018769391590801dff60ac1469",
+    "src\\vnbizgraph\\chatbot\\context_budget.py": "d0eb174e7d5871a9f1e9d07f4f44ac414121c131efcdfde84fc49faefbabb5f4",
+    "src\\vnbizgraph\\chatbot\\contracts.py": "2e41f8ff33d5dacc4db9806d42f81606a413f471be4367fbef03a5371d498d11",
+    "src\\vnbizgraph\\chatbot\\cypher.py": "4303d182d6007e5a609cef6d476dd59d8f8d97c201477412402ebabf17d20b59",
+    "src\\vnbizgraph\\chatbot\\database.py": "60c0126fc2060c880c5c07eac47edb40c3730d36869c907e6e415e50fc77cfdd",
+    "src\\vnbizgraph\\chatbot\\entity_linking.py": "749da96bc22d054ff591beb3c97819fe07e5fb1e1bce5ffaafe999aa0fce676a",
+    "src\\vnbizgraph\\chatbot\\evidence.py": "7a2e78771fb7587288755a49d793156aeef63b1e0d01d9273b93c1c147d8d2f9",
+    "src\\vnbizgraph\\chatbot\\graph_view.py": "f85af462583b635ec40d9b443de987271e067c71a98835394a380c79f6659147",
+    "src\\vnbizgraph\\chatbot\\inspect_core.py": "085bbbbb5435536fc520bb6c8a620366383e411c753f45ef5f0848c8c2fd0e90",
+    "src\\vnbizgraph\\chatbot\\models.py": "94265e8e12eacd4dd9743edaad4053c43c7ce8320342eb2cbd56c83e9351974e",
+    "src\\vnbizgraph\\chatbot\\orchestrator.py": "eb6ab4f4f7c2b696f505f1f3c7f2deb68e6ab695564e7d46f66b0efc4cfd47cb",
+    "src\\vnbizgraph\\chatbot\\query_planning.py": "18a30b12674a2c003ad22c0eece87f4da8ce126c423efc9438de63ebed578c04",
+    "src\\vnbizgraph\\chatbot\\question_forms.py": "016ce8c39994a9486af587f0a5adcf302d6952588eabbeea4f6a3c9db6fcfdae",
+    "src\\vnbizgraph\\chatbot\\runner_tokens.py": "25ff7c4c9a6efb892cca1c043a02997b6ce936e8fcba5dff0185f1feb6092247",
+    "src\\vnbizgraph\\chatbot\\schema.py": "6d239ba17c87cf8566f2c74dbb966e7ae3552107f66a22aca6e3f71b32deb5bd",
+    "src\\vnbizgraph\\chatbot\\service.py": "6b2f41fe34ba20e94a888fce46374b538afc0205fe7e18ec6643fe19745d6c9c",
+    "src\\vnbizgraph\\chatbot\\session.py": "d118dfd9da4f3fdcdd806a6343c3c41d79917e651769484880c459c8d6c983fd",
+    "src\\vnbizgraph\\chatbot\\temporal_evidence.py": "262cbb2184e982347700d71bd19d5c2e1de20c1591b3f808c5270b8b2b21360d",
+    "src\\vnbizgraph\\chatbot\\understanding.py": "17d9daa9e87619180563f160ccba67a31d21f259820d939940c97398f5e5c67a",
+    "scripts\\launcher.py": "6e6020025c4a2490d80849b0799e7cc398dcf9bcf49bd06d18c067e690762ed0",
+    "src\\vnbizgraph\\analysis.py": "a7218160b41ab1ee91f0cc4943df57f944d7fa3182cf63e719e644c9fd798022",
+    "src\\vnbizgraph\\network_metrics.py": "436b38fde3fb21d9e7a5a3b8bb4f015c5a93e78241708f96608cff399b01b50b",
+    "src\\vnbizgraph\\api.py": "1c405dddaae24801cdefee925c53fbd2eb016e3b7dfd327deb131704843e353b",
+    "scripts\\run_qu_acceptance.py": "66f38f6bdee24b1ace3f1c3832d816381c5487519bcf1daa0c34c7b7f6718f86"
+  },
+  "turns": [
+    {
+      "question": "Giám đốc vận hành của Nón Sơn là ai?",
+      "latency_ms": {
+        "understanding": 2617.9438999970444,
+        "linking": 2.9131000046618283,
+        "planning": 1.080700007150881,
+        "compilation": 0.5106000025989488,
+        "retrieval": 3.708800009917468
+      },
+      "answer_ms": 3837.196499996935,
+      "pack_ms": 668.8884000031976,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai giữ chức CFO tại FPT Shop?",
+      "latency_ms": {
+        "understanding": 3031.621100002667,
+        "linking": 2.2622999968007207,
+        "planning": 1.3344999897526577,
+        "compilation": 0.5731999990530312,
+        "retrieval": 6.339299987303093
+      },
+      "answer_ms": 892.9024999961257,
+      "pack_ms": 202.27609999710694,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Liệt kê thành viên HĐQT của Tập đoàn Novaland.",
+      "latency_ms": {
+        "understanding": 3676.6539000091143,
+        "linking": 2.6336000009905547,
+        "planning": 2.7387000009184703,
+        "compilation": 0.8164999890141189,
+        "retrieval": 7.883900005253963
+      },
+      "answer_ms": 8123.434399996768,
+      "pack_ms": 166.22180001286324,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai giữ chức President tại Hãng phim Phước Sang?",
+      "latency_ms": {
+        "understanding": 3080.6697999942116,
+        "linking": 1.214800009620376,
+        "planning": 0.4422000056365505,
+        "compilation": 0.17929999739862978,
+        "retrieval": 4.281300003640354
+      },
+      "answer_ms": 4138.38790000591,
+      "pack_ms": 200.96489999559708,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Công ty Cổ phần Sông Đà 11 niêm yết ở sở giao dịch nào?",
+      "latency_ms": {
+        "understanding": 3099.6607999986736,
+        "linking": 10.313399994629435,
+        "planning": 6.378399993991479,
+        "compilation": 1.2822999997297302,
+        "retrieval": 4.232699997373857
+      },
+      "answer_ms": 4419.040699998732,
+      "pack_ms": 129.81489999219775,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "VinFast trực thuộc công ty nào?",
+      "latency_ms": {
+        "understanding": 3155.1887999958126,
+        "linking": 2.9901999951107427,
+        "planning": 1.5184000076260418,
+        "compilation": 0.1512000017100945,
+        "retrieval": 2.5542000075802207
+      },
+      "answer_ms": 1083.8504999992438,
+      "pack_ms": 126.54300000576768,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Công ty Truyền thông Viettel được ghi nhận là đơn vị thành viên của tập đoàn nào?",
+      "latency_ms": {
+        "understanding": 3442.095300008077,
+        "linking": 4.273999991710298,
+        "planning": 1.9785999902524054,
+        "compilation": 0.1596000074641779,
+        "retrieval": 10.385100002167746
+      },
+      "answer_ms": 4464.301799991517,
+      "pack_ms": 124.3940999993356,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai là người gây dựng Base.vn theo ghi nhận sáng lập trong đồ thị?",
+      "latency_ms": {
+        "understanding": 3686.8534999957774,
+        "linking": 9.124599993810989,
+        "planning": 8.148299995809793,
+        "compilation": 1.1146000033477321,
+        "retrieval": 9.450199999264441
+      },
+      "answer_ms": 1087.9839999979595,
+      "pack_ms": 167.97049999877345,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Theo cạnh mua lại trong đồ thị, FPT Software được ghi nhận đã thâu tóm đơn vị nào?",
+      "latency_ms": {
+        "understanding": 3329.593299989938,
+        "linking": 2.2198000078788027,
+        "planning": 5.455899998196401,
+        "compilation": 0.666000007186085,
+        "retrieval": 7.446000003255904
+      },
+      "answer_ms": 4017.9314000124577,
+      "pack_ms": 155.0229999993462,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "VinES đã sáp nhập vào doanh nghiệp tiếp nhận nào?",
+      "latency_ms": {
+        "understanding": 3137.606100004632,
+        "linking": 4.052500007674098,
+        "planning": 0.9724999981699511,
+        "compilation": 0.15169999096542597,
+        "retrieval": 2.45349999750033
+      },
+      "answer_ms": 2731.416199996602,
+      "pack_ms": 192.77679998776875,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai có phần vốn tại SpaceSpeakers Group?",
+      "latency_ms": {
+        "understanding": 3206.963299991912,
+        "linking": 1.3399999879766256,
+        "planning": 1.2812999921152368,
+        "compilation": 0.1689000055193901,
+        "retrieval": 2.8507999959401786
+      },
+      "answer_ms": 3650.9213999961503,
+      "pack_ms": 92.08750000107102,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Hana Bank đã bỏ vốn mua cổ phần ở ngân hàng nào?",
+      "latency_ms": {
+        "understanding": 3124.685500006308,
+        "linking": 2.2299999982351437,
+        "planning": 3.1559999915771186,
+        "compilation": 0.15240001084748656,
+        "retrieval": 2.530699988710694
+      },
+      "answer_ms": 4042.006899995613,
+      "pack_ms": 154.6641000022646,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Tập đoàn Xăng dầu Việt Nam đã rút vốn khỏi ngân hàng nào?",
+      "latency_ms": {
+        "understanding": 3353.2248999981675,
+        "linking": 1.5866000030655414,
+        "planning": 0.9366000012960285,
+        "compilation": 0.15839999832678586,
+        "retrieval": 2.5236000074073672
+      },
+      "answer_ms": 4119.151500010048,
+      "pack_ms": 106.90659999090713,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Tập đoàn FPT đã đưa ai vào chức vụ thông qua bổ nhiệm?",
+      "latency_ms": {
+        "understanding": 3161.581699998351,
+        "linking": 2.843100010068156,
+        "planning": 0.3812000068137422,
+        "compilation": 0.1568999869050458,
+        "retrieval": 3.798700010520406
+      },
+      "answer_ms": 4077.0260999997845,
+      "pack_ms": 146.79919999616686,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Pacific Airlines có thỏa thuận dùng chung mã chuyến bay với những hãng nào?",
+      "latency_ms": {
+        "understanding": 3165.972100003273,
+        "linking": 1.5433999942615628,
+        "planning": 3.039400005945936,
+        "compilation": 1.0639000101946294,
+        "retrieval": 14.479099991149269
+      },
+      "answer_ms": 6633.772000001045,
+      "pack_ms": 134.96260000101756,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là đơn vị nào?",
+      "latency_ms": {
+        "understanding": 3418.0833999998868,
+        "linking": 6.7236000031698495,
+        "planning": 12.603099996340461,
+        "compilation": 1.2692000018432736,
+        "retrieval": 12.58409999718424
+      },
+      "answer_ms": 4539.844400002039,
+      "pack_ms": 55.11859999387525,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "latency_ms": {
+        "understanding": 3108.2071000128053,
+        "linking": 7.198899998911656,
+        "planning": 10.706900007789955,
+        "compilation": 1.15709999226965,
+        "retrieval": 20.974700004444458
+      },
+      "answer_ms": 19575.875000009546,
+      "pack_ms": 157.23460000299383,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Touliver nắm giữ cổ phần ở tổ chức nào?",
+      "latency_ms": {
+        "understanding": 3376.789199988707,
+        "linking": 2.4542999890400097,
+        "planning": 1.0045999952126294,
+        "compilation": 0.1571000029798597,
+        "retrieval": 4.065799992531538
+      },
+      "answer_ms": 1118.1227000051877,
+      "pack_ms": 106.46540000743698,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Lê Thị Thái Tần đã sáng lập tổ chức nào?",
+      "latency_ms": {
+        "understanding": 3196.3645000068936,
+        "linking": 7.557299992186017,
+        "planning": 1.7179999995278195,
+        "compilation": 0.16599999798927456,
+        "retrieval": 2.56239999725949
+      },
+      "answer_ms": 3611.2128000095254,
+      "pack_ms": 143.97699999972247,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ngân hàng nào được Hana Bank mua cổ phần?",
+      "latency_ms": {
+        "understanding": 2836.6039999964414,
+        "linking": 3.606199999921955,
+        "planning": 0.23370000417344272,
+        "compilation": 0.152299995534122,
+        "retrieval": 2.8849000082118437
+      },
+      "answer_ms": 1267.7897000103258,
+      "pack_ms": 161.40289999020752,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Công ty TNHH Đầu tư Thương mại Doji là thành viên của tập đoàn nào?",
+      "latency_ms": {
+        "understanding": 3430.911500006914,
+        "linking": 2.4757000064710155,
+        "planning": 2.676400006748736,
+        "compilation": 0.16129999130498618,
+        "retrieval": 2.893400000175461
+      },
+      "answer_ms": 4423.562700001639,
+      "pack_ms": 41.09420000168029,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "latency_ms": {
+        "understanding": 3143.3859999960987,
+        "linking": 9.153599996352568,
+        "planning": 7.251399991218932,
+        "compilation": 1.3177000073483214,
+        "retrieval": 14.64999999734573
+      },
+      "answer_ms": 2311.292300000787,
+      "pack_ms": 158.3637000003364,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Theo đồ thị, ai được ghi nhận giữ chức Chủ tịch Hội đồng thành viên tại công ty mẹ của Công ty TNHH MTV 319.1?",
+      "latency_ms": {
+        "understanding": 4430.218599998625,
+        "linking": 4.7811999975237995,
+        "planning": 12.246500002220273,
+        "compilation": 1.1633000103756785,
+        "retrieval": 11.873899988131598
+      },
+      "answer_ms": 7703.61569999659,
+      "pack_ms": 170.0266000116244,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Những cá nhân nào được đồ thị ghi nhận giữ chức chủ tịch HĐQT tại công ty mẹ của Cardinal Peak, kể cả ghi nhận lịch sử?",
+      "latency_ms": {
+        "understanding": 3161.608399997931,
+        "linking": 8.927999995648861,
+        "planning": 3.117000000202097,
+        "compilation": 0.6298999942373484,
+        "retrieval": 8.457400006591342
+      },
+      "answer_ms": 15896.947000001092,
+      "pack_ms": 132.95449998986442,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Những ai được ghi nhận giữ chức CEO ở công ty con của Galaxy EE?",
+      "latency_ms": {
+        "understanding": 3221.0803000052692,
+        "linking": 2.4111000093398616,
+        "planning": 1.2509999942267314,
+        "compilation": 0.16710000636521727,
+        "retrieval": 3.0251999996835366
+      },
+      "answer_ms": 7074.421700002858,
+      "pack_ms": 201.51260000420734,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Những cá nhân nào sáng lập công ty mẹ của Masan Consumer?",
+      "latency_ms": {
+        "understanding": 3109.01620000368,
+        "linking": 1.2533999979496002,
+        "planning": 14.397999999346212,
+        "compilation": 0.6628999981330708,
+        "retrieval": 6.9515999930445105
+      },
+      "answer_ms": 6041.2204999884125,
+      "pack_ms": 116.15840000740718,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Công ty mẹ của doanh nghiệp do Nguyễn Hữu Lệ sáng lập là tổ chức nào?",
+      "latency_ms": {
+        "understanding": 3217.6964999962365,
+        "linking": 3.2823000074131414,
+        "planning": 6.466600010753609,
+        "compilation": 0.644800005829893,
+        "retrieval": 4.86329999694135
+      },
+      "answer_ms": 6447.6812000066275,
+      "pack_ms": 156.2913999950979,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai là giám đốc tài chính của công ty mẹ của VietJet Kazakhstan?",
+      "latency_ms": {
+        "understanding": 3030.2596999972593,
+        "linking": 5.1048000023001805,
+        "planning": 1.8226999964099377,
+        "compilation": 0.6666999979643151,
+        "retrieval": 12.432799994712695
+      },
+      "answer_ms": 6191.743799994583,
+      "pack_ms": 164.4936999946367,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+      "latency_ms": {
+        "understanding": 2926.0694999975385,
+        "linking": 1.408399999490939,
+        "planning": 1.2980000028619543,
+        "compilation": 0.16450000111944973,
+        "retrieval": 2.7674999873852357
+      },
+      "answer_ms": 7375.701299999491,
+      "pack_ms": 215.51090000139084,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "PNJ có bao nhiêu người được ghi nhận là CEO?",
+      "latency_ms": {
+        "understanding": 2994.3345000065165,
+        "linking": 1.1860999948112294,
+        "planning": 0.6122000049799681,
+        "compilation": 0.1531999878352508,
+        "retrieval": 2.7652999997371808
+      },
+      "answer_ms": 0.0931999966269359,
+      "pack_ms": 72.6658000057796,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Có bao nhiêu công ty mẹ của VinFast?",
+      "latency_ms": {
+        "understanding": 3543.41640000348,
+        "linking": 1.4131999923847616,
+        "planning": 1.8047999910777435,
+        "compilation": 1.1126999888801947,
+        "retrieval": 9.44069999968633
+      },
+      "answer_ms": 0.04460000491235405,
+      "pack_ms": 143.85450001282152,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+      "latency_ms": {
+        "understanding": 2607.6941000064835,
+        "linking": 3.7980000051902607,
+        "planning": 2.8119999915361404,
+        "compilation": 1.0902000067289919,
+        "retrieval": 9.612999987439252
+      },
+      "answer_ms": 0.03739999374374747,
+      "pack_ms": 187.5307000009343,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+      "latency_ms": {
+        "understanding": 3464.791399994283,
+        "linking": 5.125600000610575,
+        "planning": 1.2200000055599958,
+        "compilation": 0.16969999705906957,
+        "retrieval": 3.945100004784763
+      },
+      "answer_ms": 0.10800000745803118,
+      "pack_ms": 130.2774999930989,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Xếp 5 tổ chức trong đồ thị theo PageRank giảm dần.",
+      "latency_ms": {
+        "understanding": 2803.1342000031145,
+        "linking": 0.008499991963617504,
+        "planning": 14.95240000076592,
+        "compilation": 11.11950000631623
+      },
+      "answer_ms": 0.01759998849593103,
+      "pack_ms": 85.40769999672193,
+      "compiled": false,
+      "status": "deferred_analytics",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Xếp 10 nút thuộc mọi loại thực thể theo tổng bậc (bậc vào cộng bậc ra) giảm dần.",
+      "latency_ms": {
+        "understanding": 3037.1464999916498,
+        "linking": 0.008500006515532732,
+        "planning": 0.17159999697469175,
+        "compilation": 0.08359999628737569
+      },
+      "answer_ms": 0.0168999977177009,
+      "pack_ms": 162.80720000213478,
+      "compiled": false,
+      "status": "deferred_analytics",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Năm 2019, Hana Bank đã mua cổ phần của ngân hàng nào?",
+      "latency_ms": {
+        "understanding": 2743.654299993068,
+        "linking": 1.3561000087065622,
+        "planning": 0.34100000630132854,
+        "compilation": 0.37680000241380185,
+        "retrieval": 2.4840999976731837
+      },
+      "answer_ms": 3036.685300001409,
+      "pack_ms": 205.39560000179335,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+      "latency_ms": {
+        "understanding": 3727.6227999973344,
+        "linking": 3.035700006876141,
+        "planning": 2.6702000031946227,
+        "compilation": 1.443700006348081,
+        "retrieval": 12.659699990763329
+      },
+      "answer_ms": 2743.507300008787,
+      "pack_ms": 188.49349999800324,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Năm 2011, Tập đoàn FPT đã bổ nhiệm ai?",
+      "latency_ms": {
+        "understanding": 3098.384500000975,
+        "linking": 1.3032999995630234,
+        "planning": 0.28199999360367656,
+        "compilation": 0.228899996727705,
+        "retrieval": 4.273200000170618
+      },
+      "answer_ms": 3084.9193000030937,
+      "pack_ms": 190.13549998635426,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+      "latency_ms": {
+        "understanding": 2882.431700010784,
+        "linking": 5.126200005179271,
+        "planning": 2.0514000061666593,
+        "compilation": 0.8286000083899125,
+        "retrieval": 6.508499995106831
+      },
+      "answer_ms": 0.5895000067539513,
+      "pack_ms": 77.28840000345372,
+      "compiled": true,
+      "status": "insufficient_temporal_evidence",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Cho biết thông tin về VinES.",
+      "latency_ms": {
+        "understanding": 2857.3170000017853,
+        "linking": 1.4746000088052824,
+        "planning": 0.1379000023007393,
+        "compilation": 0.12419999984558672,
+        "retrieval": 9.256200006348081
+      },
+      "answer_ms": 1554.0552000020398,
+      "pack_ms": 149.80739999737125,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "VinES đã sáp nhập vào doanh nghiệp nào?",
+      "latency_ms": {
+        "understanding": 3130.9646000008797,
+        "linking": 1.8699999927775934,
+        "planning": 0.22229999012779444,
+        "compilation": 0.14080000983085483,
+        "retrieval": 2.5735999952303246
+      },
+      "answer_ms": 2727.876400007517,
+      "pack_ms": 141.15200001106132,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Cho biết thông tin về FPT Shop.",
+      "latency_ms": {
+        "understanding": 2857.003100012662,
+        "linking": 1.193000003695488,
+        "planning": 0.14170000213198364,
+        "compilation": 0.11300000187475234,
+        "retrieval": 20.102599999518134
+      },
+      "answer_ms": 869.7469000035198,
+      "pack_ms": 174.47379999794066,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai là CFO của FPT Shop?",
+      "latency_ms": {
+        "understanding": 3175.9321999998065,
+        "linking": 2.3542999988421798,
+        "planning": 0.4275999963283539,
+        "compilation": 0.302400003420189,
+        "retrieval": 3.7611000007018447
+      },
+      "answer_ms": 1089.648600012879,
+      "pack_ms": 116.26690000412054,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Cho biết thông tin về Touliver.",
+      "latency_ms": {
+        "understanding": 2879.108900000574,
+        "linking": 2.278900006785989,
+        "planning": 0.37190000875853,
+        "compilation": 0.11100000119768083,
+        "retrieval": 7.55619999836199
+      },
+      "answer_ms": 838.7093000055756,
+      "pack_ms": 168.61659999995027,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Touliver sở hữu cổ phần tại tổ chức nào?",
+      "latency_ms": {
+        "understanding": 3225.060199998552,
+        "linking": 1.1305000080028549,
+        "planning": 0.22840000747237355,
+        "compilation": 0.152299995534122,
+        "retrieval": 5.08119999722112
+      },
+      "answer_ms": 1010.3030000027502,
+      "pack_ms": 137.286099998164,
+      "compiled": true,
+      "status": "success",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "VinFast trực thuộc ai quản lý?",
+      "latency_ms": {
+        "understanding": 2921.059800006333,
+        "linking": 3.4148999984608963,
+        "planning": 0.32950000604614615,
+        "compilation": 0.6454999966081232
+      },
+      "answer_ms": 0.01610000617802143,
+      "pack_ms": 189.50489998678677,
+      "compiled": false,
+      "status": "clarification_required",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai quản lý VinFast?",
+      "latency_ms": {
+        "understanding": 2851.359099993715,
+        "linking": 3.436300001339987,
+        "planning": 0.14740000187885016,
+        "compilation": 0.2820999943651259
+      },
+      "answer_ms": 0.0171000137925148,
+      "pack_ms": 138.3849999983795,
+      "compiled": false,
+      "status": "clarification_required",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Hãy viết một bài thơ về mùa thu.",
+      "latency_ms": {
+        "understanding": 1875.176299989107,
+        "linking": 0.033800009987317026,
+        "planning": 0.21869999181944877,
+        "compilation": 0.22480000916402787
+      },
+      "answer_ms": 0.015199999324977398,
+      "pack_ms": 126.03410000156146,
+      "compiled": false,
+      "status": "unsupported_operation",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    },
+    {
+      "question": "Ai là CEO của doanh nghiệp QZX Semantic Test 987654?",
+      "latency_ms": {
+        "understanding": 3850.49880000588,
+        "linking": 41.703299997607246,
+        "planning": 0.523900002008304,
+        "compilation": 0.6756000075256452
+      },
+      "answer_ms": 0.014999997802078724,
+      "pack_ms": 173.00669998803642,
+      "compiled": false,
+      "status": "clarification_required",
+      "history": [
+        0,
+        0
+      ],
+      "context": 16384
+    }
+  ],
+  "model": "qwen3:4b-instruct",
+  "context": 16384,
+  "qu_reserve": 1024,
+  "memory": 6144,
+  "history": 16,
+  "source_unchanged": true,
+  "runtime": [
+    {
+      "name": "qwen3:4b-instruct",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "context_length": 16384,
+      "size": 5417384015,
+      "size_vram": 4295250410
+    }
+  ],
+  "exit": 2
+}
