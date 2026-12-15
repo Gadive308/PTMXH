@@ -68,3 +68,16 @@ def test_live_direct_plan():
         plan = planner.plan(request("direct_relationship", ["Alain Kittler"], ["FOUNDED"], hops=1, expected_label="Organization"))
     assert plan.state == "ready" and plan.steps[0].direction == "outgoing"
     print(plan.entity_ids, plan.template, plan.steps[0].relationship, plan.max_hops)
+
+
+def test_merge_direction_from_wording():
+    graph = Mock()
+    graph.entity_directory.return_value = [
+        dict(id=n, name=n, aliases=[], labels=["VNBusinessEntity", "Organization"])
+        for n in ("ABC", "XYZ")
+    ]
+    settings = Settings(max_hops=3, max_query_results=10)
+    planner = QueryPlanner(EntityLinker(graph, settings), SchemaManager.load(), settings)
+    req = request("direct_relationship", ["ABC", "XYZ"], ["MERGED_INTO"], hops=1)
+    plan = planner.plan(req, "ABC sáp nhập vào XYZ năm 2020")
+    assert plan.state == "ready" and plan.steps[0].direction == "outgoing"

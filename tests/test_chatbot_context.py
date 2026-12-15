@@ -211,3 +211,10 @@ def test_entity_info_keeps_full_names_or_omits_whole_row():
     ctx = pack(r, token_budget=4096)
     assert len(verify(pack(r))["nodes"]) == 2
     assert list(verify(ctx)["nodes"]) == ["N1"] and ctx.diagnostics.omitted_nodes == 1
+
+
+def test_default_context_window_is_expanded_beyond_4096():
+    result = relation_result()
+    ctx = BoundedContextManager(Settings()).prepare(result)
+    assert ctx.diagnostics.context_window == Settings().model_context_length == 16384
+    assert ctx.token_count + ctx.diagnostics.reserved_output_tokens + ctx.diagnostics.safety_margin <= 16384

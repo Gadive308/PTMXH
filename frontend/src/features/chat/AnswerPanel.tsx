@@ -7,6 +7,8 @@ import { StatusBadge } from '@/components/StatusBadge'
 
 /** Citations, warnings and evidence limits for the inspect dialog. */
 export function AnswerDetails({ answer, graph }: { answer: GroundedAnswer; graph: GraphView }) {
+  const qualifications = answer.qualifications.filter((item) => !answer.text.includes(item))
+  const limitations = answer.limitations.filter((item) => !answer.text.includes(item))
   const excerptById = new Map<string, string>()
   for (const item of graph.selected_evidence) excerptById.set(item.evidence_id, item.excerpt)
 
@@ -60,12 +62,12 @@ export function AnswerDetails({ answer, graph }: { answer: GroundedAnswer; graph
         </div>
       ) : null}
 
-      {answer.qualifications.length > 0 ? (
-        <Warnings title="Lưu ý" items={answer.qualifications} tone="amber" />
+      {qualifications.length > 0 ? (
+        <Warnings title="Lưu ý" items={qualifications} tone="amber" />
       ) : null}
 
-      {answer.limitations.length > 0 ? (
-        <Warnings title="Giới hạn" items={answer.limitations} tone="slate" />
+      {limitations.length > 0 ? (
+        <Warnings title="Giới hạn" items={limitations} tone="slate" />
       ) : null}
 
       {graph.evidence_limits.length > 0 ? (

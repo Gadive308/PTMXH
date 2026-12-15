@@ -1570,9 +1570,149 @@
             "type": "string",
             "title": "Model"
           },
+          "display_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Model"
+          },
+          "model_size_verified": {
+            "type": "boolean",
+            "title": "Model Size Verified",
+            "default": false
+          },
           "api_version": {
             "type": "string",
             "title": "Api Version"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": "ollama"
+          },
+          "model_available": {
+            "type": "boolean",
+            "title": "Model Available",
+            "default": false
+          },
+          "enforce_parameter_limit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enforce Parameter Limit"
+          },
+          "max_model_parameters": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Model Parameters"
+          },
+          "parameter_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parameter Count"
+          },
+          "parameter_count_verified": {
+            "type": "boolean",
+            "title": "Parameter Count Verified",
+            "default": false
+          },
+          "parameter_policy_passed": {
+            "type": "boolean",
+            "title": "Parameter Policy Passed",
+            "default": false
+          },
+          "academic_compliant": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Academic Compliant"
+          },
+          "configured_context_length": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configured Context Length"
+          },
+          "advertised_context": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advertised Context"
+          },
+          "verified_endpoint_context": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified Endpoint Context"
+          },
+          "effective_context_length": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Context Length"
+          },
+          "capabilities_verified": {
+            "type": "boolean",
+            "title": "Capabilities Verified",
+            "default": false
+          },
+          "failure_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Reason"
           }
         },
         "type": "object",

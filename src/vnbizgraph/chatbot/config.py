@@ -74,9 +74,12 @@ class Settings(BaseModel):
 
     model_provider: str = Field(default="ollama", min_length=1)
     model_name: str = Field(default="qwen3:4b-instruct", min_length=1)
+    snapshot_analytics_answers: bool = False
+    model_display_name: str | None = Field(default=None, min_length=1)
     ollama_base_url: str = Field(default="http://127.0.0.1:11434", pattern=r"^https?://[^/\s]+/?$")
     openai_base_url: str | None = None
     openai_api_key: SecretStr = Field(default=SecretStr(""), exclude=True, repr=False)
+    openai_session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,128}$", exclude=True, repr=False)
     openai_capability_profile: EndpointProfile | None = None
     enforce_parameter_limit: bool = True
     max_model_parameters: int = Field(default=ACADEMIC_LIMIT, gt=0)

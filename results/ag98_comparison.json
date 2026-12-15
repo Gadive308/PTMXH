@@ -1,0 +1,532 @@
+{
+  "sha256": {
+    "mp96_development.json": "7c82844a9715c15f319b752726bb9a6d7bd25795a9757ca81205b4c7ff903a14",
+    "mp96_trace.json": "cfbb695e04e1ffc4a752739f8e90872b2760c360ede1c36290678f0cf32c52ba",
+    "ag98_development.json": "8b6283c7f2eaa8bad688bf3ae0ddaa0e505532434f8b46a02a67012ca1de8441",
+    "ag98_trace.json": "2a1d87d3b453773a3f4f40292a5d2632180fb4ad013155ef1b26ca0c9523723b",
+    "semantic_v2_manifest.json": "5933c62398084836eff3fd9cf2b13f9969cf19e76cb2cec47656c2c963399076",
+    "ag98_backend.xml": "eff8bdd79b49593dbd3d7cf7aafac2f01bdd074137d06d3f38e7b0c76d62fc35",
+    "ag98_history.xml": "9c3e66c39728317bd74f1575bcaa8573628cb2c22de7294797db8fb4c7462b0a"
+  },
+  "baseline": {
+    "context": 16384,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 41,
+      "incorrect_or_incomplete": 4,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "end_to_end": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 33,
+        "fail": 10,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5376
+        }
+      },
+      "answer": {
+        "calls": 38,
+        "input_tokens": {
+          "observed": 38,
+          "total": 38562
+        },
+        "output_tokens": {
+          "observed": 38,
+          "total": 1410
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 331.0190713000047,
+      "median": 7.057551599988074
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    }
+  },
+  "integration": {
+    "context": 16384,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 39,
+      "incorrect_or_incomplete": 6,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 7,
+        "pass": 41
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 7,
+        "pass": 41
+      },
+      "end_to_end": {
+        "unobserved": 8,
+        "pass": 40
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 32,
+        "fail": 11,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5359
+        }
+      },
+      "answer": {
+        "calls": 38,
+        "input_tokens": {
+          "observed": 38,
+          "total": 38562
+        },
+        "output_tokens": {
+          "observed": 38,
+          "total": 1663
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 376.8967556998832,
+      "median": 8.185781599997426
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    }
+  },
+  "common": {
+    "intent": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "relations": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ordered_plan": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "direction": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "entity_linking": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "aggregation": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ranking": {
+      "n": 1,
+      "before": 1,
+      "after": 1,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "temporal": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "retrieval_exact": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "grounded_answer": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": [
+        "SD023",
+        "SD025"
+      ]
+    },
+    "clarification": {
+      "n": 2,
+      "before": 2,
+      "after": 2,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "invalid_plan": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "unsupported_claims": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": [
+        "SD023",
+        "SD025"
+      ]
+    },
+    "end_to_end": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": [
+        "SD023",
+        "SD025"
+      ]
+    },
+    "exact": {
+      "n": 45,
+      "before": 45,
+      "after": 45,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "mentions": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "raw_mentions": {
+      "n": 43,
+      "before": 33,
+      "after": 32,
+      "lost": [
+        "SD021",
+        "SD028"
+      ],
+      "gained": [
+        "SD038"
+      ],
+      "no_longer_observed": []
+    }
+  },
+  "changed_ids": {
+    "understanding": [
+      "SD048"
+    ],
+    "plan": [],
+    "observed": [],
+    "retrieval_status": [],
+    "paths": [],
+    "uncertain_paths": [],
+    "aggregation": [],
+    "checks": [
+      "SD023",
+      "SD025"
+    ],
+    "prefix_ok": []
+  },
+  "exceptions": [
+    {
+      "id": "SD001",
+      "before": "unobserved",
+      "after": "unobserved",
+      "review": null,
+      "failures": null,
+      "unsupported": null,
+      "error": "Reference mismatch: SD001"
+    },
+    {
+      "id": "SD010",
+      "before": "unobserved",
+      "after": "unobserved",
+      "review": [
+        "independent prose review: Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận."
+      ],
+      "failures": [],
+      "unsupported": [],
+      "error": null
+    },
+    {
+      "id": "SD023",
+      "before": "pass",
+      "after": "unobserved",
+      "review": [
+        "independent prose review: Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. \nTập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. \nTập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. \nTập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]."
+      ],
+      "failures": [],
+      "unsupported": [],
+      "error": null
+    },
+    {
+      "id": "SD025",
+      "before": "pass",
+      "after": "unobserved",
+      "review": [
+        "independent prose review: Cardinal Peak là công ty con của FPT Software [1]. \nCardinal Peak là công ty con của FPT Software [1]."
+      ],
+      "failures": [],
+      "unsupported": [],
+      "error": null
+    },
+    {
+      "id": "SD036",
+      "before": "unobserved",
+      "after": "unobserved",
+      "review": [],
+      "failures": [],
+      "unsupported": [],
+      "error": null
+    },
+    {
+      "id": "SD037",
+      "before": "unobserved",
+      "after": "unobserved",
+      "review": [
+        "independent prose review: Phạm vi thời gian được hỏi: Năm 2019."
+      ],
+      "failures": [],
+      "unsupported": [],
+      "error": null
+    },
+    {
+      "id": "SD039",
+      "before": "unobserved",
+      "after": "unobserved",
+      "review": [
+        "independent prose review: Phạm vi thời gian được hỏi: Năm 2011."
+      ],
+      "failures": [],
+      "unsupported": [],
+      "error": null
+    },
+    {
+      "id": "SD042",
+      "before": "unobserved",
+      "after": "unobserved",
+      "review": null,
+      "failures": null,
+      "unsupported": null,
+      "error": "Reference mismatch: SD042"
+    }
+  ],
+  "backend": {
+    "tests": "688",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "491.627"
+  },
+  "verified_ids_retained": 668,
+  "historical": {
+    "tests": "29",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.330"
+  },
+  "historical_ids_identical": true,
+  "same_configuration": true
+}

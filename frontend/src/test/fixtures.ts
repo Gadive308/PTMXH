@@ -22,6 +22,12 @@ import nodeAnalyticsJson from './fixtures/node-analytics.json'
 
 export const healthReady: HealthResponse = {
   status: 'ready',
+  provider: 'ollama',
+  model_available: true,
+  model_size_verified: true,
+  parameter_count_verified: true,
+  parameter_policy_passed: true,
+  capabilities_verified: true,
   neo4j: true,
   ollama_model_available: true,
   model: 'qwen3:4b-instruct',
@@ -30,6 +36,12 @@ export const healthReady: HealthResponse = {
 
 export const healthDegraded: HealthResponse = {
   status: 'degraded',
+  provider: 'ollama',
+  model_available: false,
+  model_size_verified: false,
+  parameter_count_verified: false,
+  parameter_policy_passed: false,
+  capabilities_verified: false,
   neo4j: false,
   ollama_model_available: false,
   model: 'qwen3:4b-instruct',

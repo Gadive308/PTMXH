@@ -16,6 +16,8 @@ class HealthResponse(BaseModel):
     neo4j: bool
     ollama_model_available: bool
     model: str
+    display_model: str | None = None
+    model_size_verified: bool = False
     api_version: str
     provider: str = "ollama"
     model_available: bool = False

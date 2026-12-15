@@ -98,7 +98,7 @@ function SidebarSettings({ active }: { active: boolean }) {
     }
   }, [open])
 
-  const model = data?.model ?? '—'
+  const model = data?.display_model ?? data?.model ?? '—'
 
   return (
     <div>
@@ -134,6 +134,7 @@ function SidebarSettings({ active }: { active: boolean }) {
               }}
               className="z-[100] overflow-y-auto rounded-lg border border-slate-200 bg-[var(--surface)] p-3 shadow-lg dark:border-slate-700"
             >
+              {data?.provider ? <SettingRow label="Provider">{data.provider}</SettingRow> : null}
               <SettingRow label="Backend">
                 <span
                   className="block truncate text-xs font-medium text-slate-700 dark:text-slate-200"

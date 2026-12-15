@@ -1,0 +1,1784 @@
+{
+  "summary": {
+    "model": "qwen3:4b-instruct",
+    "context": 16384,
+    "original_total": 12,
+    "original_passed": 4,
+    "audit_total": 15,
+    "audit_passed": 14
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "VinFast là tổ chức nào?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "identity": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "min_citations": false,
+        "must_contain": true,
+        "claims_in_text": false
+      },
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "text": "VinFast là một tổ chức trong đồ thị. Tên khác được ghi nhận gồm Công ty cổ phần sản xuất và kinh doanh VinFast, Công ty trách nhiệm hữu hạn Sản xuất và Kinh doanh VinFast và VinFast Auto Ltd.",
+      "error": null,
+      "understanding": {
+        "intent": "entity_info",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "entity_by_id",
+      "coverage": {
+        "retrieved_paths": 0,
+        "supported_paths": 0,
+        "packed_paths": [],
+        "answered_paths": [],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "VinFast là một tổ chức trong đồ thị. Tên khác được ghi nhận gồm Công ty cổ phần sản xuất và kinh doanh VinFast, Công ty trách nhiệm hữu hạn Sản xuất và Kinh doanh VinFast và VinFast Auto Ltd.",
+          "provenance": "graph",
+          "entity_ids": [
+            "wp:en:58580928"
+          ],
+          "relationship_id": null,
+          "relationship_type": null,
+          "evidence_id": null,
+          "temporal": null,
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [],
+          "attribution": "graph"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "Q02",
+      "question": "Ai sáng lập Elite Model Management?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "independent_paths_and_sources": true,
+        "direct_status": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": false,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "must_contain": true,
+        "claims_in_text": true
+      },
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "text": "John Casablancas sáng lập Elite Model Management [1]. Alain Kittler sáng lập Elite Model Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "error": null,
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Elite Model Management",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "neighbors",
+      "coverage": {
+        "retrieved_paths": 2,
+        "supported_paths": 2,
+        "packed_paths": [
+          0,
+          1
+        ],
+        "answered_paths": [
+          0,
+          1
+        ],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "John Casablancas sáng lập Elite Model Management [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:36620183",
+            "wp:en:2692786"
+          ],
+          "relationship_id": "edge:384875a71ca36227054fe0ce",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:0d68539e271e8478b7f7ec61",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Alain Kittler sáng lập Elite Model Management [2].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:4037936ceeb7c5dbb7be65bf",
+            "wp:en:2692786"
+          ],
+          "relationship_id": "edge:acd3822a6f43417bc7ed1f25",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:349c019e8fb9f0ec08711efc",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:384875a71ca36227054fe0ce",
+          "evidence": "ev:0d68539e271e8478b7f7ec61",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=996664557"
+        },
+        {
+          "marker": 2,
+          "relationship": "edge:acd3822a6f43417bc7ed1f25",
+          "evidence": "ev:349c019e8fb9f0ec08711efc",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=871279485"
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Ai là tổng giám đốc của VinFast?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "independent_paths_and_sources": true,
+        "direct_status": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": false,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "must_contain": true,
+        "claims_in_text": true
+      },
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "text": "Kevin Yardley giữ chức tổng giám đốc của VinFast (tại thời điểm nguồn ghi nhận) [1].\nLê Thanh Hải giữ chức tổng giám đốc của VinFast (tại thời điểm nguồn ghi nhận) [2].\nPhạm Nhật Vượng giữ chức tổng giám đốc của VinFast (tại thời điểm nguồn ghi nhận) [3].\nLê Thị Thu Thủy giữ chức tổng giám đốc của VinFast (ghi nhận lịch sử) [4].\nPhạm Nhật Quân Anh giữ chức tổng giám đốc của VinFast (chưa rõ thời điểm) [5].\nJames DeLuca giữ chức tổng giám đốc của VinFast (ghi nhận lịch sử) [6].\nDữ liệu có ghi nhận lịch sử. Các quan hệ được liệt kê có thể thuộc những thời điểm khác nhau.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "error": null,
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CEO_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "neighbors",
+      "coverage": {
+        "retrieved_paths": 6,
+        "supported_paths": 6,
+        "packed_paths": [
+          0,
+          5,
+          3,
+          1,
+          2,
+          4
+        ],
+        "answered_paths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "Kevin Yardley giữ chức tổng giám đốc của VinFast (tại thời điểm nguồn ghi nhận) [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:60b8cfdc7530c825cfac58de",
+            "wp:en:58580928"
+          ],
+          "relationship_id": "edge:27f22da7816cb193f10d673f",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:5c5b8729e6fa9139662a57e1",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Lê Thanh Hải giữ chức tổng giám đốc của VinFast (tại thời điểm nguồn ghi nhận) [2].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:b395c272f17fc727764930a3",
+            "wp:en:58580928"
+          ],
+          "relationship_id": "edge:dd620a3382e76abf0f41d1c9",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:43eabd4e63c17e4481c71d11",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Phạm Nhật Vượng giữ chức tổng giám đốc của VinFast (tại thời điểm nguồn ghi nhận) [3].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:39701244",
+            "wp:en:58580928"
+          ],
+          "relationship_id": "edge:f06325efd75fd692a5894b8a",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:0ab299c5701c148b48b9fd4f",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Lê Thị Thu Thủy giữ chức tổng giám đốc của VinFast (ghi nhận lịch sử) [4].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:72768702",
+            "wp:en:58580928"
+          ],
+          "relationship_id": "edge:73794655eb87048f09a2369d",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:132a6bd4cdeaf7a29a0cd3a4",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "historical",
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Phạm Nhật Quân Anh giữ chức tổng giám đốc của VinFast (chưa rõ thời điểm) [5].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:bca368668792fa3aaf6d377f",
+            "wp:en:58580928"
+          ],
+          "relationship_id": "edge:fd160063db51cb1065baa871",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:2f4063af4b80f7b49c9f458b",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "James DeLuca giữ chức tổng giám đốc của VinFast (ghi nhận lịch sử) [6].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:0d4758ff8fb63b917cc6d52f",
+            "wp:en:58580928"
+          ],
+          "relationship_id": "edge:58c2d1adbcd62cfa3a8affa5",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:69a20515b9c27ea422bd7b5c",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "historical",
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:27f22da7816cb193f10d673f",
+          "evidence": "ev:5c5b8729e6fa9139662a57e1",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=996925096"
+        },
+        {
+          "marker": 2,
+          "relationship": "edge:dd620a3382e76abf0f41d1c9",
+          "evidence": "ev:43eabd4e63c17e4481c71d11",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1062474364"
+        },
+        {
+          "marker": 3,
+          "relationship": "edge:f06325efd75fd692a5894b8a",
+          "evidence": "ev:0ab299c5701c148b48b9fd4f",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1330442155"
+        },
+        {
+          "marker": 4,
+          "relationship": "edge:73794655eb87048f09a2369d",
+          "evidence": "ev:132a6bd4cdeaf7a29a0cd3a4",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=69458649"
+        },
+        {
+          "marker": 5,
+          "relationship": "edge:fd160063db51cb1065baa871",
+          "evidence": "ev:2f4063af4b80f7b49c9f458b",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1383076464"
+        },
+        {
+          "marker": 6,
+          "relationship": "edge:58c2d1adbcd62cfa3a8affa5",
+          "evidence": "ev:69a20515b9c27ea422bd7b5c",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=930970981"
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Có bao nhiêu công ty mẹ của VinFast?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "has_number": true
+      },
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Trong đồ thị có 1 công ty mẹ khác nhau (VinFast) phù hợp với truy vấn.",
+      "error": null,
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "aggregate",
+      "coverage": {
+        "retrieved_paths": 0,
+        "supported_paths": 0,
+        "packed_paths": [],
+        "answered_paths": [],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "Trong đồ thị có 1 công ty mẹ khác nhau (VinFast) phù hợp với truy vấn.",
+          "provenance": "graph",
+          "entity_ids": [
+            "wp:en:58580928"
+          ],
+          "relationship_id": null,
+          "relationship_type": null,
+          "evidence_id": null,
+          "temporal": null,
+          "event_year": null,
+          "count": 1,
+          "count_unit": "target",
+          "recorded_time": [],
+          "attribution": "graph"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "Q05",
+      "question": "Có bao nhiêu công ty con riêng biệt được ghi nhận trong mạng?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true,
+        "has_number": true
+      },
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Trong đồ thị có 496 công ty con khác nhau phù hợp với truy vấn.",
+      "error": null,
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "aggregate",
+      "coverage": {
+        "retrieved_paths": 0,
+        "supported_paths": 0,
+        "packed_paths": [],
+        "answered_paths": [],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "Trong đồ thị có 496 công ty con khác nhau phù hợp với truy vấn.",
+          "provenance": "graph",
+          "entity_ids": [],
+          "relationship_id": null,
+          "relationship_type": null,
+          "evidence_id": null,
+          "temporal": null,
+          "event_year": null,
+          "count": 496,
+          "count_unit": "source",
+          "recorded_time": [],
+          "attribution": "graph"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "Q06",
+      "question": "Ai sáng lập công ty mẹ của Bách Hóa Xanh?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": false,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "claims_in_text": true
+      },
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1].\n  Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].\n  Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\n  Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\n  Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\n  Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "error": null,
+      "understanding": {
+        "intent": "multi_hop",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "typed_path",
+      "coverage": {
+        "retrieved_paths": 5,
+        "supported_paths": 5,
+        "packed_paths": [
+          4,
+          2,
+          3,
+          1,
+          0
+        ],
+        "answered_paths": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:81934d9eef1cba7eab82d316",
+          "relationship_type": "SUBSIDIARY_OF",
+          "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:3d6105860411a9ee2193b889",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:9d2ac723fd5c855bf05a4420",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:89dec17f6219b7a78a403888",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:c692ef251c0d35f527f2a479",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:505f39922e595f122bba2427",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:c0f157575a5b65becc08aa89",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:3745b0bcdd034181920cf661",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:vi:19948494",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:81934d9eef1cba7eab82d316",
+          "evidence": "ev:4e7204d356b79a15ea4946e5",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=75642146"
+        },
+        {
+          "marker": 2,
+          "relationship": "edge:c072b1e283f1cfa81709ecf7",
+          "evidence": "ev:104cc2a5dcf1103e25c5d037",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1264898553"
+        },
+        {
+          "marker": 3,
+          "relationship": "edge:89dec17f6219b7a78a403888",
+          "evidence": "ev:77903e7a7409cd7fe853a7bc",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1264898553"
+        },
+        {
+          "marker": 4,
+          "relationship": "edge:505f39922e595f122bba2427",
+          "evidence": "ev:c0f157575a5b65becc08aa89",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1264898553"
+        },
+        {
+          "marker": 5,
+          "relationship": "edge:63e5d9d3756b88ff436d08c4",
+          "evidence": "ev:31f6ba65c219fa445ee06d2e",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1264898553"
+        },
+        {
+          "marker": 6,
+          "relationship": "edge:1b01b4597ca5825e4f51af9b",
+          "evidence": "ev:2bfcd820006cb78448b0ce83",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1264898553"
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Bách Hóa Xanh và Nguyễn Đức Tài có liên hệ gì với nhau trong đồ thị?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": false,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "claims_in_text": true
+      },
+      "status": "success",
+      "method": "hybrid",
+      "validation": "validated",
+      "text": "Minh họa 2 đường đi cùng qua Tập đoàn Thế Giới Di Động.\nBách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1]. Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [2].\nBách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1]. Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [3].\nNguồn mô tả quan hệ tại thời điểm của bản sửa đổi. Hiệu lực hiện nay chưa được xác nhận.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nTruy xuất 17 đường, đủ căn cứ cho 17 đường, đưa 17 đường vào ngữ cảnh và minh họa 2 đường có dẫn nguồn.",
+      "error": null,
+      "understanding": {
+        "intent": "path_search",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          },
+          {
+            "text": "Nguyễn Đức Tài",
+            "label": "Person"
+          }
+        ],
+        "expected_label": null,
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "bounded_path",
+      "coverage": {
+        "retrieved_paths": 17,
+        "supported_paths": 17,
+        "packed_paths": [
+          1,
+          0,
+          2,
+          3,
+          4,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "answered_paths": [
+          0,
+          1
+        ],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "Bách Hóa Xanh là công ty con của Tập đoàn Thế Giới Di Động [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:81934d9eef1cba7eab82d316",
+          "relationship_type": "SUBSIDIARY_OF",
+          "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [2].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:vi:19948494",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:be753425fef1fb8917449776",
+          "relationship_type": "CHAIRPERSON_OF",
+          "evidence_id": "ev:272fedcf430bca9477c03ea4",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "current_as_reported",
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [3].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:vi:19948494",
+            "wp:en:78557595"
+          ],
+          "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:81934d9eef1cba7eab82d316",
+          "evidence": "ev:4e7204d356b79a15ea4946e5",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=75642146"
+        },
+        {
+          "marker": 2,
+          "relationship": "edge:be753425fef1fb8917449776",
+          "evidence": "ev:272fedcf430bca9477c03ea4",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=74282685"
+        },
+        {
+          "marker": 3,
+          "relationship": "edge:1b01b4597ca5825e4f51af9b",
+          "evidence": "ev:2bfcd820006cb78448b0ce83",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1264898553"
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "VinFast có phải là công ty con của Tập đoàn Vingroup không?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "independent_paths_and_sources": true,
+        "direct_status": true,
+        "affirmative": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": false,
+        "citations_match_claims": true,
+        "min_citations": true,
+        "starts_with": true,
+        "claims_in_text": true
+      },
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "text": "Có.\nVinFast là công ty con của Tập đoàn Vingroup [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "error": null,
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          },
+          {
+            "text": "Tập đoàn Vingroup",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": null,
+        "relationship_hints": [
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": true,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "neighbors",
+      "coverage": {
+        "retrieved_paths": 1,
+        "supported_paths": 1,
+        "packed_paths": [
+          0
+        ],
+        "answered_paths": [
+          0
+        ],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "VinFast là công ty con của Tập đoàn Vingroup [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationship_id": "edge:e198ccc907932c1339491cb2",
+          "relationship_type": "SUBSIDIARY_OF",
+          "evidence_id": "ev:0a126a6570f8d2c64069d978",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:e198ccc907932c1339491cb2",
+          "evidence": "ev:0a126a6570f8d2c64069d978",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=72051763"
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Hiện nay ai là tổng giám đốc của TNI King Coffee?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": false,
+        "citations_match_claims": true,
+        "claims_in_text": true,
+        "caveat_present": true
+      },
+      "status": "insufficient_temporal_evidence",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị gợi ý Lê Hoàng Diệp Thảo cho chức tổng giám đốc tại TNI King Coffee (tại thời điểm nguồn ghi nhận) [1].",
+      "error": null,
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "TNI King Coffee",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CEO_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "current",
+          "phrase": "Hiện nay"
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "insufficient_temporal_evidence",
+      "template": "neighbors",
+      "coverage": {
+        "retrieved_paths": 1,
+        "supported_paths": 0,
+        "packed_paths": [
+          0
+        ],
+        "answered_paths": [
+          0
+        ],
+        "uncertain_paths": [
+          0
+        ],
+        "row_limit": false,
+        "unresolved_subject_paths": [
+          0
+        ]
+      },
+      "claims": [
+        {
+          "text": "Đồ thị gợi ý Lê Hoàng Diệp Thảo cho chức tổng giám đốc tại TNI King Coffee (tại thời điểm nguồn ghi nhận) [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:67630733",
+            "mention:77e5bb7609d631c996e2d7b8"
+          ],
+          "relationship_id": "edge:e7d80b5dcf45f36c5822a032",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:02da98541425a74b2cf30abc",
+          "temporal": "uncertain",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "unresolved_subject"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:e7d80b5dcf45f36c5822a032",
+          "evidence": "ev:02da98541425a74b2cf30abc",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1241502467"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Tra cứu doanh nghiệp Lưu Ly QXTR.",
+      "checks": {
+        "reportable_status": false,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true
+      },
+      "original_rubric": {
+        "status": false,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true
+      },
+      "status": "stage_error",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Hệ thống chưa hoàn thành được yêu cầu.",
+      "error": {
+        "stage": "understanding",
+        "type": "InterpretationError",
+        "cause": "ValidationError"
+      },
+      "understanding": null,
+      "retrieval": "stage_error",
+      "template": null,
+      "coverage": {
+        "retrieved_paths": 0,
+        "supported_paths": 0,
+        "packed_paths": [],
+        "answered_paths": [],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [],
+      "sources": []
+    },
+    {
+      "id": "Q11",
+      "question": "Cách nấu canh chua như thế nào?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true
+      },
+      "status": "unsupported_operation",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Câu hỏi nằm ngoài các thao tác tra cứu mà hệ thống hỗ trợ.",
+      "error": null,
+      "understanding": {
+        "intent": "out_of_scope",
+        "mentions": [],
+        "expected_label": null,
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "unsupported_operation",
+      "template": null,
+      "coverage": {
+        "retrieved_paths": 0,
+        "supported_paths": 0,
+        "packed_paths": [],
+        "answered_paths": [],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [],
+      "sources": []
+    },
+    {
+      "id": "Q12",
+      "question": "Ông ấy là ai?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true
+      },
+      "original_rubric": {
+        "status": true,
+        "non_empty": true,
+        "no_caveat_in_text": true,
+        "citations_match_claims": true
+      },
+      "status": "missing_reference",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Bạn đang nói đến ai hoặc tổ chức nào khi dùng “Ông ấy”? Vui lòng cho biết tên.",
+      "error": null,
+      "understanding": {
+        "intent": "ambiguous",
+        "mentions": [],
+        "expected_label": null,
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": "Bạn đang nói đến ai hoặc tổ chức nào khi dùng “Ông ấy”? Vui lòng cho biết tên.",
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": [
+          {
+            "text": "Ông ấy",
+            "number": "singular"
+          }
+        ]
+      },
+      "retrieval": "clarification_required",
+      "template": null,
+      "coverage": {
+        "retrieved_paths": 0,
+        "supported_paths": 0,
+        "packed_paths": [],
+        "answered_paths": [],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [],
+      "sources": []
+    },
+    {
+      "id": "D01",
+      "question": "FPT Software đã mua lại công ty nào?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "independent_paths_and_sources": true,
+        "direct_status": true,
+        "event_years": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {},
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "text": "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1].\nChỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "error": null,
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "FPT Software",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "ACQUIRED"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "neighbors",
+      "coverage": {
+        "retrieved_paths": 1,
+        "supported_paths": 1,
+        "packed_paths": [
+          0
+        ],
+        "answered_paths": [
+          0
+        ],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:49297542",
+            "mention:ff9e9ba8292d6f04934a3dd8"
+          ],
+          "relationship_id": "edge:9c36feffff3c611a89aa995b",
+          "relationship_type": "ACQUIRED",
+          "evidence_id": "ev:ca803086917e1706b6858904",
+          "temporal": "supported",
+          "event_year": "2014",
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:9c36feffff3c611a89aa995b",
+          "evidence": "ev:ca803086917e1706b6858904",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1263365611"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "question": "Hiện nay ai là tổng giám đốc của Vingroup?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "independent_paths_and_sources": true,
+        "direct_status": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {},
+      "status": "insufficient_temporal_evidence",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị ghi nhận một khả năng: Phạm Nhật Vượng giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Nguyễn Việt Quang giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [2].\nĐồ thị ghi nhận một khả năng: Lê Thị Thu Thủy giữ chức tổng giám đốc của Tập đoàn Vingroup (ghi nhận lịch sử) [3].\nĐồ thị ghi nhận một khả năng: Dương Thị Mai Hoa giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [4].",
+      "error": null,
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "Vingroup",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CEO_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "current",
+          "phrase": "Hiện nay"
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "insufficient_temporal_evidence",
+      "template": "neighbors",
+      "coverage": {
+        "retrieved_paths": 4,
+        "supported_paths": 0,
+        "packed_paths": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "answered_paths": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "uncertain_paths": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "Đồ thị ghi nhận một khả năng: Phạm Nhật Vượng giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:39701244",
+            "wp:en:57374624"
+          ],
+          "relationship_id": "edge:619d5272dbb0619c6546427c",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:e074f9eec0d2d36d36901eff",
+          "temporal": "uncertain",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Đồ thị ghi nhận một khả năng: Nguyễn Việt Quang giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [2].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:87ba4e8b70c421987b588eac",
+            "wp:en:57374624"
+          ],
+          "relationship_id": "edge:57aab8a9cdc6aee5c4bf1606",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:47a83306198bc5f44de98105",
+          "temporal": "uncertain",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Đồ thị ghi nhận một khả năng: Lê Thị Thu Thủy giữ chức tổng giám đốc của Tập đoàn Vingroup (ghi nhận lịch sử) [3].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:72768702",
+            "wp:en:57374624"
+          ],
+          "relationship_id": "edge:8f38e3cc594a99b2551cb3c2",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:94ce48c26240ac7ba7dd6f2a",
+          "temporal": "uncertain",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "historical"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Đồ thị ghi nhận một khả năng: Dương Thị Mai Hoa giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [4].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:22ad79770b60e3d5f6de1cf8",
+            "wp:en:57374624"
+          ],
+          "relationship_id": "edge:90d7f2aed7857f14fea662f8",
+          "relationship_type": "CEO_OF",
+          "evidence_id": "ev:2b7a23ad8617d79ed22918d5",
+          "temporal": "uncertain",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:619d5272dbb0619c6546427c",
+          "evidence": "ev:e074f9eec0d2d36d36901eff",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=5207718"
+        },
+        {
+          "marker": 2,
+          "relationship": "edge:57aab8a9cdc6aee5c4bf1606",
+          "evidence": "ev:47a83306198bc5f44de98105",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=75646114"
+        },
+        {
+          "marker": 3,
+          "relationship": "edge:8f38e3cc594a99b2551cb3c2",
+          "evidence": "ev:94ce48c26240ac7ba7dd6f2a",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=57318309"
+        },
+        {
+          "marker": 4,
+          "relationship": "edge:90d7f2aed7857f14fea662f8",
+          "evidence": "ev:2b7a23ad8617d79ed22918d5",
+          "revision": "https://vi.wikipedia.org/w/index.php?oldid=20049162"
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "question": "Alain Kittler và The Society Management có liên hệ gì với nhau trong đồ thị?",
+      "checks": {
+        "reportable_status": true,
+        "visible_warnings": true,
+        "no_duplicate_claims": true,
+        "marker_sequence": true,
+        "citation_bindings": true,
+        "ordered_two_hop": true,
+        "complete_explanations": true,
+        "disclosed_omissions": true
+      },
+      "original_rubric": {},
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "text": "Alain Kittler sáng lập Elite Model Management [1]. Elite Model Management là công ty mẹ của The Society Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "error": null,
+      "understanding": {
+        "intent": "path_search",
+        "mentions": [
+          {
+            "text": "Alain Kittler",
+            "label": "Person"
+          },
+          {
+            "text": "The Society Management",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": null,
+        "relationship_hints": [],
+        "hops": null,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "degree_definition": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "retrieval": "success",
+      "template": "bounded_path",
+      "coverage": {
+        "retrieved_paths": 1,
+        "supported_paths": 1,
+        "packed_paths": [
+          0
+        ],
+        "answered_paths": [
+          0
+        ],
+        "uncertain_paths": [],
+        "row_limit": false,
+        "unresolved_subject_paths": []
+      },
+      "claims": [
+        {
+          "text": "Alain Kittler sáng lập Elite Model Management [1].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "mention:4037936ceeb7c5dbb7be65bf",
+            "wp:en:2692786"
+          ],
+          "relationship_id": "edge:acd3822a6f43417bc7ed1f25",
+          "relationship_type": "FOUNDED",
+          "evidence_id": "ev:349c019e8fb9f0ec08711efc",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "reported_in_archived_revision",
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        },
+        {
+          "text": "Elite Model Management là công ty mẹ của The Society Management [2].",
+          "provenance": "evidence",
+          "entity_ids": [
+            "wp:en:39091762",
+            "wp:en:2692786"
+          ],
+          "relationship_id": "edge:afd47683b2fec7af73d04ada",
+          "relationship_type": "SUBSIDIARY_OF",
+          "evidence_id": "ev:5534970e3f4d0a48d505ed34",
+          "temporal": "supported",
+          "event_year": null,
+          "count": null,
+          "count_unit": null,
+          "recorded_time": [
+            "unspecified_at_revision"
+          ],
+          "attribution": "source_record"
+        }
+      ],
+      "sources": [
+        {
+          "marker": 1,
+          "relationship": "edge:acd3822a6f43417bc7ed1f25",
+          "evidence": "ev:349c019e8fb9f0ec08711efc",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=871279485"
+        },
+        {
+          "marker": 2,
+          "relationship": "edge:afd47683b2fec7af73d04ada",
+          "evidence": "ev:5534970e3f4d0a48d505ed34",
+          "revision": "https://en.wikipedia.org/w/index.php?oldid=1383366703"
+        }
+      ]
+    }
+  ]
+}

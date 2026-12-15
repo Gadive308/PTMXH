@@ -1,0 +1,39 @@
+{
+  "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+  "source_sha256": "9e3affb09cc587d2d2a8956041d2bf220454b4a6fe200925ecdfad1a67d38584",
+  "matched_directed_claims_with_embedded_evidence_revision_and_marker": {
+    "Q02": 2,
+    "Q03": 6,
+    "Q06": 6,
+    "Q07": 3,
+    "Q08": 1,
+    "Q09": 1,
+    "D01": 1,
+    "D04": 4,
+    "P01": 2
+  },
+  "distinct_counts": {
+    "Q04": 1,
+    "Q05": 496
+  },
+  "person_alias_probe": [
+    {
+      "id": "mention:0d4758ff8fb63b917cc6d52f",
+      "name": "James DeLuca",
+      "aliases": [
+        "James Benjamin DeLuca",
+        "James DeLuca",
+        "James Deluca",
+        "Jim DeLuca"
+      ]
+    },
+    {
+      "id": "mention:87ba4e8b70c421987b588eac",
+      "name": "Nguyễn Việt Quang",
+      "aliases": [
+        "Nguyễn Việt Quang"
+      ]
+    }
+  ],
+  "lowercase_trim_period_comma_person_collision_groups": 0
+}

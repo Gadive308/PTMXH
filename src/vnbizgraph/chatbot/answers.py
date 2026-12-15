@@ -1,6 +1,7 @@
 """Controlled Vietnamese realization of graph claims, with per-hop source binding."""
 from collections import defaultdict
 from dataclasses import dataclass, replace
+from datetime import date
 import json
 import re
 from time import perf_counter
@@ -11,6 +12,7 @@ from requests import RequestException
 from .contracts import AnswerCitation, AnswerClaim, AnswerCoverage, GroundedAnswer
 from .entity_linking import normalize
 from .models import ModelAdapter
+from .temporal_evidence import TERM
 from .question_forms import MANAGEMENT_ROLE, PARENT_OR_MANAGER
 
 
@@ -39,7 +41,10 @@ _VERBS = {
     "ACQUIRED_STAKE_IN": "mua cổ phần của", "DIVESTED": "thoái vốn khỏi", "MERGED_INTO": "sáp nhập vào",
     "MEMBER_COMPANY_OF": "là công ty thành viên của", "LISTED_ON": "niêm yết trên",
     "CODESHARES_WITH": "có thỏa thuận liên danh chuyến bay với", "APPOINTED": "bổ nhiệm", "DISMISSED": "miễn nhiệm",
+    "RESIGNED_FROM": "từ nhiệm khỏi",
 }
+_ROLES = {"CEO_OF", "CHAIRPERSON_OF", "PRESIDENT_OF", "VICE_CHAIRPERSON_OF",
+          "DEPUTY_CEO_OF", "DIRECTOR_OF", "CFO_OF", "COO_OF", "BOARD_MEMBER_OF"}
 _STATES = {
     "empty": "Đồ thị chưa có kết quả phù hợp. Dữ liệu hiện có chưa đủ để kết luận về thực tế.",
     "unsupported_operation": "Câu hỏi nằm ngoài các thao tác tra cứu mà hệ thống hỗ trợ.",
@@ -58,8 +63,38 @@ _STATES = {
 }
 
 
+def _label(text):
+    # Bracketed numbers in a graph label are not citation markers.
+    return re.sub(r"\[([0-9]+)\]", r"(\1)", " ".join(text.split()))
+
+
+def _time_note(edge):
+    year = str(edge.get("event_year") or "")
+    note = f" vào năm {year}" if re.fullmatch(r"[0-9]{4}", year) else ""
+    try:
+        event = date.fromisoformat(edge.get("event_date") or "")
+        if not year or year == str(event.year):
+            note = f" vào ngày {event:%d/%m/%Y}"
+    except (TypeError, ValueError):
+        pass
+    term = TERM.fullmatch(str(edge.get("term_text", "")))
+    if term and term[2].lower() == "present":
+        note += f" (từ năm {term[1]} đến thời điểm nguồn ghi nhận)"
+    elif term and term[1] <= term[2]:
+        note += f" (giai đoạn {term[1]}–{term[2]})"
+    if edge["type"] in _ROLES:
+        status = edge.get("temporal_status") or ()
+        if "historical" in status:
+            note += " (ghi nhận lịch sử)"
+        elif "current_as_reported" in status or "reported_in_archived_revision" in status:
+            note += " (tại thời điểm nguồn ghi nhận)"
+        elif not note:
+            note = " (chưa rõ thời điểm)"
+    return note
+
+
 def readings(edge, nodes, marker, uncertain, unresolved_subject=False):
-    s, t = (nodes[edge[key]]["name"] for key in ("source", "target"))
+    s, t = (_label(nodes[edge[key]]["name"]) for key in ("source", "target"))
     kind = edge["type"]
     templates = _READINGS.get(kind)
     if templates:
@@ -68,14 +103,15 @@ def readings(edge, nodes, marker, uncertain, unresolved_subject=False):
         variants = [f"{s} {_VERBS[kind]} {t}"]
     else:
         variants = [f"{s} có quan hệ {kind} hướng tới {t}"]
+    year_note = _time_note(edge)
     if unresolved_subject:
         role = {"CEO_OF": "tổng giám đốc", "CHAIRPERSON_OF": "chủ tịch", "DIRECTOR_OF": "giám đốc",
                 "CFO_OF": "giám đốc tài chính", "COO_OF": "giám đốc vận hành"}.get(kind)
         if role:
-            return (f"Đồ thị gợi ý {s} cho chức {role} tại {t} [{marker}].",)
-        return (f"Đồ thị gợi ý {s} cho quan hệ {kind} với {t} [{marker}].",)
+            return (f"Đồ thị gợi ý {s} cho chức {role} tại {t}{year_note} [{marker}].",)
+        return (f"Đồ thị gợi ý {s} cho quan hệ {kind} với {t}{year_note} [{marker}].",)
     prefix = "Đồ thị ghi nhận một khả năng: " if uncertain else ""
-    return tuple(prefix + v + f" [{marker}]." for v in variants)
+    return tuple(prefix + v + year_note + f" [{marker}]." for v in variants)
 
 
 @dataclass
@@ -161,7 +197,7 @@ def _path_slots(result, doc):
         nodes.update((n["id"], n) for n in path["nodes"])
         edges.update((e["id"], e) for e in path["relationships"])
     by_edge = defaultdict(list)
-    excerpts = {item.evidence_id: normalize(item.excerpt) for item in bundle.selected}
+    selected = {item.evidence_id: item for item in bundle.selected}
     for ref in bundle.references:
         if ref.disposition != "inconsistent_binding" and ref.temporal.verdict != "excluded":
             by_edge[ref.relationship_id].append(ref)
@@ -192,7 +228,7 @@ def _path_slots(result, doc):
                     if (aligned and r.evidence_id in result.context.evidence_ids and
                             aliases.get(c.get("edge"), c.get("edge")) == eid and c.get("temporal") == r.temporal.verdict):
                         visible.append(r)
-            ref = (visible or candidates)[0]
+            ref = (visible or [r for r in candidates if r.evidence_id in selected] or candidates)[0]
             group.append((edge, ref, bool(visible)))
         if len(group) != len(path.relationship_ids):
             continue
@@ -200,7 +236,13 @@ def _path_slots(result, doc):
         for edge, ref, visible in group:
             cite = citations.setdefault(ref.evidence_id, AnswerCitation(len(citations) + 1, ref))
             subject = nodes[edge["source"]]
-            excerpt = excerpts.get(ref.evidence_id, "")
+            item = selected.get(ref.evidence_id)
+            excerpt = normalize(item.excerpt) if item else ""
+            if item:
+                attrs = item.attributes
+                edge = dict(edge, term_text=attrs.get("term_text"), event_date=attrs.get("event_date"))
+                if not edge.get("event_year") and re.fullmatch(r"[0-9]{4}", str(attrs.get("event_year"))):
+                    edge["event_year"] = str(attrs["event_year"])
             names = [subject["name"], *(subject.get("aliases") or [])]
             unresolved = ref.provenance.method == "text_role_span" and (
                 re.match(r"^(?:she|he|they|ong ay|ba ay|ho)\b", excerpt) is not None or
@@ -215,6 +257,52 @@ def _path_slots(result, doc):
         if result.plan.template == "bounded_path" and len(groups) >= 2:
             break
     return groups, citations
+
+
+def _join_natural(items):
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} và {items[1]}"
+    return ", ".join(items[:-1]) + f" và {items[-1]}"
+
+
+def _natural_direct(claims):
+    """Keep complete, independently citable sentences, including each date and qualifier."""
+    if not 2 <= len(claims) <= 8 or any(
+        len(c.entity_ids) != 2 or c.temporal != "supported" or c.attribution == "unresolved_subject"
+        for c in claims
+    ):
+        return None
+    if len({c.relationship_type for c in claims}) != 1:
+        return None
+    if not any(len({c.entity_ids[i] for c in claims}) == 1 for i in (0, 1)):
+        return None
+    return ("\n" if claims[0].relationship_type in _ROLES else " ").join(c.text for c in claims)
+
+
+def _path_lead(result, indices, names):
+    paths = [result.evidence.paths[i] for i in indices]
+    if len(paths) < 2:
+        return None
+    common = set.intersection(*(set(p.node_ids[1:-1]) for p in paths))
+    via = _join_natural([names[n] for n in paths[0].node_ids[1:-1] if n in common]) if common else ""
+    return f"Minh họa {len(paths)} đường đi" + (f" cùng qua {via}" if via else "") + "."
+
+
+def _confirmed(plan, path, group):
+    """Existence requires one full witness in the requested direction."""
+    if (plan.state != "ready" or plan.template != "neighbors" or len(plan.entity_ids) != 2
+            or path.node_ids != plan.entity_ids or path.graph_uncertain or path.temporal != "supported"
+            or len(group) != 1 or len(plan.steps) != 1 or group[0].claim.attribution != "source_record"):
+        return False
+    step, claim = plan.steps[0], group[0].claim
+    if step.relationship != claim.relationship_type or plan.request.relationship_hints != [step.relationship]:
+        return False
+    if step.direction == "both":
+        return step.relationship == "CODESHARES_WITH"
+    return ((step.direction == "outgoing" and claim.entity_ids == plan.entity_ids)
+            or (step.direction == "incoming" and claim.entity_ids == plan.entity_ids[::-1]))
 
 
 def _aggregate(result):
@@ -266,44 +354,84 @@ class HybridAnswerGenerator:
             claim = _aggregate(result)
             return GroundedAnswer(claim.text, (), claims=(claim,), entity_ids=claim.entity_ids)
         doc = json.loads(ctx.text)
+        identity = []
         if result.plan.template == "entity_by_id":
-            slots = []
-            for n in data.nodes:
+            target_ids = set(result.plan.entity_ids)
+            target_nodes = [n for n in data.nodes if n["id"] in target_ids]
+            for n in target_nodes:
                 label = "một tổ chức" if "Organization" in n["labels"] else "một cá nhân" if "Person" in n["labels"] else "một thực thể"
-                name = n["name"]
-                variants = (f"{name} là {label} trong đồ thị.", f"Đồ thị ghi nhận {name} là {label}.")
-                slots.append(_Slot(AnswerClaim(variants[0], "graph", (n["id"],)), variants,
-                                   doc.get("nodes", {}).get(n["id"]) == {"name": name, "labels": n["labels"]}))
+                name = _label(n["name"])
+                aliases = []
+                for alias in n.get("aliases") or []:
+                    if not isinstance(alias, str):
+                        continue
+                    cleaned = _label(alias)
+                    if (cleaned and len(cleaned) <= 120 and normalize(cleaned) != normalize(name)
+                            and all(normalize(cleaned) != normalize(a) for a in aliases)):
+                        aliases.append(cleaned)
+                        if len(aliases) == 3:
+                            break
+                alias_note = f" Tên khác được ghi nhận gồm {_join_natural(aliases)}" if aliases else ""
+                if alias_note and not alias_note.endswith("."):
+                    alias_note += "."
+                variants = (f"{name} là {label} trong đồ thị.{alias_note}",
+                            f"Đồ thị ghi nhận {name} là {label}.{alias_note}")
+                identity.append(_Slot(AnswerClaim(variants[0], "graph", (n["id"],)), variants,
+                                      doc.get("nodes", {}).get(n["id"]) == {"name": name, "labels": n["labels"]}))
             groups, citations = {}, {}
-            all_slots = slots
-            model_slots = [s for s in slots if s.packed][:1]
+            all_slots = identity
+            model_slots = [s for s in identity if s.packed][:1]
         else:
             groups, citations = _path_slots(result, doc)
             all_slots = [s for group in groups.values() for s in group]
             model_slots = next((g for g in groups.values() if all(s.packed for s in g)), [])
-        claims = []
         method, validation, calls, prompt, output = "deterministic", "deterministic", 0, None, None
         realized = {}
         if model_slots and status == "success":
             lines, validation, calls, prompt, output = _realize(self.model, ctx, model_slots)
             method = ("model" if len(model_slots) == len(all_slots) else "hybrid") if lines else "fallback"
             realized = {id(s): v for s, v in zip(model_slots, lines)}
+        # Number citations in first-use order during slot allocation, after path validation.
+        # Share claim metadata by ID, never remove an explanation from a different path.
+        facts, seen_paths, displayed, routes = {}, set(), [], []
         lines = []
-        units = groups.values() if groups else ([s] for s in all_slots)
-        shared = set()
-        for group in units:
+        for i, group in (groups.items() if groups else enumerate(([s] for s in identity))):
             phrases = []
             for slot in group:
-                claim = replace(slot.claim, text=realized.get(id(slot), slot.claim.text))
-                # List answers can share an intermediate company. Cite that step once.
-                fact = (claim.relationship_id, claim.evidence_id, claim.temporal)
-                if result.plan.template == "typed_path" and fact in shared:
+                c = slot.claim
+                key = (c.entity_ids, c.relationship_id, c.evidence_id, c.temporal, c.event_year, c.recorded_time)
+                if key not in facts:
+                    facts[key] = replace(c, text=realized.get(id(slot), c.text))
+                phrases.append(facts[key])
+            if groups:
+                path = result.evidence.paths[i]
+                key = (path.node_ids, path.relationship_ids, tuple(phrases))
+                if key in seen_paths:
                     continue
-                shared.add(fact)
-                claims.append(claim)
-                phrases.append(claim.text)
-            if phrases:
-                lines.append(" ".join(phrases))
+                seen_paths.add(key)
+                displayed.append(i)
+                routes.append(phrases)
+            lines.append(" ".join(c.text for c in phrases))
+        claims = list(facts.values())
+        if result.plan.template == "neighbors":
+            natural = _natural_direct(claims)
+            if natural:
+                lines = [natural]
+        elif result.plan.template == "typed_path" and len(displayed) > 1:
+            # Factor only a common ordered prefix. Every indented suffix continues that exact path.
+            prefix = 0
+            for step in zip(*routes):
+                if len(set(step)) != 1:
+                    break
+                prefix += 1
+            if 0 < prefix < min(map(len, routes)):
+                lines = [" ".join(c.text for c in routes[0][:prefix])]
+                lines.extend("  " + " ".join(c.text for c in route[prefix:]) for route in routes)
+        elif result.plan.template == "bounded_path" and len(displayed) > 1:
+            names = {n["id"]: _label(n["name"]) for n in data.nodes}
+            for path in data.uncertain_paths:
+                names.update((n["id"], _label(n["name"])) for n in path["nodes"])
+            lines.insert(0, _path_lead(result, displayed, names))
         d = ctx.diagnostics
         paths = result.evidence.paths
         binding_conflicts = {r.relationship_id for r in result.evidence.references
@@ -321,12 +449,17 @@ class HybridAnswerGenerator:
             qualifications.append("Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.")
         if unresolved:
             qualifications.append("Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.")
-        if len(groups) < len(paths) or len(d.retained_paths) < len(paths):
-            limits.append(f"Truy xuất {len(paths)} đường, đưa {len(d.retained_paths)} đường vào ngữ cảnh và trình bày {len(groups)} đường có dẫn nguồn.")
+        if len(displayed) < len(paths) or len(d.retained_paths) < len(paths):
+            limits.append(f"Truy xuất {len(paths)} đường, đủ căn cứ cho {d.supported_paths} đường, "
+                          f"đưa {len(d.retained_paths)} đường vào ngữ cảnh và minh họa {len(displayed)} đường có dẫn nguồn.")
+        if result.evidence.limitations:
+            limits.append("Chưa thể đưa toàn bộ chứng cứ vào câu trả lời.")
+        if any(not p.structurally_complete for p in paths):
+            limits.append("Một số đường đi thiếu chứng cứ hợp lệ nên đã được bỏ qua.")
         if result.at_row_limit:
             limits.append("Đã đạt giới hạn số kết quả. Đồ thị có thể còn kết quả khác.")
         temporal = result.understanding.temporal
-        if uncertain:
+        if uncertain or status == "insufficient_temporal_evidence":
             qualifications.append("Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ" +
                                   (" vẫn còn hiệu lực hiện nay." if temporal.mode == "current" else " trong thời gian được hỏi."))
         if any(i.kind == "temporal_conflict" for i in result.evidence.issues):
@@ -350,7 +483,15 @@ class HybridAnswerGenerator:
             status = "insufficient_temporal_evidence"
         elif status == "success" and groups and all(i in unresolved for i in groups):
             status = "insufficient_evidence"
-        return GroundedAnswer("\n".join(lines + qualifications + limits), tuple(citations), status, method, tuple(claims),
+        if (status == "success" and data.existence == "supported" and getattr(result.understanding, "asks_existence", False)
+                and any(_confirmed(result.plan, paths[i], group) for i, group in groups.items())):
+            lines.insert(0, "Có.")
+        if status == "insufficient_temporal_evidence" and claims:
+            # State the temporal limitation before listing candidates, including in copied text.
+            lines = qualifications + lines
+        else:
+            lines.extend(qualifications)
+        return GroundedAnswer("\n".join(lines + limits), tuple(citations), status, method, tuple(claims),
                               tuple(citations.values()), tuple(dict.fromkeys(n for c in claims for n in c.entity_ids)),
                               tuple(dict.fromkeys(c.relationship_id for c in claims if c.relationship_id)),
                               tuple(qualifications), tuple(limits), coverage, validation, calls, prompt, output)

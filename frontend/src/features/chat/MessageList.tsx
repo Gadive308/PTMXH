@@ -99,9 +99,13 @@ function MessageItem({
 
   const modelLine = model ? `${model} - ${message.answer.method}` : message.answer.method
 
+  const { answer } = message
+  const warnings = [...new Set([...answer.qualifications, ...answer.limitations])]
+  const text = [answer.text, ...warnings.filter((item) => !answer.text.includes(item))].join('\n')
+
   const copyAnswer = async () => {
     try {
-      await navigator.clipboard.writeText(message.answer.text)
+      await navigator.clipboard.writeText(text)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1500)
     } catch {
@@ -119,7 +123,7 @@ function MessageItem({
       </div>
 
       <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-[var(--surface)] px-4 py-3 text-sm leading-relaxed text-slate-800 dark:border-slate-800 dark:text-slate-200">
-        <p className="whitespace-pre-wrap">{message.answer.text}</p>
+        <p className="whitespace-pre-wrap">{text}</p>
       </div>
 
       <div className="mt-1 flex items-center gap-0.5">

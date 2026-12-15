@@ -594,8 +594,58 @@ export interface components {
             ollama_model_available: boolean;
             /** Model */
             model: string;
+            /** Display Model */
+            display_model?: string | null;
+            /**
+             * Model Size Verified
+             * @default false
+             */
+            model_size_verified: boolean;
             /** Api Version */
             api_version: string;
+            /**
+             * Provider
+             * @default ollama
+             */
+            provider: string;
+            /**
+             * Model Available
+             * @default false
+             */
+            model_available: boolean;
+            /** Enforce Parameter Limit */
+            enforce_parameter_limit?: boolean | null;
+            /** Max Model Parameters */
+            max_model_parameters?: number | null;
+            /** Parameter Count */
+            parameter_count?: number | null;
+            /**
+             * Parameter Count Verified
+             * @default false
+             */
+            parameter_count_verified: boolean;
+            /**
+             * Parameter Policy Passed
+             * @default false
+             */
+            parameter_policy_passed: boolean;
+            /** Academic Compliant */
+            academic_compliant?: boolean | null;
+            /** Configured Context Length */
+            configured_context_length?: number | null;
+            /** Advertised Context */
+            advertised_context?: number | null;
+            /** Verified Endpoint Context */
+            verified_endpoint_context?: number | null;
+            /** Effective Context Length */
+            effective_context_length?: number | null;
+            /**
+             * Capabilities Verified
+             * @default false
+             */
+            capabilities_verified: boolean;
+            /** Failure Reason */
+            failure_reason?: string | null;
         };
         /** NeighborsResponse */
         NeighborsResponse: {

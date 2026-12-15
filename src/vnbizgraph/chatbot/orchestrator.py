@@ -83,7 +83,13 @@ class GraphRAGOrchestrator:
                memory: str | tuple[str, ...] = "", resolution: ResolvedQuestion | None = None) -> GraphRAGResult:
         result = self.run(question, token_budget=token_budget, reserved_output_tokens=reserved_output_tokens,
                           memory=memory, system_instructions=INSTRUCTIONS, resolution=resolution)
-        result.answer = HybridAnswerGenerator(self.understanding.model).generate(result)
+        if (self.settings.snapshot_analytics_answers and result.status == "deferred_analytics"
+                and result.plan and result.plan.state == "ready" and result.plan.template == "analytics"
+                and not result.plan.entity_ids and result.context.diagnostics.outcome != "insufficient_context_budget"):
+            from .analytics import answer_analytics
+            result.answer = answer_analytics(result.plan.request)
+        else:
+            result.answer = HybridAnswerGenerator(self.understanding.model).generate(result)
         return result
 
     def run(self, question: str, *, token_budget: int | None = None, reserved_output_tokens: int | None = None,

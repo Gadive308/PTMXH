@@ -121,6 +121,8 @@ def health(request: Request):
             **status,
             "ollama_model_available": ollama_ok,
             "model": settings.model_name,
+            "display_model": getattr(settings, "model_display_name", None) or settings.model_name,
+            "model_size_verified": status.get("parameter_count_verified", False),
             "api_version": "1.0.0",
         },
     )

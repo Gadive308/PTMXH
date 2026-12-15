@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { MessageList } from './MessageList'
@@ -49,6 +49,28 @@ describe('MessageList', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Trả lời lại/ }))
     expect(onRegenerate).toHaveBeenCalledWith('a1')
+  })
+
+  it('shows and copies qualifications and limits exactly once', () => {
+    const warning = 'Chưa xác nhận hiệu lực hiện nay.'
+    const limit = 'Còn đường đi chưa hiển thị.'
+    const text = 'Ghi nhận [1].\n' + warning
+    const message: AssistantMessage = {
+      id: 'm', role: 'assistant', question: 'CEO?', resolvedQuestion: 'CEO?',
+      answer: { ...chatBhd.answer, text, qualifications: [warning], limitations: [limit] },
+      graph: chatBhd.graph, latencyMs: 0, receivedAt: 0,
+    }
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    try {
+      const { container } = render(<MessageList messages={[message]} onRetry={() => {}} />)
+      const expected = text + '\n' + limit
+      expect(screen.getByText(/Ghi nhận/).textContent).toBe(expected)
+      fireEvent.click(within(container).getByRole('button', { name: /Copy/ }))
+      expect(writeText).toHaveBeenCalledWith(expected)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('renders an error message with a retry action', () => {

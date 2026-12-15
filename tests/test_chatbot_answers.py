@@ -186,3 +186,198 @@ def test_pronoun_only_role_source_is_a_graph_candidate(uncertain):
     assert a.coverage.unresolved_subject_paths == (0,)
     assert "Đồ thị gợi ý" in a.text and "chưa xác định rõ danh tính" in a.text
     assert a.citations[0].reference.evidence_id == "E0"
+
+
+def test_summary_line_and_relation_phrasing():
+    from vnbizgraph.chatbot.answers import _path_lead, readings
+
+    r = relation_result()
+    r.evidence = replace(r.evidence, paths=r.evidence.paths * 2)
+    assert _path_lead(r, [0], {}) is None
+    assert _path_lead(r, [0, 1], {"N1": "Elite"}) == "Minh họa 2 đường đi cùng qua Elite."
+    edge = {"type": "RESIGNED_FROM", "source": "p", "target": "o"}
+    nodes = {"p": {"name": "A"}, "o": {"name": "B"}}
+    assert readings(edge, nodes, 1, False) == ("A từ nhiệm khỏi B [1].",)
+
+
+def test_answer_text_includes_qualifications_and_limitations():
+    result = relation_result(text="bằng chứng dài " * 200)
+    result.evidence = replace(result.evidence, limitations=("edge_lookup_limit",))
+    answer = generate(result)
+    for text in (*answer.qualifications, *answer.limitations):
+        assert answer.text.count(text) == 1
+    assert answer.qualifications or answer.limitations
+
+
+def test_readings_include_known_event_year():
+    from vnbizgraph.chatbot.answers import readings
+
+    edge = {"type": "ACQUIRED", "source": "a", "target": "b", "event_year": "2014"}
+    nodes = {"a": {"name": "FPT Software"}, "b": {"name": "RWE IT Slovakia"}}
+    variants = readings(edge, nodes, 1, False)
+    assert variants[0] == "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1]."
+    uncertain = readings(edge, nodes, 2, True)
+    assert uncertain[0].startswith("Đồ thị ghi nhận một khả năng: ")
+    assert "vào năm 2014 [2]." in uncertain[0]
+
+
+def test_natural_group_templates_keep_markers():
+    from vnbizgraph.chatbot.answers import _natural_direct
+    from vnbizgraph.chatbot.contracts import AnswerClaim
+
+    def claim(text, ids, kind):
+        return AnswerClaim(text, "evidence", ids, "r", kind, "e", "supported")
+
+    founders = [claim("John Casablancas sáng lập Elite Model Management [1].", ("p1", "o1"), "FOUNDED"),
+                claim("Alain Kittler sáng lập Elite Model Management [2].", ("p2", "o1"), "FOUNDED")]
+    assert _natural_direct(founders) == " ".join(c.text for c in founders)
+    assert _natural_direct([founders[0], replace(founders[1], temporal="uncertain")]) is None
+    subsidiaries = [claim("VinFast là công ty con của Vingroup [1].", ("c1", "parent"), "SUBSIDIARY_OF"),
+                    claim("VinES là công ty con của Vingroup [2].", ("c2", "parent"), "SUBSIDIARY_OF")]
+    assert _natural_direct(subsidiaries) == " ".join(c.text for c in subsidiaries)
+    roles = [claim("John Casablancas giữ chức tổng giám đốc của Elite [1].", ("p1", "o1"), "CEO_OF"),
+             claim("John Casablancas giữ chức chủ tịch của Elite [2].", ("p1", "o1"), "CHAIRPERSON_OF")]
+    assert _natural_direct(roles) is None
+
+
+def test_existence_needs_the_requested_direction_and_support():
+    r = relation_result(1)
+    r.understanding.asks_existence = True
+    r.understanding.relationship_hints = ["CEO_OF"]
+    step = SimpleNamespace(direction="incoming", relationship="CEO_OF")
+    r.plan = SimpleNamespace(template="neighbors", state="ready", steps=[step], request=r.understanding,
+                             entity_ids=("N0", "N1"), limit=10, max_hops=1)
+    r.retrieval.existence = "unknown"
+    assert not generate(r).text.startswith("Có.")
+    r.retrieval.existence = "supported"
+    assert generate(r).text.startswith("Có.")
+    step.direction = "outgoing"
+    assert not generate(r).text.startswith("Có.")
+    step.direction = "incoming"
+    r.understanding.relationship_hints = ["FOUNDED"]
+    assert not generate(r).text.startswith("Có.")
+    r.understanding.relationship_hints = ["CEO_OF"]
+    r.evidence = replace(r.evidence, paths=(replace(r.evidence.paths[0], temporal="uncertain"),))
+    assert generate(r).status == "insufficient_temporal_evidence"
+    assert not generate(r).text.startswith("Có.")
+    r.evidence = replace(r.evidence, references=())
+    assert not generate(r).text.startswith(("Có.", "Không."))
+
+
+def test_temporal_terms_dates_and_untrusted_numeric_labels():
+    from vnbizgraph.chatbot.answers import readings
+
+    nodes = {"p": {"name": "A [99]"}, "o": {"name": "B"}}
+    edge = dict(type="CEO_OF", source="p", target="o", event_year="2015", term_text="2015–2019",
+                event_date="2015-10-01", temporal_status=["historical"])
+    for variant in readings(edge, nodes, 1, False):
+        assert "01/10/2015" in variant and "2015–2019" in variant and "lịch sử" in variant
+        assert "[99]" not in variant and variant.endswith("[1].")
+    edge.update(term_text="2018-present", event_date=None, event_year=None)
+    assert "đến thời điểm nguồn ghi nhận" in readings(edge, nodes, 1, True)[0]
+
+
+def parallel_result(template, names, years):
+    r = relation_result(2 if template != "neighbors" else 1)
+    r.plan.template = template
+    data = r.retrieval
+    paths = []
+    refs, items = [], []
+    for i, (name, year) in enumerate(zip(names, years)):
+        node, edge, ref = f"P{i}", f"R{i+2}", f"E{i+2}"
+        data.nodes.append(dict(id=node, name=name, labels=["Person"]))
+        data.relationships.append(dict(data.relationships[-1], id=edge, source=node, evidence_ids=[ref],
+                                       event_year=year, temporal_status=["historical"] if year else []))
+        p = r.evidence.paths[0]
+        paths.append(replace(p, node_ids=(*p.node_ids[:-1], node), relationship_ids=(*p.relationship_ids[:-1], edge)))
+        original = r.evidence.references[-1]
+        refs.append(replace(original, evidence_id=ref, relationship_id=edge,
+                            temporal=replace(original.temporal, evidence_id=ref, relationship_id=edge)))
+        items.append(replace(r.evidence.selected[-1], evidence_id=ref, relationship_id=edge))
+    data.paths[:] = [dict(nodes=list(p.node_ids), relationships=list(p.relationship_ids)) for p in paths]
+    r.evidence = replace(r.evidence, paths=tuple(paths), references=(*r.evidence.references[:-1], *refs),
+                         selected=(*r.evidence.selected[:-1], *items))
+    return r
+
+
+def test_similar_entity_names_and_separate_appointments_keep_ids():
+    r = parallel_result("neighbors", ["Nguyễn Văn An", "Nguyễn An", "Nguyễn An"], ["2011", "2019", None])
+    a = generate(r)
+    assert len(a.claims) == len(a.citations) == 3
+    assert {c.entity_ids[0] for c in a.claims} == {"P0", "P1", "P2"}
+    assert all(t in a.text for t in ("2011", "2019", "chưa rõ thời điểm"))
+    assert all(c.text in a.text for c in a.claims)
+    r.retrieval.relationships[-1].update(source="P1", event_year="2023")
+    prior = r.evidence.paths[1]
+    r.evidence = replace(r.evidence, paths=(*r.evidence.paths[:2], replace(prior, relationship_ids=("R4",))))
+    r.retrieval.paths[-1]["nodes"][-1] = "P1"
+    a = generate(r)
+    assert len(a.claims) == 3 and "2023" in a.text and "2019" in a.text
+
+
+@pytest.mark.parametrize("template", ["bounded_path", "shared_neighbor", "typed_path"])
+def test_shared_steps_in_each_explanation_and_dense_citations(template):
+    r = parallel_result(template, ["A", "B", "C", "D"], [None]*4)
+    r.plan.limit = 4
+    r.evidence = replace(r.evidence, paths=(replace(r.evidence.paths[0], structurally_complete=False),
+                                             *r.evidence.paths[1:]))
+    a = generate(r)
+    expected = (1, 2) if template == "bounded_path" else (1, 2, 3)
+    assert a.coverage.answered_paths == expected and a.coverage.retrieved_paths == 4
+    assert a.coverage.row_limit and all(w in a.text for w in a.limitations)
+    assert "E2" not in a.cited_evidence_ids
+    if template == "typed_path":
+        assert a.text.count("[1]") == 1 and a.text.startswith(a.claims[0].text + "\n")
+        assert all("  " + c.text in a.text for c in a.claims[1:])
+    else:
+        assert a.text.count("[1]") == len(expected)
+    assert a.cited_evidence_ids == ("E0", *[f"E{i+2}" for i in expected])
+    for i, (c, cite) in enumerate(zip(a.claims, a.citations, strict=True), 1):
+        assert cite.marker == i and f"[{i}]" in c.text and c.text in a.text
+        assert (c.relationship_id, c.evidence_id) == (cite.reference.relationship_id, cite.reference.evidence_id)
+    if template == "bounded_path":
+        assert "Minh họa 2 đường đi cùng qua Công ty 1" in a.text
+        assert "Truy xuất 4 đường" in a.text and "minh họa 2 đường" in a.text
+
+def test_parallel_prefix_must_match_by_id_and_evidence():
+    r = parallel_result("typed_path", ["A", "B"], [None, None])
+    original = r.retrieval.relationships[0]
+    r.retrieval.relationships.append(dict(original, id="R9", evidence_ids=["E9"]))
+    r.retrieval.paths[1]["relationships"][0] = "R9"
+    p, q = r.evidence.paths
+    ref = r.evidence.references[0]
+    other = replace(ref, relationship_id="R9", evidence_id="E9",
+                    temporal=replace(ref.temporal, relationship_id="R9", evidence_id="E9"))
+    r.evidence = replace(r.evidence, paths=(p, replace(q, relationship_ids=("R9", "R3"))),
+                         references=(*r.evidence.references, other))
+    a = generate(r)
+    assert len(a.claims) == len(a.citations) == 4
+    assert a.text.splitlines()[:2] == [a.claims[i].text + " " + a.claims[i+1].text for i in (0, 2)]
+
+
+def test_temporal_warning_precedes_candidates_and_fallback_keeps_year():
+    a = generate(relation_result(1, uncertain=True))
+    assert a.text.startswith(a.qualifications[0]) and "hiện nay" in a.qualifications[0]
+    r = relation_result(1)
+    r.understanding.temporal = r.understanding.temporal.model_copy(update={"mode": "as_of", "phrase": "năm 2014"})
+    r.retrieval.relationships[0]["event_year"] = "2014"
+    a = generate(r, lambda reply, body: wrong_content(reply, body, "number"))
+    assert a.method == "fallback" and "2014" in a.claims[0].text and "2038" not in a.text
+    assert all(a.text.count(w) == 1 for w in a.qualifications)
+
+
+def test_identity_scope_and_alias_punctuation():
+    r = relation_result(1)
+    r.plan.template = "entity_by_id"
+    r.plan.entity_ids = ("N0",)
+    r.retrieval.nodes[0]["aliases"] = ["Công ty 0", "ACME Ltd.", "ACME Ltd.", "ACME [88]"]
+    r.retrieval.nodes[1]["aliases"] = ["Other"]
+    r.retrieval.paths.clear()
+    r.retrieval.relationships.clear()
+    r.evidence = replace(r.evidence, paths=(), selected=(), references=())
+    a = generate(r)
+    assert a.entity_ids == ("N0",) and not a.citations
+    assert a.text.count("ACME Ltd.") == 1 and "Other" not in a.text and "[88]" not in a.text
+    r.retrieval.nodes[0]["aliases"] = ["ACME Ltd."]
+    a = generate(r)
+    assert a.text.endswith("Ltd.") and "Ltd.." not in a.text

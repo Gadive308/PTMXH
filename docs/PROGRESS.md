@@ -797,3 +797,9 @@ Fresh Windows installation and local runtime paths containing Unicode characters
 ## 15/12/2026 — Milestone 9.6 · Nghiệm thu tích hợp đa provider
 
 Ollama 16K và hợp đồng đa provider trên mock đạt nghiệm thu kỹ thuật. Backend 668/668, giữ đủ 599 ca gốc gồm 74 live. Evaluator lịch sử 29/29. Development giữ 45/48 ngữ nghĩa, 46/48 truy xuất hoặc dừng đúng, 42/48 đầu cuối, 0/43 kế hoạch sai đã biên dịch. Hai đối chứng lệch snapshot giữ nguyên. Remote thật và holdout độc lập còn chờ. Merge trên integration/v2 đã giải quyết xung đột, chưa commit. Dừng tại [báo cáo nghiệm thu 9.6](MILESTONE_9_6_ACCEPTANCE.md).
+
+## 15/12/2026 — Milestone 9.8 · Tích hợp Answer Generation
+
+Đã ghép 3f3cbaf vào integration/v2 trên nền 16d67a3. Đã xử lý xung đột, chưa commit. Backend 691/691 gồm 74 live, lịch sử 29/29, frontend 28/28 và build đạt. Development giữ 45/48 ngữ nghĩa, 46/48 truy xuất và 42/48 đầu cuối. Hai đối chứng Emotiv vẫn lệch snapshot.
+
+Sáu demo khớp đối chứng, 26/26 phát biểu về cạnh khớp nguồn. Rubric gốc 4/12 ở cả hai bản, kiểm tra bổ sung 14/15. Q10 còn lỗi xác thực QU. Analytics snapshot chỉ bật tường minh. Remote thật và holdout độc lập còn chờ. Dừng tại [nghiệm thu kỹ thuật 9.8](MILESTONE_9_8_ACCEPTANCE.md).

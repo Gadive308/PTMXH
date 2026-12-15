@@ -2,6 +2,7 @@ import json
 import time
 from dataclasses import dataclass
 from typing import Protocol, TypeVar
+from urllib.parse import urlparse
 
 import requests
 from pydantic import BaseModel
@@ -270,10 +271,15 @@ class OpenAICompatibleModel(ModelAdapter):
         self.profile = settings.openai_capability_profile
 
     def _headers(self) -> dict[str, str]:
-        headers = {"Content-Type": "application/json"}
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "vnbizgraph/1.0",
+        }
         key = self.settings.openai_api_key.get_secret_value()
         if key:
             headers["Authorization"] = f"Bearer {key}"
+        if self.settings.openai_session_id and urlparse(self.base_url).hostname == "opencode.ai":
+            headers["x-opencode-session"] = self.settings.openai_session_id
         return headers
 
     def _request(self, method: str, path: str, payload: dict | None = None) -> dict:
