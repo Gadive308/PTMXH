@@ -264,12 +264,15 @@ class ControlledCypher:
             for i, step in enumerate(plan.steps):
                 s, t = step.stored_source, step.stored_target
                 _require((s, step.relationship, t) in patterns, "Invalid stored direction or endpoint labels")
+                if step.direction == "both":
+                    _require(step.relationship == "CODESHARES_WITH" and s == t,
+                             "Only symmetric codeshares allow an undirected step")
                 outgoing = step.direction == "outgoing"
                 start, end = (s,t) if outgoing else (t,s)
                 _require(previous == set(start), "Disconnected step or incorrect anchor label")
                 previous = set(end)
                 node = "n" if i+1 == len(plan.steps) else f"v{i}"
-                connector = f"-[r{i}]->" if outgoing else f"<-[r{i}]-"
+                connector = {"outgoing": f"-[r{i}]->", "incoming": f"<-[r{i}]-", "both": f"-[r{i}]-"}[step.direction]
                 pattern += connector + f"({node}:VNBusinessEntity)"
                 params[f"type{i}"] = step.relationship
                 params[f"labels{i}"] = end
@@ -288,7 +291,7 @@ class ControlledCypher:
                     raise PlanRejected("clarification_required", "Specify which endpoint the label restricts")
             if plan.count_target in ("source", "target"):
                 if plan.steps:
-                    reached = "target" if plan.steps[-1].direction == "outgoing" else "source"
+                    reached = "source" if plan.steps[-1].direction == "incoming" else "target"
                     _require(plan.count_target == reached, "Count role conflicts with the selected endpoint")
                 elif req.expected_label:
                     side = 0 if plan.count_target == "source" else 2
@@ -303,6 +306,8 @@ class ControlledCypher:
         if plan.template == "aggregate":
             unit = {"source": "startNode(last(relationships(p))).id", "target": "endNode(last(relationships(p))).id",
                     "relationship": "last(relationships(p)).id", "path": "p"}[plan.count_target]
+            if plan.steps and plan.steps[-1].direction == "both" and plan.count_target == "target":
+                unit = "n.id"  # Reached partner, regardless of the stored direction.
             if plan.count_target == "path":
                 params["budget"] = self.settings.max_query_results
                 base += " WITH p,supported LIMIT $budget + 1"

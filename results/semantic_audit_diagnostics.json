@@ -1,0 +1,1295 @@
+{
+  "commit": "4e174eaeab5a013a7c74cd540c133ea61f1faa7a",
+  "tag": "backend-baseline-474",
+  "start_utc": "2026-12-06T17:01:51.200229+00:00",
+  "method": "ChatbotService.ask, fresh sessions, production generation and compilation. Observers capture parsed raw JSON and validated interpretation. Up to three U04 attempts, stop on invalid_plan.",
+  "runtime": {
+    "model_name": "qwen3:4b-instruct",
+    "model_context_length": 4096,
+    "model_temperature": 0.1,
+    "model_max_retries": 1,
+    "max_hops": 4,
+    "max_query_results": 100,
+    "answer_output_reserve": 512,
+    "context_safety_margin": 128
+  },
+  "independent_reads": {
+    "vinfast_org": {
+      "query": "MATCH (v:Organization {name:$name})-[r:SUBSIDIARY_OF|MEMBER_COMPANY_OF]->(o:Organization) WHERE r.dataset='vnbizgraph' RETURN v.id AS anchor,type(r) AS role,r.id AS edge,o.id AS other,o.name AS name ORDER BY role,other",
+      "params": {
+        "name": "VinFast"
+      },
+      "rows": [
+        {
+          "anchor": "wp:en:58580928",
+          "role": "SUBSIDIARY_OF",
+          "edge": "edge:e198ccc907932c1339491cb2",
+          "other": "wp:en:57374624",
+          "name": "Tập đoàn Vingroup"
+        }
+      ]
+    },
+    "vinfast_offices": {
+      "query": "MATCH (p:Person)-[r]->(v:Organization {name:$name}) WHERE r.dataset='vnbizgraph' AND type(r) IN $roles RETURN type(r) AS role,count(DISTINCT p.id) AS persons ORDER BY role",
+      "params": {
+        "name": "VinFast",
+        "roles": [
+          "CEO_OF",
+          "DIRECTOR_OF",
+          "COO_OF",
+          "CHAIRPERSON_OF",
+          "DEPUTY_CEO_OF",
+          "PRESIDENT_OF"
+        ]
+      },
+      "rows": [
+        {
+          "role": "CEO_OF",
+          "persons": 8
+        },
+        {
+          "role": "CHAIRPERSON_OF",
+          "persons": 3
+        },
+        {
+          "role": "DEPUTY_CEO_OF",
+          "persons": 1
+        }
+      ]
+    },
+    "u04": {
+      "query": "MATCH (c:Organization {name:$name})-[s:SUBSIDIARY_OF]->(p:Organization)<-[f:FOUNDED]-(a:Person) WHERE s.dataset='vnbizgraph' AND f.dataset='vnbizgraph' RETURN c.id AS anchor,p.id AS parent,a.id AS founder,[s.id,f.id] AS edges ORDER BY founder,edges",
+      "params": {
+        "name": "Bách Hóa Xanh"
+      },
+      "rows": [
+        {
+          "anchor": "mention:81c5325975d513afa72ab35e",
+          "parent": "wp:en:78557595",
+          "founder": "mention:3745b0bcdd034181920cf661",
+          "edges": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:63e5d9d3756b88ff436d08c4"
+          ]
+        },
+        {
+          "anchor": "mention:81c5325975d513afa72ab35e",
+          "parent": "wp:en:78557595",
+          "founder": "mention:3d6105860411a9ee2193b889",
+          "edges": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:c072b1e283f1cfa81709ecf7"
+          ]
+        },
+        {
+          "anchor": "mention:81c5325975d513afa72ab35e",
+          "parent": "wp:en:78557595",
+          "founder": "mention:9d2ac723fd5c855bf05a4420",
+          "edges": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:89dec17f6219b7a78a403888"
+          ]
+        },
+        {
+          "anchor": "mention:81c5325975d513afa72ab35e",
+          "parent": "wp:en:78557595",
+          "founder": "mention:c692ef251c0d35f527f2a479",
+          "edges": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:505f39922e595f122bba2427"
+          ]
+        },
+        {
+          "anchor": "mention:81c5325975d513afa72ab35e",
+          "parent": "wp:en:78557595",
+          "founder": "wp:vi:19948494",
+          "edges": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:1b01b4597ca5825e4f51af9b"
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case": "V1",
+      "question": "VinFast trực thuộc ai quản lý?",
+      "resolved_question": "VinFast trực thuộc ai quản lý?",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "VinFast",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "none",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Organization"
+          },
+          "prompt_tokens": 434,
+          "output_tokens": 107
+        }
+      ],
+      "validated": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "VinFast",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:58580928",
+              "name": "VinFast",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "clarification_kind": "missing_constraints",
+        "bindings": [
+          "wp:en:58580928"
+        ],
+        "steps": [],
+        "hops": 0,
+        "limit": 100,
+        "hints": []
+      },
+      "status": "clarification_required",
+      "compiled": false,
+      "retrieval": {
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "paths": [],
+        "node_count": 0,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "missing_constraints",
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "citations": [],
+        "method": "deterministic",
+        "validation": "deterministic",
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "evidence_state": "not_applicable"
+    },
+    {
+      "case": "V2",
+      "question": "VinFast trực thuộc công ty nào?",
+      "resolved_question": "VinFast trực thuộc công ty nào?",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "VinFast",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "none",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Organization"
+          },
+          "prompt_tokens": 434,
+          "output_tokens": 109
+        }
+      ],
+      "validated": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "VinFast",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:58580928",
+              "name": "VinFast",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "clarification_kind": "missing_constraints",
+        "bindings": [
+          "wp:en:58580928"
+        ],
+        "steps": [],
+        "hops": 0,
+        "limit": 100,
+        "hints": []
+      },
+      "status": "clarification_required",
+      "compiled": false,
+      "retrieval": {
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "paths": [],
+        "node_count": 0,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "missing_constraints",
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "citations": [],
+        "method": "deterministic",
+        "validation": "deterministic",
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "evidence_state": "not_applicable"
+    },
+    {
+      "case": "V3",
+      "question": "VinFast thuộc tập đoàn nào?",
+      "resolved_question": "VinFast thuộc tập đoàn nào?",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "VinFast",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "none",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Organization"
+          },
+          "prompt_tokens": 433,
+          "output_tokens": 107
+        }
+      ],
+      "validated": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "VinFast",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:58580928",
+              "name": "VinFast",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "clarification_kind": "missing_constraints",
+        "bindings": [
+          "wp:en:58580928"
+        ],
+        "steps": [],
+        "hops": 0,
+        "limit": 100,
+        "hints": []
+      },
+      "status": "clarification_required",
+      "compiled": false,
+      "retrieval": {
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "paths": [],
+        "node_count": 0,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "missing_constraints",
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "citations": [],
+        "method": "deterministic",
+        "validation": "deterministic",
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "evidence_state": "not_applicable"
+    },
+    {
+      "case": "V4",
+      "question": "Ai quản lý VinFast?",
+      "resolved_question": "Ai quản lý VinFast?",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "VinFast",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "none",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Person"
+          },
+          "prompt_tokens": 432,
+          "output_tokens": 107
+        }
+      ],
+      "validated": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "VinFast",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:58580928",
+              "name": "VinFast",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "clarification_kind": "missing_constraints",
+        "bindings": [
+          "wp:en:58580928"
+        ],
+        "steps": [],
+        "hops": 0,
+        "limit": 100,
+        "hints": []
+      },
+      "status": "clarification_required",
+      "compiled": false,
+      "retrieval": {
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "paths": [],
+        "node_count": 0,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "missing_constraints",
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "citations": [],
+        "method": "deterministic",
+        "validation": "deterministic",
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "evidence_state": "not_applicable"
+    },
+    {
+      "case": "V5",
+      "question": "Ai điều hành VinFast?",
+      "resolved_question": "Ai điều hành VinFast?",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "VinFast",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "none",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Person"
+          },
+          "prompt_tokens": 432,
+          "output_tokens": 107
+        }
+      ],
+      "validated": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "VinFast",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "wp:en:58580928",
+              "name": "VinFast",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "clarification_kind": "missing_constraints",
+        "bindings": [
+          "wp:en:58580928"
+        ],
+        "steps": [],
+        "hops": 0,
+        "limit": 100,
+        "hints": []
+      },
+      "status": "clarification_required",
+      "compiled": false,
+      "retrieval": {
+        "reason": "Cần thực thể xuất phát và loại quan hệ.",
+        "paths": [],
+        "node_count": 0,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "missing_constraints",
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "citations": [],
+        "method": "deterministic",
+        "validation": "deterministic",
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "evidence_state": "not_applicable"
+    },
+    {
+      "case": "U04-1",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "resolved_question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "enum": [
+                "FOUNDED",
+                "SUBSIDIARY_OF"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "Bách Hóa Xanh",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [
+              "SUBSIDIARY_OF"
+            ],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "none",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Person",
+            "clarification": null
+          },
+          "prompt_tokens": 512,
+          "output_tokens": 100
+        }
+      ],
+      "validated": {
+        "intent": "multi_hop",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "Bách Hóa Xanh",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:81c5325975d513afa72ab35e",
+              "name": "Bách Hóa Xanh",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "ready",
+        "template": "typed_path",
+        "reason": null,
+        "clarification_kind": null,
+        "bindings": [
+          "mention:81c5325975d513afa72ab35e"
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          },
+          {
+            "relationship": "FOUNDED",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "hops": 2,
+        "limit": 100,
+        "hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ]
+      },
+      "status": "success",
+      "compiled": true,
+      "retrieval": {
+        "reason": "",
+        "paths": [
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:3d6105860411a9ee2193b889"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:c072b1e283f1cfa81709ecf7"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:9d2ac723fd5c855bf05a4420"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:89dec17f6219b7a78a403888"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:c692ef251c0d35f527f2a479"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:505f39922e595f122bba2427"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:3745b0bcdd034181920cf661"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:63e5d9d3756b88ff436d08c4"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "wp:vi:19948494"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:1b01b4597ca5825e4f51af9b"
+            ]
+          }
+        ],
+        "node_count": 7,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "success",
+        "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].\nTran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\nDieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\nDinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\nNguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "citations": [
+          "ev:4e7204d356b79a15ea4946e5",
+          "ev:104cc2a5dcf1103e25c5d037",
+          "ev:77903e7a7409cd7fe853a7bc",
+          "ev:c0f157575a5b65becc08aa89",
+          "ev:31f6ba65c219fa445ee06d2e",
+          "ev:2bfcd820006cb78448b0ce83"
+        ],
+        "method": "hybrid",
+        "validation": "validated",
+        "input_tokens": 2887,
+        "output_tokens": 62
+      },
+      "evidence_state": "available"
+    },
+    {
+      "case": "U04-2",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "resolved_question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "enum": [
+                "FOUNDED",
+                "SUBSIDIARY_OF"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "Bách Hóa Xanh",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [
+              "SUBSIDIARY_OF"
+            ],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "none",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Person",
+            "clarification": null
+          },
+          "prompt_tokens": 512,
+          "output_tokens": 100
+        }
+      ],
+      "validated": {
+        "intent": "multi_hop",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "Bách Hóa Xanh",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:81c5325975d513afa72ab35e",
+              "name": "Bách Hóa Xanh",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "ready",
+        "template": "typed_path",
+        "reason": null,
+        "clarification_kind": null,
+        "bindings": [
+          "mention:81c5325975d513afa72ab35e"
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          },
+          {
+            "relationship": "FOUNDED",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "hops": 2,
+        "limit": 100,
+        "hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ]
+      },
+      "status": "success",
+      "compiled": true,
+      "retrieval": {
+        "reason": "",
+        "paths": [
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:3d6105860411a9ee2193b889"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:c072b1e283f1cfa81709ecf7"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:9d2ac723fd5c855bf05a4420"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:89dec17f6219b7a78a403888"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:c692ef251c0d35f527f2a479"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:505f39922e595f122bba2427"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:3745b0bcdd034181920cf661"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:63e5d9d3756b88ff436d08c4"
+            ]
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "wp:vi:19948494"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:1b01b4597ca5825e4f51af9b"
+            ]
+          }
+        ],
+        "node_count": 7,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "success",
+        "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].\nTran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\nDieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\nDinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\nNguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "citations": [
+          "ev:4e7204d356b79a15ea4946e5",
+          "ev:104cc2a5dcf1103e25c5d037",
+          "ev:77903e7a7409cd7fe853a7bc",
+          "ev:c0f157575a5b65becc08aa89",
+          "ev:31f6ba65c219fa445ee06d2e",
+          "ev:2bfcd820006cb78448b0ce83"
+        ],
+        "method": "hybrid",
+        "validation": "validated",
+        "input_tokens": 2887,
+        "output_tokens": 62
+      },
+      "evidence_state": "available"
+    },
+    {
+      "case": "U04-3",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "resolved_question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "model_calls": [
+        {
+          "schema": "QuestionDraft",
+          "hint_schema": {
+            "items": {
+              "enum": [
+                "FOUNDED",
+                "SUBSIDIARY_OF"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Relationship Hints",
+            "type": "array"
+          },
+          "raw": {
+            "intent": "direct_relationship",
+            "mentions": [
+              {
+                "text": "Bách Hóa Xanh",
+                "label": "Organization"
+              }
+            ],
+            "relationship_hints": [
+              "SUBSIDIARY_OF"
+            ],
+            "hops": 1,
+            "temporal": {
+              "mode": "unspecified",
+              "phrase": null
+            },
+            "aggregation": "count",
+            "ranking": "none",
+            "analytics": [],
+            "expected_label": "Person",
+            "clarification": null
+          },
+          "prompt_tokens": 512,
+          "output_tokens": 100
+        }
+      ],
+      "validated": {
+        "intent": "multi_hop",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "linking": [
+        {
+          "mention": "Bách Hóa Xanh",
+          "status": "resolved",
+          "candidates": [
+            {
+              "id": "mention:81c5325975d513afa72ab35e",
+              "name": "Bách Hóa Xanh",
+              "method": "exact_name"
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "state": "ready",
+        "template": "typed_path",
+        "reason": null,
+        "clarification_kind": null,
+        "bindings": [
+          "mention:81c5325975d513afa72ab35e"
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          },
+          {
+            "relationship": "FOUNDED",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "hops": 2,
+        "limit": 100,
+        "hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ]
+      },
+      "status": "invalid_plan",
+      "compiled": false,
+      "retrieval": {
+        "reason": "Aggregation mismatch",
+        "paths": [],
+        "node_count": 0,
+        "uncertain_paths": 0
+      },
+      "error": null,
+      "validation_error": null,
+      "answer": {
+        "status": "invalid_plan",
+        "text": "Truy vấn chưa đáp ứng các điều kiện kiểm tra nên chưa có kết quả.",
+        "citations": [],
+        "method": "deterministic",
+        "validation": "deterministic",
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "evidence_state": "not_applicable"
+    }
+  ],
+  "offline_plan_controls": {
+    "method": "Planner and compiler only, reconstructed exact organization binding from trace, no database read or model call. Changes are counterfactual inputs.",
+    "runs": [
+      {
+        "name": "U04_as_observed",
+        "source": "U04-3",
+        "change": {},
+        "plan_state": "ready",
+        "template": "typed_path",
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing"
+          ],
+          [
+            "FOUNDED",
+            "incoming"
+          ]
+        ],
+        "result": "invalid_plan",
+        "reason": "Aggregation mismatch"
+      },
+      {
+        "name": "U04_only_correct_aggregate",
+        "source": "U04-3",
+        "change": {
+          "aggregation": "none"
+        },
+        "plan_state": "ready",
+        "template": "typed_path",
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing"
+          ],
+          [
+            "FOUNDED",
+            "incoming"
+          ]
+        ],
+        "result": "compiled",
+        "reason": null
+      },
+      {
+        "name": "V2_only_supply_type",
+        "source": "V2",
+        "change": {
+          "relationship_hints": [
+            "SUBSIDIARY_OF"
+          ]
+        },
+        "plan_state": "clarification",
+        "template": null,
+        "steps": [],
+        "result": "clarification_required",
+        "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn."
+      }
+    ]
+  }
+}

@@ -1,0 +1,766 @@
+{
+  "baseline": {
+    "semantic_exact": {
+      "unobserved": 5,
+      "pass": 22,
+      "fail": 21
+    },
+    "normalized_raw_names": {
+      "unobserved": 4,
+      "pass": 30,
+      "fail": 11,
+      "not_applicable": 3
+    },
+    "normalized_names_after_qualification": {
+      "unobserved": 4,
+      "pass": 36,
+      "fail": 5,
+      "not_applicable": 3
+    },
+    "stages": {
+      "understanding": 48,
+      "answer": 16
+    },
+    "json_objects": 47,
+    "returned_drafts": 47,
+    "draft_requests": 48,
+    "validated_final": 44,
+    "extra_http_requests": 1,
+    "per_case": {
+      "SD001": {
+        "exact": "unobserved",
+        "mentions": "unobserved",
+        "raw_mentions": "unobserved"
+      },
+      "SD002": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD003": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD004": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD005": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD006": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD007": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD008": {
+        "exact": "unobserved",
+        "mentions": "unobserved",
+        "raw_mentions": "pass"
+      },
+      "SD009": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD010": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD011": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD012": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD013": {
+        "exact": "fail",
+        "mentions": "fail",
+        "raw_mentions": "fail"
+      },
+      "SD014": {
+        "exact": "fail",
+        "mentions": "fail",
+        "raw_mentions": "fail"
+      },
+      "SD015": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD016": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD017": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD018": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD019": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD020": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD021": {
+        "exact": "fail",
+        "mentions": "fail",
+        "raw_mentions": "fail"
+      },
+      "SD022": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD023": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD024": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD025": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD026": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD027": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD028": {
+        "exact": "fail",
+        "mentions": "fail",
+        "raw_mentions": "unobserved"
+      },
+      "SD029": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD030": {
+        "exact": "unobserved",
+        "mentions": "unobserved",
+        "raw_mentions": "pass"
+      },
+      "SD031": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD032": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD033": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD034": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD035": {
+        "exact": "pass",
+        "mentions": "not_applicable",
+        "raw_mentions": "not_applicable"
+      },
+      "SD036": {
+        "exact": "unobserved",
+        "mentions": "not_applicable",
+        "raw_mentions": "not_applicable"
+      },
+      "SD037": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD038": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD039": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD040": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD041": {
+        "exact": "fail",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD042": {
+        "exact": "unobserved",
+        "mentions": "unobserved",
+        "raw_mentions": "unobserved"
+      },
+      "SD043": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD044": {
+        "exact": "fail",
+        "mentions": "fail",
+        "raw_mentions": "unobserved"
+      },
+      "SD045": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD046": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD047": {
+        "exact": "pass",
+        "mentions": "not_applicable",
+        "raw_mentions": "not_applicable"
+      },
+      "SD048": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      }
+    }
+  },
+  "candidate": {
+    "semantic_exact": {
+      "unobserved": 3,
+      "pass": 45
+    },
+    "normalized_raw_names": {
+      "unobserved": 2,
+      "pass": 31,
+      "fail": 12,
+      "not_applicable": 3
+    },
+    "normalized_names_after_qualification": {
+      "unobserved": 2,
+      "pass": 43,
+      "not_applicable": 3
+    },
+    "stages": {
+      "understanding": 49,
+      "answer": 38
+    },
+    "json_objects": 49,
+    "returned_drafts": 49,
+    "draft_requests": 49,
+    "validated_final": 46,
+    "extra_http_requests": 0,
+    "per_case": {
+      "SD001": {
+        "exact": "unobserved",
+        "mentions": "unobserved",
+        "raw_mentions": "unobserved"
+      },
+      "SD002": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD003": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD004": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD005": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD006": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD007": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD008": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD009": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD010": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD011": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD012": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD013": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD014": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD015": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD016": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD017": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD018": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD019": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD020": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD021": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD022": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD023": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD024": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD025": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD026": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD027": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD028": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD029": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD030": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD031": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD032": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD033": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD034": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD035": {
+        "exact": "pass",
+        "mentions": "not_applicable",
+        "raw_mentions": "not_applicable"
+      },
+      "SD036": {
+        "exact": "unobserved",
+        "mentions": "not_applicable",
+        "raw_mentions": "not_applicable"
+      },
+      "SD037": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD038": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD039": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      },
+      "SD040": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD041": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD042": {
+        "exact": "unobserved",
+        "mentions": "unobserved",
+        "raw_mentions": "unobserved"
+      },
+      "SD043": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD044": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD045": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD046": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "pass"
+      },
+      "SD047": {
+        "exact": "pass",
+        "mentions": "not_applicable",
+        "raw_mentions": "not_applicable"
+      },
+      "SD048": {
+        "exact": "pass",
+        "mentions": "pass",
+        "raw_mentions": "fail"
+      }
+    }
+  },
+  "changes": {
+    "intent": {
+      "gained": [
+        "SD008",
+        "SD028",
+        "SD030",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "relations": {
+      "gained": [
+        "SD007",
+        "SD008",
+        "SD012",
+        "SD014",
+        "SD016",
+        "SD022",
+        "SD028",
+        "SD030",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "ordered_plan": {
+      "gained": [
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "direction": {
+      "gained": [
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "entity_linking": {
+      "gained": [
+        "SD008",
+        "SD013",
+        "SD014",
+        "SD021",
+        "SD028",
+        "SD030",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "aggregation": {
+      "gained": [
+        "SD004",
+        "SD008",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD030",
+        "SD033",
+        "SD034"
+      ],
+      "lost": []
+    },
+    "ranking": {
+      "gained": [],
+      "lost": []
+    },
+    "temporal": {
+      "gained": [
+        "SD008",
+        "SD030"
+      ],
+      "lost": []
+    },
+    "retrieval_exact": {
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "grounded_answer": {
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD038",
+        "SD041",
+        "SD044",
+        "SD045",
+        "SD046"
+      ],
+      "lost": []
+    },
+    "clarification": {
+      "gained": [
+        "SD045",
+        "SD046"
+      ],
+      "lost": []
+    },
+    "invalid_plan": {
+      "gained": [
+        "SD004",
+        "SD008",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD030"
+      ],
+      "lost": []
+    },
+    "unsupported_claims": {
+      "gained": [
+        "SD028",
+        "SD044"
+      ],
+      "lost": [
+        "SD010",
+        "SD037"
+      ]
+    },
+    "end_to_end": {
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD038",
+        "SD041",
+        "SD044",
+        "SD045",
+        "SD046"
+      ],
+      "lost": []
+    }
+  },
+  "input_hashes": {
+    "semantic_v2_baseline.json": "006557e381e1066c82b9d37383406fc87be88ed5fdaac7780cf37c93b28d15d9",
+    "semantic_v2_revised.json": "f2c23f8b4b4b2b831b2ab5d8cd5212fe0d6aa1d750399600cd193d521f27274a",
+    "semantic_v2_manifest.json": "5933c62398084836eff3fd9cf2b13f9969cf19e76cb2cec47656c2c963399076"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "type": "Offline controlled comparison with a mock JSON draft and mock graph directory. No live model or traversal.",
+  "source": [
+    "import sys",
+    "from pathlib import Path",
+    "if sys.argv[1]=='release':sys.path.insert(0,'F:/Project/ptmxh-release-final/src')",
+    "from unittest.mock import Mock",
+    "from vnbizgraph.chatbot import understanding",
+    "from vnbizgraph.chatbot.config import Settings",
+    "from vnbizgraph.chatbot.entity_linking import EntityLinker",
+    "from vnbizgraph.chatbot.schema import SchemaManager",
+    "from vnbizgraph.chatbot.query_planning import QueryPlanner",
+    "from vnbizgraph.chatbot.cypher import ControlledCypher",
+    "print(understanding.__file__)",
+    "db, model=Mock(),Mock()",
+    "db.entity_directory.return_value=[dict(name=\"ABC\",id=\"org1\",aliases=[],labels=[\"Organization\",\"VNBusinessEntity\"])]",
+    "settings=Settings()",
+    "schema=SchemaManager.load()",
+    "qu=understanding.QuestionUnderstanding(model,schema)",
+    "pl=QueryPlanner(EntityLinker(db,settings),schema,settings)",
+    "cc=ControlledCypher(schema,settings)",
+    "for q,mode,phrase,clarification in [",
+    " (\"ABC đã mua lại công ty nào gần nhất?\", \"as_of\", \"không có\",None),",
+    " (\"ABC mua lại công ty nào năm ngoái?\", \"range\", \"không có\",None),",
+    " (\"ABC mua lại công ty nào?\", \"as_of\", \"năm 2010\",None),",
+    " (\"ABC mua lại công ty nào?\", \"unspecified\",None,\"không\"),",
+    " (\"ABC đã mua lại công ty nào trong quá khứ?\", \"historical\", \"không có\",None),",
+    " (\"ABC đã mua lại công ty nào sau năm 2020?\", \"range\", \"không có\",None)]:",
+    " model.generate_json.return_value=dict(intent=\"direct_relationship\",mentions=[{\"text\":\"ABC\",\"label\":\"Organization\"}],relationship_hints=[\"ACQUIRED\"],hops=1,temporal=dict(mode=mode,phrase=phrase),expected_label=\"Organization\",aggregation=\"none\",ranking=\"none\",analytics=[],clarification=clarification)",
+    " try:",
+    "  v=qu.interpret(q)",
+    "  plan=pl.plan(v,q)",
+    "  print(q,plan.state,v.temporal.mode,v.clarification, bool(cc.compile(plan)) if plan.state==\"ready\" else None)",
+    " except ValueError as e:print(q,type(e).__name__)",
+    "assert not db._read.called"
+  ],
+  "output": {
+    "release": [
+      "F:\\Project/ptmxh-release-final/src\\vnbizgraph\\chatbot\\understanding.py",
+      "ABC đã mua lại công ty nào gần nhất? InterpretationError",
+      "ABC mua lại công ty nào năm ngoái? InterpretationError",
+      "ABC mua lại công ty nào? InterpretationError",
+      "ABC mua lại công ty nào? clarification unspecified không None",
+      "ABC đã mua lại công ty nào trong quá khứ? InterpretationError",
+      "ABC đã mua lại công ty nào sau năm 2020? ready after None True"
+    ],
+    "revised": [
+      "F:\\Project\\ptmxh\\src\\vnbizgraph\\chatbot\\understanding.py",
+      "ABC đã mua lại công ty nào gần nhất? ready unspecified None True",
+      "ABC mua lại công ty nào năm ngoái? InterpretationError",
+      "ABC mua lại công ty nào? InterpretationError",
+      "ABC mua lại công ty nào? ready unspecified None True",
+      "ABC đã mua lại công ty nào trong quá khứ? ready unspecified None True",
+      "ABC đã mua lại công ty nào sau năm 2020? ready after None True"
+    ]
+  }
+}

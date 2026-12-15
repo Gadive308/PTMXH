@@ -1,0 +1,282 @@
+{
+  "protocol": "1.1",
+  "evaluator_version": "1.1",
+  "fixture_format": "1.0",
+  "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "baseline": "4e174eaeab5a013a7c74cd540c133ea61f1faa7a",
+  "revision": "4e174eaeab5a013a7c74cd540c133ea61f1faa7a",
+  "started_utc": "2026-12-08T09:38:18.829281+00:00",
+  "config": {
+    "model_name": "qwen3:4b-instruct",
+    "model_provider": "ollama",
+    "model_context_length": 4096,
+    "model_temperature": 0.1,
+    "max_hops": 4,
+    "max_query_results": 100,
+    "answer_output_reserve": 512,
+    "context_safety_margin": 128,
+    "model_max_retries": 1,
+    "model_timeout_seconds": 120
+  },
+  "mode": "verify",
+  "harness_hashes": {
+    "evaluate_semantic_understanding.py": "2023dd8cf2a8756bd6d15206c7761fc777943970483d6296ba4f7ce35baed416",
+    "semantic_scoring.py": "4e720e35ca12641dd9765739715f0a9d1775c74e552f7592f0bb301d5199e884",
+    "semantic_reference.py": "f8c4e07a077abf6af8c770272cdb2125b234884a68bf6a84982a399fc97a69c9"
+  },
+  "rows": [],
+  "reference_checks": [
+    {
+      "id": "SD001",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD002",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD003",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD004",
+      "behavior": "retrieve",
+      "paths": 3,
+      "count": null
+    },
+    {
+      "id": "SD005",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD006",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD007",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD008",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD009",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD010",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD011",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD012",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD013",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD014",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD015",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD016",
+      "behavior": "retrieve",
+      "paths": 2,
+      "count": null
+    },
+    {
+      "id": "SD017",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD018",
+      "behavior": "retrieve",
+      "paths": 7,
+      "count": null
+    },
+    {
+      "id": "SD019",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD020",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD021",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD022",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD023",
+      "behavior": "retrieve",
+      "paths": 5,
+      "count": null
+    },
+    {
+      "id": "SD024",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD025",
+      "behavior": "retrieve",
+      "paths": 3,
+      "count": null
+    },
+    {
+      "id": "SD026",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD027",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD028",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD029",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD030",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD031",
+      "behavior": "count",
+      "paths": 2,
+      "count": 2
+    },
+    {
+      "id": "SD032",
+      "behavior": "count",
+      "paths": 1,
+      "count": 1
+    },
+    {
+      "id": "SD033",
+      "behavior": "count",
+      "paths": 2,
+      "count": 2
+    },
+    {
+      "id": "SD034",
+      "behavior": "count",
+      "paths": 3,
+      "count": 3
+    },
+    {
+      "id": "SD037",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD038",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD039",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD040",
+      "behavior": "verify_temporal_evidence",
+      "paths": 2,
+      "count": null
+    },
+    {
+      "id": "SD041",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD042",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD043",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    },
+    {
+      "id": "SD044",
+      "behavior": "retrieve",
+      "paths": 1,
+      "count": null
+    }
+  ]
+}

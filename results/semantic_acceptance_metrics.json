@@ -1,0 +1,657 @@
+{
+  "tag": "e655976fa9f202ded03d654bbff0d899f4d98216",
+  "protocol": "1.1",
+  "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "harness": {
+    "evaluate_semantic_understanding.py": "2023dd8cf2a8756bd6d15206c7761fc777943970483d6296ba4f7ce35baed416",
+    "semantic_scoring.py": "4e720e35ca12641dd9765739715f0a9d1775c74e552f7592f0bb301d5199e884",
+    "semantic_reference.py": "f8c4e07a077abf6af8c770272cdb2125b234884a68bf6a84982a399fc97a69c9"
+  },
+  "config": {
+    "model_name": "qwen3:4b-instruct",
+    "model_provider": "ollama",
+    "model_context_length": 4096,
+    "model_temperature": 0.1,
+    "max_hops": 4,
+    "max_query_results": 100,
+    "answer_output_reserve": 512,
+    "context_safety_margin": 128,
+    "model_max_retries": 1,
+    "model_timeout_seconds": 120
+  },
+  "snapshot_hashes": {
+    "data/processed/schema.json": "07ef994688ae9aad3868f4481de297a546414285717784f659f45d1bd355ac0e",
+    "data/processed/nodes.jsonl": "0d0f6d1b9ef800981754753d79c067ccb20b9ab77cf328356a9fc7004717929f",
+    "data/processed/edges.jsonl": "414eb8a099e3397d2f25a7ef8db81df76e724e35efab6816b195905a53a0ea23",
+    "data/processed/evidence.jsonl": "c3a45c5ad05d3be7e7bbdafd95a098ff31d4fd98920278f41452937abe8f78e9",
+    "results/chatbot_schema.json": "8ff2ccc488c0f464db758e878f674e504029cc884854f4e8ee50bf41823ab044"
+  },
+  "release": {
+    "manifest": "24ab7bdde29f493de8d1a45d76ff1f482bef5fd3180d1bf76795838e5def8124",
+    "files_including_manifest": 135,
+    "total_bytes": 20057368,
+    "frontend_files": 84,
+    "workspace_differences": [
+      "src/vnbizgraph/chatbot/answers.py",
+      "src/vnbizgraph/chatbot/cypher.py",
+      "src/vnbizgraph/chatbot/query_planning.py",
+      "src/vnbizgraph/chatbot/question_forms.py",
+      "src/vnbizgraph/chatbot/understanding.py"
+    ]
+  },
+  "common": {
+    "intent": {
+      "n": 44,
+      "baseline": 42,
+      "revised": 44,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD028",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "relations": {
+      "n": 39,
+      "baseline": 32,
+      "revised": 39,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD007",
+        "SD012",
+        "SD014",
+        "SD016",
+        "SD022",
+        "SD028",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "ordered_plan": {
+      "n": 38,
+      "baseline": 21,
+      "revised": 38,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "direction": {
+      "n": 38,
+      "baseline": 21,
+      "revised": 38,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "entity_linking": {
+      "n": 41,
+      "baseline": 36,
+      "revised": 41,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD013",
+        "SD014",
+        "SD021",
+        "SD028",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "aggregation": {
+      "n": 41,
+      "baseline": 35,
+      "revised": 41,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD004",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD033",
+        "SD034"
+      ],
+      "lost": []
+    },
+    "ranking": {
+      "n": 1,
+      "baseline": 1,
+      "revised": 1,
+      "baseline_only": [],
+      "revised_only": [],
+      "gained": [],
+      "lost": []
+    },
+    "temporal": {
+      "n": 39,
+      "baseline": 39,
+      "revised": 39,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [],
+      "lost": []
+    },
+    "retrieval_exact": {
+      "n": 44,
+      "baseline": 23,
+      "revised": 44,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "grounded_answer": {
+      "n": 42,
+      "baseline": 19,
+      "revised": 42,
+      "baseline_only": [
+        "SD010",
+        "SD037"
+      ],
+      "revised_only": [],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD038",
+        "SD041",
+        "SD044",
+        "SD045",
+        "SD046"
+      ],
+      "lost": []
+    },
+    "clarification": {
+      "n": 2,
+      "baseline": 0,
+      "revised": 2,
+      "baseline_only": [],
+      "revised_only": [],
+      "gained": [
+        "SD045",
+        "SD046"
+      ],
+      "lost": []
+    },
+    "invalid_plan": {
+      "n": 44,
+      "baseline": 4,
+      "revised": 0,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD004",
+        "SD023",
+        "SD025",
+        "SD026"
+      ],
+      "lost": []
+    },
+    "unsupported_claims": {
+      "n": 40,
+      "baseline": 0,
+      "revised": 0,
+      "baseline_only": [
+        "SD010",
+        "SD037"
+      ],
+      "revised_only": [
+        "SD028",
+        "SD044"
+      ],
+      "gained": [],
+      "lost": []
+    },
+    "end_to_end": {
+      "n": 41,
+      "baseline": 18,
+      "revised": 41,
+      "baseline_only": [
+        "SD010",
+        "SD037"
+      ],
+      "revised_only": [],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD038",
+        "SD041",
+        "SD044",
+        "SD045",
+        "SD046"
+      ],
+      "lost": []
+    },
+    "exact": {
+      "n": 43,
+      "baseline": 22,
+      "revised": 43,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "lost": []
+    },
+    "raw_mentions": {
+      "n": 41,
+      "baseline": 30,
+      "revised": 29,
+      "baseline_only": [],
+      "revised_only": [
+        "SD028",
+        "SD044"
+      ],
+      "gained": [],
+      "lost": [
+        "SD024"
+      ]
+    },
+    "mentions": {
+      "n": 41,
+      "baseline": 36,
+      "revised": 41,
+      "baseline_only": [],
+      "revised_only": [
+        "SD008",
+        "SD030"
+      ],
+      "gained": [
+        "SD013",
+        "SD014",
+        "SD021",
+        "SD028",
+        "SD044"
+      ],
+      "lost": []
+    }
+  },
+  "stage_common": {
+    "raw": [
+      {
+        "tp": 31,
+        "fp": 0,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.6888888888888889,
+        "f1": 0.8157894736842105,
+        "observed": 44,
+        "missing": 0
+      },
+      {
+        "tp": 39,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1": 0.9285714285714286,
+        "observed": 44,
+        "missing": 0
+      }
+    ],
+    "validated": [
+      {
+        "tp": 38,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.8837209302325582,
+        "f1": 0.9382716049382716,
+        "observed": 42,
+        "missing": 0
+      },
+      {
+        "tp": 43,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 42,
+        "missing": 0
+      }
+    ],
+    "planned": [
+      {
+        "tp": 27,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.5869565217391305,
+        "f1": 0.7397260273972602,
+        "observed": 44,
+        "missing": 0
+      },
+      {
+        "tp": 45,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9782608695652174,
+        "f1": 0.989010989010989,
+        "observed": 44,
+        "missing": 0
+      }
+    ],
+    "effective": [
+      {
+        "tp": 38,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.8260869565217391,
+        "f1": 0.9047619047619048,
+        "observed": 39,
+        "missing": 0
+      },
+      {
+        "tp": 46,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 39,
+        "missing": 0
+      }
+    ]
+  },
+  "timing": {
+    "baseline": {
+      "start": "2026-12-15T04:12:16.764981+07:00",
+      "end": "2026-12-15T04:21:23.343895+07:00",
+      "requests": 64,
+      "server_errors": [
+        [
+          "generate",
+          "500",
+          "2m0s",
+          "04:14:17"
+        ]
+      ],
+      "session_service": {
+        "n": 46,
+        "total": 545.92077,
+        "mean": 11.86784,
+        "median": 5.30613
+      },
+      "final_turn_answer_stage": {
+        "n": 46,
+        "total": 181.67948,
+        "mean": 3.94955,
+        "median": 2e-05
+      },
+      "final_turn_answer_stage_with_call": {
+        "n": 14,
+        "total": 181.67862,
+        "mean": 12.97704,
+        "median": 10.19247
+      },
+      "generate": {
+        "n": 48,
+        "total": 349.65,
+        "mean": 7.28437,
+        "median": 4.775
+      },
+      "generate_ok": {
+        "n": 47,
+        "total": 229.65,
+        "mean": 4.88617,
+        "median": 4.77
+      },
+      "chat": {
+        "n": 16,
+        "total": 186.91,
+        "mean": 11.68187,
+        "median": 9.91
+      },
+      "chat_ok": {
+        "n": 16,
+        "total": 186.91,
+        "mean": 11.68187,
+        "median": 9.91
+      },
+      "residual_approx": 9.3608
+    },
+    "revised": {
+      "start": "2026-12-15T04:52:48.123339+07:00",
+      "end": "2026-12-15T04:57:51.056149+07:00",
+      "requests": 87,
+      "server_errors": [],
+      "session_service": {
+        "n": 46,
+        "total": 301.97868,
+        "mean": 6.56475,
+        "median": 6.13771
+      },
+      "final_turn_answer_stage": {
+        "n": 46,
+        "total": 80.94782,
+        "mean": 1.75974,
+        "median": 1.51085
+      },
+      "final_turn_answer_stage_with_call": {
+        "n": 35,
+        "total": 80.94693,
+        "mean": 2.31277,
+        "median": 1.76255
+      },
+      "generate": {
+        "n": 49,
+        "total": 207.91,
+        "mean": 4.24306,
+        "median": 4.2
+      },
+      "generate_ok": {
+        "n": 49,
+        "total": 207.91,
+        "mean": 4.24306,
+        "median": 4.2
+      },
+      "chat": {
+        "n": 38,
+        "total": 86.05826,
+        "mean": 2.26469,
+        "median": 1.735
+      },
+      "chat_ok": {
+        "n": 38,
+        "total": 86.05826,
+        "mean": 2.26469,
+        "median": 1.735
+      },
+      "residual_approx": 8.0104
+    },
+    "paired_generate": [
+      {
+        "n": 47,
+        "total": 229.65,
+        "mean": 4.88617,
+        "median": 4.77
+      },
+      {
+        "n": 47,
+        "total": 199.6,
+        "mean": 4.24681,
+        "median": 4.2
+      }
+    ],
+    "paired_chat": [
+      {
+        "n": 16,
+        "total": 186.91,
+        "mean": 11.68187,
+        "median": 9.91
+      },
+      {
+        "n": 16,
+        "total": 31.70826,
+        "mean": 1.98177,
+        "median": 1.45
+      }
+    ]
+  },
+  "run_hashes": {
+    "baseline": "006557e381e1066c82b9d37383406fc87be88ed5fdaac7780cf37c93b28d15d9",
+    "revised": "f2c23f8b4b4b2b831b2ab5d8cd5212fe0d6aa1d750399600cd193d521f27274a",
+    "manifest": "5933c62398084836eff3fd9cf2b13f9969cf19e76cb2cec47656c2c963399076",
+    "baseline_audit": "79106aaa8938ecba4720d9783142b1a44aa1e68e762a7cf7b609309cf486c0fb",
+    "revised_audit": "2e455a2c43d3997734aedeb525bfbb896b09485a40541ff118654dce0f2553eb",
+    "revised_comparison": "2cb8dd1ece849bb788c32eb3443c2f946838734afd067e6c34c04eed50476424",
+    "candidate_stability": "71efddf4fcb8e05dd4b9bc45bc0feb4b4a32fffb5ddfcc987e37c94100a7c4f5",
+    "baseline_stability": "c2e4e0e954baff39277c1d682f15eb138753d91e2cd0b2ec5e9a6d5a54d0f901",
+    "revised_stability_replay": "322bd188d6cc0e14ff71040c282ec36aef684320f07e35f769d4ade775d0ac13"
+  },
+  "log_source": {
+    "name": ".launcher/ollama.log",
+    "prefix_bytes": 4127360,
+    "prefix_sha256": "cbd160b3002ec22012a2907900dc7cce2444310113dc62bb54ce556bf640cd49",
+    "tz": "UTC+7",
+    "unit": "s",
+    "matching": "report start through file mtime, aligned endpoint sequence; no request IDs"
+  }
+}

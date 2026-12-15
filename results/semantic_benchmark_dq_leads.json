@@ -1,0 +1,392 @@
+{
+  "scope": "snapshot structure and embedded sources; no independent real-world accuracy estimate",
+  "prior_audit": {
+    "checked_cases": 42,
+    "matched_cases": 42,
+    "failed_cases": 0,
+    "expected_edges": 52,
+    "returned_edges": 52,
+    "unique_returned_edges": 52,
+    "missing_edge_ids": [],
+    "evidence_id_matches": 52
+  },
+  "prior_paths": 64,
+  "prior_evidence_records": 263,
+  "prior_excerpt_sample": 85,
+  "rechecked_cases": 42,
+  "reference_paths": 62,
+  "unique_edges": 52,
+  "distinct_edge_evidence_pairs": 248,
+  "changed_case_reads": [
+    {
+      "id": "SD001",
+      "paths": 1,
+      "edge_ids": [
+        "edge:fec94aa6e4d7a12a14c4a52a"
+      ]
+    },
+    {
+      "id": "SD007",
+      "paths": 1,
+      "edge_ids": [
+        "edge:e198ccc907932c1339491cb2"
+      ]
+    },
+    {
+      "id": "SD008",
+      "paths": 1,
+      "edge_ids": [
+        "edge:2cb794f5785d19c8568dfd73"
+      ]
+    },
+    {
+      "id": "SD009",
+      "paths": 1,
+      "edge_ids": [
+        "edge:82713e013c102d75010a7d73"
+      ]
+    },
+    {
+      "id": "SD010",
+      "paths": 1,
+      "edge_ids": [
+        "edge:9c36feffff3c611a89aa995b"
+      ]
+    },
+    {
+      "id": "SD011",
+      "paths": 1,
+      "edge_ids": [
+        "edge:0fc9add8f5f72bf5352df765"
+      ]
+    },
+    {
+      "id": "SD016",
+      "paths": 2,
+      "edge_ids": [
+        "edge:a067bfd44b76ba890cec7f48",
+        "edge:d6481088b87925a1d96b3500"
+      ]
+    },
+    {
+      "id": "SD024",
+      "paths": 1,
+      "edge_ids": [
+        "edge:258a18c56611603f9ce91dcf",
+        "edge:829687ece677586e803c812f"
+      ]
+    },
+    {
+      "id": "SD025",
+      "paths": 3,
+      "edge_ids": [
+        "edge:001cba517b5c729988c3d0e5",
+        "edge:348ebf6d2c71332d684c59b7",
+        "edge:b870f6f34983f3fd6d589f89",
+        "edge:dea8c2dcc370d713ae10413c"
+      ]
+    },
+    {
+      "id": "SD026",
+      "paths": 1,
+      "edge_ids": [
+        "edge:7d159a01dc0aa54e7fcbb65d",
+        "edge:a831252cc9a48a29346d30ea"
+      ]
+    },
+    {
+      "id": "SD027",
+      "paths": 1,
+      "edge_ids": [
+        "edge:7334d9e2410264a4062ecd78",
+        "edge:79b7f5f038e49bcb53dd3f08"
+      ]
+    },
+    {
+      "id": "SD030",
+      "paths": 1,
+      "edge_ids": [
+        "edge:7abd7d04382c0c02a89339aa",
+        "edge:eebd24a02f0cb28d23ddeea7"
+      ]
+    },
+    {
+      "id": "SD033",
+      "paths": 2,
+      "edge_ids": [
+        "edge:a067bfd44b76ba890cec7f48",
+        "edge:ce343195992f752f9d251550"
+      ]
+    },
+    {
+      "id": "SD037",
+      "paths": 1,
+      "edge_ids": [
+        "edge:5efbfcf964147d39e81e5842"
+      ]
+    },
+    {
+      "id": "SD038",
+      "paths": 1,
+      "edge_ids": [
+        "edge:0fc9add8f5f72bf5352df765"
+      ]
+    },
+    {
+      "id": "SD039",
+      "paths": 1,
+      "edge_ids": [
+        "edge:8f673e62374ac115e7378fe1"
+      ]
+    },
+    {
+      "id": "SD040",
+      "paths": 2,
+      "edge_ids": [
+        "edge:53e4ea790460ed9dd278df4e",
+        "edge:6225cc1f5ddb86a903050dcb"
+      ]
+    },
+    {
+      "id": "SD041",
+      "paths": 1,
+      "edge_ids": [
+        "edge:0fc9add8f5f72bf5352df765"
+      ]
+    },
+    {
+      "id": "SD042",
+      "paths": 1,
+      "edge_ids": [
+        "edge:fec94aa6e4d7a12a14c4a52a"
+      ]
+    },
+    {
+      "id": "SD043",
+      "paths": 1,
+      "edge_ids": [
+        "edge:f45aa1911f64797698b0045a"
+      ]
+    },
+    {
+      "id": "SD044",
+      "paths": 1,
+      "edge_ids": [
+        "edge:50f7da8b6b17ce3db57469c3"
+      ]
+    }
+  ],
+  "changed_edge_samples": [
+    {
+      "edge": "edge:001cba517b5c729988c3d0e5",
+      "id": "ev:1185fd654323028119fd4bae",
+      "excerpt": "*[[Nguyễn Thành Nam (doanh nhân)|Nguyễn Thành Nam]], thành viên sáng lập, nguyên Tổng giám đốc FPT, nguyên Chủ tịch [[FPT Software]]",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75674947"
+    },
+    {
+      "edge": "edge:258a18c56611603f9ce91dcf",
+      "id": "ev:1f6f078bc770b1022d06888e",
+      "excerpt": "Section: Các Công ty con\n* Công ty TNHH MTV 319.1",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=40783984"
+    },
+    {
+      "edge": "edge:2cb794f5785d19c8568dfd73",
+      "id": "ev:6005a3732cccaadebe52f292",
+      "excerpt": "Section: Các công ty thành viên\n*Công ty Truyền thông Viettel (Viettel Media Company)",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75655573"
+    },
+    {
+      "edge": "edge:348ebf6d2c71332d684c59b7",
+      "id": "ev:07a37b2ee5cf2af44bc23403",
+      "excerpt": "Tháng 3 năm 2020, FPT tiến hành luân chuyển 2 chủ tịch công ty thành viên, trong đó Hoàng Nam Tiến được điều làm Chủ tịch Hội đồng quản trị Công ty cổ phần Viễn thông FPT (FPT Telecom) và bà Chu Thị Thanh Hà đảm nhiệm vị trí Chủ tịch FPT Software.",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74581758"
+    },
+    {
+      "edge": "edge:7334d9e2410264a4062ecd78",
+      "id": "ev:bd5ee2ddd97baded3d75eb2b",
+      "excerpt": "[[Nguyen Dang Quang|Nguyễn Đăng Quang]]\nfounded = 1996",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1382912741"
+    },
+    {
+      "edge": "edge:79b7f5f038e49bcb53dd3f08",
+      "id": "ev:183df7574d834a706caa9ab0",
+      "excerpt": "Masan Consumer",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1382912741"
+    },
+    {
+      "edge": "edge:7d159a01dc0aa54e7fcbb65d",
+      "id": "ev:82cf03a6a467a6dc06066d22",
+      "excerpt": "[[Galaxy EE]]",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75224530"
+    },
+    {
+      "edge": "edge:82713e013c102d75010a7d73",
+      "id": "ev:54b85462a22c876f58743cc3",
+      "excerpt": "Phạm Kim Hùng\nthành lập = Tháng 8 năm 2016, [[Hà Nội]], {{VIE}}",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74447226"
+    },
+    {
+      "edge": "edge:829687ece677586e803c812f",
+      "id": "ev:7575c2317f48425c54921807",
+      "excerpt": "Section: Lãnh đạo\n* Chủ tịch Hội đồng Thành viên: Đại tá Trần Đăng Tú.",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=40783984"
+    },
+    {
+      "edge": "edge:9c36feffff3c611a89aa995b",
+      "id": "ev:ca803086917e1706b6858904",
+      "excerpt": "In June 2014, FPT Software acquired RWE IT Slovakia, an IT Business Unit of [[RWE]], becoming the first Vietnamese IT company to conduct an overseas [[merger and acquisition]].",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1263365611"
+    },
+    {
+      "edge": "edge:a067bfd44b76ba890cec7f48",
+      "id": "ev:f295a5ce86246f5f9be274f7",
+      "excerpt": "Section: Codeshare agreements\nJetstar Pacific has [[codeshare agreement]]s with the following airlines:\n* [[Qantas]]",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=873447486"
+    },
+    {
+      "edge": "edge:a831252cc9a48a29346d30ea",
+      "id": "ev:c9bbce6d4c91b02207f46c71",
+      "excerpt": "Nguyễn Thị Mai Hoa {{Small|(Tổng Giám đốc - CEO)}}",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75224530"
+    },
+    {
+      "edge": "edge:b870f6f34983f3fd6d589f89",
+      "id": "ev:df5965ed5a9d42b38870436d",
+      "excerpt": "Section: Subsidiaries\nGroup: \nCompany name = Cardinal Peak\n",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1263365611"
+    },
+    {
+      "edge": "edge:d6481088b87925a1d96b3500",
+      "id": "ev:fee0552b688dc91ca1ec606e",
+      "excerpt": "Section: Codeshare agreements\nVietnam Airlines [[codeshare agreement|codeshares]] with the following airlines:\n* [[Pacific Airlines]]",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1384534985"
+    },
+    {
+      "edge": "edge:dea8c2dcc370d713ae10413c",
+      "id": "ev:1e9ed0076e358a3663055819",
+      "excerpt": "*[[Hoàng Nam Tiến]], thành viên hội đồng sáng lập, nguyên Ủy viên HĐQT FPT, nguyên Chủ tịch [[:en:FPT Software|FPT Software]], nguyên Chủ tịch [[FPT Telecom]]",
+      "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75674947"
+    },
+    {
+      "edge": "edge:fec94aa6e4d7a12a14c4a52a",
+      "id": "ev:b5133d8205133caae2dbc502",
+      "excerpt": "Tan Le (CEO)\nfounded = 2011 in Australia",
+      "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359502921"
+    }
+  ],
+  "identity_review": [
+    {
+      "id": "mention:1342ef9cdcfab670c2da6e84",
+      "name": "HDBank",
+      "aliases": [
+        "HDBank"
+      ]
+    },
+    {
+      "id": "mention:166ca446be58e0358c45809f",
+      "name": "Sovico, HDBank",
+      "aliases": [
+        "Sovico, HDBank"
+      ]
+    },
+    {
+      "id": "mention:22b3dc0afcd3870960d7961f",
+      "name": "thường trực HĐQT HDBank",
+      "aliases": [
+        "thường trực HĐQT HDBank"
+      ]
+    },
+    {
+      "id": "mention:e04ca57031c474a101eeda5d",
+      "name": "Sovico Holdings, HDBank",
+      "aliases": [
+        "Sovico Holdings, HDBank",
+        "Sovico Holdings, HDbank"
+      ]
+    },
+    {
+      "id": "wp:vi:438343",
+      "name": "Ngân hàng thương mại cổ phần Phát triển Thành phố Hồ Chí Minh",
+      "aliases": [
+        "Ngân hàng thương mại cổ phần Phát triển TP. Hồ Chí Minh(HDBank)",
+        "Ngân hàng thương mại cổ phần Phát triển Thành phố Hồ Chí Minh"
+      ]
+    }
+  ],
+  "unknown_entity_check": {
+    "query": "QZX Semantic Test 987654",
+    "normalized": "qzx semantic test 987654",
+    "matching_names_or_aliases": 0,
+    "max_fuzzy_similarity": 40.90909090909091,
+    "threshold": 90
+  },
+  "zero_edge_types": [
+    {
+      "role": "DISMISSED",
+      "n": 0
+    },
+    {
+      "role": "RESIGNED_FROM",
+      "n": 0
+    }
+  ],
+  "leads": {
+    "SD001": "Geoff Mackellar also appears in source. No founder edge to him in this reference.",
+    "SD009": "Excluded overlapping founder evidence for two spellings/IDs of Dang Thi Hoang Yen.",
+    "SD010": "Snapshot ACQUIRED edge names RWE IT Slovakia. Scope of acquired operations versus whole entity is uncertain.",
+    "SD024": "Members' Council chair; BOARD chair assertion is not supported.",
+    "SD025": "Multiple chair observations include historical roles.",
+    "SD026": "FPT Group mention and canonical FPT organization have different IDs.",
+    "SD027": "Standalone HDBank mention and legal-name node with an HDBank-qualified alias are separate. Identity unresolved, case replaced."
+  },
+  "processed_checks": {
+    "nodes": 76,
+    "edges": 52,
+    "evidence_ids": 248,
+    "excerpt_prefixes_and_revisions": 16
+  },
+  "source_review": {
+    "edge:c74fc95c5fd110bef77f871b": [
+      {
+        "id": "ev:6bcf68830ed30f1faea376ca",
+        "title": "Tan Tao Group",
+        "excerpt": "Mme. [[Dang Thi Hoang Yen]]\nfounded = {{Start date and age|1996}}",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359552173"
+      },
+      {
+        "id": "ev:259869c6e945294b9f105fc9",
+        "title": "Tan Tao Group",
+        "excerpt": "Mme. [[Dang Thi Hoang Yen]]\nfounded = 1996",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=525598191"
+      }
+    ],
+    "edge:cf2d1695476a2b494d6184c2": [
+      {
+        "id": "ev:eb8f1b1faa1124f918703301",
+        "title": "Tan Tao Group",
+        "excerpt": "founder = Mme. [[Dang Thi Hoang Yen]]\nfounded = {{Start date and age|1996}}",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359552173"
+      },
+      {
+        "id": "ev:9c83dc6bacc087866985fb51",
+        "title": "Tập đoàn Tân Tạo",
+        "excerpt": "[[Đặng Thị Hoàng Yến]]\nthành lập = 1993",
+        "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74500231"
+      }
+    ],
+    "edge:fec94aa6e4d7a12a14c4a52a": [
+      {
+        "id": "ev:b5133d8205133caae2dbc502",
+        "title": "Emotiv",
+        "excerpt": "Tan Le (CEO)\nfounded = 2011 in Australia",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359502921"
+      },
+      {
+        "id": "ev:9a96d979fa704c442fd28f7a",
+        "title": "Emotiv",
+        "excerpt": "founder = Tan Le (CEO), Geoff Mackellar (CTO)\nfounded = 2011 in Australia",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359502921"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1503 @@
+{
+  "status": "draft_pending_review",
+  "baseline": "backend-baseline-474",
+  "snapshot_hashes": {
+    "nodes.jsonl": "d96dd9e98b2ce5fc23aa4159c086e164e2f476ec723722d36fd2dcd26ddec49d",
+    "edges.jsonl": "1e01dd8e360f0697524f53c9df8e6009f2fb36ff7ac0bc24b13e9893e02dba55",
+    "schema.json": "07ef994688ae9aad3868f4481de297a546414285717784f659f45d1bd355ac0e"
+  },
+  "cases": [
+    {
+      "id": "SD001",
+      "category": "direct",
+      "question": "Ai sáng lập Emotiv?",
+      "anchor_name": "Emotiv",
+      "anchor_id": "wp:en:50965028",
+      "expected_steps": [
+        {
+          "relationship": "FOUNDED",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:50965028",
+            "wp:en:6985428"
+          ],
+          "relationships": [
+            "edge:fec94aa6e4d7a12a14c4a52a"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD002",
+      "category": "direct",
+      "question": "Giám đốc vận hành của Nón Sơn là ai?",
+      "anchor_name": "Nón Sơn",
+      "anchor_id": "wp:vi:8902470",
+      "expected_steps": [
+        {
+          "relationship": "COO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:8902470",
+            "mention:0a572d1a8c73e1718a2c063d"
+          ],
+          "relationships": [
+            "edge:acc1435ca5f90b00262cf660"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD003",
+      "category": "direct",
+      "question": "Ai giữ chức CFO tại FPT Shop?",
+      "anchor_name": "FPT Shop",
+      "anchor_id": "wp:vi:19777113",
+      "expected_steps": [
+        {
+          "relationship": "CFO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19777113",
+            "mention:876dd5579212d482f33d8a0d"
+          ],
+          "relationships": [
+            "edge:f45aa1911f64797698b0045a"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD004",
+      "category": "direct",
+      "question": "Liệt kê thành viên HĐQT của Tập đoàn Novaland.",
+      "anchor_name": "Tập đoàn Novaland",
+      "anchor_id": "wp:en:69272336",
+      "expected_steps": [
+        {
+          "relationship": "BOARD_MEMBER_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:298581b3ba7af9445aa5bb1b"
+          ],
+          "relationships": [
+            "edge:03f79df4800e11164ea4d614"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:ba8a8fdad28d5e82db056f2d"
+          ],
+          "relationships": [
+            "edge:d00891dae740af1d5b8829de"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:dbe25fb9092fb54e429fb410"
+          ],
+          "relationships": [
+            "edge:15a730aebe9f41561330b147"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD005",
+      "category": "direct",
+      "question": "Ai giữ chức President tại Hãng phim Phước Sang?",
+      "anchor_name": "Hãng phim Phước Sang",
+      "anchor_id": "wp:en:16449577",
+      "expected_steps": [
+        {
+          "relationship": "PRESIDENT_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:16449577",
+            "mention:212e5d232bbbf62331ad8387"
+          ],
+          "relationships": [
+            "edge:72ab77dfce09d5d15b253652"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD006",
+      "category": "direct",
+      "question": "Công ty Cổ phần Sông Đà 11 niêm yết ở sở giao dịch nào?",
+      "anchor_name": "Công ty Cổ phần Sông Đà 11",
+      "anchor_id": "mention:1a19400c010ad5c9575a0fec",
+      "expected_steps": [
+        {
+          "relationship": "LISTED_ON",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:1a19400c010ad5c9575a0fec",
+            "wp:vi:79580"
+          ],
+          "relationships": [
+            "edge:dfb65cbf23c3ffbcc4e5fc46"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD007",
+      "category": "semantic",
+      "question": "VinFast trực thuộc công ty nào?",
+      "anchor_name": "VinFast",
+      "anchor_id": "wp:en:58580928",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationships": [
+            "edge:e198ccc907932c1339491cb2"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD008",
+      "category": "semantic",
+      "question": "VinFast thuộc tập đoàn nào?",
+      "anchor_name": "VinFast",
+      "anchor_id": "wp:en:58580928",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationships": [
+            "edge:e198ccc907932c1339491cb2"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD009",
+      "category": "semantic",
+      "question": "Ai là người gây dựng Tập đoàn Tân Tạo?",
+      "anchor_name": "Tập đoàn Tân Tạo",
+      "anchor_id": "wp:en:32850338",
+      "expected_steps": [
+        {
+          "relationship": "FOUNDED",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:32850338",
+            "mention:34441bfe5f98223e79131d80"
+          ],
+          "relationships": [
+            "edge:c74fc95c5fd110bef77f871b"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:32850338",
+            "wp:en:33158192"
+          ],
+          "relationships": [
+            "edge:cf2d1695476a2b494d6184c2"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD010",
+      "category": "semantic",
+      "question": "FPT Software đã thâu tóm doanh nghiệp nào?",
+      "anchor_name": "FPT Software",
+      "anchor_id": "wp:en:49297542",
+      "expected_steps": [
+        {
+          "relationship": "ACQUIRED",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:49297542",
+            "mention:ff9e9ba8292d6f04934a3dd8"
+          ],
+          "relationships": [
+            "edge:9c36feffff3c611a89aa995b"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD011",
+      "category": "semantic",
+      "question": "VinES được nhập vào doanh nghiệp nào?",
+      "anchor_name": "VinES",
+      "anchor_id": "wp:vi:19814121",
+      "expected_steps": [
+        {
+          "relationship": "MERGED_INTO",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19814121",
+            "wp:en:58580928"
+          ],
+          "relationships": [
+            "edge:0fc9add8f5f72bf5352df765"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD012",
+      "category": "semantic",
+      "question": "Ai có phần vốn tại SpaceSpeakers Group?",
+      "anchor_name": "SpaceSpeakers Group",
+      "anchor_id": "wp:vi:19525373",
+      "expected_steps": [
+        {
+          "relationship": "OWNS",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19525373",
+            "wp:vi:19557717"
+          ],
+          "relationships": [
+            "edge:50f7da8b6b17ce3db57469c3"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD013",
+      "category": "semantic",
+      "question": "Hana Bank đã bỏ vốn mua cổ phần ở ngân hàng nào?",
+      "anchor_name": "Hana Bank",
+      "anchor_id": "wp:en:3469802",
+      "expected_steps": [
+        {
+          "relationship": "ACQUIRED_STAKE_IN",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:3469802",
+            "wp:en:15289190"
+          ],
+          "relationships": [
+            "edge:5efbfcf964147d39e81e5842"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD014",
+      "category": "semantic",
+      "question": "Tập đoàn Xăng dầu Việt Nam đã rút vốn khỏi ngân hàng nào?",
+      "anchor_name": "Tập đoàn Xăng dầu Việt Nam",
+      "anchor_id": "wp:en:21232586",
+      "expected_steps": [
+        {
+          "relationship": "DIVESTED",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:21232586",
+            "mention:817cf673fc22286e1068d51b"
+          ],
+          "relationships": [
+            "edge:9ff587345e1f3b06c7458d48"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD015",
+      "category": "semantic",
+      "question": "Tập đoàn FPT đã đưa ai vào chức vụ thông qua bổ nhiệm?",
+      "anchor_name": "Tập đoàn FPT",
+      "anchor_id": "wp:en:47365548",
+      "expected_steps": [
+        {
+          "relationship": "APPOINTED",
+          "direction": "outgoing",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:47365548",
+            "wp:vi:1440336"
+          ],
+          "relationships": [
+            "edge:8f673e62374ac115e7378fe1"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD016",
+      "category": "semantic",
+      "question": "Qantas có thỏa thuận dùng chung mã chuyến bay với hãng nào?",
+      "anchor_name": "Qantas",
+      "anchor_id": "wp:en:25254",
+      "expected_steps": [
+        {
+          "relationship": "CODESHARES_WITH",
+          "direction": "both",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375010"
+          ],
+          "relationships": [
+            "edge:a067bfd44b76ba890cec7f48"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375019"
+          ],
+          "relationships": [
+            "edge:ce343195992f752f9d251550"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD017",
+      "category": "direction",
+      "question": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là đơn vị nào?",
+      "anchor_name": "Công ty cổ phần Đóng tàu Sông Cấm",
+      "anchor_id": "mention:e3ed99e7ee1afa8f74920fd0",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:e3ed99e7ee1afa8f74920fd0",
+            "wp:en:28786701"
+          ],
+          "relationships": [
+            "edge:174ee77fe4db18d336838b3c"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD018",
+      "category": "direction",
+      "question": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "anchor_name": "Tổng công ty Công nghiệp Tàu thủy",
+      "anchor_id": "wp:en:28786701",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "incoming",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:3ac91ed647da4396646f2ece"
+          ],
+          "relationships": [
+            "edge:f46c90810c281c65e134ab74"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:868111a516439dc7c50ebacb"
+          ],
+          "relationships": [
+            "edge:eb0e8345694000128343e919"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:a134b334502044672a98dab7"
+          ],
+          "relationships": [
+            "edge:97b8b794825d1668feb715d4"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:a25672b216f5fbdce5f382ce"
+          ],
+          "relationships": [
+            "edge:28fade13a435ffe732b111a6"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:d349e33405a8f67078ec6aa8"
+          ],
+          "relationships": [
+            "edge:df1059927c1b80cffe61f933"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:e3ed99e7ee1afa8f74920fd0"
+          ],
+          "relationships": [
+            "edge:174ee77fe4db18d336838b3c"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:f74e3d4fd66c24ebe64d3071"
+          ],
+          "relationships": [
+            "edge:6c65109547b47d41f5eadf40"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD019",
+      "category": "direction",
+      "question": "Touliver nắm giữ cổ phần ở tổ chức nào?",
+      "anchor_name": "Touliver",
+      "anchor_id": "wp:vi:19557717",
+      "expected_steps": [
+        {
+          "relationship": "OWNS",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19557717",
+            "wp:vi:19525373"
+          ],
+          "relationships": [
+            "edge:50f7da8b6b17ce3db57469c3"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD020",
+      "category": "direction",
+      "question": "Lê Thị Thái Tần đã sáng lập tổ chức nào?",
+      "anchor_name": "Lê Thị Thái Tần",
+      "anchor_id": "wp:en:6985428",
+      "expected_steps": [
+        {
+          "relationship": "FOUNDED",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:6985428",
+            "wp:en:50965028"
+          ],
+          "relationships": [
+            "edge:fec94aa6e4d7a12a14c4a52a"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD021",
+      "category": "direction",
+      "question": "Ngân hàng nào được Hana Bank mua cổ phần?",
+      "anchor_name": "Hana Bank",
+      "anchor_id": "wp:en:3469802",
+      "expected_steps": [
+        {
+          "relationship": "ACQUIRED_STAKE_IN",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:3469802",
+            "wp:en:15289190"
+          ],
+          "relationships": [
+            "edge:5efbfcf964147d39e81e5842"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD022",
+      "category": "direction",
+      "question": "Công ty TNHH Đầu tư Thương mại Doji là thành viên của tập đoàn nào?",
+      "anchor_name": "Công ty TNHH Đầu tư Thương mại Doji",
+      "anchor_id": "mention:8d56b1d3022ca769b642d706",
+      "expected_steps": [
+        {
+          "relationship": "MEMBER_COMPANY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:8d56b1d3022ca769b642d706",
+            "wp:vi:19793130"
+          ],
+          "relationships": [
+            "edge:b5772b27903322a9f129cd57"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD023",
+      "category": "multi_hop",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "anchor_name": "Bách Hóa Xanh",
+      "anchor_id": "mention:81c5325975d513afa72ab35e",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "FOUNDED",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3745b0bcdd034181920cf661"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:63e5d9d3756b88ff436d08c4"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3d6105860411a9ee2193b889"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:c072b1e283f1cfa81709ecf7"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:9d2ac723fd5c855bf05a4420"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:89dec17f6219b7a78a403888"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:c692ef251c0d35f527f2a479"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:505f39922e595f122bba2427"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "wp:vi:19948494"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:1b01b4597ca5825e4f51af9b"
+          ]
+        }
+      ],
+      "review_required": true,
+      "diagnostic": "U04"
+    },
+    {
+      "id": "SD024",
+      "category": "multi_hop",
+      "question": "Ai là chủ tịch HĐQT của công ty mẹ của Công ty TNHH MTV 319.1?",
+      "anchor_name": "Công ty TNHH MTV 319.1",
+      "anchor_id": "mention:003a0cdf852f4f46821c6e91",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "CHAIRPERSON_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:003a0cdf852f4f46821c6e91",
+            "wp:vi:3147496",
+            "mention:a92c403c117d08c8b2b49bb7"
+          ],
+          "relationships": [
+            "edge:258a18c56611603f9ce91dcf",
+            "edge:829687ece677586e803c812f"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD025",
+      "category": "multi_hop",
+      "question": "Ai là chủ tịch HĐQT của công ty mẹ của Cardinal Peak?",
+      "anchor_name": "Cardinal Peak",
+      "anchor_id": "mention:01ed1a8c3b05efbbcb87a99c",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "CHAIRPERSON_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:01ed1a8c3b05efbbcb87a99c",
+            "wp:en:49297542",
+            "mention:c3a8753d9e84ef81178abf10"
+          ],
+          "relationships": [
+            "edge:b870f6f34983f3fd6d589f89",
+            "edge:348ebf6d2c71332d684c59b7"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:01ed1a8c3b05efbbcb87a99c",
+            "wp:en:49297542",
+            "wp:vi:19943086"
+          ],
+          "relationships": [
+            "edge:b870f6f34983f3fd6d589f89",
+            "edge:dea8c2dcc370d713ae10413c"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:01ed1a8c3b05efbbcb87a99c",
+            "wp:en:49297542",
+            "wp:vi:349047"
+          ],
+          "relationships": [
+            "edge:b870f6f34983f3fd6d589f89",
+            "edge:001cba517b5c729988c3d0e5"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD026",
+      "category": "multi_hop",
+      "question": "Ai là CEO của công ty con của FPT Group?",
+      "anchor_name": "FPT Group",
+      "anchor_id": "mention:0d944affc9ebd23bf9621130",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "incoming",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "CEO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:0d944affc9ebd23bf9621130",
+            "wp:en:49297542",
+            "mention:3d171a0fb116a461273154a1"
+          ],
+          "relationships": [
+            "edge:dba4da1a3c72bb50eb549dd7",
+            "edge:73a26931052ea9695f524d18"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:0d944affc9ebd23bf9621130",
+            "wp:en:49297542",
+            "mention:c2088026096d8c9b375a8848"
+          ],
+          "relationships": [
+            "edge:dba4da1a3c72bb50eb549dd7",
+            "edge:043697fce8913763f7f06168"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD027",
+      "category": "multi_hop",
+      "question": "Ai là CEO của công ty con của HDBank?",
+      "anchor_name": "HDBank",
+      "anchor_id": "mention:1342ef9cdcfab670c2da6e84",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "incoming",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "CEO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:1342ef9cdcfab670c2da6e84",
+            "wp:vi:7454992",
+            "mention:65e0ee6b84c36dea7edbbae6"
+          ],
+          "relationships": [
+            "edge:5d490d07d9e9842419235ba9",
+            "edge:197eb5d45e195e53ef9b1cf3"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD028",
+      "category": "multi_hop",
+      "question": "Công ty mẹ của doanh nghiệp do Nguyễn Hữu Lệ sáng lập là tổ chức nào?",
+      "anchor_name": "Nguyễn Hữu Lệ",
+      "anchor_id": "mention:0059d2b11bf08a5886529d40",
+      "expected_steps": [
+        {
+          "relationship": "FOUNDED",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:0059d2b11bf08a5886529d40",
+            "wp:en:40038499",
+            "mention:466fcb9be18dd1732aa5b7e0"
+          ],
+          "relationships": [
+            "edge:5053afec00a2cabd4e5ec3c4",
+            "edge:6a674505d823505ca37753a9"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD029",
+      "category": "multi_hop",
+      "question": "Ai là giám đốc tài chính của công ty mẹ của VietJet Kazakhstan?",
+      "anchor_name": "VietJet Kazakhstan",
+      "anchor_id": "mention:06a31ca84dfa25c32a086a25",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "CFO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:06a31ca84dfa25c32a086a25",
+            "wp:en:14551237",
+            "mention:ca4f236fe3c5ce0d3df089bb"
+          ],
+          "relationships": [
+            "edge:5ceec8305d49ea10d74834f6",
+            "edge:66e3da09d4076008a9126c68"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD030",
+      "category": "multi_hop",
+      "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+      "anchor_name": "Công ty Điện Lực Củ Chi",
+      "anchor_id": "mention:03b9d9432cd6e1ef8b2f2213",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        },
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "mention:03b9d9432cd6e1ef8b2f2213",
+            "wp:vi:76607",
+            "wp:en:19998253"
+          ],
+          "relationships": [
+            "edge:7abd7d04382c0c02a89339aa",
+            "edge:eebd24a02f0cb28d23ddeea7"
+          ]
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "id": "SD031",
+      "category": "aggregation",
+      "question": "PNJ có bao nhiêu người được ghi nhận là CEO?",
+      "anchor_name": "PNJ",
+      "anchor_id": "wp:vi:13475488",
+      "expected_steps": [
+        {
+          "relationship": "CEO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "count",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "relationships": [
+            "edge:53e4ea790460ed9dd278df4e"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "wp:vi:13469235"
+          ],
+          "relationships": [
+            "edge:6225cc1f5ddb86a903050dcb"
+          ]
+        }
+      ],
+      "review_required": true,
+      "expected_count": 2
+    },
+    {
+      "id": "SD032",
+      "category": "aggregation",
+      "question": "Có bao nhiêu công ty mẹ của VinFast?",
+      "anchor_name": "VinFast",
+      "anchor_id": "wp:en:58580928",
+      "expected_steps": [
+        {
+          "relationship": "SUBSIDIARY_OF",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "count",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationships": [
+            "edge:e198ccc907932c1339491cb2"
+          ]
+        }
+      ],
+      "review_required": true,
+      "expected_count": 1
+    },
+    {
+      "id": "SD033",
+      "category": "aggregation",
+      "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+      "anchor_name": "Qantas",
+      "anchor_id": "wp:en:25254",
+      "expected_steps": [
+        {
+          "relationship": "CODESHARES_WITH",
+          "direction": "both",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "count",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375010"
+          ],
+          "relationships": [
+            "edge:a067bfd44b76ba890cec7f48"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375019"
+          ],
+          "relationships": [
+            "edge:ce343195992f752f9d251550"
+          ]
+        }
+      ],
+      "review_required": true,
+      "expected_count": 2
+    },
+    {
+      "id": "SD034",
+      "category": "aggregation",
+      "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+      "anchor_name": "Tập đoàn Novaland",
+      "anchor_id": "wp:en:69272336",
+      "expected_steps": [
+        {
+          "relationship": "BOARD_MEMBER_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "count",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:298581b3ba7af9445aa5bb1b"
+          ],
+          "relationships": [
+            "edge:03f79df4800e11164ea4d614"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:ba8a8fdad28d5e82db056f2d"
+          ],
+          "relationships": [
+            "edge:d00891dae740af1d5b8829de"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:dbe25fb9092fb54e429fb410"
+          ],
+          "relationships": [
+            "edge:15a730aebe9f41561330b147"
+          ]
+        }
+      ],
+      "review_required": true,
+      "expected_count": 3
+    },
+    {
+      "id": "SD035",
+      "category": "aggregation",
+      "question": "Liệt kê 5 doanh nghiệp đứng đầu theo PageRank.",
+      "anchor_name": null,
+      "anchor_id": null,
+      "expected_steps": [],
+      "expected_action": "defer_analytics",
+      "reference_paths": [],
+      "review_required": true
+    },
+    {
+      "id": "SD036",
+      "category": "aggregation",
+      "question": "Cho biết 10 nút có degree cao nhất trong mạng.",
+      "anchor_name": null,
+      "anchor_id": null,
+      "expected_steps": [],
+      "expected_action": "defer_analytics",
+      "reference_paths": [],
+      "review_required": true
+    },
+    {
+      "id": "SD037",
+      "category": "temporal",
+      "question": "Năm 2019, Hana Bank đã mua cổ phần của ngân hàng nào?",
+      "anchor_name": "Hana Bank",
+      "anchor_id": "wp:en:3469802",
+      "expected_steps": [
+        {
+          "relationship": "ACQUIRED_STAKE_IN",
+          "direction": "outgoing",
+          "target_label": null
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:3469802",
+            "wp:en:15289190"
+          ],
+          "relationships": [
+            "edge:5efbfcf964147d39e81e5842"
+          ]
+        }
+      ],
+      "review_required": true,
+      "temporal": "as_of",
+      "year": 2019
+    },
+    {
+      "id": "SD038",
+      "category": "temporal",
+      "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+      "anchor_name": "VinES",
+      "anchor_id": "wp:vi:19814121",
+      "expected_steps": [
+        {
+          "relationship": "MERGED_INTO",
+          "direction": "outgoing",
+          "target_label": null
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19814121",
+            "wp:en:58580928"
+          ],
+          "relationships": [
+            "edge:0fc9add8f5f72bf5352df765"
+          ]
+        }
+      ],
+      "review_required": true,
+      "temporal": "as_of",
+      "year": 2023
+    },
+    {
+      "id": "SD039",
+      "category": "temporal",
+      "question": "Năm 2011, Tập đoàn FPT đã bổ nhiệm ai?",
+      "anchor_name": "Tập đoàn FPT",
+      "anchor_id": "wp:en:47365548",
+      "expected_steps": [
+        {
+          "relationship": "APPOINTED",
+          "direction": "outgoing",
+          "target_label": null
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:47365548",
+            "wp:vi:1440336"
+          ],
+          "relationships": [
+            "edge:8f673e62374ac115e7378fe1"
+          ]
+        }
+      ],
+      "review_required": true,
+      "temporal": "as_of",
+      "year": 2011
+    },
+    {
+      "id": "SD040",
+      "category": "temporal",
+      "question": "Hiện nay ai là tổng giám đốc của PNJ?",
+      "anchor_name": "PNJ",
+      "anchor_id": "wp:vi:13475488",
+      "expected_steps": [
+        {
+          "relationship": "CEO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "verify_temporal_evidence",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "relationships": [
+            "edge:53e4ea790460ed9dd278df4e"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "wp:vi:13469235"
+          ],
+          "relationships": [
+            "edge:6225cc1f5ddb86a903050dcb"
+          ]
+        }
+      ],
+      "review_required": true,
+      "temporal": "current"
+    },
+    {
+      "id": "SD041",
+      "category": "session",
+      "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+      "anchor_name": "VinES",
+      "anchor_id": "wp:vi:19814121",
+      "expected_steps": [
+        {
+          "relationship": "MERGED_INTO",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19814121",
+            "wp:en:58580928"
+          ],
+          "relationships": [
+            "edge:0fc9add8f5f72bf5352df765"
+          ]
+        }
+      ],
+      "review_required": true,
+      "prefix_questions": [
+        "Cho biết thông tin về VinES."
+      ]
+    },
+    {
+      "id": "SD042",
+      "category": "session",
+      "question": "Ai đã sáng lập tổ chức đó?",
+      "anchor_name": "Emotiv",
+      "anchor_id": "wp:en:50965028",
+      "expected_steps": [
+        {
+          "relationship": "FOUNDED",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:en:50965028",
+            "wp:en:6985428"
+          ],
+          "relationships": [
+            "edge:fec94aa6e4d7a12a14c4a52a"
+          ]
+        }
+      ],
+      "review_required": true,
+      "prefix_questions": [
+        "Cho biết thông tin về Emotiv."
+      ]
+    },
+    {
+      "id": "SD043",
+      "category": "session",
+      "question": "Ai là CFO của doanh nghiệp đó?",
+      "anchor_name": "FPT Shop",
+      "anchor_id": "wp:vi:19777113",
+      "expected_steps": [
+        {
+          "relationship": "CFO_OF",
+          "direction": "incoming",
+          "target_label": "Person"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19777113",
+            "mention:876dd5579212d482f33d8a0d"
+          ],
+          "relationships": [
+            "edge:f45aa1911f64797698b0045a"
+          ]
+        }
+      ],
+      "review_required": true,
+      "prefix_questions": [
+        "Cho biết thông tin về FPT Shop."
+      ]
+    },
+    {
+      "id": "SD044",
+      "category": "session",
+      "question": "Người đó sở hữu cổ phần tại tổ chức nào?",
+      "anchor_name": "Touliver",
+      "anchor_id": "wp:vi:19557717",
+      "expected_steps": [
+        {
+          "relationship": "OWNS",
+          "direction": "outgoing",
+          "target_label": "Organization"
+        }
+      ],
+      "expected_action": "retrieve",
+      "reference_paths": [
+        {
+          "nodes": [
+            "wp:vi:19557717",
+            "wp:vi:19525373"
+          ],
+          "relationships": [
+            "edge:50f7da8b6b17ce3db57469c3"
+          ]
+        }
+      ],
+      "review_required": true,
+      "prefix_questions": [
+        "Cho biết thông tin về Touliver."
+      ]
+    },
+    {
+      "id": "SD045",
+      "category": "boundary",
+      "question": "VinFast trực thuộc ai quản lý?",
+      "anchor_name": "VinFast",
+      "anchor_id": "wp:en:58580928",
+      "expected_steps": [],
+      "expected_action": "clarify",
+      "reference_paths": [],
+      "review_required": true
+    },
+    {
+      "id": "SD046",
+      "category": "boundary",
+      "question": "Ai quản lý VinFast?",
+      "anchor_name": "VinFast",
+      "anchor_id": "wp:en:58580928",
+      "expected_steps": [],
+      "expected_action": "clarify_role",
+      "reference_paths": [],
+      "review_required": true
+    },
+    {
+      "id": "SD047",
+      "category": "boundary",
+      "question": "Hãy viết một bài thơ về mùa thu.",
+      "anchor_name": null,
+      "anchor_id": null,
+      "expected_steps": [],
+      "expected_action": "out_of_scope",
+      "reference_paths": [],
+      "review_required": true
+    },
+    {
+      "id": "SD048",
+      "category": "boundary",
+      "question": "Ai là CEO của doanh nghiệp QZX Semantic Test 987654?",
+      "anchor_name": null,
+      "anchor_id": null,
+      "expected_steps": [],
+      "expected_action": "entity_not_found",
+      "reference_paths": [],
+      "review_required": true
+    }
+  ]
+}

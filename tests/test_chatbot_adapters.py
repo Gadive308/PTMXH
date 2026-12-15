@@ -42,7 +42,8 @@ def test_disallowed_model(size):
 
 def test_generation_contract():
     replies = [response({"model_info": {"general.parameter_count": 4_000_000_000}})]
-    replies += [response({"done": True, "response": text}) for text in ('hello', '{"number": 1}', '{"number":"x"}')]
+    replies += [response({"done": True, "response": text, "done_reason": "stop", "prompt_eval_count": 8,
+                          "eval_count": 5}) for text in ('hello', '{"number": 1}', '{"number":"x"}')]
     with patch("requests.post", side_effect=replies) as post:
         model = create_model(Settings(model_name="custom", model_timeout_seconds=13))
         assert model.generate_text("Hi") == "hello"
@@ -51,6 +52,7 @@ def test_generation_contract():
             model.generate_json("Number?", Number)
         assert post.call_args.kwargs["timeout"] == 13
         payload = post.call_args.kwargs["json"]
+        assert payload["options"]["num_ctx"] == 16384 and payload["options"]["num_predict"] == 1024
         assert payload["model"] == "custom" and payload["format"] == Number.model_json_schema()
 
 
@@ -58,6 +60,45 @@ def test_transient_retry_budget():
     with patch("requests.post", side_effect=requests.Timeout) as post, patch("time.sleep"):
         assert not create_model(Settings(model_max_retries=2)).health_check()
         assert post.call_count == 3
+
+
+@pytest.mark.parametrize("window", [4096, 16384])
+def test_same_context_and_distinct_reserves(window):
+    cfg = Settings(model_context_length=window)
+    model = create_model(cfg)
+    model._size_verified = True
+    with patch("requests.post", return_value=response(dict(done=True, done_reason="stop", response="ok",
+                                                          prompt_eval_count=12, eval_count=1))) as post:
+        model.generate_text("hello")
+        model.answer_chat([], {}, cfg.answer_output_reserve)
+        opts = [c.kwargs["json"]["options"] for c in post.call_args_list]
+        assert [(o["num_ctx"], o["num_predict"]) for o in opts] == [(window, 1024), (window, 512)]
+
+
+@pytest.mark.parametrize("bad", [dict(done_reason="length"), dict(eval_count=1025),
+                                  dict(prompt_eval_count=4999), dict(prompt_eval_count=None)])
+def test_reject_truncated_understanding(bad):
+    model = create_model(Settings())
+    model._size_verified = True
+    model.tokenizer = Mock()
+    model.tokenizer.count_prompt.return_value = 5000
+    reply = dict(done=True, done_reason="stop", response="ok", prompt_eval_count=5000, eval_count=2)
+    with patch("requests.post", return_value=response({**reply, **bad})) as post:
+        with pytest.raises(ValueError, match="Incomplete"):
+            model.generate_text("a"*6000)
+        assert post.call_count == 1
+
+
+def test_guard_context_and_fallback_before_generation():
+    for values in (dict(model_context_length=16385), dict(understanding_output_reserve=16256)):
+        with pytest.raises(ValidationError):
+            Settings(**values)
+    model = create_model(Settings())
+    model._size_verified = True
+    with patch.object(model.tokenizer, "verify", side_effect=ValueError), patch("requests.post") as post:
+        with pytest.raises(ValueError, match="budget"):
+            model.generate_text("漢"*6000)
+        post.assert_not_called()
 
 
 def test_permanent_error_not_retried():

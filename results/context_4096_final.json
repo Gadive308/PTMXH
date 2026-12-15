@@ -1,0 +1,1193 @@
+{
+  "start_utc": "2026-12-14T23:09:16.588867+00:00",
+  "fixture": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "script": "453a2db3ae6bcadaf37a79d837622005dcd8f887adaa8d7d7e58bfa7c710f8c0",
+  "config": {
+    "model_name": "qwen3:4b-instruct",
+    "model_context_length": 4096,
+    "understanding_output_reserve": 1024,
+    "answer_output_reserve": 512,
+    "context_safety_margin": 128,
+    "memory_budget_tokens": 6144,
+    "session_history_turns": 16,
+    "model_temperature": 0.1,
+    "model_timeout_seconds": 120,
+    "model_max_retries": 1,
+    "max_query_results": 100,
+    "max_hops": 4
+  },
+  "ollama": {
+    "version": "0.40.22"
+  },
+  "rows": [
+    {
+      "key": "SD003",
+      "question": "Ai giữ chức CFO tại FPT Shop?",
+      "resolved": "Ai giữ chức CFO tại FPT Shop?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2149.7,
+          "input": 465,
+          "output": 113,
+          "stop": "stop",
+          "load_ms": 2.3,
+          "expected": 465,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 3004.3,
+          "input": 729,
+          "output": 32,
+          "stop": "stop",
+          "load_ms": 4.7,
+          "expected": 729,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 5456.2,
+      "qu_ms": 2333.1,
+      "pack_ms": 109.7,
+      "ag_ms": 3004.7,
+      "samples": 11,
+      "peak": {
+        "vram_mib": 3603,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 7878,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 908
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        1,
+        1,
+        1
+      ],
+      "evidence": [
+        1,
+        1
+      ],
+      "reasons": [],
+      "citations": 1,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "CFO_OF"
+        ],
+        "steps": [
+          [
+            "CFO_OF",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19777113"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": []
+    },
+    {
+      "key": "SD023",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "resolved": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2256.3,
+          "input": 512,
+          "output": 100,
+          "stop": "stop",
+          "load_ms": 13.1,
+          "expected": 512,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 15040.9,
+          "input": 2887,
+          "output": 62,
+          "stop": "stop",
+          "load_ms": 2.3,
+          "expected": 2887,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 17588.0,
+      "qu_ms": 2353.7,
+      "pack_ms": 182.0,
+      "ag_ms": 15041.5,
+      "samples": 35,
+      "peak": {
+        "vram_mib": 3656,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 8072,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 1024
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        5,
+        5,
+        5
+      ],
+      "evidence": [
+        6,
+        6
+      ],
+      "reasons": [],
+      "citations": 6,
+      "validation": "validated",
+      "method": "hybrid",
+      "status": "success",
+      "error": null,
+      "observed": {
+        "intent": "multi_hop",
+        "relations": [
+          "SUBSIDIARY_OF",
+          "FOUNDED"
+        ],
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing",
+            "Organization"
+          ],
+          [
+            "FOUNDED",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "mention:81c5325975d513afa72ab35e"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 2,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": []
+    },
+    {
+      "key": "SD018",
+      "question": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "resolved": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2126.2,
+          "input": 479,
+          "output": 106,
+          "stop": "stop",
+          "load_ms": 2.4,
+          "expected": 479,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 16191.6,
+          "input": 3186,
+          "output": 39,
+          "stop": "stop",
+          "load_ms": 6.7,
+          "expected": 3186,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 18797.3,
+      "qu_ms": 2192.9,
+      "pack_ms": 398.2,
+      "ag_ms": 16192.8,
+      "samples": 37,
+      "peak": {
+        "vram_mib": 3616,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 8596,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 1441
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        7,
+        6,
+        7
+      ],
+      "evidence": [
+        7,
+        6
+      ],
+      "reasons": [
+        "evidence_omitted",
+        "whole_path_over_budget"
+      ],
+      "citations": 7,
+      "validation": "validated",
+      "method": "hybrid",
+      "status": "success",
+      "error": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "SUBSIDIARY_OF"
+        ],
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "incoming",
+            "Organization"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:28786701"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "unobserved",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "unobserved",
+        "end_to_end": "unobserved"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [
+        "independent prose review: Truy xuất 7 đường, đưa 6 đường vào ngữ cảnh và trình bày 7 đường có dẫn nguồn."
+      ]
+    },
+    {
+      "key": "SD038",
+      "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+      "resolved": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2570.8,
+          "input": 474,
+          "output": 140,
+          "stop": "stop",
+          "load_ms": 18.2,
+          "expected": 474,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 3551.8,
+          "input": 740,
+          "output": 24,
+          "stop": "stop",
+          "load_ms": 7.0,
+          "expected": 740,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 6486.4,
+      "qu_ms": 2697.1,
+      "pack_ms": 131.0,
+      "ag_ms": 3552.1,
+      "samples": 13,
+      "peak": {
+        "vram_mib": 3615,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 8891,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 1898
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        1,
+        1,
+        1
+      ],
+      "evidence": [
+        1,
+        1
+      ],
+      "reasons": [],
+      "citations": 1,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "MERGED_INTO"
+        ],
+        "steps": [
+          [
+            "MERGED_INTO",
+            "outgoing",
+            "Organization"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19814121"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "as_of",
+        "years": [
+          "2023"
+        ]
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": []
+    },
+    {
+      "key": "SD040",
+      "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+      "resolved": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 1965.7,
+          "input": 487,
+          "output": 92,
+          "stop": "stop",
+          "load_ms": 30.7,
+          "expected": 487,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        }
+      ],
+      "total_ms": 2398.7,
+      "qu_ms": 2064.0,
+      "pack_ms": 325.6,
+      "ag_ms": 0.4,
+      "samples": 5,
+      "peak": {
+        "vram_mib": 3612,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 99,
+        "ram_mib": 8912,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 2006
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        2,
+        2,
+        2
+      ],
+      "evidence": [
+        5,
+        5
+      ],
+      "reasons": [],
+      "citations": 2,
+      "validation": "deterministic",
+      "method": "deterministic",
+      "status": "insufficient_temporal_evidence",
+      "error": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "CEO_OF"
+        ],
+        "steps": [
+          [
+            "CEO_OF",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:13475488"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "current",
+        "years": []
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": []
+    },
+    {
+      "key": "SD041-prefix",
+      "question": "Cho biết thông tin về VinES.",
+      "resolved": "Cho biết thông tin về VinES.",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2001.9,
+          "input": 434,
+          "output": 116,
+          "stop": "stop",
+          "load_ms": 3.5,
+          "expected": 434,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 1373.2,
+          "input": 243,
+          "output": 22,
+          "stop": "stop",
+          "load_ms": 5.3,
+          "expected": 243,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 3534.1,
+      "qu_ms": 2053.1,
+      "pack_ms": 102.3,
+      "ag_ms": 1373.4,
+      "samples": 7,
+      "peak": {
+        "vram_mib": 3611,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 99,
+        "ram_mib": 9043,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 1999
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        0,
+        0
+      ],
+      "reasons": [],
+      "citations": 0,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null
+    },
+    {
+      "key": "SD041",
+      "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+      "resolved": "VinES đã sáp nhập vào doanh nghiệp nào?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2091.6,
+          "input": 469,
+          "output": 113,
+          "stop": "stop",
+          "load_ms": 2.7,
+          "expected": 469,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 2507.0,
+          "input": 726,
+          "output": 24,
+          "stop": "stop",
+          "load_ms": 2.6,
+          "expected": 726,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 4961.6,
+      "qu_ms": 2184.6,
+      "pack_ms": 263.0,
+      "ag_ms": 2507.6,
+      "samples": 10,
+      "peak": {
+        "vram_mib": 3611,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 8950,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 1958
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        1,
+        1,
+        1
+      ],
+      "evidence": [
+        1,
+        1
+      ],
+      "reasons": [],
+      "citations": 1,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "MERGED_INTO"
+        ],
+        "steps": [
+          [
+            "MERGED_INTO",
+            "outgoing",
+            "Organization"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19814121"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": []
+    },
+    {
+      "key": "SD041-long-prefix",
+      "question": "Cho biết thông tin về VinES.",
+      "resolved": "Cho biết thông tin về VinES.",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 1845.0,
+          "input": 434,
+          "output": 107,
+          "stop": "stop",
+          "load_ms": 7.3,
+          "expected": 434,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 395.6,
+          "input": 243,
+          "output": 22,
+          "stop": "stop",
+          "load_ms": 4.8,
+          "expected": 243,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 2444.0,
+      "qu_ms": 1929.3,
+      "pack_ms": 108.9,
+      "ag_ms": 396.0,
+      "samples": 5,
+      "peak": {
+        "vram_mib": 3611,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 99,
+        "ram_mib": 8979,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 1994
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        0,
+        0
+      ],
+      "reasons": [],
+      "citations": 0,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null
+    },
+    {
+      "key": "profile",
+      "question": "Công ty đó là tổ chức nào?",
+      "resolved": "VinES là tổ chức nào?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 15601.6,
+          "input": 2944,
+          "output": 88,
+          "stop": "stop",
+          "load_ms": 2.4,
+          "expected": 2944,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 15496.5,
+          "input": 3277,
+          "output": 23,
+          "stop": "stop",
+          "load_ms": 3.0,
+          "expected": 3277,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 31875.8,
+      "qu_ms": 16128.4,
+      "pack_ms": 232.3,
+      "ag_ms": 15496.9,
+      "samples": 63,
+      "peak": {
+        "vram_mib": 3611,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 9442,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 2423
+      },
+      "history": [
+        16,
+        11,
+        13
+      ],
+      "paths": [
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        0,
+        0
+      ],
+      "reasons": [
+        "memory_reduced"
+      ],
+      "citations": 0,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null,
+      "profile_ok": true
+    },
+    {
+      "key": "SD041-long",
+      "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+      "resolved": "VinES đã sáp nhập vào doanh nghiệp nào?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2209.8,
+          "input": 469,
+          "output": 113,
+          "stop": "stop",
+          "load_ms": 3.3,
+          "expected": 469,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 482.9,
+          "input": 726,
+          "output": 24,
+          "stop": "stop",
+          "load_ms": 2.8,
+          "expected": 726,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 3024.8,
+      "qu_ms": 2263.0,
+      "pack_ms": 271.2,
+      "ag_ms": 483.3,
+      "samples": 6,
+      "peak": {
+        "vram_mib": 3609,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 9799,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 2811
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        1,
+        1,
+        1
+      ],
+      "evidence": [
+        1,
+        1
+      ],
+      "reasons": [],
+      "citations": 1,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "MERGED_INTO"
+        ],
+        "steps": [
+          [
+            "MERGED_INTO",
+            "outgoing",
+            "Organization"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19814121"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": []
+    },
+    {
+      "key": "SD003-repeat",
+      "question": "Ai giữ chức CFO tại FPT Shop?",
+      "resolved": "Ai giữ chức CFO tại FPT Shop?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2044.9,
+          "input": 465,
+          "output": 113,
+          "stop": "stop",
+          "load_ms": 6.2,
+          "expected": 465,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 593.5,
+          "input": 729,
+          "output": 32,
+          "stop": "stop",
+          "load_ms": 2.1,
+          "expected": 729,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 2998.9,
+      "qu_ms": 2125.9,
+      "pack_ms": 273.4,
+      "ag_ms": 593.9,
+      "samples": 6,
+      "peak": {
+        "vram_mib": 3609,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 89,
+        "ram_mib": 9786,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 2810
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        1,
+        1,
+        1
+      ],
+      "evidence": [
+        1,
+        1
+      ],
+      "reasons": [],
+      "citations": 1,
+      "validation": "validated",
+      "method": "model",
+      "status": "success",
+      "error": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "CFO_OF"
+        ],
+        "steps": [
+          [
+            "CFO_OF",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19777113"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": []
+    },
+    {
+      "key": "06A",
+      "question": "Bách Hóa Xanh và Nguyễn Đức Tài có liên hệ gì với nhau trong đồ thị?",
+      "resolved": "Bách Hóa Xanh và Nguyễn Đức Tài có liên hệ gì với nhau trong đồ thị?",
+      "calls": [
+        {
+          "stage": "QU",
+          "ms": 2309.2,
+          "input": 446,
+          "output": 132,
+          "stop": "stop",
+          "load_ms": 5.0,
+          "expected": 446,
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "matched": true
+        },
+        {
+          "stage": "AG",
+          "ms": 18142.9,
+          "input": 3454,
+          "output": 61,
+          "stop": "stop",
+          "load_ms": 2.9,
+          "expected": 3454,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "matched": true
+        }
+      ],
+      "total_ms": 21494.6,
+      "qu_ms": 2561.2,
+      "pack_ms": 755.3,
+      "ag_ms": 18159.0,
+      "samples": 42,
+      "peak": {
+        "vram_mib": 3609,
+        "vram_total_mib": 6144,
+        "gpu_busy_pct": 100,
+        "ram_mib": 9882,
+        "ram_total_mib": 16169,
+        "ollama_rss_mib": 2891
+      },
+      "history": [
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        17,
+        14,
+        2
+      ],
+      "evidence": [
+        10,
+        7
+      ],
+      "reasons": [
+        "evidence_omitted",
+        "whole_path_over_budget"
+      ],
+      "citations": 3,
+      "validation": "validated",
+      "method": "hybrid",
+      "status": "success",
+      "error": null,
+      "failures": []
+    }
+  ],
+  "loaded": {
+    "name": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "size": 3185490001,
+    "size_vram": 3185490001,
+    "context_length": 4096
+  },
+  "ps": "NAME                 ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3:4b-instruct    0edcdef34593    3.2 GB    100% GPU     4096       llamacpp    4 minutes from now",
+  "end_utc": "2026-12-14T23:11:27.266799+00:00"
+}

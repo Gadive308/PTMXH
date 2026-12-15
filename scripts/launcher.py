@@ -185,8 +185,8 @@ def services(mode, state, started):
     from vnbizgraph.chatbot.config import Settings
     settings = Settings.load()
     if (settings.neo4j_uri, settings.neo4j_database, settings.ollama_base_url.rstrip("/"),
-        settings.model_name, settings.model_provider, settings.model_context_length) != (
-            BOLT, "neo4j", OLLAMA, MODEL, "ollama", 4096):
+        settings.model_name, settings.model_provider) != (
+            BOLT, "neo4j", OLLAMA, MODEL, "ollama"):
         raise RuntimeError("Launcher requires the local service configuration in .env.example.")
     env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "PYTHONUTF8": "1"}
     if not (ROOT / "frontend/dist/index.html").is_file():
@@ -208,7 +208,8 @@ def services(mode, state, started):
         exe = shutil.which("ollama")
         if not exe:
             raise RuntimeError("Install Ollama for Windows and reopen PowerShell. See README.")
-        record = launch("ollama", [exe, "serve"], {**env, "OLLAMA_HOST": "127.0.0.1:11434"}, state, started)
+        record = launch("ollama", [exe, "serve"], {**env, "OLLAMA_HOST": "127.0.0.1:11434",
+                        "OLLAMA_CONTEXT_LENGTH": str(settings.model_context_length)}, state, started)
         wait_until(lambda: get(OLLAMA + "/api/version").get("version"), "Ollama", 40, record)
     if not get(OLLAMA + "/api/version").get("version"):
         raise RuntimeError("Port 11434 did not identify as Ollama.")

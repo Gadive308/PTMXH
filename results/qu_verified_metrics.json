@@ -1,0 +1,950 @@
+{
+  "sha256": {
+    "semantic_v2_baseline.json": "006557e381e1066c82b9d37383406fc87be88ed5fdaac7780cf37c93b28d15d9",
+    "semantic_v2_revised.json": "f2c23f8b4b4b2b831b2ab5d8cd5212fe0d6aa1d750399600cd193d521f27274a",
+    "qu_verified_development.json": "3e724ca46f5fbaa289bc5f0ec52b6cc01f213a9537f86be654720d9038053cbd",
+    "qu_verified_trace.json": "fd1f2a95c6ba8721dbc795b1b076fd2459c0801d5020b61f5df9a935f2801c79",
+    "semantic_v2_manifest.json": "5933c62398084836eff3fd9cf2b13f9969cf19e76cb2cec47656c2c963399076"
+  },
+  "baseline": {
+    "context": 4096,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 17,
+      "incorrect_or_incomplete": 13,
+      "safe_refusal": 14,
+      "expected_unsupported": 1,
+      "session_setup_failure": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 4,
+        "pass": 42,
+        "fail": 2
+      },
+      "relations": {
+        "unobserved": 4,
+        "pass": 32,
+        "fail": 7,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 4,
+        "pass": 21,
+        "fail": 17,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 4,
+        "pass": 21,
+        "fail": 17,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 4,
+        "pass": 36,
+        "fail": 5,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 4,
+        "pass": 35,
+        "fail": 6,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 4,
+        "pass": 39,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 4,
+        "pass": 23,
+        "fail": 21
+      },
+      "grounded_answer": {
+        "unobserved": 4,
+        "pass": 19,
+        "fail": 25
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "fail": 2
+      },
+      "invalid_plan": {
+        "unobserved": 4,
+        "pass": 40,
+        "fail": 4
+      },
+      "unsupported_claims": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "end_to_end": {
+        "unobserved": 5,
+        "pass": 18,
+        "fail": 25
+      },
+      "exact": {
+        "unobserved": 5,
+        "pass": 22,
+        "fail": 21
+      },
+      "mentions": {
+        "unobserved": 4,
+        "pass": 36,
+        "fail": 5,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 4,
+        "pass": 30,
+        "fail": 11,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 48,
+        "input_tokens": {
+          "observed": 47,
+          "total": 22094
+        },
+        "output_tokens": {
+          "observed": 47,
+          "total": 5220
+        }
+      },
+      "answer": {
+        "calls": 16,
+        "input_tokens": {
+          "observed": 16,
+          "total": 14552
+        },
+        "output_tokens": {
+          "observed": 16,
+          "total": 577
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 545.920769599994,
+      "median": 5.306130899996788
+    },
+    "coverage": {
+      "json_objects": 47,
+      "draft_requests": 48,
+      "validated_final": 44,
+      "extra_http_requests": 1
+    }
+  },
+  "revised": {
+    "context": 4096,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 40,
+      "incorrect_or_incomplete": 5,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "end_to_end": {
+        "unobserved": 7,
+        "pass": 41
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 31,
+        "fail": 12,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5462
+        }
+      },
+      "answer": {
+        "calls": 38,
+        "input_tokens": {
+          "observed": 38,
+          "total": 38087
+        },
+        "output_tokens": {
+          "observed": 38,
+          "total": 1409
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 301.9786796999979,
+      "median": 6.137712450006802
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    }
+  },
+  "final": {
+    "context": 16384,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 41,
+      "incorrect_or_incomplete": 4,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "end_to_end": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 31,
+        "fail": 12,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5422
+        }
+      },
+      "answer": {
+        "calls": 38,
+        "input_tokens": {
+          "observed": 38,
+          "total": 38562
+        },
+        "output_tokens": {
+          "observed": 38,
+          "total": 1410
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 342.81789160000335,
+      "median": 6.76787239999976
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    }
+  },
+  "common_baseline_final": {
+    "intent": {
+      "n": 44,
+      "before": 42,
+      "after": 44,
+      "lost": [],
+      "gained": [
+        "SD028",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "relations": {
+      "n": 39,
+      "before": 32,
+      "after": 39,
+      "lost": [],
+      "gained": [
+        "SD007",
+        "SD012",
+        "SD014",
+        "SD016",
+        "SD022",
+        "SD028",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "ordered_plan": {
+      "n": 38,
+      "before": 21,
+      "after": 38,
+      "lost": [],
+      "gained": [
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "direction": {
+      "n": 38,
+      "before": 21,
+      "after": 38,
+      "lost": [],
+      "gained": [
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "entity_linking": {
+      "n": 41,
+      "before": 36,
+      "after": 41,
+      "lost": [],
+      "gained": [
+        "SD013",
+        "SD014",
+        "SD021",
+        "SD028",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "aggregation": {
+      "n": 41,
+      "before": 35,
+      "after": 41,
+      "lost": [],
+      "gained": [
+        "SD004",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD033",
+        "SD034"
+      ],
+      "no_longer_observed": []
+    },
+    "ranking": {
+      "n": 1,
+      "before": 1,
+      "after": 1,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "temporal": {
+      "n": 39,
+      "before": 39,
+      "after": 39,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "retrieval_exact": {
+      "n": 44,
+      "before": 23,
+      "after": 44,
+      "lost": [],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "grounded_answer": {
+      "n": 42,
+      "before": 19,
+      "after": 42,
+      "lost": [],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD038",
+        "SD041",
+        "SD044",
+        "SD045",
+        "SD046"
+      ],
+      "no_longer_observed": [
+        "SD010",
+        "SD037"
+      ]
+    },
+    "clarification": {
+      "n": 2,
+      "before": 0,
+      "after": 2,
+      "lost": [],
+      "gained": [
+        "SD045",
+        "SD046"
+      ],
+      "no_longer_observed": []
+    },
+    "invalid_plan": {
+      "n": 44,
+      "before": 40,
+      "after": 44,
+      "lost": [],
+      "gained": [
+        "SD004",
+        "SD023",
+        "SD025",
+        "SD026"
+      ],
+      "no_longer_observed": []
+    },
+    "unsupported_claims": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": [
+        "SD010",
+        "SD037"
+      ]
+    },
+    "end_to_end": {
+      "n": 41,
+      "before": 18,
+      "after": 41,
+      "lost": [],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD008",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD030",
+        "SD033",
+        "SD034",
+        "SD038",
+        "SD041",
+        "SD044",
+        "SD045",
+        "SD046"
+      ],
+      "no_longer_observed": [
+        "SD010",
+        "SD037"
+      ]
+    },
+    "exact": {
+      "n": 43,
+      "before": 22,
+      "after": 43,
+      "lost": [],
+      "gained": [
+        "SD004",
+        "SD006",
+        "SD007",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD013",
+        "SD014",
+        "SD016",
+        "SD021",
+        "SD022",
+        "SD023",
+        "SD025",
+        "SD026",
+        "SD028",
+        "SD033",
+        "SD034",
+        "SD037",
+        "SD038",
+        "SD041",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "mentions": {
+      "n": 41,
+      "before": 36,
+      "after": 41,
+      "lost": [],
+      "gained": [
+        "SD013",
+        "SD014",
+        "SD021",
+        "SD028",
+        "SD044"
+      ],
+      "no_longer_observed": []
+    },
+    "raw_mentions": {
+      "n": 41,
+      "before": 30,
+      "after": 30,
+      "lost": [
+        "SD024",
+        "SD037"
+      ],
+      "gained": [
+        "SD004",
+        "SD026"
+      ],
+      "no_longer_observed": []
+    }
+  },
+  "common_revised_final": {
+    "intent": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "relations": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ordered_plan": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "direction": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "entity_linking": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "aggregation": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ranking": {
+      "n": 1,
+      "before": 1,
+      "after": 1,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "temporal": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "retrieval_exact": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "grounded_answer": {
+      "n": 42,
+      "before": 42,
+      "after": 42,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "clarification": {
+      "n": 2,
+      "before": 2,
+      "after": 2,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "invalid_plan": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "unsupported_claims": {
+      "n": 42,
+      "before": 42,
+      "after": 42,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "end_to_end": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "exact": {
+      "n": 45,
+      "before": 45,
+      "after": 45,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "mentions": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "raw_mentions": {
+      "n": 43,
+      "before": 31,
+      "after": 31,
+      "lost": [
+        "SD028",
+        "SD037"
+      ],
+      "gained": [
+        "SD004",
+        "SD026"
+      ],
+      "no_longer_observed": []
+    }
+  },
+  "supplemental_degree": [
+    {
+      "id": "SD036",
+      "definition": "in_degree + out_degree",
+      "plan": "analytics",
+      "status": "deferred_analytics",
+      "frozen": "unobserved",
+      "ranking_with_explicit_definition": "pass"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "SD001",
+      "outcome": "evaluation_error",
+      "details": {
+        "error": "Reference mismatch: SD001"
+      }
+    },
+    {
+      "id": "SD010",
+      "outcome": "incorrect_or_incomplete",
+      "details": {
+        "review": [
+          "independent prose review: Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận."
+        ]
+      }
+    },
+    {
+      "id": "SD036",
+      "outcome": "incorrect_or_incomplete",
+      "details": {
+        "reason": "Planned for Phase 6"
+      }
+    },
+    {
+      "id": "SD037",
+      "outcome": "incorrect_or_incomplete",
+      "details": {
+        "review": [
+          "independent prose review: Phạm vi thời gian được hỏi: Năm 2019."
+        ]
+      }
+    },
+    {
+      "id": "SD039",
+      "outcome": "incorrect_or_incomplete",
+      "details": {
+        "review": [
+          "independent prose review: Phạm vi thời gian được hỏi: Năm 2011."
+        ]
+      }
+    },
+    {
+      "id": "SD042",
+      "outcome": "evaluation_error",
+      "details": {
+        "error": "Reference mismatch: SD042"
+      }
+    }
+  ],
+  "stages": {
+    "understanding": {
+      "n": 49,
+      "median_ms": 3247.6672000047984,
+      "total_ms": 159859.16380000708
+    },
+    "answer": {
+      "n": 49,
+      "median_ms": 1642.6627000037115,
+      "total_ms": 177310.85110007552
+    },
+    "packing": {
+      "n": 49,
+      "median_ms": 96.20159999758471,
+      "total_ms": 5099.6702999837
+    }
+  },
+  "statuses": {
+    "success": 42,
+    "deferred_analytics": 2,
+    "insufficient_temporal_evidence": 1,
+    "clarification_required": 3,
+    "unsupported_operation": 1
+  },
+  "compiled": 43,
+  "compiled_invalid": 0
+}

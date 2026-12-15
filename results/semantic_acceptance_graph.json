@@ -1,0 +1,265 @@
+{
+  "model": "qwen3:4b-instruct",
+  "parameters": 4022468096,
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama": "0.40.22",
+  "verified": [
+    "SD002",
+    "SD003",
+    "SD004",
+    "SD005",
+    "SD006",
+    "SD007",
+    "SD008",
+    "SD009",
+    "SD010",
+    "SD011",
+    "SD012",
+    "SD013",
+    "SD014",
+    "SD015",
+    "SD016",
+    "SD017",
+    "SD018",
+    "SD019",
+    "SD020",
+    "SD021",
+    "SD022",
+    "SD023",
+    "SD024",
+    "SD025",
+    "SD026",
+    "SD027",
+    "SD028",
+    "SD029",
+    "SD030",
+    "SD031",
+    "SD032",
+    "SD033",
+    "SD034",
+    "SD035",
+    "SD036",
+    "SD037",
+    "SD038",
+    "SD039",
+    "SD040",
+    "SD041",
+    "SD043",
+    "SD044",
+    "SD045",
+    "SD046",
+    "SD047",
+    "SD048"
+  ],
+  "mismatches": [
+    {
+      "id": "SD001",
+      "frozen": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "live": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "mention:7cac939a4a4a1c822311634e"
+            ],
+            "relationships": [
+              "edge:c0f4b53170c2bde2499d16f1"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      }
+    },
+    {
+      "id": "SD042",
+      "frozen": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "live": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "mention:7cac939a4a4a1c822311634e"
+            ],
+            "relationships": [
+              "edge:c0f4b53170c2bde2499d16f1"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      }
+    }
+  ],
+  "evidence": {
+    "SD010": [
+      {
+        "edge": "edge:9c36feffff3c611a89aa995b",
+        "type": "ACQUIRED",
+        "year": "2014",
+        "evidence": "ev:ca803086917e1706b6858904",
+        "revision": 1263365611
+      }
+    ],
+    "SD018": [
+      {
+        "edge": "edge:174ee77fe4db18d336838b3c",
+        "type": "SUBSIDIARY_OF",
+        "year": null,
+        "evidence": "ev:0dcee67ff056cf361833f599",
+        "revision": 26629050
+      },
+      {
+        "edge": "edge:28fade13a435ffe732b111a6",
+        "type": "SUBSIDIARY_OF",
+        "year": null,
+        "evidence": "ev:00ceed9acb0d889861cfcec0",
+        "revision": 19640208
+      },
+      {
+        "edge": "edge:6c65109547b47d41f5eadf40",
+        "type": "SUBSIDIARY_OF",
+        "year": null,
+        "evidence": "ev:478240db65a40c12f33a40ec",
+        "revision": 69239719
+      },
+      {
+        "edge": "edge:97b8b794825d1668feb715d4",
+        "type": "SUBSIDIARY_OF",
+        "year": null,
+        "evidence": "ev:02f5bc03a63c9ebc6be2ae2e",
+        "revision": 53978855
+      },
+      {
+        "edge": "edge:df1059927c1b80cffe61f933",
+        "type": "SUBSIDIARY_OF",
+        "year": null,
+        "evidence": "ev:13c5257db9be748be73dd900",
+        "revision": 72043273
+      },
+      {
+        "edge": "edge:eb0e8345694000128343e919",
+        "type": "SUBSIDIARY_OF",
+        "year": null,
+        "evidence": "ev:1808eaa32416ef37e6b3a12e",
+        "revision": 71005722
+      },
+      {
+        "edge": "edge:f46c90810c281c65e134ab74",
+        "type": "SUBSIDIARY_OF",
+        "year": null,
+        "evidence": "ev:3200c0668046dea020d2e81e",
+        "revision": 72043273
+      }
+    ],
+    "SD037": [
+      {
+        "edge": "edge:5efbfcf964147d39e81e5842",
+        "type": "ACQUIRED_STAKE_IN",
+        "year": "2019",
+        "evidence": "ev:bafe719ccf15ade09b282e4b",
+        "revision": 1374008189
+      }
+    ],
+    "SD039": [
+      {
+        "edge": "edge:8f673e62374ac115e7378fe1",
+        "type": "APPOINTED",
+        "year": "2011",
+        "evidence": "ev:1bfb31fac3878e90c4967dbb",
+        "revision": 44518025
+      }
+    ]
+  },
+  "founders": [
+    {
+      "id": "mention:7cac939a4a4a1c822311634e",
+      "name": "Geoff Mackellar",
+      "edge": "edge:c0f4b53170c2bde2499d16f1",
+      "organization": "Emotiv",
+      "refs": [
+        "ev:c63056792f0474aaaa08e319"
+      ],
+      "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3"
+    },
+    {
+      "id": "wp:en:6985428",
+      "name": "Lê Thị Thái Tần",
+      "edge": "edge:fec94aa6e4d7a12a14c4a52a",
+      "organization": "Emotiv",
+      "refs": [
+        "ev:b5133d8205133caae2dbc502",
+        "ev:9a96d979fa704c442fd28f7a"
+      ],
+      "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3"
+    }
+  ],
+  "degrees": {
+    "nodes": 2640,
+    "edges": 2731,
+    "sum_total": 5462,
+    "sum_simple": 4964,
+    "total_differs_incident": 0,
+    "total_differs_simple": 310,
+    "top10_same": true,
+    "top20_incident_matches": 20,
+    "top_example": {
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "incoming": 430,
+      "outgoing": 0,
+      "total": 430,
+      "incident": 430,
+      "simple": 430
+    },
+    "self_loops": 0
+  }
+}

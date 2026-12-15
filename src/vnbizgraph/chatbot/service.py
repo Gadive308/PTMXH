@@ -3,8 +3,9 @@ from dataclasses import asdict, dataclass
 from threading import RLock
 
 from .contracts import GraphView, GroundedAnswer
+from .config import DEFAULT_HISTORY_TURNS
 from .graph_view import RetrievalGraphSerializer
-from .session import BoundedSessionMemory, SessionResolver, capture_turn
+from .session import BoundedSessionMemory, SessionResolver, capture_turn, related_history
 
 
 @dataclass(frozen=True)
@@ -19,8 +20,10 @@ class ChatResponse:
 
 
 class ChatbotService:
-    def __init__(self, orchestrator, *, max_sessions=64, max_turns=6):
+    def __init__(self, orchestrator, *, max_sessions=64, max_turns=None):
         self.core = orchestrator
+        if max_turns is None:
+            max_turns = getattr(getattr(orchestrator, "settings", None), "session_history_turns", DEFAULT_HISTORY_TURNS)
         self.memory = BoundedSessionMemory(max_sessions, max_turns)
         self.resolver = SessionResolver()
         self.serializer = RetrievalGraphSerializer()
@@ -37,8 +40,10 @@ class ChatbotService:
         if not isinstance(question, str):
             raise ValueError("Question must be text")
         with self._lock:
-            resolved = self.resolver.resolve(question, self.memory.recent(session_id, limit=2))
-            result = self.core.answer(resolved.text, resolution=resolved, token_budget=token_budget)
+            history = self.memory.recent(session_id, limit=self.memory.max_turns)
+            resolved = self.resolver.resolve(question, history[-2:])
+            memory = related_history(history, resolved, self.core.schema.relationship_types) if resolved.bindings else ()
+            result = self.core.answer(resolved.text, resolution=resolved, token_budget=token_budget, memory=memory)
             response = ChatResponse(question, resolved.text, result.answer, self.serializer.project(result))
             self.memory.append(session_id, capture_turn(result))
             return response

@@ -238,6 +238,9 @@ class SessionTurn:
     entities: tuple[SessionEntity, ...] = ()
     anchor_mentions: tuple[str, ...] = ()
     incomplete: bool = False
+    relationship_hints: tuple[str, ...] = ()
+    hops: int | None = None
+    aggregation: str = "none"
 
 
 class SessionMemory(Protocol):

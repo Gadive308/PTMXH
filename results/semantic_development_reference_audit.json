@@ -1,0 +1,3292 @@
+{
+  "fixture_sha256": "eeb861f6f805737f804629544aa4a6d7db9af0cb2df4873da1de84a3c08fb4a9",
+  "cases": [
+    {
+      "id": "SD001",
+      "question": "Ai sáng lập Emotiv?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:50965028",
+            "wp:en:6985428"
+          ],
+          "relationships": [
+            "edge:fec94aa6e4d7a12a14c4a52a"
+          ],
+          "names": [
+            "Emotiv",
+            "Lê Thị Thái Tần"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD002",
+      "question": "Giám đốc vận hành của Nón Sơn là ai?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:8902470",
+            "mention:0a572d1a8c73e1718a2c063d"
+          ],
+          "relationships": [
+            "edge:acc1435ca5f90b00262cf660"
+          ],
+          "names": [
+            "Nón Sơn",
+            "Nguyễn Ngọc Tý"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD003",
+      "question": "Ai giữ chức CFO tại FPT Shop?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19777113",
+            "mention:876dd5579212d482f33d8a0d"
+          ],
+          "relationships": [
+            "edge:f45aa1911f64797698b0045a"
+          ],
+          "names": [
+            "FPT Shop",
+            "Phạm Hoàng Duy Nam"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD004",
+      "question": "Liệt kê thành viên HĐQT của Tập đoàn Novaland.",
+      "passed": true,
+      "expected_paths": 3,
+      "actual_paths": 3,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:ba8a8fdad28d5e82db056f2d"
+          ],
+          "relationships": [
+            "edge:d00891dae740af1d5b8829de"
+          ],
+          "names": [
+            "Tập đoàn Novaland",
+            "Nguyễn Ngọc Huyên"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:dbe25fb9092fb54e429fb410"
+          ],
+          "relationships": [
+            "edge:15a730aebe9f41561330b147"
+          ],
+          "names": [
+            "Tập đoàn Novaland",
+            "Hoàng Thu Châu"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:298581b3ba7af9445aa5bb1b"
+          ],
+          "relationships": [
+            "edge:03f79df4800e11164ea4d614"
+          ],
+          "names": [
+            "Tập đoàn Novaland",
+            "Nguyễn Đức Dũng"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD005",
+      "question": "Ai giữ chức President tại Hãng phim Phước Sang?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:16449577",
+            "mention:212e5d232bbbf62331ad8387"
+          ],
+          "relationships": [
+            "edge:72ab77dfce09d5d15b253652"
+          ],
+          "names": [
+            "Hãng phim Phước Sang",
+            "Lưu Phước Sang"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD006",
+      "question": "Công ty Cổ phần Sông Đà 11 niêm yết ở sở giao dịch nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:1a19400c010ad5c9575a0fec",
+            "wp:vi:79580"
+          ],
+          "relationships": [
+            "edge:dfb65cbf23c3ffbcc4e5fc46"
+          ],
+          "names": [
+            "Công ty Cổ phần Sông Đà 11",
+            "Sở Giao dịch Chứng khoán Hà Nội"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD007",
+      "question": "VinFast trực thuộc công ty nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationships": [
+            "edge:e198ccc907932c1339491cb2"
+          ],
+          "names": [
+            "VinFast",
+            "Tập đoàn Vingroup"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD008",
+      "question": "VinFast thuộc tập đoàn nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationships": [
+            "edge:e198ccc907932c1339491cb2"
+          ],
+          "names": [
+            "VinFast",
+            "Tập đoàn Vingroup"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD009",
+      "question": "Ai là người gây dựng Tập đoàn Tân Tạo?",
+      "passed": true,
+      "expected_paths": 2,
+      "actual_paths": 2,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:32850338",
+            "mention:34441bfe5f98223e79131d80"
+          ],
+          "relationships": [
+            "edge:c74fc95c5fd110bef77f871b"
+          ],
+          "names": [
+            "Tập đoàn Tân Tạo",
+            "Mme. Dang Thi Hoang Yen"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:32850338",
+            "wp:en:33158192"
+          ],
+          "relationships": [
+            "edge:cf2d1695476a2b494d6184c2"
+          ],
+          "names": [
+            "Tập đoàn Tân Tạo",
+            "Đặng Thị Hoàng Yến"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD010",
+      "question": "FPT Software đã thâu tóm doanh nghiệp nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:49297542",
+            "mention:ff9e9ba8292d6f04934a3dd8"
+          ],
+          "relationships": [
+            "edge:9c36feffff3c611a89aa995b"
+          ],
+          "names": [
+            "FPT Software",
+            "RWE IT Slovakia"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD011",
+      "question": "VinES được nhập vào doanh nghiệp nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19814121",
+            "wp:en:58580928"
+          ],
+          "relationships": [
+            "edge:0fc9add8f5f72bf5352df765"
+          ],
+          "names": [
+            "VinES",
+            "VinFast"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD012",
+      "question": "Ai có phần vốn tại SpaceSpeakers Group?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19525373",
+            "wp:vi:19557717"
+          ],
+          "relationships": [
+            "edge:50f7da8b6b17ce3db57469c3"
+          ],
+          "names": [
+            "SpaceSpeakers Group",
+            "Touliver"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD013",
+      "question": "Hana Bank đã bỏ vốn mua cổ phần ở ngân hàng nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:3469802",
+            "wp:en:15289190"
+          ],
+          "relationships": [
+            "edge:5efbfcf964147d39e81e5842"
+          ],
+          "names": [
+            "Hana Bank",
+            "Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD014",
+      "question": "Tập đoàn Xăng dầu Việt Nam đã rút vốn khỏi ngân hàng nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:21232586",
+            "mention:817cf673fc22286e1068d51b"
+          ],
+          "relationships": [
+            "edge:9ff587345e1f3b06c7458d48"
+          ],
+          "names": [
+            "Tập đoàn Xăng dầu Việt Nam",
+            "Petrolimex Group Commercial Joint Stock Bank"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD015",
+      "question": "Tập đoàn FPT đã đưa ai vào chức vụ thông qua bổ nhiệm?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:47365548",
+            "wp:vi:1440336"
+          ],
+          "relationships": [
+            "edge:8f673e62374ac115e7378fe1"
+          ],
+          "names": [
+            "Tập đoàn FPT",
+            "Trương Đình Anh"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD016",
+      "question": "Qantas có thỏa thuận dùng chung mã chuyến bay với hãng nào?",
+      "passed": true,
+      "expected_paths": 2,
+      "actual_paths": 2,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375019"
+          ],
+          "relationships": [
+            "edge:ce343195992f752f9d251550"
+          ],
+          "names": [
+            "Qantas",
+            "Vietnam Airlines"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375010"
+          ],
+          "relationships": [
+            "edge:a067bfd44b76ba890cec7f48"
+          ],
+          "names": [
+            "Qantas",
+            "Pacific Airlines"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD017",
+      "question": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là đơn vị nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:e3ed99e7ee1afa8f74920fd0",
+            "wp:en:28786701"
+          ],
+          "relationships": [
+            "edge:174ee77fe4db18d336838b3c"
+          ],
+          "names": [
+            "Công ty cổ phần Đóng tàu Sông Cấm",
+            "Tổng công ty Công nghiệp Tàu thủy"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD018",
+      "question": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "passed": true,
+      "expected_paths": 7,
+      "actual_paths": 7,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:868111a516439dc7c50ebacb"
+          ],
+          "relationships": [
+            "edge:eb0e8345694000128343e919"
+          ],
+          "names": [
+            "Tổng công ty Công nghiệp Tàu thủy",
+            "Công ty Đóng tàu Phà Rừng"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:d349e33405a8f67078ec6aa8"
+          ],
+          "relationships": [
+            "edge:df1059927c1b80cffe61f933"
+          ],
+          "names": [
+            "Tổng công ty Công nghiệp Tàu thủy",
+            "Công ty Đóng tàu Thịnh Long"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:f74e3d4fd66c24ebe64d3071"
+          ],
+          "relationships": [
+            "edge:6c65109547b47d41f5eadf40"
+          ],
+          "names": [
+            "Tổng công ty Công nghiệp Tàu thủy",
+            "Công ty Đóng tàu Cam Ranh"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:a25672b216f5fbdce5f382ce"
+          ],
+          "relationships": [
+            "edge:28fade13a435ffe732b111a6"
+          ],
+          "names": [
+            "Tổng công ty Công nghiệp Tàu thủy",
+            "Công ty Đóng tàu Bạch Đằng"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:3ac91ed647da4396646f2ece"
+          ],
+          "relationships": [
+            "edge:f46c90810c281c65e134ab74"
+          ],
+          "names": [
+            "Tổng công ty Công nghiệp Tàu thủy",
+            "Công ty Công nghiệp tàu thủy Sài Gòn"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:e3ed99e7ee1afa8f74920fd0"
+          ],
+          "relationships": [
+            "edge:174ee77fe4db18d336838b3c"
+          ],
+          "names": [
+            "Tổng công ty Công nghiệp Tàu thủy",
+            "Công ty cổ phần Đóng tàu Sông Cấm"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:28786701",
+            "mention:a134b334502044672a98dab7"
+          ],
+          "relationships": [
+            "edge:97b8b794825d1668feb715d4"
+          ],
+          "names": [
+            "Tổng công ty Công nghiệp Tàu thủy",
+            "Công ty Đóng tàu Hạ Long"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD019",
+      "question": "Touliver nắm giữ cổ phần ở tổ chức nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19557717",
+            "wp:vi:19525373"
+          ],
+          "relationships": [
+            "edge:50f7da8b6b17ce3db57469c3"
+          ],
+          "names": [
+            "Touliver",
+            "SpaceSpeakers Group"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD020",
+      "question": "Lê Thị Thái Tần đã sáng lập tổ chức nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:6985428",
+            "wp:en:50965028"
+          ],
+          "relationships": [
+            "edge:fec94aa6e4d7a12a14c4a52a"
+          ],
+          "names": [
+            "Lê Thị Thái Tần",
+            "Emotiv"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD021",
+      "question": "Ngân hàng nào được Hana Bank mua cổ phần?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:3469802",
+            "wp:en:15289190"
+          ],
+          "relationships": [
+            "edge:5efbfcf964147d39e81e5842"
+          ],
+          "names": [
+            "Hana Bank",
+            "Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD022",
+      "question": "Công ty TNHH Đầu tư Thương mại Doji là thành viên của tập đoàn nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:8d56b1d3022ca769b642d706",
+            "wp:vi:19793130"
+          ],
+          "relationships": [
+            "edge:b5772b27903322a9f129cd57"
+          ],
+          "names": [
+            "Công ty TNHH Đầu tư Thương mại Doji",
+            "Tập đoàn Vàng bạc Đá quý DOJI"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD023",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "passed": true,
+      "expected_paths": 5,
+      "actual_paths": 5,
+      "paths": [
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3d6105860411a9ee2193b889"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:c072b1e283f1cfa81709ecf7"
+          ],
+          "names": [
+            "Bách Hóa Xanh",
+            "Tập đoàn Thế Giới Di Động",
+            "Tran Le Quan"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:9d2ac723fd5c855bf05a4420"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:89dec17f6219b7a78a403888"
+          ],
+          "names": [
+            "Bách Hóa Xanh",
+            "Tập đoàn Thế Giới Di Động",
+            "Tran Huy Thanh Tung"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:c692ef251c0d35f527f2a479"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:505f39922e595f122bba2427"
+          ],
+          "names": [
+            "Bách Hóa Xanh",
+            "Tập đoàn Thế Giới Di Động",
+            "Dieu Chinh Hai Trieu"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3745b0bcdd034181920cf661"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:63e5d9d3756b88ff436d08c4"
+          ],
+          "names": [
+            "Bách Hóa Xanh",
+            "Tập đoàn Thế Giới Di Động",
+            "Dinh Anh Huan"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "wp:vi:19948494"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:1b01b4597ca5825e4f51af9b"
+          ],
+          "names": [
+            "Bách Hóa Xanh",
+            "Tập đoàn Thế Giới Di Động",
+            "Nguyễn Đức Tài"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD024",
+      "question": "Ai là chủ tịch HĐQT của công ty mẹ của Công ty TNHH MTV 319.1?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:003a0cdf852f4f46821c6e91",
+            "wp:vi:3147496",
+            "mention:a92c403c117d08c8b2b49bb7"
+          ],
+          "relationships": [
+            "edge:258a18c56611603f9ce91dcf",
+            "edge:829687ece677586e803c812f"
+          ],
+          "names": [
+            "Công ty TNHH MTV 319.1",
+            "Tổng Công ty 319, Bộ Quốc phòng",
+            "Trần Đăng Tú"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD025",
+      "question": "Ai là chủ tịch HĐQT của công ty mẹ của Cardinal Peak?",
+      "passed": true,
+      "expected_paths": 3,
+      "actual_paths": 3,
+      "paths": [
+        {
+          "nodes": [
+            "mention:01ed1a8c3b05efbbcb87a99c",
+            "wp:en:49297542",
+            "mention:c3a8753d9e84ef81178abf10"
+          ],
+          "relationships": [
+            "edge:b870f6f34983f3fd6d589f89",
+            "edge:348ebf6d2c71332d684c59b7"
+          ],
+          "names": [
+            "Cardinal Peak",
+            "FPT Software",
+            "Chu Thị Thanh Hà"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:01ed1a8c3b05efbbcb87a99c",
+            "wp:en:49297542",
+            "wp:vi:349047"
+          ],
+          "relationships": [
+            "edge:b870f6f34983f3fd6d589f89",
+            "edge:001cba517b5c729988c3d0e5"
+          ],
+          "names": [
+            "Cardinal Peak",
+            "FPT Software",
+            "Nguyễn Thành Nam (doanh nhân)"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:01ed1a8c3b05efbbcb87a99c",
+            "wp:en:49297542",
+            "wp:vi:19943086"
+          ],
+          "relationships": [
+            "edge:b870f6f34983f3fd6d589f89",
+            "edge:dea8c2dcc370d713ae10413c"
+          ],
+          "names": [
+            "Cardinal Peak",
+            "FPT Software",
+            "Hoàng Nam Tiến"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD026",
+      "question": "Ai là CEO của công ty con của FPT Group?",
+      "passed": true,
+      "expected_paths": 2,
+      "actual_paths": 2,
+      "paths": [
+        {
+          "nodes": [
+            "mention:0d944affc9ebd23bf9621130",
+            "wp:en:49297542",
+            "mention:3d171a0fb116a461273154a1"
+          ],
+          "relationships": [
+            "edge:dba4da1a3c72bb50eb549dd7",
+            "edge:73a26931052ea9695f524d18"
+          ],
+          "names": [
+            "FPT Group",
+            "FPT Software",
+            "Hoang Viet Anh"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:0d944affc9ebd23bf9621130",
+            "wp:en:49297542",
+            "mention:c2088026096d8c9b375a8848"
+          ],
+          "relationships": [
+            "edge:dba4da1a3c72bb50eb549dd7",
+            "edge:043697fce8913763f7f06168"
+          ],
+          "names": [
+            "FPT Group",
+            "FPT Software",
+            "Pham Minh Tuan"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD027",
+      "question": "Ai là CEO của công ty con của HDBank?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:1342ef9cdcfab670c2da6e84",
+            "wp:vi:7454992",
+            "mention:65e0ee6b84c36dea7edbbae6"
+          ],
+          "relationships": [
+            "edge:5d490d07d9e9842419235ba9",
+            "edge:197eb5d45e195e53ef9b1cf3"
+          ],
+          "names": [
+            "HDBank",
+            "HD SAISON",
+            "Nguyễn Hữu Nhân"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD028",
+      "question": "Công ty mẹ của doanh nghiệp do Nguyễn Hữu Lệ sáng lập là tổ chức nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:0059d2b11bf08a5886529d40",
+            "wp:en:40038499",
+            "mention:466fcb9be18dd1732aa5b7e0"
+          ],
+          "relationships": [
+            "edge:5053afec00a2cabd4e5ec3c4",
+            "edge:6a674505d823505ca37753a9"
+          ],
+          "names": [
+            "Nguyễn Hữu Lệ",
+            "TMA Solutions",
+            "Tập đoàn Công nghệ TMA"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD029",
+      "question": "Ai là giám đốc tài chính của công ty mẹ của VietJet Kazakhstan?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:06a31ca84dfa25c32a086a25",
+            "wp:en:14551237",
+            "mention:ca4f236fe3c5ce0d3df089bb"
+          ],
+          "relationships": [
+            "edge:5ceec8305d49ea10d74834f6",
+            "edge:66e3da09d4076008a9126c68"
+          ],
+          "names": [
+            "VietJet Kazakhstan",
+            "VietJet Air",
+            "Hồ Ngọc Yến Phương"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD030",
+      "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "mention:03b9d9432cd6e1ef8b2f2213",
+            "wp:vi:76607",
+            "wp:en:19998253"
+          ],
+          "relationships": [
+            "edge:7abd7d04382c0c02a89339aa",
+            "edge:eebd24a02f0cb28d23ddeea7"
+          ],
+          "names": [
+            "Công ty Điện Lực Củ Chi",
+            "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+            "Tập đoàn Điện lực Việt Nam"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD031",
+      "question": "PNJ có bao nhiêu người được ghi nhận là CEO?",
+      "passed": true,
+      "expected_paths": 2,
+      "actual_paths": 2,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "wp:vi:13469235"
+          ],
+          "relationships": [
+            "edge:6225cc1f5ddb86a903050dcb"
+          ],
+          "names": [
+            "PNJ",
+            "Cao Thị Ngọc Dung"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "relationships": [
+            "edge:53e4ea790460ed9dd278df4e"
+          ],
+          "names": [
+            "PNJ",
+            "Lê Trí Thông"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD032",
+      "question": "Có bao nhiêu công ty mẹ của VinFast?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationships": [
+            "edge:e198ccc907932c1339491cb2"
+          ],
+          "names": [
+            "VinFast",
+            "Tập đoàn Vingroup"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD033",
+      "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+      "passed": true,
+      "expected_paths": 2,
+      "actual_paths": 2,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375019"
+          ],
+          "relationships": [
+            "edge:ce343195992f752f9d251550"
+          ],
+          "names": [
+            "Qantas",
+            "Vietnam Airlines"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:25254",
+            "wp:en:375010"
+          ],
+          "relationships": [
+            "edge:a067bfd44b76ba890cec7f48"
+          ],
+          "names": [
+            "Qantas",
+            "Pacific Airlines"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD034",
+      "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+      "passed": true,
+      "expected_paths": 3,
+      "actual_paths": 3,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:ba8a8fdad28d5e82db056f2d"
+          ],
+          "relationships": [
+            "edge:d00891dae740af1d5b8829de"
+          ],
+          "names": [
+            "Tập đoàn Novaland",
+            "Nguyễn Ngọc Huyên"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:dbe25fb9092fb54e429fb410"
+          ],
+          "relationships": [
+            "edge:15a730aebe9f41561330b147"
+          ],
+          "names": [
+            "Tập đoàn Novaland",
+            "Hoàng Thu Châu"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:en:69272336",
+            "mention:298581b3ba7af9445aa5bb1b"
+          ],
+          "relationships": [
+            "edge:03f79df4800e11164ea4d614"
+          ],
+          "names": [
+            "Tập đoàn Novaland",
+            "Nguyễn Đức Dũng"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD037",
+      "question": "Năm 2019, Hana Bank đã mua cổ phần của ngân hàng nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:3469802",
+            "wp:en:15289190"
+          ],
+          "relationships": [
+            "edge:5efbfcf964147d39e81e5842"
+          ],
+          "names": [
+            "Hana Bank",
+            "Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD038",
+      "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19814121",
+            "wp:en:58580928"
+          ],
+          "relationships": [
+            "edge:0fc9add8f5f72bf5352df765"
+          ],
+          "names": [
+            "VinES",
+            "VinFast"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD039",
+      "question": "Năm 2011, Tập đoàn FPT đã bổ nhiệm ai?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:47365548",
+            "wp:vi:1440336"
+          ],
+          "relationships": [
+            "edge:8f673e62374ac115e7378fe1"
+          ],
+          "names": [
+            "Tập đoàn FPT",
+            "Trương Đình Anh"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD040",
+      "question": "Hiện nay ai là tổng giám đốc của PNJ?",
+      "passed": true,
+      "expected_paths": 2,
+      "actual_paths": 2,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "wp:vi:13469235"
+          ],
+          "relationships": [
+            "edge:6225cc1f5ddb86a903050dcb"
+          ],
+          "names": [
+            "PNJ",
+            "Cao Thị Ngọc Dung"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "relationships": [
+            "edge:53e4ea790460ed9dd278df4e"
+          ],
+          "names": [
+            "PNJ",
+            "Lê Trí Thông"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD041",
+      "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19814121",
+            "wp:en:58580928"
+          ],
+          "relationships": [
+            "edge:0fc9add8f5f72bf5352df765"
+          ],
+          "names": [
+            "VinES",
+            "VinFast"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD042",
+      "question": "Ai đã sáng lập tổ chức đó?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:en:50965028",
+            "wp:en:6985428"
+          ],
+          "relationships": [
+            "edge:fec94aa6e4d7a12a14c4a52a"
+          ],
+          "names": [
+            "Emotiv",
+            "Lê Thị Thái Tần"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD043",
+      "question": "Ai là CFO của doanh nghiệp đó?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19777113",
+            "mention:876dd5579212d482f33d8a0d"
+          ],
+          "relationships": [
+            "edge:f45aa1911f64797698b0045a"
+          ],
+          "names": [
+            "FPT Shop",
+            "Phạm Hoàng Duy Nam"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    },
+    {
+      "id": "SD044",
+      "question": "Người đó sở hữu cổ phần tại tổ chức nào?",
+      "passed": true,
+      "expected_paths": 1,
+      "actual_paths": 1,
+      "paths": [
+        {
+          "nodes": [
+            "wp:vi:19557717",
+            "wp:vi:19525373"
+          ],
+          "relationships": [
+            "edge:50f7da8b6b17ce3db57469c3"
+          ],
+          "names": [
+            "Touliver",
+            "SpaceSpeakers Group"
+          ]
+        }
+      ],
+      "missing": [],
+      "unexpected": [],
+      "scope": "structural_retrieval_only"
+    }
+  ],
+  "edge_evidence": [
+    {
+      "id": "edge:001cba517b5c729988c3d0e5",
+      "type": "CHAIRPERSON_OF",
+      "source_id": "wp:vi:349047",
+      "source": "Nguyễn Thành Nam (doanh nhân)",
+      "target_id": "wp:en:49297542",
+      "target": "FPT Software",
+      "event_year": null,
+      "temporal_status": [
+        "historical"
+      ],
+      "evidence_ids": [
+        "ev:1185fd654323028119fd4bae"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:1185fd654323028119fd4bae",
+          "title": "Tập đoàn FPT",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75674947",
+          "excerpt": "*[[Nguyễn Thành Nam (doanh nhân)|Nguyễn Thành Nam]], thành viên sáng lập, nguyên Tổng giám đốc FPT, nguyên Chủ tịch [[FPT Software]]",
+          "locator": "text_nlp.sentence.130"
+        }
+      ]
+    },
+    {
+      "id": "edge:03f79df4800e11164ea4d614",
+      "type": "BOARD_MEMBER_OF",
+      "source_id": "mention:298581b3ba7af9445aa5bb1b",
+      "source": "Nguyễn Đức Dũng",
+      "target_id": "wp:en:69272336",
+      "target": "Tập đoàn Novaland",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:edbdf18fa685667ef9cc3b28"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:edbdf18fa685667ef9cc3b28",
+          "title": "Tập đoàn Novaland",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69358875",
+          "excerpt": "Ông Nguyễn Đức Dũng - Thành viên Hội đồng Quản trị",
+          "locator": "text_nlp.sentence.38"
+        }
+      ]
+    },
+    {
+      "id": "edge:043697fce8913763f7f06168",
+      "type": "CEO_OF",
+      "source_id": "mention:c2088026096d8c9b375a8848",
+      "source": "Pham Minh Tuan",
+      "target_id": "wp:en:49297542",
+      "target": "FPT Software",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:6fb80b88e011ae51e198dcc7",
+        "ev:c6cbc16be6be342102c00c11",
+        "ev:ffbbd20dd0eebe6081f4bb44",
+        "ev:3ae6c994bca5f8e74e7877ee"
+      ],
+      "evidence_count": 4,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:6fb80b88e011ae51e198dcc7",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=874743834",
+          "excerpt": "Pham Minh Tuan ([[Chief executive officer|CEO]])",
+          "locator": "infobox.key people"
+        },
+        {
+          "id": "ev:c6cbc16be6be342102c00c11",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=992994303",
+          "excerpt": "Pham Minh Tuan ([[Chief executive officer|CEO]])",
+          "locator": "infobox.key people"
+        }
+      ]
+    },
+    {
+      "id": "edge:0fc9add8f5f72bf5352df765",
+      "type": "MERGED_INTO",
+      "source_id": "wp:vi:19814121",
+      "source": "VinES",
+      "target_id": "wp:en:58580928",
+      "target": "VinFast",
+      "event_year": "2023",
+      "temporal_status": [
+        "event",
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:45b4a8acb4fb052922fde157",
+        "ev:29988b7997382d3b4c8c8491",
+        "ev:d90ccb07a96e7ef101eb4425",
+        "ev:0a70a1998df72077f4eec066"
+      ],
+      "evidence_count": 4,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:45b4a8acb4fb052922fde157",
+          "title": "VinFast",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75673479",
+          "excerpt": "Đầu tháng 10, VinFast nhận sáp nhập [[VinES]] từ ông [[Phạm Nhật Vượng]].",
+          "locator": "text_nlp.sentence.202"
+        },
+        {
+          "id": "ev:29988b7997382d3b4c8c8491",
+          "title": "VinFast",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=70991542",
+          "excerpt": "Đầu tháng 10, VinFast nhận sáp nhập [[VinES]] từ ông [[Phạm Nhật Vượng]].",
+          "locator": "text_nlp.sentence.207"
+        }
+      ]
+    },
+    {
+      "id": "edge:15a730aebe9f41561330b147",
+      "type": "BOARD_MEMBER_OF",
+      "source_id": "mention:dbe25fb9092fb54e429fb410",
+      "source": "Hoàng Thu Châu",
+      "target_id": "wp:en:69272336",
+      "target": "Tập đoàn Novaland",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:cb6b0462136e01dba17f8d12"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:cb6b0462136e01dba17f8d12",
+          "title": "Tập đoàn Novaland",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69358875",
+          "excerpt": "Bà Hoàng Thu Châu - Thành viên Hội đồng Quản trị",
+          "locator": "text_nlp.sentence.36"
+        }
+      ]
+    },
+    {
+      "id": "edge:174ee77fe4db18d336838b3c",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:e3ed99e7ee1afa8f74920fd0",
+      "source": "Công ty cổ phần Đóng tàu Sông Cấm",
+      "target_id": "wp:en:28786701",
+      "target": "Tổng công ty Công nghiệp Tàu thủy",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:2a6b9ac6dd450bb4d5f8a061",
+        "ev:42026b90f77dcad5e4faeef5",
+        "ev:82e74137cecbd76e2d1169ad",
+        "ev:0dcee67ff056cf361833f599",
+        "ev:5acf2496d17c1a8e5f44ce2d",
+        "ev:5961bce84020968f48d0ea99",
+        "ev:5cb8b5d8aa042948d819751b",
+        "ev:5e09fc4373b5c74be8c113d8",
+        "ev:8db97efae50532b9378ef2fd",
+        "ev:3231381c669bba55903c5e59"
+      ],
+      "evidence_count": 10,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:2a6b9ac6dd450bb4d5f8a061",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty cổ phần Đóng tàu Sông Cấm.",
+          "locator": "list.line.33"
+        },
+        {
+          "id": "ev:42026b90f77dcad5e4faeef5",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=19640208",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty cổ phần Đóng tàu Sông Cấm.",
+          "locator": "list.line.33"
+        }
+      ]
+    },
+    {
+      "id": "edge:197eb5d45e195e53ef9b1cf3",
+      "type": "CEO_OF",
+      "source_id": "mention:65e0ee6b84c36dea7edbbae6",
+      "source": "Nguyễn Hữu Nhân",
+      "target_id": "wp:vi:7454992",
+      "target": "HD SAISON",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:8d4f5dda92db615b43f99fab",
+        "ev:4163ea958ce8ccc74711428a",
+        "ev:18e841e825516855972f1e23",
+        "ev:625b220ca5de8d6247d83665",
+        "ev:d25458ff982437435b25a409",
+        "ev:032780c8ad3f38e9d558b9ad"
+      ],
+      "evidence_count": 6,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:8d4f5dda92db615b43f99fab",
+          "title": "HD SAISON",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75465523",
+          "excerpt": "Nguyễn Hữu Nhân - [[Tổng giám đốc điều hành|Tổng Giám đốc]]",
+          "locator": "infobox.thành viên chủ chốt"
+        },
+        {
+          "id": "ev:4163ea958ce8ccc74711428a",
+          "title": "HD SAISON",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=40746243",
+          "excerpt": "Nguyễn Hữu Nhân - [[Tổng giám đốc điều hành|Tổng Giám đốc]]",
+          "locator": "infobox.thành viên chủ chốt"
+        }
+      ]
+    },
+    {
+      "id": "edge:1b01b4597ca5825e4f51af9b",
+      "type": "FOUNDED",
+      "source_id": "wp:vi:19948494",
+      "source": "Nguyễn Đức Tài",
+      "target_id": "wp:en:78557595",
+      "target": "Tập đoàn Thế Giới Di Động",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:7e525f38fcb84a332660d5f5",
+        "ev:2bfcd820006cb78448b0ce83",
+        "ev:5556c49728bdf2988f562ac5"
+      ],
+      "evidence_count": 3,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:7e525f38fcb84a332660d5f5",
+          "title": "Mobile World Investment Corporation",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1375514133",
+          "excerpt": "Nguyen Duc Tai\nfounded = March 2004",
+          "locator": "infobox.founder"
+        },
+        {
+          "id": "ev:2bfcd820006cb78448b0ce83",
+          "title": "Mobile World Investment Corporation",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+          "excerpt": "[[Nguyen Duc Tai]]\nfounded = March 2004",
+          "locator": "infobox.founder"
+        }
+      ]
+    },
+    {
+      "id": "edge:258a18c56611603f9ce91dcf",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:003a0cdf852f4f46821c6e91",
+      "source": "Công ty TNHH MTV 319.1",
+      "target_id": "wp:vi:3147496",
+      "target": "Tổng Công ty 319, Bộ Quốc phòng",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:1f6f078bc770b1022d06888e"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:1f6f078bc770b1022d06888e",
+          "title": "Tổng Công ty 319, Bộ Quốc phòng",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=40783984",
+          "excerpt": "Section: Các Công ty con\n* Công ty TNHH MTV 319.1",
+          "locator": "list.line.41"
+        }
+      ]
+    },
+    {
+      "id": "edge:28fade13a435ffe732b111a6",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:a25672b216f5fbdce5f382ce",
+      "source": "Công ty Đóng tàu Bạch Đằng",
+      "target_id": "wp:en:28786701",
+      "target": "Tổng công ty Công nghiệp Tàu thủy",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:44fb248aaf868e0c8f9581f4",
+        "ev:00ceed9acb0d889861cfcec0",
+        "ev:947e2715a450ab512a47247f",
+        "ev:4fd59c3ba2496d2c07e6965a",
+        "ev:b50ade87210f3adc31de64b7",
+        "ev:39c19808cbb7b5162a9a1571",
+        "ev:de863c10d1bd408395c874e7",
+        "ev:62c8d886729ec571a7454d3a",
+        "ev:9c577050d4e4cace262a7f7e",
+        "ev:83c64b4da9a99ef8883e9e8b"
+      ],
+      "evidence_count": 10,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:44fb248aaf868e0c8f9581f4",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Bạch Đằng;",
+          "locator": "list.line.27"
+        },
+        {
+          "id": "ev:00ceed9acb0d889861cfcec0",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=19640208",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Bạch Đằng;",
+          "locator": "list.line.27"
+        }
+      ]
+    },
+    {
+      "id": "edge:348ebf6d2c71332d684c59b7",
+      "type": "CHAIRPERSON_OF",
+      "source_id": "mention:c3a8753d9e84ef81178abf10",
+      "source": "Chu Thị Thanh Hà",
+      "target_id": "wp:en:49297542",
+      "target": "FPT Software",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:07a37b2ee5cf2af44bc23403",
+        "ev:18df0335d03155544fe2149e",
+        "ev:348ebc527ee3ea7cba94a7eb",
+        "ev:3aa9bc011b660cffb888ff0c",
+        "ev:a315e2f24f9ea68d44d839c1",
+        "ev:e5e94368b7a04b39471503a0"
+      ],
+      "evidence_count": 6,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:07a37b2ee5cf2af44bc23403",
+          "title": "Hoàng Nam Tiến",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74581758",
+          "excerpt": "Tháng 3 năm 2020, FPT tiến hành luân chuyển 2 chủ tịch công ty thành viên, trong đó Hoàng Nam Tiến được điều làm Chủ tịch Hội đồng quản trị Công ty cổ phần Viễn thông FPT (FPT Telecom) và bà Chu Thị Thanh Hà đảm nhiệm vị trí Chủ tịch FPT Software.",
+          "locator": "text_nlp.sentence.25"
+        },
+        {
+          "id": "ev:18df0335d03155544fe2149e",
+          "title": "Hoàng Nam Tiến",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75641176",
+          "excerpt": "Tháng 3 năm 2020, FPT tiến hành luân chuyển 2 chủ tịch công ty thành viên, trong đó Hoàng Nam Tiến được điều làm Chủ tịch Hội đồng quản trị Công ty cổ phần Viễn thông FPT (FPT Telecom) và bà Chu Thị Thanh Hà đảm nhiệm vị trí Chủ tịch FPT Software.",
+          "locator": "text_nlp.sentence.26"
+        }
+      ]
+    },
+    {
+      "id": "edge:5053afec00a2cabd4e5ec3c4",
+      "type": "FOUNDED",
+      "source_id": "mention:0059d2b11bf08a5886529d40",
+      "source": "Nguyễn Hữu Lệ",
+      "target_id": "wp:en:40038499",
+      "target": "TMA Solutions",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:53e9936533d450d8940b4847",
+        "ev:a3aa4d7f476d8dfe80dd7f8f",
+        "ev:0574a031d5d8d86b364696db",
+        "ev:c7d2b6a13010e543dfe93a2a",
+        "ev:9b1cbfbfb689c3ad64201b87",
+        "ev:14562fcc1535f20af1cab494",
+        "ev:b40bc297ad7ab2fcd002bbc1",
+        "ev:e32fdb9fec9df9bf45ac3757"
+      ],
+      "evidence_count": 8,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:53e9936533d450d8940b4847",
+          "title": "TMA Solutions",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75465086",
+          "excerpt": "Ông Nguyễn Hữu Lệ\nthành lập = Tháng 3 năm 1997",
+          "locator": "infobox.người thành lập"
+        },
+        {
+          "id": "ev:a3aa4d7f476d8dfe80dd7f8f",
+          "title": "TMA Solutions",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=18385971",
+          "excerpt": "Ông Nguyễn Hữu Lệ\nthành lập = Tháng 3 năm 1997",
+          "locator": "infobox.người thành lập"
+        }
+      ]
+    },
+    {
+      "id": "edge:505f39922e595f122bba2427",
+      "type": "FOUNDED",
+      "source_id": "mention:c692ef251c0d35f527f2a479",
+      "source": "Dieu Chinh Hai Trieu",
+      "target_id": "wp:en:78557595",
+      "target": "Tập đoàn Thế Giới Di Động",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:c0f157575a5b65becc08aa89"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:c0f157575a5b65becc08aa89",
+          "title": "Mobile World Investment Corporation",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+          "excerpt": "[[Dieu Chinh Hai Trieu]]\nfounded = March 2004",
+          "locator": "infobox.founder"
+        }
+      ]
+    },
+    {
+      "id": "edge:50f7da8b6b17ce3db57469c3",
+      "type": "OWNS",
+      "source_id": "wp:vi:19557717",
+      "source": "Touliver",
+      "target_id": "wp:vi:19525373",
+      "target": "SpaceSpeakers Group",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:bb03f265f444094e26797883",
+        "ev:55a23ae8de80300ec3109247"
+      ],
+      "evidence_count": 2,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:bb03f265f444094e26797883",
+          "title": "SpaceSpeakers Group",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69364797",
+          "excerpt": "[[Touliver]]",
+          "locator": "infobox.owner"
+        },
+        {
+          "id": "ev:55a23ae8de80300ec3109247",
+          "title": "SpaceSpeakers Group",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=72054941",
+          "excerpt": "[[Touliver]]",
+          "locator": "infobox.owner"
+        }
+      ]
+    },
+    {
+      "id": "edge:53e4ea790460ed9dd278df4e",
+      "type": "CEO_OF",
+      "source_id": "mention:6ffa9df37d3ed4238ee1248c",
+      "source": "Lê Trí Thông",
+      "target_id": "wp:vi:13475488",
+      "target": "PNJ",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:b04b0d38fbb0cbc9f1097567",
+        "ev:647500f7726b21731c2a8bbd",
+        "ev:989ac4a268a4ffb71ba572da"
+      ],
+      "evidence_count": 3,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:b04b0d38fbb0cbc9f1097567",
+          "title": "PNJ",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75421654",
+          "excerpt": "Tổng giám đốc: [[Lê Trí Thông]]",
+          "locator": "infobox.thành viên chủ chốt"
+        },
+        {
+          "id": "ev:647500f7726b21731c2a8bbd",
+          "title": "PNJ",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69314650",
+          "excerpt": "[[Tổng giám đốc]]: [[Lê Trí Thông]]</br>",
+          "locator": "infobox.thành viên chủ chốt"
+        }
+      ]
+    },
+    {
+      "id": "edge:5ceec8305d49ea10d74834f6",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:06a31ca84dfa25c32a086a25",
+      "source": "VietJet Kazakhstan",
+      "target_id": "wp:en:14551237",
+      "target": "VietJet Air",
+      "event_year": null,
+      "temporal_status": [
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:fbe5bd671ce5c51f8a3689a0"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:fbe5bd671ce5c51f8a3689a0",
+          "title": "VietJet Air",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75675151",
+          "excerpt": "[[VietJet Kazakhstan]]",
+          "locator": "infobox.subsidiaries"
+        }
+      ]
+    },
+    {
+      "id": "edge:5d490d07d9e9842419235ba9",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "wp:vi:7454992",
+      "source": "HD SAISON",
+      "target_id": "mention:1342ef9cdcfab670c2da6e84",
+      "target": "HDBank",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:4af09883487ef43a5614561a",
+        "ev:b22761efd81adc852100feb4",
+        "ev:090b4adc990c0d125bd19406",
+        "ev:7844d5fe073d9c901a1aa439",
+        "ev:1ace58700ff9fb028b1ebf11",
+        "ev:e7f741a4cabe6575f268039d"
+      ],
+      "evidence_count": 6,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:4af09883487ef43a5614561a",
+          "title": "HD SAISON",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75465523",
+          "excerpt": "[[HDBank]]",
+          "locator": "infobox.công ty mẹ"
+        },
+        {
+          "id": "ev:b22761efd81adc852100feb4",
+          "title": "HD SAISON",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=40746243",
+          "excerpt": "[[HDBank]]",
+          "locator": "infobox.công ty mẹ"
+        }
+      ]
+    },
+    {
+      "id": "edge:5efbfcf964147d39e81e5842",
+      "type": "ACQUIRED_STAKE_IN",
+      "source_id": "wp:en:3469802",
+      "source": "Hana Bank",
+      "target_id": "wp:en:15289190",
+      "target": "Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam",
+      "event_year": "2019",
+      "temporal_status": [
+        "event"
+      ],
+      "evidence_ids": [
+        "ev:bafe719ccf15ade09b282e4b",
+        "ev:bcb5bcdd0dde48f3f99af3ee"
+      ],
+      "evidence_count": 2,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:bafe719ccf15ade09b282e4b",
+          "title": "Hana Financial Group",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1374008189",
+          "excerpt": "In 2019, Hana Financial Group's subsidiary KEB Hana Bank acquired a 15% stake in [[Bank for Investment and Development of Vietnam|BIDV]] in [[Hanoi|Hanoi, Vietnam]].",
+          "locator": "text_nlp.sentence.50"
+        },
+        {
+          "id": "ev:bcb5bcdd0dde48f3f99af3ee",
+          "title": "Hana Financial Group",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1374008189",
+          "excerpt": "In 2019, Hana Financial Group's subsidiary KEB Hana Bank acquired a 15% stake in [[Bank for Investment and Development of Vietnam|BIDV]] in [[Hanoi|Hanoi, Vietnam]].",
+          "locator": "sentence.42"
+        }
+      ]
+    },
+    {
+      "id": "edge:6225cc1f5ddb86a903050dcb",
+      "type": "CEO_OF",
+      "source_id": "wp:vi:13469235",
+      "source": "Cao Thị Ngọc Dung",
+      "target_id": "wp:vi:13475488",
+      "target": "PNJ",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:7a81f757dd858f410cb70e1f",
+        "ev:752f7dc8c1add11df7b4b531",
+        "ev:ebbd2c9899100429e6972153",
+        "ev:21ad675c19495a93ba1aaa41",
+        "ev:4d35b4e581955b9e683ec6ee",
+        "ev:94a6725aab8ed59d67bfda42",
+        "ev:883c7134d98e5f13fe6273fd",
+        "ev:60fcefa12a26abbd15a89392",
+        "ev:da094f6add7cfbd5ff1813e4",
+        "ev:262bbb41207a3db8b77ca426",
+        "ev:aa5e8d95a9bae6b71d05cec2",
+        "ev:ae5638dd0c6ae81b01994f8b",
+        "ev:d333a31048b51788c7b72c31",
+        "ev:120a3064548bfb3a02ff5b45",
+        "ev:f24b722c210ea940af7aba7c",
+        "ev:6b0b97385b1cff3e2001e119",
+        "ev:39fa7a4b11cf0bac44b77325",
+        "ev:062cb2c93921ad9405db2d78",
+        "ev:3e55b4e5a02ab8f06352d673",
+        "ev:228c9526245e0c59d9124941",
+        "ev:8df7301b49b7e5dda85ebc6c",
+        "ev:ee9cb6f1bc146b9e10692026",
+        "ev:3ef36dbb37551c9dfc3f2fb4",
+        "ev:e423a55ae8419dc13aa32c0c"
+      ],
+      "evidence_count": 24,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:7a81f757dd858f410cb70e1f",
+          "title": "Trần Phương Bình",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75322307",
+          "excerpt": "Vợ Trần Phương Bình là bà [[Cao Thị Ngọc Dung]] (sinh ngày 8 tháng 10 năm 1957, nguyên quán tỉnh [[Quảng Ngãi]]), Chủ tịch Hội đồng quản trị kiêm Tổng Giám đốc Công ty cổ phần Vàng bạc Đá quý Phú Nhuận (PNJ).",
+          "locator": "text_nlp.sentence.24"
+        },
+        {
+          "id": "ev:752f7dc8c1add11df7b4b531",
+          "title": "Cao Thị Ngọc Dung",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75322066",
+          "excerpt": "Bà hiện là Chủ tịch [[Hội đồng quản trị]] kiêm Tổng giám đốc [[Công ty cổ phần Vàng bạc Đá quý Phú Nhuận]] (PNJ).",
+          "locator": "text_nlp.sentence.4"
+        }
+      ]
+    },
+    {
+      "id": "edge:63e5d9d3756b88ff436d08c4",
+      "type": "FOUNDED",
+      "source_id": "mention:3745b0bcdd034181920cf661",
+      "source": "Dinh Anh Huan",
+      "target_id": "wp:en:78557595",
+      "target": "Tập đoàn Thế Giới Di Động",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:31f6ba65c219fa445ee06d2e"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:31f6ba65c219fa445ee06d2e",
+          "title": "Mobile World Investment Corporation",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+          "excerpt": "[[Dinh Anh Huan]]\nfounded = March 2004",
+          "locator": "infobox.founder"
+        }
+      ]
+    },
+    {
+      "id": "edge:66e3da09d4076008a9126c68",
+      "type": "CFO_OF",
+      "source_id": "mention:ca4f236fe3c5ce0d3df089bb",
+      "source": "Hồ Ngọc Yến Phương",
+      "target_id": "wp:en:14551237",
+      "target": "VietJet Air",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:0caa56416d1180fa1a011948"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:0caa56416d1180fa1a011948",
+          "title": "VietJet Air",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=71001348",
+          "excerpt": "* Bà Hồ Ngọc Yến Phương: Phó Tổng Giám đốc kiêm Giám đốc Tài chính",
+          "locator": "text_nlp.sentence.100"
+        }
+      ]
+    },
+    {
+      "id": "edge:6a674505d823505ca37753a9",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "wp:en:40038499",
+      "source": "TMA Solutions",
+      "target_id": "mention:466fcb9be18dd1732aa5b7e0",
+      "target": "Tập đoàn Công nghệ TMA",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:862c93d62774db563f2f1cba",
+        "ev:8958923f2ca2220355cb4bf7",
+        "ev:4b63621e3e80a4a86e7136b2"
+      ],
+      "evidence_count": 3,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:862c93d62774db563f2f1cba",
+          "title": "TMA Solutions",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75465086",
+          "excerpt": "Tập đoàn Công nghệ TMA (TMA Tech Group)",
+          "locator": "infobox.công ty mẹ"
+        },
+        {
+          "id": "ev:8958923f2ca2220355cb4bf7",
+          "title": "TMA Solutions",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=71674625",
+          "excerpt": "Tập đoàn Công nghệ TMA (TMA Tech Group)",
+          "locator": "infobox.công ty mẹ"
+        }
+      ]
+    },
+    {
+      "id": "edge:6c65109547b47d41f5eadf40",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:f74e3d4fd66c24ebe64d3071",
+      "source": "Công ty Đóng tàu Cam Ranh",
+      "target_id": "wp:en:28786701",
+      "target": "Tổng công ty Công nghiệp Tàu thủy",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:b056b64d81735c0730d64983",
+        "ev:b845a05a5fde187b24c7f8d2",
+        "ev:6ac2d048f292f7efb914ec95",
+        "ev:86d0be3c6e52b0789fa179c9",
+        "ev:deda05d66be440f36db771d2",
+        "ev:9c991b7daea1e92c6f9638eb",
+        "ev:478240db65a40c12f33a40ec",
+        "ev:98ad6624ea9553304fdbabeb",
+        "ev:50f5eaa1e2e14579e6952e35",
+        "ev:c0b3eeca1c46f6013342af46"
+      ],
+      "evidence_count": 10,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:b056b64d81735c0730d64983",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Cam Ranh;",
+          "locator": "list.line.30"
+        },
+        {
+          "id": "ev:b845a05a5fde187b24c7f8d2",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=19640208",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Cam Ranh;",
+          "locator": "list.line.30"
+        }
+      ]
+    },
+    {
+      "id": "edge:72ab77dfce09d5d15b253652",
+      "type": "PRESIDENT_OF",
+      "source_id": "mention:212e5d232bbbf62331ad8387",
+      "source": "Lưu Phước Sang",
+      "target_id": "wp:en:16449577",
+      "target": "Hãng phim Phước Sang",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:0bd5710e46b506d89b8f8bc0",
+        "ev:80b3ffd50d086f051650897f",
+        "ev:903d4892e204aed008645eb4",
+        "ev:072e77ed8043899ef6336243",
+        "ev:ad9c6b3a94fc207b0d917f91",
+        "ev:74edb5de7d5fa63d26bb5593",
+        "ev:5c61cac5ffe2997490bc5081",
+        "ev:d1033d467b5f9ff62e6e6bf9",
+        "ev:b35da229ff757b7fe868bede",
+        "ev:338784eb28c55bd024e0af5e",
+        "ev:d80a2caf7e71a683f9cc36e9"
+      ],
+      "evidence_count": 11,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:0bd5710e46b506d89b8f8bc0",
+          "title": "Phuoc Sang Films",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1357127812",
+          "excerpt": "[[Luu Phuoc Sang]] - president",
+          "locator": "infobox.key people"
+        },
+        {
+          "id": "ev:80b3ffd50d086f051650897f",
+          "title": "Phuoc Sang Films",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=252642958",
+          "excerpt": "[[Luu Phuoc Sang]] - president",
+          "locator": "infobox.key people"
+        }
+      ]
+    },
+    {
+      "id": "edge:73a26931052ea9695f524d18",
+      "type": "CEO_OF",
+      "source_id": "mention:3d171a0fb116a461273154a1",
+      "source": "Hoang Viet Anh",
+      "target_id": "wp:en:49297542",
+      "target": "FPT Software",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:fb547f4d145341430bcd91b3"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:fb547f4d145341430bcd91b3",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=746169389",
+          "excerpt": "Hoang Viet Anh ([[Chief executive officer|CEO]])",
+          "locator": "infobox.key people"
+        }
+      ]
+    },
+    {
+      "id": "edge:7abd7d04382c0c02a89339aa",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:03b9d9432cd6e1ef8b2f2213",
+      "source": "Công ty Điện Lực Củ Chi",
+      "target_id": "wp:vi:76607",
+      "target": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:5239216a225278733590aa0c",
+        "ev:350ea15baafd0da0644b08c8",
+        "ev:d397834573cc49d56c2a78ba"
+      ],
+      "evidence_count": 3,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:5239216a225278733590aa0c",
+          "title": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=59586416",
+          "excerpt": "10. Công ty Điện Lực Củ Chi.",
+          "locator": "infobox.công ty con"
+        },
+        {
+          "id": "ev:350ea15baafd0da0644b08c8",
+          "title": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69470960",
+          "excerpt": "10. Công ty Điện Lực Củ Chi.",
+          "locator": "infobox.công ty con"
+        }
+      ]
+    },
+    {
+      "id": "edge:81934d9eef1cba7eab82d316",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:81c5325975d513afa72ab35e",
+      "source": "Bách Hóa Xanh",
+      "target_id": "wp:en:78557595",
+      "target": "Tập đoàn Thế Giới Di Động",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:4e7204d356b79a15ea4946e5",
+        "ev:d677335cdd0ef1dff6dadb8f"
+      ],
+      "evidence_count": 2,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:4e7204d356b79a15ea4946e5",
+          "title": "Tập đoàn Thế Giới Di Động",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75642146",
+          "excerpt": "Bách Hóa Xanh",
+          "locator": "infobox.công ty con"
+        },
+        {
+          "id": "ev:d677335cdd0ef1dff6dadb8f",
+          "title": "Tập đoàn Thế Giới Di Động",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74568074",
+          "excerpt": "Bách Hóa Xanh",
+          "locator": "infobox.công ty con"
+        }
+      ]
+    },
+    {
+      "id": "edge:829687ece677586e803c812f",
+      "type": "CHAIRPERSON_OF",
+      "source_id": "mention:a92c403c117d08c8b2b49bb7",
+      "source": "Trần Đăng Tú",
+      "target_id": "wp:vi:3147496",
+      "target": "Tổng Công ty 319, Bộ Quốc phòng",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:7575c2317f48425c54921807",
+        "ev:672bbade3862f899657f19a3"
+      ],
+      "evidence_count": 2,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:7575c2317f48425c54921807",
+          "title": "Tổng Công ty 319, Bộ Quốc phòng",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=40783984",
+          "excerpt": "Section: Lãnh đạo\n* Chủ tịch Hội đồng Thành viên: Đại tá Trần Đăng Tú.",
+          "locator": "list.line.18"
+        },
+        {
+          "id": "ev:672bbade3862f899657f19a3",
+          "title": "Tổng Công ty 319, Bộ Quốc phòng",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=64076691",
+          "excerpt": "Section: Lãnh đạo\n* Chủ tịch Hội đồng Thành viên: [[Đại tá]] Trần Đăng Tú.",
+          "locator": "list.line.18"
+        }
+      ]
+    },
+    {
+      "id": "edge:89dec17f6219b7a78a403888",
+      "type": "FOUNDED",
+      "source_id": "mention:9d2ac723fd5c855bf05a4420",
+      "source": "Tran Huy Thanh Tung",
+      "target_id": "wp:en:78557595",
+      "target": "Tập đoàn Thế Giới Di Động",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:77903e7a7409cd7fe853a7bc"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:77903e7a7409cd7fe853a7bc",
+          "title": "Mobile World Investment Corporation",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+          "excerpt": "[[Tran Huy Thanh Tung]]\nfounded = March 2004",
+          "locator": "infobox.founder"
+        }
+      ]
+    },
+    {
+      "id": "edge:8f673e62374ac115e7378fe1",
+      "type": "APPOINTED",
+      "source_id": "wp:en:47365548",
+      "source": "Tập đoàn FPT",
+      "target_id": "wp:vi:1440336",
+      "target": "Trương Đình Anh",
+      "event_year": "2011",
+      "temporal_status": [
+        "event",
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:62b7d5d3a6d91f2e4c4375d8",
+        "ev:1bfb31fac3878e90c4967dbb",
+        "ev:ee362109dbf71b0088cdd36a",
+        "ev:e08bdf106c528c00af0fe6e3",
+        "ev:84d50373149c990c3eb423ab",
+        "ev:dcc67a016376816bf56cb6ad",
+        "ev:5bdce2355cc73b0c93cc39ee",
+        "ev:580f3fe1c5214aec7b78321b"
+      ],
+      "evidence_count": 8,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:62b7d5d3a6d91f2e4c4375d8",
+          "title": "Tập đoàn FPT",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75674947",
+          "excerpt": "Tháng 2 năm 2011, Hội đồng Quản trị Công ty FPT có nghị quyết bổ nhiệm ông Trương Đình Anh làm Tổng giám đốc thay thế cho ông Nguyễn Thành Nam.",
+          "locator": "text_nlp.sentence.38"
+        },
+        {
+          "id": "ev:1bfb31fac3878e90c4967dbb",
+          "title": "Tập đoàn FPT",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=44518025",
+          "excerpt": "Tháng 2 năm 2011, Hội đồng quản trị Tập đoàn FPT có nghị quyết bổ nhiệm ông Trương Đình Anh làm Tổng giám đốc thay thế cho ông Nguyễn Thành Nam.",
+          "locator": "text_nlp.sentence.31"
+        }
+      ]
+    },
+    {
+      "id": "edge:97b8b794825d1668feb715d4",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:a134b334502044672a98dab7",
+      "source": "Công ty Đóng tàu Hạ Long",
+      "target_id": "wp:en:28786701",
+      "target": "Tổng công ty Công nghiệp Tàu thủy",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:e86911b82f28bf7c935680c3",
+        "ev:a60f800cf75a2f3a0d501e76",
+        "ev:9254059ac4f18a0a8f6ff75e",
+        "ev:86d766b3905c9cf61b080b21",
+        "ev:02f5bc03a63c9ebc6be2ae2e",
+        "ev:5c1a2bdd0ea69ec3492dd58d",
+        "ev:ea0f57781e42c638e26bde89",
+        "ev:64fe341cadd7fe20ae413e00",
+        "ev:4b09b0d41356003f483c7338",
+        "ev:1573c3bf9e091af4c193e434"
+      ],
+      "evidence_count": 10,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:e86911b82f28bf7c935680c3",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Hạ Long;",
+          "locator": "list.line.28"
+        },
+        {
+          "id": "ev:a60f800cf75a2f3a0d501e76",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=19640208",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Hạ Long;",
+          "locator": "list.line.28"
+        }
+      ]
+    },
+    {
+      "id": "edge:9c36feffff3c611a89aa995b",
+      "type": "ACQUIRED",
+      "source_id": "wp:en:49297542",
+      "source": "FPT Software",
+      "target_id": "mention:ff9e9ba8292d6f04934a3dd8",
+      "target": "RWE IT Slovakia",
+      "event_year": "2014",
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:ca803086917e1706b6858904"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:ca803086917e1706b6858904",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1263365611",
+          "excerpt": "In June 2014, FPT Software acquired RWE IT Slovakia, an IT Business Unit of [[RWE]], becoming the first Vietnamese IT company to conduct an overseas [[merger and acquisition]].",
+          "locator": "text_nlp.sentence.21"
+        }
+      ]
+    },
+    {
+      "id": "edge:9ff587345e1f3b06c7458d48",
+      "type": "DIVESTED",
+      "source_id": "wp:en:21232586",
+      "source": "Tập đoàn Xăng dầu Việt Nam",
+      "target_id": "mention:817cf673fc22286e1068d51b",
+      "target": "Petrolimex Group Commercial Joint Stock Bank",
+      "event_year": "2023",
+      "temporal_status": [
+        "event"
+      ],
+      "evidence_ids": [
+        "ev:f13bba8cd0d27feb675314d7"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:f13bba8cd0d27feb675314d7",
+          "title": "Petrolimex",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1375212574",
+          "excerpt": "In 2023, Petrolimex divested a 40% share in Petrolimex Group Commercial Joint Stock Bank (PG Bank).",
+          "locator": "text_nlp.sentence.26"
+        }
+      ]
+    },
+    {
+      "id": "edge:a067bfd44b76ba890cec7f48",
+      "type": "CODESHARES_WITH",
+      "source_id": "wp:en:25254",
+      "source": "Qantas",
+      "target_id": "wp:en:375010",
+      "target": "Pacific Airlines",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:f295a5ce86246f5f9be274f7"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:f295a5ce86246f5f9be274f7",
+          "title": "Pacific Airlines",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=873447486",
+          "excerpt": "Section: Codeshare agreements\nJetstar Pacific has [[codeshare agreement]]s with the following airlines:\n* [[Qantas]]",
+          "locator": "codeshare.line.64"
+        }
+      ]
+    },
+    {
+      "id": "edge:acc1435ca5f90b00262cf660",
+      "type": "COO_OF",
+      "source_id": "mention:0a572d1a8c73e1718a2c063d",
+      "source": "Nguyễn Ngọc Tý",
+      "target_id": "wp:vi:8902470",
+      "target": "Nón Sơn",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:a9412703be5d74f3e4769df0"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:a9412703be5d74f3e4769df0",
+          "title": "Nón Sơn",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=64089989",
+          "excerpt": "'''Nguyễn Ngọc Tý''' ([[COO]])",
+          "locator": "infobox.key people"
+        }
+      ]
+    },
+    {
+      "id": "edge:b5772b27903322a9f129cd57",
+      "type": "MEMBER_COMPANY_OF",
+      "source_id": "mention:8d56b1d3022ca769b642d706",
+      "source": "Công ty TNHH Đầu tư Thương mại Doji",
+      "target_id": "wp:vi:19793130",
+      "target": "Tập đoàn Vàng bạc Đá quý DOJI",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:2f838f86b64ea27cae969fc0",
+        "ev:b2a15b43278b6c36c3175928",
+        "ev:688387e75b483cd36a2b35ed",
+        "ev:f7416b6d40e0714a3d292d4f"
+      ],
+      "evidence_count": 4,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:2f838f86b64ea27cae969fc0",
+          "title": "Tập đoàn Vàng bạc Đá quý DOJI",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75091972",
+          "excerpt": "Section: Công ty thành viên\n* Công ty TNHH Đầu tư Thương mại Doji",
+          "locator": "list.line.40"
+        },
+        {
+          "id": "ev:b2a15b43278b6c36c3175928",
+          "title": "Tập đoàn Vàng bạc Đá quý DOJI",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=70930669",
+          "excerpt": "Section: Công ty thành viên\n* Công ty TNHH Đầu tư Thương mại Doji",
+          "locator": "list.line.40"
+        }
+      ]
+    },
+    {
+      "id": "edge:b870f6f34983f3fd6d589f89",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:01ed1a8c3b05efbbcb87a99c",
+      "source": "Cardinal Peak",
+      "target_id": "wp:en:49297542",
+      "target": "FPT Software",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:df5965ed5a9d42b38870436d"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:df5965ed5a9d42b38870436d",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1263365611",
+          "excerpt": "Section: Subsidiaries\nGroup: \nCompany name = Cardinal Peak\n",
+          "locator": "table.0.row.6"
+        }
+      ]
+    },
+    {
+      "id": "edge:c072b1e283f1cfa81709ecf7",
+      "type": "FOUNDED",
+      "source_id": "mention:3d6105860411a9ee2193b889",
+      "source": "Tran Le Quan",
+      "target_id": "wp:en:78557595",
+      "target": "Tập đoàn Thế Giới Di Động",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:104cc2a5dcf1103e25c5d037"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:104cc2a5dcf1103e25c5d037",
+          "title": "Mobile World Investment Corporation",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+          "excerpt": "[[Tran Le Quan]]\nfounded = March 2004",
+          "locator": "infobox.founder"
+        }
+      ]
+    },
+    {
+      "id": "edge:c74fc95c5fd110bef77f871b",
+      "type": "FOUNDED",
+      "source_id": "mention:34441bfe5f98223e79131d80",
+      "source": "Mme. Dang Thi Hoang Yen",
+      "target_id": "wp:en:32850338",
+      "target": "Tập đoàn Tân Tạo",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:6bcf68830ed30f1faea376ca",
+        "ev:259869c6e945294b9f105fc9",
+        "ev:d7cdbd3aa5a04a43e110787e",
+        "ev:f35963f40ebcee1514d6faa0",
+        "ev:20e6d0aa71f73ae6d421a9cb",
+        "ev:74a34eed57985c39c135372e",
+        "ev:9d58484cad7f52f07100915d",
+        "ev:647ac9f63ce9fd1a53ca5dce"
+      ],
+      "evidence_count": 8,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:6bcf68830ed30f1faea376ca",
+          "title": "Tan Tao Group",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359552173",
+          "excerpt": "Mme. [[Dang Thi Hoang Yen]]\nfounded = {{Start date and age|1996}}",
+          "locator": "infobox.founder"
+        },
+        {
+          "id": "ev:259869c6e945294b9f105fc9",
+          "title": "Tan Tao Group",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=525598191",
+          "excerpt": "Mme. [[Dang Thi Hoang Yen]]\nfounded = 1996",
+          "locator": "infobox.founder"
+        }
+      ]
+    },
+    {
+      "id": "edge:ce343195992f752f9d251550",
+      "type": "CODESHARES_WITH",
+      "source_id": "wp:en:25254",
+      "source": "Qantas",
+      "target_id": "wp:en:375019",
+      "target": "Vietnam Airlines",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:05b7c0258431b6cc4a527b19",
+        "ev:fb17c7bede05b1cc00794004",
+        "ev:3055dcaa7c0106d4dd3f1eb2",
+        "ev:ccb689d39031ccc5c15bf7af",
+        "ev:99497e3ea55bacfd1521d574",
+        "ev:b1c14f6788c317df2e8e4c75"
+      ],
+      "evidence_count": 6,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:05b7c0258431b6cc4a527b19",
+          "title": "Vietnam Airlines",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1384534985",
+          "excerpt": "Section: Codeshare agreements\nVietnam Airlines [[codeshare agreement|codeshares]] with the following airlines:\n* [[Qantas]]",
+          "locator": "codeshare.line.494"
+        },
+        {
+          "id": "ev:fb17c7bede05b1cc00794004",
+          "title": "Vietnam Airlines",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1062908240",
+          "excerpt": "Section: Codeshare agreements\nVietnam Airlines has [[codeshare agreement]]s with the following airlines:\n* [[Qantas]]",
+          "locator": "codeshare.line.217"
+        }
+      ]
+    },
+    {
+      "id": "edge:cf2d1695476a2b494d6184c2",
+      "type": "FOUNDED",
+      "source_id": "wp:en:33158192",
+      "source": "Đặng Thị Hoàng Yến",
+      "target_id": "wp:en:32850338",
+      "target": "Tập đoàn Tân Tạo",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:eb8f1b1faa1124f918703301",
+        "ev:9c83dc6bacc087866985fb51",
+        "ev:2162b86f493c48ef3acac628",
+        "ev:0433206c7b474c69f64cf2bf",
+        "ev:67d092cdeacfc5d7e00e6269",
+        "ev:71616b8b5b937d7878a4660d",
+        "ev:5e4fec1a865d049afc7e4bfb",
+        "ev:1c59e4a136ee8f5f7ac82015",
+        "ev:adb1a4d669a546cbfcbe5218",
+        "ev:6ea88134492b5f949cbe9414",
+        "ev:137fa800a16ba00372a9564e",
+        "ev:239c49110cb93670707e87a1",
+        "ev:9e840f783107d551b97024ac",
+        "ev:00cc2907977b7eabf7d6e8fe",
+        "ev:86536d1464a477280c1f4ff7",
+        "ev:14cf844aeb6595506725e776"
+      ],
+      "evidence_count": 16,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:eb8f1b1faa1124f918703301",
+          "title": "Tan Tao Group",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359552173",
+          "excerpt": "founder = Mme. [[Dang Thi Hoang Yen]]\nfounded = {{Start date and age|1996}}",
+          "locator": "infobox.founder+founded"
+        },
+        {
+          "id": "ev:9c83dc6bacc087866985fb51",
+          "title": "Tập đoàn Tân Tạo",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74500231",
+          "excerpt": "[[Đặng Thị Hoàng Yến]]\nthành lập = 1993",
+          "locator": "infobox.người thành lập"
+        }
+      ]
+    },
+    {
+      "id": "edge:d00891dae740af1d5b8829de",
+      "type": "BOARD_MEMBER_OF",
+      "source_id": "mention:ba8a8fdad28d5e82db056f2d",
+      "source": "Nguyễn Ngọc Huyên",
+      "target_id": "wp:en:69272336",
+      "target": "Tập đoàn Novaland",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:24aa0ac93a68f1384a572490"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:24aa0ac93a68f1384a572490",
+          "title": "Tập đoàn Novaland",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69358875",
+          "excerpt": "Ông Nguyễn Ngọc Huyên - Thành viên Hội đồng Quản trị",
+          "locator": "text_nlp.sentence.34"
+        }
+      ]
+    },
+    {
+      "id": "edge:dba4da1a3c72bb50eb549dd7",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "wp:en:49297542",
+      "source": "FPT Software",
+      "target_id": "mention:0d944affc9ebd23bf9621130",
+      "target": "FPT Group",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:f98414c904ad1516ece64c81",
+        "ev:b034a2b3c2bb51c1100f6923",
+        "ev:d2a574c73d5d26d4f7ad9187",
+        "ev:f8fffacfdd726e69175e6533",
+        "ev:47d1e41717e17e01ac17b5c9"
+      ],
+      "evidence_count": 5,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:f98414c904ad1516ece64c81",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=746169389",
+          "excerpt": "[[FPT Group]]",
+          "locator": "infobox.parent"
+        },
+        {
+          "id": "ev:b034a2b3c2bb51c1100f6923",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=874743834",
+          "excerpt": "[[FPT Group]]",
+          "locator": "infobox.parent"
+        }
+      ]
+    },
+    {
+      "id": "edge:dea8c2dcc370d713ae10413c",
+      "type": "CHAIRPERSON_OF",
+      "source_id": "wp:vi:19943086",
+      "source": "Hoàng Nam Tiến",
+      "target_id": "wp:en:49297542",
+      "target": "FPT Software",
+      "event_year": null,
+      "temporal_status": [
+        "historical",
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:1e9ed0076e358a3663055819",
+        "ev:a6b8855f803ab091b9f2828e",
+        "ev:afcd51b6986968f9f5991402",
+        "ev:e92bd5f4d91d8e976188993f"
+      ],
+      "evidence_count": 4,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:1e9ed0076e358a3663055819",
+          "title": "Tập đoàn FPT",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75674947",
+          "excerpt": "*[[Hoàng Nam Tiến]], thành viên hội đồng sáng lập, nguyên Ủy viên HĐQT FPT, nguyên Chủ tịch [[:en:FPT Software|FPT Software]], nguyên Chủ tịch [[FPT Telecom]]",
+          "locator": "text_nlp.sentence.133"
+        },
+        {
+          "id": "ev:a6b8855f803ab091b9f2828e",
+          "title": "FPT Software",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=874743834",
+          "excerpt": "Hoang Nam Tien ([[Chairman]])",
+          "locator": "infobox.key people"
+        }
+      ]
+    },
+    {
+      "id": "edge:df1059927c1b80cffe61f933",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:d349e33405a8f67078ec6aa8",
+      "source": "Công ty Đóng tàu Thịnh Long",
+      "target_id": "wp:en:28786701",
+      "target": "Tổng công ty Công nghiệp Tàu thủy",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:6a009534696fb0712efb1059",
+        "ev:8e49c96878644f5f9f1387c9",
+        "ev:cbd2f7afe606e875bc333f45",
+        "ev:9e4a2d1071ee3aee6c5f3916",
+        "ev:5437a5d4c46ce60b8312f939",
+        "ev:be0d9df2b34faabce26e9d22",
+        "ev:4ea366b42395367fb0938a98",
+        "ev:35f788316d80cb187d2c69ab",
+        "ev:13c5257db9be748be73dd900",
+        "ev:308881d034f87b090a467e33"
+      ],
+      "evidence_count": 10,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:6a009534696fb0712efb1059",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Thịnh Long;",
+          "locator": "list.line.29"
+        },
+        {
+          "id": "ev:8e49c96878644f5f9f1387c9",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=19640208",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Thịnh Long;",
+          "locator": "list.line.29"
+        }
+      ]
+    },
+    {
+      "id": "edge:dfb65cbf23c3ffbcc4e5fc46",
+      "type": "LISTED_ON",
+      "source_id": "mention:1a19400c010ad5c9575a0fec",
+      "source": "Công ty Cổ phần Sông Đà 11",
+      "target_id": "wp:vi:79580",
+      "target": "Sở Giao dịch Chứng khoán Hà Nội",
+      "event_year": null,
+      "temporal_status": [
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:5c078be330715be8cf344e00"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:5c078be330715be8cf344e00",
+          "title": "Danh sách công ty trên sàn giao dịch chứng khoán Việt Nam",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74368964",
+          "excerpt": "Mã: SJE\nTên công ty: Công ty Cổ phần Sông Đà 11\nSàn: HNX",
+          "locator": "table.19.row.984"
+        }
+      ]
+    },
+    {
+      "id": "edge:e198ccc907932c1339491cb2",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "wp:en:58580928",
+      "source": "VinFast",
+      "target_id": "wp:en:57374624",
+      "target": "Tập đoàn Vingroup",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:bcc169a575a4022727299f6a",
+        "ev:8c723dd31c15b7500ffb9316",
+        "ev:001a4d37d4e1f50798109880",
+        "ev:5103159c63c92001d7e166d2",
+        "ev:2662c14792766a3c15086ec9",
+        "ev:4b3bc1d0cea1b7ce6c7f5e61",
+        "ev:d3f818b571b2f615c2358ed0",
+        "ev:c810f054ae6d93c33e568a43",
+        "ev:137d621320204a122d0e0719",
+        "ev:0370f70fe0faa9f95f660aa5",
+        "ev:98e655da1def02003fd3d6b7",
+        "ev:9c670c036cad977b40a27f73",
+        "ev:39cebfd51ea2a8f2af38e8a9",
+        "ev:f2df2eaf87f99601bbaffab4",
+        "ev:70c41f9ebf5a91ffd9b8af98",
+        "ev:59491ab8166dd38816ae953c",
+        "ev:25132d6168aa2f33186b6f73",
+        "ev:4f737d73a9540604c8452ec2",
+        "ev:1ccbe3a354ca6dafdf34f513",
+        "ev:d3ea3b4a046491a3972485e1",
+        "ev:8f5b10c45487390d0d4f0d34",
+        "ev:0a126a6570f8d2c64069d978",
+        "ev:55df3d49a5130bec5b883837"
+      ],
+      "evidence_count": 23,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:bcc169a575a4022727299f6a",
+          "title": "VinFast",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1383076464",
+          "excerpt": "[[Vingroup]]",
+          "locator": "infobox.parent"
+        },
+        {
+          "id": "ev:8c723dd31c15b7500ffb9316",
+          "title": "VinFast",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75673479",
+          "excerpt": "[[Tập đoàn Vingroup]]",
+          "locator": "infobox.công ty mẹ"
+        }
+      ]
+    },
+    {
+      "id": "edge:eb0e8345694000128343e919",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:868111a516439dc7c50ebacb",
+      "source": "Công ty Đóng tàu Phà Rừng",
+      "target_id": "wp:en:28786701",
+      "target": "Tổng công ty Công nghiệp Tàu thủy",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:4d3ab7fb918a370c6fa18d5d",
+        "ev:4383072c413170c08b460876",
+        "ev:22d1d02f10ffc010556b50a9",
+        "ev:6fbd73630e94bb693320a5ca",
+        "ev:4619072a39223e2d29720923",
+        "ev:c45208e9f22a09bdc6ee434a",
+        "ev:dcc5d831a5f38b777ce1de46",
+        "ev:1808eaa32416ef37e6b3a12e",
+        "ev:40f3e30b61cff39762d2d71b",
+        "ev:66a4f52846d9a728d1a7835a"
+      ],
+      "evidence_count": 10,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:4d3ab7fb918a370c6fa18d5d",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Phà Rừng;",
+          "locator": "list.line.26"
+        },
+        {
+          "id": "ev:4383072c413170c08b460876",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=19640208",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Đóng tàu Phà Rừng;",
+          "locator": "list.line.26"
+        }
+      ]
+    },
+    {
+      "id": "edge:eebd24a02f0cb28d23ddeea7",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "wp:vi:76607",
+      "source": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+      "target_id": "wp:en:19998253",
+      "target": "Tập đoàn Điện lực Việt Nam",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:bf46e0ead99823502506b2be",
+        "ev:2ef07a33a9cd9df52f461651",
+        "ev:4bd1eb2380ad7f70cfcb9325",
+        "ev:b7628e1220b875ac496606cd",
+        "ev:e3c07de45b6d3c76a01e3355",
+        "ev:f2ce51cf1f2d8cffe2c109e2",
+        "ev:23eea445ecb279f56d353346",
+        "ev:be9c8879fbb4d03b3a15cd86",
+        "ev:e63c2873bf2e2e8f9346c9b5"
+      ],
+      "evidence_count": 9,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:bf46e0ead99823502506b2be",
+          "title": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=74789397",
+          "excerpt": "Tập đoàn Điện lực Việt Nam",
+          "locator": "infobox.công ty mẹ"
+        },
+        {
+          "id": "ev:2ef07a33a9cd9df52f461651",
+          "title": "Tổng công ty Điện lực Thành phố Hồ Chí Minh",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=5879016",
+          "excerpt": "[[Tập đoàn Điện lực Việt Nam]]",
+          "locator": "infobox.công ty mẹ"
+        }
+      ]
+    },
+    {
+      "id": "edge:f45aa1911f64797698b0045a",
+      "type": "CFO_OF",
+      "source_id": "mention:876dd5579212d482f33d8a0d",
+      "source": "Phạm Hoàng Duy Nam",
+      "target_id": "wp:vi:19777113",
+      "target": "FPT Shop",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision"
+      ],
+      "evidence_ids": [
+        "ev:edb45fe9615d2e7e90adc1f5"
+      ],
+      "evidence_count": 1,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:edb45fe9615d2e7e90adc1f5",
+          "title": "FPT Shop",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=71686885",
+          "excerpt": "Phạm Hoàng Duy Nam (Giám đốc Tài chính)",
+          "locator": "infobox.key people"
+        }
+      ]
+    },
+    {
+      "id": "edge:f46c90810c281c65e134ab74",
+      "type": "SUBSIDIARY_OF",
+      "source_id": "mention:3ac91ed647da4396646f2ece",
+      "source": "Công ty Công nghiệp tàu thủy Sài Gòn",
+      "target_id": "wp:en:28786701",
+      "target": "Tổng công ty Công nghiệp Tàu thủy",
+      "event_year": null,
+      "temporal_status": [
+        "reported_in_archived_revision",
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:45ebec4dbd43aa9a31c8dfd4",
+        "ev:d5579286630b6122dd503736",
+        "ev:b73cf4678f85bc9f901fb443",
+        "ev:c7a0f73ea208ec5550440891",
+        "ev:31f9e30cfbeab9cfcbcee33c",
+        "ev:c937de61335e570beb82dafd",
+        "ev:7d16b6b356a45d19ea72ca96",
+        "ev:72f03d2ceeae971dda7bfa49",
+        "ev:3200c0668046dea020d2e81e",
+        "ev:dca7ad2fcb62c5c8395fad7d"
+      ],
+      "evidence_count": 10,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:45ebec4dbd43aa9a31c8dfd4",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75564764",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Công nghiệp tàu thủy Sài Gòn;",
+          "locator": "list.line.31"
+        },
+        {
+          "id": "ev:d5579286630b6122dd503736",
+          "title": "Tổng công ty Công nghiệp Tàu thủy",
+          "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=19640208",
+          "excerpt": "Section: Cơ cấu tổ chức / Các công ty con\n* Công ty Công nghiệp tàu thủy Sài Gòn;",
+          "locator": "list.line.31"
+        }
+      ]
+    },
+    {
+      "id": "edge:fec94aa6e4d7a12a14c4a52a",
+      "type": "FOUNDED",
+      "source_id": "wp:en:6985428",
+      "source": "Lê Thị Thái Tần",
+      "target_id": "wp:en:50965028",
+      "target": "Emotiv",
+      "event_year": null,
+      "temporal_status": [
+        "unspecified_at_revision"
+      ],
+      "evidence_ids": [
+        "ev:b5133d8205133caae2dbc502",
+        "ev:9a96d979fa704c442fd28f7a"
+      ],
+      "evidence_count": 2,
+      "evidence_ids_match": true,
+      "sample_evidence": [
+        {
+          "id": "ev:b5133d8205133caae2dbc502",
+          "title": "Emotiv",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359502921",
+          "excerpt": "Tan Le (CEO)\nfounded = 2011 in Australia",
+          "locator": "infobox.founder"
+        },
+        {
+          "id": "ev:9a96d979fa704c442fd28f7a",
+          "title": "Emotiv",
+          "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1359502921",
+          "excerpt": "founder = Tan Le (CEO), Geoff Mackellar (CTO)\nfounded = 2011 in Australia",
+          "locator": "infobox.founder+founded"
+        }
+      ]
+    }
+  ],
+  "identity_candidates": [
+    {
+      "query": "FPT Group",
+      "candidates": [
+        {
+          "id": "mention:0d944affc9ebd23bf9621130",
+          "name": "FPT Group",
+          "aliases": [
+            "FPT Group"
+          ],
+          "labels": [
+            "VNBusinessEntity",
+            "Organization"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Tập đoàn FPT",
+      "candidates": [
+        {
+          "id": "wp:en:47365548",
+          "name": "Tập đoàn FPT",
+          "aliases": [
+            "Công ty Cổ phần FPT",
+            "FPT",
+            "FPT Corporation",
+            "Tập đoàn FPT"
+          ],
+          "labels": [
+            "VNBusinessEntity",
+            "Organization"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "HDBank",
+      "candidates": [
+        {
+          "id": "mention:1342ef9cdcfab670c2da6e84",
+          "name": "HDBank",
+          "aliases": [
+            "HDBank"
+          ],
+          "labels": [
+            "VNBusinessEntity",
+            "Organization"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Nguyễn Hữu Lệ",
+      "candidates": [
+        {
+          "id": "mention:0059d2b11bf08a5886529d40",
+          "name": "Nguyễn Hữu Lệ",
+          "aliases": [
+            "Nguyen Huu Le",
+            "Nguyễn Hữu Lệ"
+          ],
+          "labels": [
+            "VNBusinessEntity",
+            "Person"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "QZX Semantic Test 987654",
+      "candidates": []
+    }
+  ],
+  "summary": {
+    "checked_cases": 42,
+    "matched_cases": 42,
+    "failed_cases": 0,
+    "expected_edges": 52,
+    "returned_edges": 52,
+    "unique_returned_edges": 52,
+    "missing_edge_ids": [],
+    "evidence_id_matches": 52
+  }
+}

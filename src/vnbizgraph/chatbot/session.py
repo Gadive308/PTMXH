@@ -1,14 +1,17 @@
 """Bounded, process-local reference state. Every factual turn requires a new retrieval."""
 from collections import OrderedDict, deque
+import json
 import re
 import unicodedata
 
+from .config import DEFAULT_HISTORY_TURNS
 from .contracts import ResolvedQuestion, SessionEntity, SessionTurn
-from .question_forms import fold, references
+from .question_forms import fold, references, unresolved_time
+from .understanding import Temporal, relationship_cues, temporal_from_source
 
 
 class BoundedSessionMemory:
-    def __init__(self, max_sessions=64, max_turns=6):
+    def __init__(self, max_sessions=64, max_turns=DEFAULT_HISTORY_TURNS):
         if min(max_sessions, max_turns) < 1:
             raise ValueError("Session and history capacities must be positive")
         self.max_sessions, self.max_turns = max_sessions, max_turns
@@ -55,7 +58,46 @@ def capture_turn(result):
                   bool(result.evidence and len(coverage.answered_paths) < len(result.evidence.paths)))
     return SessionTurn(result.question, tuple(c.id for c in anchors if len(c.id) <= 256),
                        tuple(e for e in edges if len(e) <= 256)[:24], request.temporal, intent,
-                       tuple(bounded), tuple(l.mention.text for l in result.links), incomplete)
+                       tuple(bounded), tuple(l.mention.text for l in result.links), incomplete,
+                       tuple(request.relationship_hints), request.hops, request.aggregation)
+
+
+def related_history(history, resolved, relationship_types):
+    """Only contiguous, complete context for IDs resolved by the existing resolver."""
+    if not resolved.bindings or resolved.clarification:
+        return ()
+    active = {e.id for e in resolved.bindings}
+    current = fold(resolved.text)
+    roles = relationship_cues(current, relationship_types)
+    no_time = Temporal(mode="unspecified")
+    scope = temporal_from_source(resolved.text, [e.name for e in resolved.bindings], no_time)
+    if scope is None:
+        return ()
+    rows = []
+    for turn in reversed(history):
+        entities = [{"name": e.name, "labels": e.labels} for e in turn.entities if e.id in active]
+        if turn.incomplete or not turn.question or len(entities) != len(active):
+            break
+        time = turn.temporal.phrase if turn.temporal else None
+        # A new relationship scope needs the resolved name, not old questions about another task.
+        if roles != set(turn.relationship_hints) or scope != (turn.temporal or no_time):
+            break
+        if turn.aggregation != "none" and current != fold(turn.question):
+            break
+        # Never offer a previous classification or empty draft fields as a new model response.
+        data = dict(question=turn.question, entities=entities)
+        if turn.relationship_hints:
+            data["relations"] = turn.relationship_hints
+        if turn.hops:
+            data["hops"] = turn.hops
+        if turn.aggregation != "none":
+            data["aggregation"] = turn.aggregation
+        if time:
+            data["time"] = time
+        row = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        if row not in rows:
+            rows.append(row)
+    return tuple(reversed(rows))
 
 
 class SessionResolver:
@@ -87,12 +129,18 @@ class SessionResolver:
             return unclear()
         if follow and not refs:
             value = question[follow.start(1):follow.end(1)]
-            if re.fullmatch(r"(?:hien nay|hien tai|nam \d{4}|vao nam \d{4})", fold(value)):
+            if re.fullmatch(r"(?:hien nay|hien tai|bay gio|truoc day|trong qua khu|"
+                            r"(?:(?:vao|tu|den|truoc|sau) )?(?:nam )?\d{4}(?:\s*(?:den|[-–])\s*(?:nam )?\d{4})?)",
+                            fold(value)):
                 if turn.temporal and turn.temporal.phrase:
+                    if turn.question.count(turn.temporal.phrase) != 1:
+                        return unclear()
                     text = turn.question.replace(turn.temporal.phrase, value, 1)
                 else:
                     text = turn.question.rstrip(" ?!.") + " " + value + "?"
                 return ResolvedQuestion(text, bindings=tuple(e for e in turn.entities if e.id in turn.entity_ids))
+            if unresolved_time(fold(value), (), {"mode": "unspecified", "phrase": None}):
+                return unclear()
             if len(turn.anchor_mentions) == 1:
                 anchor = turn.anchor_mentions[0]
                 if turn.question.count(anchor) == 1:

@@ -1,0 +1,99 @@
+{
+  "status": "FAILED",
+  "mode": "verify",
+  "first_error": "Reference mismatch: SD001",
+  "follow_up": "Individual verify_cases checks in semantic_v2_baseline_audit.json, with drift diagnostics separate from official scores.",
+  "historical_manifest": "46a8f70a42233ba3bc1339ad52b04092a59c3f72a5bf934f75debbbad16a2761",
+  "live_manifest": "5933c62398084836eff3fd9cf2b13f9969cf19e76cb2cec47656c2c963399076",
+  "fixture": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "snapshot": [
+    {
+      "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+      "nodes": 2640
+    }
+  ],
+  "verified_structural": [
+    "SD002",
+    "SD003",
+    "SD004",
+    "SD005",
+    "SD006",
+    "SD007",
+    "SD008",
+    "SD009",
+    "SD010",
+    "SD011",
+    "SD012",
+    "SD013",
+    "SD014",
+    "SD015",
+    "SD016",
+    "SD017",
+    "SD018",
+    "SD019",
+    "SD020",
+    "SD021",
+    "SD022",
+    "SD023",
+    "SD024",
+    "SD025",
+    "SD026",
+    "SD027",
+    "SD028",
+    "SD029",
+    "SD030",
+    "SD031",
+    "SD032",
+    "SD033",
+    "SD034",
+    "SD037",
+    "SD038",
+    "SD039",
+    "SD040",
+    "SD041",
+    "SD043",
+    "SD044"
+  ],
+  "verified_non_structural": [
+    "SD035",
+    "SD036",
+    "SD045",
+    "SD046",
+    "SD047",
+    "SD048"
+  ],
+  "mismatches": [
+    {
+      "id": "SD001",
+      "extra": [
+        {
+          "nodes": [
+            "wp:en:50965028",
+            "mention:7cac939a4a4a1c822311634e"
+          ],
+          "relationships": [
+            "edge:c0f4b53170c2bde2499d16f1"
+          ],
+          "uncertain": false
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "SD042",
+      "extra": [
+        {
+          "nodes": [
+            "wp:en:50965028",
+            "mention:7cac939a4a4a1c822311634e"
+          ],
+          "relationships": [
+            "edge:c0f4b53170c2bde2499d16f1"
+          ],
+          "uncertain": false
+        }
+      ],
+      "missing": []
+    }
+  ]
+}

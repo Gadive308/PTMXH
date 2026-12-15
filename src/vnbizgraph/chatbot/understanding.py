@@ -18,23 +18,23 @@ Metric = Literal["pagerank", "degree", "clustering", "average_path_length", "com
 
 # Language cues select relevant entries from the active schema, never graph facts.
 _CUES = {
-    "FOUNDED": r"sang lap|thanh lap|khoi lap|founder",
-    "SUBSIDIARY_OF": r"cong t[yi] (?:me|con)|subsidiary",
-    "OWNS": r"so huu|co dong|nam giu co phan",
-    "CEO_OF": r"(?<!pho )tong giam doc|(?<!deputy )ceo",
-    "DEPUTY_CEO_OF": r"pho tong giam doc|deputy ceo",
+    **forms.PREDICATES,
+    "FOUNDED": forms.PREDICATES["FOUNDED"] + r"|founder",
+    "SUBSIDIARY_OF": forms.PREDICATES["SUBSIDIARY_OF"] + r"|cong t[yi] (?:me|con)|subsidiary",
+    "OWNS": forms.PREDICATES["OWNS"] + r"|co dong",
+    "CEO_OF": r"(?<!pho )(?:tong giam doc|tgd)|(?<!deputy )(?<!pho )ceo",
+    "DEPUTY_CEO_OF": r"pho (?:tong giam doc|tgd|ceo)|deputy ceo",
     "CHAIRPERSON_OF": r"(?<!pho )chu tich", "VICE_CHAIRPERSON_OF": r"pho chu tich",
-    "BOARD_MEMBER_OF": r"(?:thanh vien|uy vien|(?:ngoi|tham gia|giu ghe)(?: trong| tai)?) (?:hdqt|hoi dong quan tri)",
+    "BOARD_MEMBER_OF": r"(?:(?:thanh vien|uy vien)(?: cua)?|(?:ngoi|tham gia|giu ghe)(?: trong| tai)?) (?:hdqt|hoi dong quan tri)",
     "CFO_OF": r"cfo|giam doc tai chinh", "COO_OF": r"coo|giam doc van hanh",
     "DIRECTOR_OF": r"(?<!tong )(?<!pho )giam doc(?! tai chinh| van hanh)",
-    "ACQUIRED": r"mua lai(?! co phan)|thau tom", "MERGED_INTO": r"sap nhap",
-    "ACQUIRED_STAKE_IN": r"mua co phan|mua lai co phan", "DIVESTED": r"thoai von",
-    "MEMBER_COMPANY_OF": r"cong t[yi] thanh vien", "CODESHARES_WITH": r"lien danh chuyen bay",
-    "LISTED_ON": r"niem yet", "APPOINTED": r"bo nhiem", "PRESIDENT_OF": r"president",
+    "MEMBER_COMPANY_OF": forms.PREDICATES["MEMBER_COMPANY_OF"] + r"|cong t[yi] thanh vien",
+    "CODESHARES_WITH": r"lien danh chuyen bay|(?:dung|su dung) chung ma chuyen bay|codeshare",
+    "APPOINTED": r"bo nhiem", "PRESIDENT_OF": r"president",
     "DISMISSED": r"mien nhiem", "RESIGNED_FROM": r"tu nhiem|tu chuc",
 }
 
-_METRICS = {"pagerank": r"page\s*rank", "degree": r"degree|nhieu ket noi|bac (?:cua (?:nut|dinh)|nut|dinh|vao|ra|trung binh|ket noi|cao nhat|thap nhat)|(?:nut|dinh) co bac",
+_METRICS = {"pagerank": r"page\s*rank", "degree": r"degree|tong bac|(?:lang gieng|hang xom) (?:khac nhau|phan biet)|nhieu ket noi|bac (?:cua (?:nut|dinh)|nut|dinh|vao|ra|trung binh|ket noi|cao nhat|thap nhat)|(?:nut|dinh) co bac",
             "clustering": r"gom cum|phan cum|clustering", "average_path_length": r"(?:do dai|duong di|khoang cach).*trung binh|trung binh.*(?:duong di ngan nhat|khoang cach)|average (?:shortest )?path length",
             "components": r"thanh phan lien thong", "small_world": r"the gioi nho|small[- ]world",
             "community": r"cong dong|community|louvain", "k_core": r"loi (?:cua )?mang|k[- ]core",
@@ -42,6 +42,26 @@ _METRICS = {"pagerank": r"page\s*rank", "degree": r"degree|nhieu ket noi|bac (?:
 
 
 _fold = forms.fold
+
+
+def relationship_cues(folded, relationship_types):
+    return {t for t in relationship_types
+            if re.search(r"\b(?:" + _CUES.get(t, re.escape(_fold(t))) + r")\b", folded)}
+
+
+def _degree_definition(wording):
+    incoming = bool(re.search(r"\b(?:bac vao|in[ -]degree)\b", wording))
+    outgoing = bool(re.search(r"\b(?:bac ra|out[ -]degree)\b", wording))
+    total = bool(re.search(r"\b(?:tong bac|total degree|bac vao (?:cong|\+) (?:bac )?ra|"
+                           r"bac ra (?:cong|\+) (?:bac )?vao)\b", wording))
+    distinct = bool(re.search(r"\b(?:lang gieng|hang xom) (?:khac nhau|phan biet)\b", wording))
+    if distinct:
+        return None if total or incoming or outgoing else "distinct_neighbors"
+    if total:
+        return "in_degree + out_degree"
+    if incoming != outgoing:
+        return "in_degree" if incoming else "out_degree"
+    return None
 
 
 def _analytics_request(wording, hints):
@@ -105,12 +125,18 @@ class ContextReference(Fields):
 
 
 class Interpretation(_Draft):
+    degree_definition: Literal["in_degree + out_degree", "distinct_neighbors", "in_degree", "out_degree"] | None = None
     asks_existence: bool = False
     shared: Literal["founder", "founded_organization", "affiliation"] | None = None
     discover_neighbors: bool = False
     context_references: list[ContextReference] = Field(default_factory=list)
     @model_validator(mode="after")
     def consistent(self):
+        if self.degree_definition and ("degree" not in self.analytics or self.intent not in ("network_metrics", "ranking")):
+            raise ValueError("Degree definition requires a degree analysis")
+        if self.intent == "entity_info" and (self.hops or self.relationship_hints or self.analytics
+                                            or self.aggregation != "none" or self.ranking != "none"):
+            raise ValueError("An entity lookup cannot carry traversal or measurement constraints")
         if self.intent == "direct_relationship" and self.hops != 1:
             raise ValueError("A direct relationship needs one hop")
         if self.intent == "multi_hop" and (self.hops or 0) < 2:
@@ -121,6 +147,8 @@ class Interpretation(_Draft):
             raise ValueError("Missing clarification")
         if self.intent == "aggregation" and self.aggregation == "none":
             raise ValueError("Missing aggregation")
+        if self.intent in ("direct_relationship", "multi_hop") and self.aggregation != "none":
+            raise ValueError("Relationship traversal cannot carry an aggregate")
         if self.intent == "ranking" and self.ranking == "none":
             raise ValueError("Missing ranking direction")
         if self.intent in ("community", "network_core", "network_metrics") and not self.analytics:
@@ -131,6 +159,14 @@ class Interpretation(_Draft):
             raise ValueError("Core analysis needs the k_core metric")
         if (self.temporal.mode == "unspecified") != (self.temporal.phrase is None):
             raise ValueError("Temporal constraints require a source phrase")
+        if self.temporal.phrase:
+            # Interpretation can also be deserialized without the original draft.
+            # A broad status must not carry an ordinal, placeholder or narrower date.
+            phrase = _fold(self.temporal.phrase)
+            # The following verb was required when extracting "đang" from a full question.
+            ongoing = self.temporal.mode == "current" and phrase in ("dang", "van dang")
+            if not ongoing and _temporal(self.temporal.phrase, {"mode": "unspecified", "phrase": None}) != self.temporal.model_dump():
+                raise ValueError("Temporal mode does not represent the whole source span")
         if self.intent == "out_of_scope" and (self.mentions or self.relationship_hints or self.analytics
                 or self.hops or self.aggregation != "none" or self.ranking != "none" or self.limit is not None):
             raise ValueError("Unsupported question carries graph requirements")
@@ -169,23 +205,104 @@ def _source_span(question: str, phrase: str) -> str:
     raise ValueError("Mention or time phrase is absent from the question")
 
 
-def _temporal(question, proposed):
-    folded = _fold(question)
+def _temporal(question, proposed, names=()):
+    folded = forms.mask_names(_fold(question), names)
+    # Don't turn part of a date into a simple year filter.
+    if re.search(r"\b(?:dau|cuoi|giua) nam \d{4}\b|\b\d{1,2}[/.-]\d{4}\b", folded):
+        raise ValueError("Unsupported sub-year constraint")
     for mode, pattern in (("range", r"(?:tu )?(?:nam )?\d{4}\s*(?:den|[-–])\s*(?:nam )?\d{4}"),
                           ("before", r"truoc (?:nam )?\d{4}"), ("after", r"sau (?:nam )?\d{4}"),
                           ("since", r"tu (?:nam )?\d{4}"), ("until", r"den (?:nam )?\d{4}"),
-                          ("as_of", r"(?:nam|vao|tai) \d{4}"), ("current", r"hien nay|hien tai|duong nhiem|bay gio|"
+                          ("as_of", r"(?:nam|(?:vao|tai)(?: nam)?) \d{4}"), ("current", r"hien nay|hien tai|duong nhiem|bay gio|"
                            r"(?:van )?dang(?=\s+(?:la|giu|lam|dieu hanh|lanh dao|so huu|quan ly|nam giu|tai nhiem)\b)"),
-                          ("historical", r"truoc day|da tung|tung")):
+                          ("historical", r"(?:trong )?qua khu|truoc day|da tung|tung")):
         match = re.search(r"\b(?:" + pattern + r")\b", folded)
         if match:
+            if mode == "range":
+                start, end = re.findall(r"\d{4}", match[0])
+                if start > end:
+                    raise ValueError("Reversed year range")
             return {"mode": mode, "phrase": _source_span(question, match[0])}
+    year = re.search(r"\b\d{4}\b", folded)
+    if year and not re.search(r"(?:thap nien|thap ky|the ky|[/.-])\s*$", folded[:year.start()]):
+        return {"mode": "as_of", "phrase": year[0]}
     phrase = proposed["phrase"]
-    if proposed["mode"] != "unspecified" and phrase:
+    absent = {"mode": "unspecified", "phrase": None}
+    if phrase:
+        if _fold(phrase) in {"khong co", "none", "null"}:
+            if forms.unresolved_time(folded, (), absent) or not forms.plain_relation(folded, _CUES.values()):
+                raise ValueError("Unresolved time constraint")
+            return absent
         span = _source_span(question, phrase)
-        if re.search(r"\b(?:\d{4}|ngay|thang|nam|quy|tuan|hom|truoc|sau|nay|xua|cuu|duong nhiem)\b", _fold(span)):
-            return {"mode": proposed["mode"], "phrase": span}
-    return {"mode": "unspecified", "phrase": None}
+        if re.search(r"\b(?:ngay|thang|nam|quy|tuan|hom|truoc|sau|nay|xua|cuu|duong nhiem)\b", _fold(span)):
+            raise ValueError("Unsupported time phrase")
+    return absent
+
+
+def temporal_from_source(question, names, temporal):
+    """Reconcile an independently supplied Interpretation before planning."""
+    try:
+        source = _temporal(question, {"mode": "unspecified", "phrase": None}, names)
+    except ValueError:
+        return None
+    if forms.unresolved_time(_fold(question), names, source):
+        return None
+    if temporal.mode != "unspecified" and source != temporal.model_dump():
+        return None
+    return Temporal.model_validate(source)
+
+
+def _refine_relation(values, wording, hints, schema):
+    """Keep the operation separate from the number and type of traversal steps."""
+    names = [m["text"] for m in values["mentions"]]
+    surface = forms.mask_names(wording, names)
+    if not hints and len(names) == 1 and (choice := forms.management_question(surface)):
+        values.update(intent="ambiguous", clarification=choice, aggregation="none",
+                      expected_label=None, hops=None, relationship_hints=[])
+        return
+    if not hints or not names or forms.path_count(surface):
+        return
+    chain = forms.company_chain(wording, names, hints)
+    depth = len(chain) + len(hints.difference(rel for rel, _ in chain)) if chain else 1
+    intent = values["intent"]
+    # Only reconcile a mistaken lookup label when the draft and current source
+    # agree on one explicit predicate outside the name and one traversal step.
+    lookup_conflict = (intent == "entity_info" and len(names) == len(hints) == 1 and values["hops"] == 1
+                       and set(values["relationship_hints"]) == relationship_cues(surface, hints) == hints)
+    if not lookup_conflict and intent not in ("direct_relationship", "multi_hop", "aggregation") and not (
+            intent == "path_search" and depth > 1 and "duong" not in surface):
+        return
+    if values["aggregation"] not in ("none", "count"):
+        return
+    count = forms.wants_count(surface)
+    label = forms.requested_label(surface)
+    listing = label or re.search(r"\b(?:liet ke|danh sach|nhung|cac)\b", surface)
+    if len(names) == 1 and (len(hints) == 1 or chain):
+        if label and schema.has_label(label):
+            values["expected_label"] = label
+        elif (count or listing) and len(hints) == 1:
+            # Infer the requested side only if the schema makes it unique.
+            anchor = values["mentions"][0]["label"]
+            ends = {kind for source, _, target in schema.patterns_for(next(iter(hints)))
+                    for start, end in ((source, target), (target, source)) if anchor in start
+                    for kind in end if kind != "VNBusinessEntity"}
+            if len(ends) == 1:
+                values["expected_label"] = ends.pop()
+    if len(hints) > 1 and not chain:
+        return
+    if depth > 4:
+        values.update(intent="ambiguous", clarification="Vui lòng giới hạn chuỗi quan hệ trong 4 bước.",
+                      aggregation="none", hops=None)
+        return
+    if count:
+        values.update(intent="aggregation", aggregation="count")
+    elif listing or depth > 1:
+        values.update(intent="multi_hop" if depth > 1 else "direct_relationship", aggregation="none")
+    elif values["aggregation"] == "count" and intent != "aggregation":
+        values.update(intent="ambiguous", aggregation="none", clarification="Bạn muốn liệt kê hay đếm kết quả?")
+        return
+    if depth > 1 or count or listing:
+        values.update(hops=depth, relationship_hints=sorted(hints))
 
 
 class QuestionUnderstanding:
@@ -199,10 +316,11 @@ class QuestionUnderstanding:
         self.mention_type = create_model("NamedMention", __base__=Mention, label=(label | None, None))
         self.label_type = label
 
-    def interpret(self, question: str) -> Interpretation:
+    def interpret(self, question: str, *, prepare_prompt=None) -> Interpretation:
         question = unicodedata.normalize("NFC", question).strip()
         if len(question) > 2000:
             raise ValueError("Question exceeds 2000 characters")
+        question = " ".join(question.split())
         refs = forms.references(question)
         if not question or refs:
             reason = ("Bạn đang nói đến ai hoặc tổ chức nào khi dùng “" + refs[0]["text"] +
@@ -212,8 +330,7 @@ class QuestionUnderstanding:
                                   aggregation="none", ranking="none", analytics=[], clarification=reason,
                                   context_references=refs)
         folded = _fold(question)
-        hints = {t for t in self.schema.relationship_types
-                 if re.search(r"\b(?:" + _CUES.get(t, re.escape(_fold(t))) + r")\b", folded)}
+        hints = relationship_cues(folded, self.schema.relationship_types)
         vocabulary = [{"from": p["from"], "to": p["to"], "types": sorted(hints.intersection(p["types"]))}
                       for p in self.patterns if hints.intersection(p["types"])]
         allowed_hints = list[Literal[tuple(sorted(hints))]] if hints else list[str]
@@ -243,6 +360,8 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
         prompt += "\nMẫu quan hệ liên quan: " + json.dumps(vocabulary, ensure_ascii=False)
         prompt += "\nCâu hỏi: " + json.dumps(question, ensure_ascii=False)
         try:
+            if prepare_prompt:
+                prompt = prepare_prompt(prompt)
             draft = self.model.generate_json(prompt, draft_type)
             values = draft_type.model_validate(draft.model_dump() if isinstance(draft, BaseModel) else draft).model_dump()
             if not hints and not metrics and values["intent"] != "out_of_scope":
@@ -277,7 +396,8 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                 values["expected_label"] = None
             generic = {"ai", "nhung ai", "nguoi nao", "ong ay", "ba ay", "nguoi do", "nguoi nay", "ho", "cong ty", "cong ti", "cong ty do", "cong ti do",
                        "doanh nghiep", "to chuc", "pagerank", "hdqt", "hoi dong quan tri", "k-core"}
-            role_or_date = r"(?:" + "|".join(_CUES.values()) + r")(?: hdqt| hoi dong quan tri)?|(?:nam )?\d{4}"
+            role_or_date = r"(?:" + "|".join(_CUES.values()) + r")(?: hdqt| hoi dong (?:quan tri|thanh vien))?|(?:nam )?\d{4}"
+            generic.update(("ngan hang", "tap doan", "don vi", "hang", "ca nhan", "so giao dich", "doi tac"))
             quoted = {_fold(x) for x in re.findall(r'["“«]([^"”»]+)["”»]', question)}
             if analytic_intent:
                 descriptor = r"(?:(?:toan bo|toan) )?(?:mang|do thi)(?: (?:luoi|quan he|doanh nghiep|doanh nhan|nay))*"
@@ -287,7 +407,8 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
             values["mentions"] = [m for m in values["mentions"] if (_fold(m["text"]) not in generic or _fold(m["text"]) in quoted)
                                   and not re.fullmatch(role_or_date, _fold(m["text"]))]
             for mention in values["mentions"]:
-                mention["text"] = _source_span(question, mention["text"])
+                span = _source_span(question, mention["text"])
+                mention["text"] = span if _fold(span) in quoted else forms.named_span(span)
             values["relationship_hints"] = sorted(set(values["relationship_hints"]))
             if values["intent"] in ("direct_relationship", "aggregation") and len(hints) == 1:
                 values["relationship_hints"] = sorted(hints)
@@ -302,23 +423,22 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                         break
                 if re.search(r"\bcong dong nao\b", folded):
                     values["expected_label"] = None
-            if values["clarification"] in ("none", "null", ""):
+            if values["clarification"] and _fold(values["clarification"]) in ("none", "null", "khong", "khong co"):
                 values["clarification"] = None
             if values["intent"] == "ranking":
                 if re.search(r"cao nhat|giam dan|nhieu nhat", folded):
                     values["ranking"] = "descending"
                 elif re.search(r"thap nhat|tang dan|it nhat", folded):
                     values["ranking"] = "ascending"
-                limit = re.search(r"\b(?:top|xep hang|danh sach)\s+(\d+)\b", folded)
+                limit = re.search(r"\b(?:top|xep(?: hang)?|danh sach)\s+(\d+)\b", folded)
                 if limit:
                     values["limit"] = int(limit[1])
             if values["limit"] is not None and not re.search(r"\b"+str(values["limit"])+r"\b", folded):
                 raise ValueError("Unsupported numeric limit")
-            if (values["intent"] in ("direct_relationship", "multi_hop") and "SUBSIDIARY_OF" in hints
-                    and len(hints) > 1 and re.search(r"\bcong t[yi] (?:me|con) cua\b", folded)):
-                values.update(intent="multi_hop", hops=max(2, values["hops"] or 0), relationship_hints=sorted(hints))
-            values["temporal"] = _temporal(question, values["temporal"])
+            if not analytic_intent:
+                _refine_relation(values, folded, hints, self.schema)
             names = [m["text"] for m in values["mentions"]]
+            values["temporal"] = _temporal(question, values["temporal"], names)
             shared = forms.shared_question(folded, names)
             discovery = forms.discovery_depth(folded, names)
             if shared:
@@ -330,8 +450,6 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                               relationship_hints=[], aggregation="none", clarification=None,
                               expected_label="Person" if re.search(r"\b(?:ai|nhung nguoi nao) (?:trong |qua |toi da |\d)", folded)
                               else "Organization" if "nhung to chuc nao" in folded else None)
-            if forms.has_unparsed_past_time(folded, names, values["temporal"]):
-                values["clarification"] = "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?"
             if not hints and len(names) == 2 and forms.connection_question(folded, names):
                 depth = forms.depth_in(folded)
                 values.update(intent="path_search", expected_label=None, hops=depth if depth and depth<=4 else None,
@@ -347,6 +465,13 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                 values.update(asks_existence=True, expected_label=None)
                 if len(values["mentions"]) != 2:
                     values["clarification"] = "Cần xác định hai thực thể của quan hệ."
+            # Final guards run after every refinement that can reset clarification.
+            if values["intent"] in ("ranking", "network_metrics") and "degree" in metrics:
+                values["degree_definition"] = _degree_definition(folded)
+                if not values["degree_definition"]:
+                    values["clarification"] = "Bạn muốn tính bậc vào, bậc ra, tổng bậc hay số láng giềng khác nhau?"
+            if forms.unresolved_time(folded, names, values["temporal"]):
+                values["clarification"] = "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?"
             try:
                 request = Interpretation.model_validate(values)
             except ValueError:

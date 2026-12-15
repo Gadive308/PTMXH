@@ -5,7 +5,7 @@ import pytest
 from test_chatbot_orchestrator import core, draft
 from vnbizgraph.chatbot.contracts import SessionEntity, SessionTurn
 from vnbizgraph.chatbot.service import ChatbotService
-from vnbizgraph.chatbot.session import BoundedSessionMemory, SessionResolver
+from vnbizgraph.chatbot.session import BoundedSessionMemory, SessionResolver, related_history
 from vnbizgraph.chatbot.understanding import Temporal
 
 
@@ -46,13 +46,32 @@ def test_bounded_sessions_reset_and_fresh_retrieval(core):
     assert next_turn.resolved_question == "ABC là gì?" and next_turn.answer.status == "empty"
     assert not next_turn.graph.nodes and graph._read.call_count == 2
     assert first.answer.text not in model.generate_json.call_args.args[0]
+    assert "ABC là tổ chức nào?" in model.generate_json.call_args.args[0]
     model.generate_json.return_value = draft("entity_info", ["Jan Baker"])
     assert service.ask("one", "Còn Jan Baker thì sao?").resolved_question == "Jan Baker là gì?"
+    assert "ABC" not in model.generate_json.call_args.args[0]
     assert len(service.memory.recent("one", limit=100)) == 2
     service.reset("one")
     assert not service.memory.recent("one", limit=2)
     assert service.ask("one", "Người đó là ai?").answer.status == "missing_reference"
     json.dumps(next_turn.to_dict())
+
+
+def test_bound_history_stops_at_topic_time_and_uncertainty_boundaries():
+    from dataclasses import replace
+    e = SessionEntity("abc", "ABC", ("Organization",))
+    turn = SessionTurn("ABC là gì?", ("abc",), (), None, "entity_info", (e,))
+    ref = SessionResolver().resolve("Công ty đó do ai sáng lập?", (turn,))
+    for gap in (replace(turn, incomplete=True), replace(turn, entities=()),
+                replace(turn, temporal=Temporal(mode="as_of", phrase="năm 2020"))):
+        history = (replace(turn, question="cũ"), gap, turn, turn)
+        rows = related_history(history, ref, ())
+        assert len(rows) == 1 and json.loads(rows[0])["question"] == turn.question
+        assert set(json.loads(rows[0])) == {"question", "entities"}
+        assert not related_history(history, SessionResolver().resolve("ABC là ai?", history), ())
+        assert not related_history(history, ref, ("FOUNDED",))
+        same = replace(turn, relationship_hints=("FOUNDED",), hops=1)
+        assert json.loads(related_history((same,), ref, ("FOUNDED",))[0])["relations"] == ["FOUNDED"]
 
 
 def test_ambiguous_partial_and_plural_references():

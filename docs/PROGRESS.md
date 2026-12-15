@@ -775,3 +775,21 @@ The final manifest supersedes the previous release manifest.
 
 Fresh Windows installation and local runtime paths containing Unicode characters after the launcher hotfix remain unverified.
 
+## 15/12/2026 — VN BizGraph v2.0 · Question Understanding
+
+**CONDITIONAL PASS** trên tập phát triển khóa 48 ca. Đã sửa cách hiểu quan hệ tiếng Việt, phân biệt đếm và liệt kê, tên riêng, thời gian, đại từ, câu làm rõ và đường nhiều bước có loại lặp. Planner và compiler hỗ trợ chiều đối xứng có kiểm tra riêng cho CODESHARES_WITH. Không đổi dữ liệu, schema Neo4j, analytics, provider, frontend hoặc release.
+
+- Trên cùng snapshot 8.2.1 và cấu hình Qwen, khớp đủ ngữ nghĩa tăng 22 → 45/48, truy xuất hoặc dừng đúng 23 → 46/48 và đầu cuối 18 → 41/48. Không mất ca từng đạt đầu cuối. Trung vị 5,31 → 6,14 giây. Số request hiểu / sinh câu là 48 / 16 → 49 / 38.
+- Live ổn định 4 → 21/21 ở bản sửa đầu. Phát lại 24 draft qua mã cuối giữ nguyên 21/21 cách hiểu lượt cuối. Hồi quy live 514/514 trước các chỉnh sửa sau. Mã cuối đạt 450 ngoại tuyến, 73 live không bật trong lần đó, 35/35 kiểm thử tập trung. Evaluator lịch sử 29/29 trên tệp đúng hash.
+- Hai đối chứng Emotiv khác snapshot nên evaluator once trả mã 2, giữ đủ hai dòng lỗi và chạy riêng hai chẩn đoán. Bốn câu còn chờ duyệt diễn đạt, một định nghĩa tổng bậc chưa quan sát được. Chưa có holdout độc lập đã khóa. Dừng tại đánh giá và sửa Question Understanding.
+
+[Báo cáo kỹ thuật, danh mục tệp và lệnh kiểm tra](SEMANTIC_V2_MILESTONE.md) · [Baseline](../results/semantic_v2_baseline.json) · [Bản cuối](../results/semantic_v2_revised.json) · [So sánh](../results/semantic_v2_revised_comparison.json)
+
+## 15/12/2026 — Nghiệm thu cuối Question Understanding trên 16K
+
+**Đạt kỹ thuật trong phạm vi đã kiểm tra. Holdout độc lập còn chờ.** Sửa mất điều kiện thời gian, xung đột giữa tra cứu hồ sơ và duyệt quan hệ, đổi phạm vi theo lượt và hợp đồng bậc. Giữ nguyên model, dữ liệu, analytics, API và Answer Generation.
+
+- Backend 599/599, gồm 74 live, không bỏ qua. Evaluator lịch sử 29/29 trên năm tệp đúng SHA-256. Snapshot hiện hành 2.640 nút, 2.731 quan hệ, 260 cộng đồng khớp trước và sau khi đo.
+- Development khóa 48 ca giữ 45 khớp đủ ngữ nghĩa, 46 truy xuất hoặc dừng đúng, 42 đầu cuối. Không thực thi kế hoạch sai trong lượt đo. Giữ nguyên hai đối chứng Emotiv lệch snapshot, một thiếu trường ở adapter chấm và ba câu cần duyệt diễn đạt. Chưa có bộ 32 ca độc lập được khóa.
+- [Báo cáo và danh mục tệp](QU_FINAL_ACCEPTANCE.md) · [Hợp đồng tích hợp](QU_INTEGRATION_CONTRACT.md) · [Số liệu](../results/qu_verified_metrics.json) · [Hồi quy](../results/qu_verified_backend.xml). Dừng tại nghiệm thu, chưa tích hợp hay phát hành.
+

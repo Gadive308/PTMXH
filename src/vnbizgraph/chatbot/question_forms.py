@@ -18,6 +18,73 @@ _DETERMINER = r"(?:mot|cac|nhung)"
 _INDEFINITE_ORG = rf"(?:{_DETERMINER} {_ORG}|(?:{_DETERMINER} )?{_ORG} (?:khac|bat ky|bat ki|nao do))"
 _OWNERSHIP_ROLE = rf"(?:{_ORG} (?:la|dong vai tro) )?cong t[yi] (me|con)"
 
+# Shared by schema selection and voice analysis. A predicate alone does not
+# establish which end of an Organization -> Organization edge is the anchor.
+PREDICATES = {
+    "ACQUIRED": r"mua lai(?! co phan)|thau tom",
+    "ACQUIRED_STAKE_IN": r"mua (?:lai )?co phan",
+    "DIVESTED": r"(?:thoai|rut) von",
+    "MERGED_INTO": r"sap nhap",
+    "LISTED_ON": r"niem yet",
+    "FOUNDED": r"sang lap|thanh lap|khoi lap",
+    "OWNS": r"so huu|nam (?:giu )?(?:co phan|von)|co phan von",
+    "MEMBER_COMPANY_OF": r"(?<!hoi dong )(?:cong t[yi] |don vi )?thanh vien cua(?! (?:hdqt|hoi dong))",
+    "SUBSIDIARY_OF": r"truc thuoc(?= (?:cong t[yi]|tap doan|doanh nghiep|to chuc))",
+}
+
+PARENT_OR_MANAGER = "Bạn muốn hỏi về công ty mẹ hay cá nhân điều hành?"
+MANAGEMENT_ROLE = "Bạn muốn hỏi về CEO hay chủ tịch HĐQT?"
+
+
+def management_question(wording):
+    if re.search(r"\b(?:quan ly|lanh dao|dieu hanh)\b", wording) and re.search(r"\bai\b", wording):
+        return PARENT_OR_MANAGER if "truc thuoc" in wording else MANAGEMENT_ROLE
+    return None
+
+
+def company_chain(wording, names, hints):
+    """Walk nested possessives inside out, keeping repetitions and mixed roles."""
+    if len(names) != 1 or "SUBSIDIARY_OF" not in hints:
+        return ()
+    text = mask_names(wording, names)
+    match = re.search(r"\b((?:cong t[yi] (?:me|con) cua )+)(?:" + _ORG + r" do )?@", text)
+    if not match:
+        return ()
+    steps = []
+    if match[0].endswith(" do @"):
+        # The named agent first reaches the company described by the verb.
+        verbs = [rel for rel, cue in PREDICATES.items() if rel in hints and rel != "SUBSIDIARY_OF"
+                 and re.match(r" (?:da )?(?:" + cue + r")\b", text[match.end():])]
+        if len(verbs) != 1:
+            return ()
+        steps.append((verbs[0], "outgoing"))
+    roles = re.findall(r"cong t[yi] (me|con) cua", match[1])
+    steps.extend(("SUBSIDIARY_OF", "outgoing" if role == "me" else "incoming") for role in reversed(roles))
+    return tuple(steps)
+
+
+def wants_count(wording):
+    return bool(re.search(r"\b(?:" + _COUNT + r"|may (?=nguoi|cong t[yi]|doanh nghiep|to chuc|doi tac|thanh vien))\b", wording))
+
+
+def requested_label(wording):
+    if re.search(r"\b(?:ai|(?:ca nhan|nguoi|doanh nhan) nao|(?:bao nhieu|may) (?:nguoi|ca nhan))\b", wording):
+        return "Person"
+    if re.search(r"\b(?:ngan hang|tap doan|don vi|doanh nghiep|to chuc|cong t[yi]|hang|so giao dich) nao\b", wording):
+        return "Organization"
+    return None
+
+
+def named_span(span):
+    """Remove a lowercase classifier before a proper name, not a legal form."""
+    prefix = re.match(r"(?:doanh nghiep|to chuc|ca nhan|ong|ba) ", fold(span))
+    if not prefix or not span[:prefix.end()].islower():
+        return span
+    name = span[prefix.end():]
+    if not name[:1].isupper() or re.match(r"(?:tu nhan|nha nuoc|co phan|tnhh)\b", fold(name)):
+        return span
+    return name
+
 
 def population(question, labels, cues):
     """Parse a complete global count; an extra name or modifier prevents a match."""
@@ -54,6 +121,11 @@ def references(question):
     result = []
     for match in re.finditer(pattern, wording):
         original = question[match.start():match.end()]
+        # "do <agent> <verb>" introduces a relative clause, unlike "đó".
+        if match[0].endswith(" do") and original.casefold().endswith(" do") and re.match(
+                r" (?!(?:da|dang|tung|se|co|la) )(?:\w+ ){1,8}(?:sang lap|thanh lap|so huu|mua lai)\b",
+                wording[match.end():]):
+            continue
         # Distinguish Vietnamese họ from the surname Hồ and from Họ in a full name.
         if match[0] == "ho" and original.casefold() not in ("họ", "ho"):
             continue
@@ -79,7 +151,7 @@ def shared_question(wording, names):
     """Only recognize a complete shared-neighbour question with two named endpoints."""
     if len(names) != 2:
         return None
-    text = _mask_names(wording, names).strip(" ?.!")
+    text = mask_names(wording, names).strip(" ?.!")
     pair = r"(?:ca )?@ (?:va|voi) @"
     if re.fullmatch(r"(?:ai (?:da |tung )?(?:cung )?(?:sang lap|thanh lap) " + pair
                     + r"|(?:ai la )?(?:nha|nguoi) sang lap chung cua " + pair
@@ -95,7 +167,7 @@ def shared_question(wording, names):
 def discovery_depth(wording, names):
     if len(names) != 1:
         return None
-    text = _mask_names(wording, names).strip(" ?.!")
+    text = mask_names(wording, names).strip(" ?.!")
     if re.fullmatch(r"(?:@ (?:co lien he|lien quan|ket noi) (?:den |voi )?(?:ai|nhung (?:thuc the|to chuc|nguoi) nao)"
                     r"|(?:tim|kham pha) (?:cac )?(?:moi )?(?:quan he|lien ket) (?:tu|cua) @)"
                     r" (?:trong |qua )?(?:toi da )?" + _DEPTH.pattern, text):
@@ -119,7 +191,7 @@ def depth_in(wording):
     return 1 if re.search(r"\btruc tiep\b", wording) else None
 
 
-def _mask_names(wording, mentions):
+def mask_names(wording, mentions):
     for name in sorted(mentions, key=len, reverse=True):
         wording = re.sub(r"(?<!\w)" + re.escape(fold(name)) + r"(?!\w)", "@", wording)
     return wording
@@ -131,28 +203,62 @@ def identity_subject(wording, mentions):
     query = (r"(?:(?:hay )?cho (?:toi )?biet )?(?:(?:to chuc|cong t[yi]|doanh nghiep) )?@ la "
              r"(?:ai|gi|(?:to chuc|doanh nghiep|cong t[yi]|nguoi|doanh nhan) nao)" + _PLACE)
     for mention in mentions:
-        if re.fullmatch(query, _mask_names(wording, [mention["text"]])):
+        masked = mask_names(wording, [mention["text"]])
+        if re.fullmatch(query, masked) or re.fullmatch(
+                r"(?:(?:hay )?cho (?:toi |minh )?biet |xem |tim )?(?:thong tin|ho so) (?:ve |cua )?@", masked):
             return mention
     return None
 
 
-def has_unparsed_past_time(wording, mentions, temporal):
-    # A past marker cannot discard a second, narrower date requirement.
-    residual = _mask_names(wording, mentions)
-    if not re.search(r"\b(?:tung|truoc day)\b", residual):
+_TIME_UNIT = r"(?:nam|thang|ngay|quy|tuan|hoc ky|nhiem ky)"
+_TIME_REMAINDER = re.compile(
+    # Ordering is independent of the year filter. Neither LIMIT nor "historical" implements it.
+    r"\b(?:(?:gan|moi|som|muon|tre) nhat|dau tien|(?:lan|dot) (?:dau|cuoi)|(?:sau|cuoi) cung|"
+    # A second period, a finer date, or an incomplete interval.
+    r"\d{4}|thap (?:nien|ky)|the ky|\d{1,2}[/.-]\d{1,2}|quy [iv]+|mua (?:xuan|he|thu|dong)|"
+    r"(?:dau|cuoi|giua|nua) " + _TIME_UNIT + r"|den het|giai doan|nhiem ky|thoi diem|"
+    + _TIME_UNIT + r" (?:\d+|nay|kia|truoc|ngoai|qua|nao|sau|gan|vua|toi|ke tiep)|"
+    r"(?:\d+|mot|hai|ba|vai|nhieu) " + _TIME_UNIT + r"|"
+    # Relative or deictic time has no implicit calendar conversion in the query contract.
+    r"(?:hom|sang|chieu|toi|luc|thoi|khi|dao) (?:qua|nay|kia|do|ay|nao|no)|"
+    r"(?:gan|moi|truoc) day|cach day|(?:vua|moi|thoi gian) (?:qua|roi)|"
+    r"(?:vao|trong|sau|truoc) (?:dip|mua|ky|dot|luc|thoi)|(?:trong )?vong \d+|"
+    r"(?:truoc|sau) (?:do|kia|nay|khi)|tu khi|ke tu|cho den|sap toi|ngay nay|"
+    r"qua khu|tung|hien nay|hien tai|duong nhiem|bay gio|den nay|"
+    r"cuu (?:chu tich|ceo|tong giam doc)|hien (?:la|giu|lam|co))\b")
+
+
+def unresolved_time(wording, mentions, temporal):
+    """Detect constraints left after consuming the one supported time span."""
+    residual = mask_names(wording, mentions)
+    if temporal["phrase"]:
+        residual = re.sub(r"(?<!\w)" + re.escape(fold(temporal["phrase"])) + r"(?!\w)", " ", residual, count=1)
+    if temporal["mode"] in {"as_of", "range", "before", "after", "since", "until"}:
+        # "từng ... năm 2010" still requires the specific year.
+        residual = re.sub(r"\b(?:da )?tung\b", "", residual)
+    if temporal["mode"] == "range":
+        residual = re.sub(r"\bgiai doan\b", "", residual)
+    return bool(_TIME_REMAINDER.search(" ".join(residual.split())))
+
+
+def plain_relation(wording, predicates):
+    """Require an anchored predicate and a closed question, never a dangling modifier."""
+    text = wording.strip(" ?!.")
+    if text.count("@") != 1 or re.search(r"\d|\b(?:trong|truoc|sau|khi|luc|tu|den|dip|gan|moi|vua)\b", text):
         return False
-    if temporal["mode"] != "historical" and temporal["phrase"]:
-        residual = residual.replace(fold(temporal["phrase"]), "", 1)
-    unit = r"(?:nam|thang|ngay|quy|tuan)"
-    return bool(re.search(r"\b(?:\d{4}|thap (?:nien|ky)|the ky|hom qua|gan day|gan nhat|cach day|"
-                          + unit + r" (?:\d+|nay|kia|truoc|ngoai|qua|nao)|(?:\d+|mot|hai|ba) " + unit + r")\b",
-                          residual))
+    role = re.search(r"\b(?:" + "|".join(predicates) + r")\b", text)
+    if not role:
+        return False
+    left, right = text[:role.start()].strip(), text[role.end():].strip()
+    if left.startswith("@"):
+        return bool(requested_label(right) and re.search(r"\b(?:nao|ai)$", right))
+    return bool(requested_label(left) and re.fullmatch(r"(?:(?:cua|tai|cho|o) )?@", right))
 
 
 def connection_question(wording, mentions):
     if len(mentions) != 2:
         return False
-    text = _mask_names(wording, mentions).strip(" ?!.")
+    text = mask_names(wording, mentions).strip(" ?!.")
     text = re.sub(r"\b(?:truc tiep|(?:toi da |khong qua )?(?:\d+|mot|hai|ba|bon) buoc)\b", "", text)
     text = " ".join(text.split())
     relation = r"(?:moi )?(?:lien he|lien quan|quan he|ket noi|lien ket)"
@@ -164,7 +270,7 @@ def connection_question(wording, mentions):
 
 def supported_path_count(wording, mentions):
     """Only unrestricted, bounded trails between two named endpoints in either direction."""
-    text = _mask_names(wording, mentions).strip(" ?!.")
+    text = mask_names(wording, mentions).strip(" ?!.")
     text = _PATH_COUNT.sub("count", text, count=1)
     text = re.sub(r"\b(?:(?:trong )?(?:toi da |khong qua )?|trong )" + _DEPTH.pattern, "", text)
     return bool(re.fullmatch(r"(?:hay )?count (?:tu @ (?:den|toi) @|giua @ (?:va|voi) @)" + _PLACE,

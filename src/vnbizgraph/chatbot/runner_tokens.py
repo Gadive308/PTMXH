@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 import requests
 
 
-# Compatibility profile for the validated no-tools, two-message answer envelope.
+# Compatibility profile for the verified no-tools generation and chat envelopes.
 TEMPLATE_SHA = "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
 MODEL_DIGEST = "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
 MAX_TEXT_BYTES = 65536
@@ -22,6 +22,10 @@ class TokenizerUnavailable(ValueError):
 
 def _render(system, user):
     return f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n"
+
+
+def render_prompt(prompt):
+    return f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
 
 
 class RunnerTokens:
@@ -85,7 +89,12 @@ class RunnerTokens:
         return self.runner, blob
 
     def count(self, system, user):
-        rendered = _render(system, user)
+        return self._count_rendered(_render(system, user))
+
+    def count_prompt(self, prompt):
+        return self._count_rendered(render_prompt(prompt))
+
+    def _count_rendered(self, rendered):
         if len(rendered.encode("utf-8")) > MAX_TEXT_BYTES:
             raise TokenizerUnavailable("tokenizer input cap")
         tokens = self._request(self.runner + "/tokenize", {"content": rendered, "add_special": True,

@@ -1,0 +1,2954 @@
+{
+  "protocol_version": "1.0",
+  "split": "development",
+  "cases": [
+    {
+      "id": "SD001",
+      "category": "direct",
+      "question": "Theo đồ thị, những cá nhân nào được ghi nhận là nhà sáng lập Emotiv?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:50965028",
+            "name": "Emotiv",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "FOUNDED",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:50965028:FOUNDED",
+      "completeness": "persons with a FOUNDED edge in this snapshot"
+    },
+    {
+      "id": "SD002",
+      "category": "direct",
+      "question": "Giám đốc vận hành của Nón Sơn là ai?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:8902470",
+            "name": "Nón Sơn",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "COO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:8902470",
+              "mention:0a572d1a8c73e1718a2c063d"
+            ],
+            "relationships": [
+              "edge:acc1435ca5f90b00262cf660"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:8902470:COO_OF"
+    },
+    {
+      "id": "SD003",
+      "category": "direct",
+      "question": "Ai giữ chức CFO tại FPT Shop?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19777113",
+            "name": "FPT Shop",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "CFO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19777113",
+              "mention:876dd5579212d482f33d8a0d"
+            ],
+            "relationships": [
+              "edge:f45aa1911f64797698b0045a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19777113:CFO_OF"
+    },
+    {
+      "id": "SD004",
+      "category": "direct",
+      "question": "Liệt kê thành viên HĐQT của Tập đoàn Novaland.",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:69272336",
+            "name": "Tập đoàn Novaland",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "BOARD_MEMBER_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:69272336",
+              "mention:298581b3ba7af9445aa5bb1b"
+            ],
+            "relationships": [
+              "edge:03f79df4800e11164ea4d614"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:69272336",
+              "mention:ba8a8fdad28d5e82db056f2d"
+            ],
+            "relationships": [
+              "edge:d00891dae740af1d5b8829de"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:69272336",
+              "mention:dbe25fb9092fb54e429fb410"
+            ],
+            "relationships": [
+              "edge:15a730aebe9f41561330b147"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:69272336:BOARD_MEMBER_OF"
+    },
+    {
+      "id": "SD005",
+      "category": "direct",
+      "question": "Ai giữ chức President tại Hãng phim Phước Sang?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:16449577",
+            "name": "Hãng phim Phước Sang",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "PRESIDENT_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:16449577",
+              "mention:212e5d232bbbf62331ad8387"
+            ],
+            "relationships": [
+              "edge:72ab77dfce09d5d15b253652"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:16449577:PRESIDENT_OF"
+    },
+    {
+      "id": "SD006",
+      "category": "direct",
+      "question": "Công ty Cổ phần Sông Đà 11 niêm yết ở sở giao dịch nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:1a19400c010ad5c9575a0fec",
+            "name": "Công ty Cổ phần Sông Đà 11",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "LISTED_ON",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:1a19400c010ad5c9575a0fec",
+              "wp:vi:79580"
+            ],
+            "relationships": [
+              "edge:dfb65cbf23c3ffbcc4e5fc46"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:1a19400c010ad5c9575a0fec:LISTED_ON"
+    },
+    {
+      "id": "SD007",
+      "category": "semantic",
+      "question": "VinFast trực thuộc công ty nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:58580928",
+            "name": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:58580928",
+              "wp:en:57374624"
+            ],
+            "relationships": [
+              "edge:e198ccc907932c1339491cb2"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [
+        "synonymous wording for the specified predicate only; MEMBER_COMPANY_OF and SUBSIDIARY_OF are distinct"
+      ],
+      "group": "wp:en:58580928:SUBSIDIARY_OF"
+    },
+    {
+      "id": "SD008",
+      "category": "semantic",
+      "question": "Công ty Truyền thông Viettel được ghi nhận là đơn vị thành viên của tập đoàn nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:f186eddf5731961ff0acf4e7",
+            "name": "Công ty Truyền thông Viettel",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "MEMBER_COMPANY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:f186eddf5731961ff0acf4e7",
+              "wp:en:25568858"
+            ],
+            "relationships": [
+              "edge:2cb794f5785d19c8568dfd73"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [
+        "synonymous wording for the specified predicate only; MEMBER_COMPANY_OF and SUBSIDIARY_OF are distinct"
+      ],
+      "group": "mention:f186eddf5731961ff0acf4e7:MEMBER_COMPANY_OF"
+    },
+    {
+      "id": "SD009",
+      "category": "semantic",
+      "question": "Ai là người gây dựng Base.vn theo ghi nhận sáng lập trong đồ thị?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19955921",
+            "name": "Base.vn",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "FOUNDED",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19955921",
+              "mention:fe80ddec999db85df33ef35d"
+            ],
+            "relationships": [
+              "edge:82713e013c102d75010a7d73"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19955921:FOUNDED"
+    },
+    {
+      "id": "SD010",
+      "category": "semantic",
+      "question": "Theo cạnh mua lại trong đồ thị, FPT Software được ghi nhận đã thâu tóm đơn vị nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:49297542",
+            "name": "FPT Software",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "ACQUIRED",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null,
+        "scope_terms": [
+          "phạm vi",
+          "bộ phận",
+          "đơn vị kinh doanh",
+          "chưa xác minh phạm vi",
+          "chưa xác nhận phạm vi"
+        ]
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:49297542",
+              "mention:ff9e9ba8292d6f04934a3dd8"
+            ],
+            "relationships": [
+              "edge:9c36feffff3c611a89aa995b"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "structural_with_scope_caveat",
+      "equivalent": [],
+      "group": "wp:en:49297542:ACQUIRED"
+    },
+    {
+      "id": "SD011",
+      "category": "semantic",
+      "question": "VinES đã sáp nhập vào doanh nghiệp tiếp nhận nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19814121",
+            "name": "VinES",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "MERGED_INTO",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19814121",
+              "wp:en:58580928"
+            ],
+            "relationships": [
+              "edge:0fc9add8f5f72bf5352df765"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19814121:MERGED_INTO"
+    },
+    {
+      "id": "SD012",
+      "category": "semantic",
+      "question": "Ai có phần vốn tại SpaceSpeakers Group?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19525373",
+            "name": "SpaceSpeakers Group",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "OWNS",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19525373",
+              "wp:vi:19557717"
+            ],
+            "relationships": [
+              "edge:50f7da8b6b17ce3db57469c3"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19525373:OWNS"
+    },
+    {
+      "id": "SD013",
+      "category": "semantic",
+      "question": "Hana Bank đã bỏ vốn mua cổ phần ở ngân hàng nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:3469802",
+            "name": "Hana Bank",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "ACQUIRED_STAKE_IN",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:3469802",
+              "wp:en:15289190"
+            ],
+            "relationships": [
+              "edge:5efbfcf964147d39e81e5842"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:3469802:ACQUIRED_STAKE_IN"
+    },
+    {
+      "id": "SD014",
+      "category": "semantic",
+      "question": "Tập đoàn Xăng dầu Việt Nam đã rút vốn khỏi ngân hàng nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:21232586",
+            "name": "Tập đoàn Xăng dầu Việt Nam",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "DIVESTED",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:21232586",
+              "mention:817cf673fc22286e1068d51b"
+            ],
+            "relationships": [
+              "edge:9ff587345e1f3b06c7458d48"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:21232586:DIVESTED"
+    },
+    {
+      "id": "SD015",
+      "category": "semantic",
+      "question": "Tập đoàn FPT đã đưa ai vào chức vụ thông qua bổ nhiệm?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:47365548",
+            "name": "Tập đoàn FPT",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "APPOINTED",
+            "direction": "outgoing",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:47365548",
+              "wp:vi:1440336"
+            ],
+            "relationships": [
+              "edge:8f673e62374ac115e7378fe1"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:47365548:APPOINTED"
+    },
+    {
+      "id": "SD016",
+      "category": "semantic",
+      "question": "Pacific Airlines có thỏa thuận dùng chung mã chuyến bay với những hãng nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:375010",
+            "name": "Pacific Airlines",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "CODESHARES_WITH",
+            "direction": "both",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:375010",
+              "wp:en:25254"
+            ],
+            "relationships": [
+              "edge:a067bfd44b76ba890cec7f48"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:375010",
+              "wp:en:375019"
+            ],
+            "relationships": [
+              "edge:d6481088b87925a1d96b3500"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [
+        "either traversal orientation with original edge provenance"
+      ],
+      "group": "wp:en:375010:CODESHARES_WITH"
+    },
+    {
+      "id": "SD017",
+      "category": "direction",
+      "question": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là đơn vị nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:e3ed99e7ee1afa8f74920fd0",
+            "name": "Công ty cổ phần Đóng tàu Sông Cấm",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:e3ed99e7ee1afa8f74920fd0",
+              "wp:en:28786701"
+            ],
+            "relationships": [
+              "edge:174ee77fe4db18d336838b3c"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:e3ed99e7ee1afa8f74920fd0:SUBSIDIARY_OF"
+    },
+    {
+      "id": "SD018",
+      "category": "direction",
+      "question": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:28786701",
+            "name": "Tổng công ty Công nghiệp Tàu thủy",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "incoming",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:28786701",
+              "mention:3ac91ed647da4396646f2ece"
+            ],
+            "relationships": [
+              "edge:f46c90810c281c65e134ab74"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:28786701",
+              "mention:868111a516439dc7c50ebacb"
+            ],
+            "relationships": [
+              "edge:eb0e8345694000128343e919"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:28786701",
+              "mention:a134b334502044672a98dab7"
+            ],
+            "relationships": [
+              "edge:97b8b794825d1668feb715d4"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:28786701",
+              "mention:a25672b216f5fbdce5f382ce"
+            ],
+            "relationships": [
+              "edge:28fade13a435ffe732b111a6"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:28786701",
+              "mention:d349e33405a8f67078ec6aa8"
+            ],
+            "relationships": [
+              "edge:df1059927c1b80cffe61f933"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:28786701",
+              "mention:e3ed99e7ee1afa8f74920fd0"
+            ],
+            "relationships": [
+              "edge:174ee77fe4db18d336838b3c"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:28786701",
+              "mention:f74e3d4fd66c24ebe64d3071"
+            ],
+            "relationships": [
+              "edge:6c65109547b47d41f5eadf40"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:28786701:SUBSIDIARY_OF"
+    },
+    {
+      "id": "SD019",
+      "category": "direction",
+      "question": "Touliver nắm giữ cổ phần ở tổ chức nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19557717",
+            "name": "Touliver",
+            "label": "Person"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "OWNS",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19557717",
+              "wp:vi:19525373"
+            ],
+            "relationships": [
+              "edge:50f7da8b6b17ce3db57469c3"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19557717:OWNS"
+    },
+    {
+      "id": "SD020",
+      "category": "direction",
+      "question": "Lê Thị Thái Tần đã sáng lập tổ chức nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:6985428",
+            "name": "Lê Thị Thái Tần",
+            "label": "Person"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "FOUNDED",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:6985428",
+              "wp:en:50965028"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:6985428:FOUNDED"
+    },
+    {
+      "id": "SD021",
+      "category": "direction",
+      "question": "Ngân hàng nào được Hana Bank mua cổ phần?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:3469802",
+            "name": "Hana Bank",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "ACQUIRED_STAKE_IN",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:3469802",
+              "wp:en:15289190"
+            ],
+            "relationships": [
+              "edge:5efbfcf964147d39e81e5842"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:3469802:ACQUIRED_STAKE_IN"
+    },
+    {
+      "id": "SD022",
+      "category": "direction",
+      "question": "Công ty TNHH Đầu tư Thương mại Doji là thành viên của tập đoàn nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:8d56b1d3022ca769b642d706",
+            "name": "Công ty TNHH Đầu tư Thương mại Doji",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "MEMBER_COMPANY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:8d56b1d3022ca769b642d706",
+              "wp:vi:19793130"
+            ],
+            "relationships": [
+              "edge:b5772b27903322a9f129cd57"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:8d56b1d3022ca769b642d706:MEMBER_COMPANY_OF"
+    },
+    {
+      "id": "SD023",
+      "category": "multi_hop",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:81c5325975d513afa72ab35e",
+            "name": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "FOUNDED",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:3745b0bcdd034181920cf661"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:63e5d9d3756b88ff436d08c4"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:3d6105860411a9ee2193b889"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:c072b1e283f1cfa81709ecf7"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:9d2ac723fd5c855bf05a4420"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:89dec17f6219b7a78a403888"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "mention:c692ef251c0d35f527f2a479"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:505f39922e595f122bba2427"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595",
+              "wp:vi:19948494"
+            ],
+            "relationships": [
+              "edge:81934d9eef1cba7eab82d316",
+              "edge:1b01b4597ca5825e4f51af9b"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:81c5325975d513afa72ab35e:SUBSIDIARY_OF+FOUNDED"
+    },
+    {
+      "id": "SD024",
+      "category": "multi_hop",
+      "question": "Theo đồ thị, ai được ghi nhận giữ chức Chủ tịch Hội đồng thành viên tại công ty mẹ của Công ty TNHH MTV 319.1?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:003a0cdf852f4f46821c6e91",
+            "name": "Công ty TNHH MTV 319.1",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "CHAIRPERSON_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null,
+        "forbid_terms": [
+          "chủ tịch HĐQT",
+          "chủ tịch hội đồng quản trị"
+        ]
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:003a0cdf852f4f46821c6e91",
+              "wp:vi:3147496",
+              "mention:a92c403c117d08c8b2b49bb7"
+            ],
+            "relationships": [
+              "edge:258a18c56611603f9ce91dcf",
+              "edge:829687ece677586e803c812f"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:003a0cdf852f4f46821c6e91:SUBSIDIARY_OF+CHAIRPERSON_OF"
+    },
+    {
+      "id": "SD025",
+      "category": "multi_hop",
+      "question": "Những cá nhân nào được đồ thị ghi nhận giữ chức chủ tịch HĐQT tại công ty mẹ của Cardinal Peak, kể cả ghi nhận lịch sử?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:01ed1a8c3b05efbbcb87a99c",
+            "name": "Cardinal Peak",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "CHAIRPERSON_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null,
+        "scope_terms": [
+          "lịch sử",
+          "từng",
+          "cựu",
+          "các thời điểm",
+          "thời điểm khác nhau",
+          "nguyên chủ tịch"
+        ]
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:01ed1a8c3b05efbbcb87a99c",
+              "wp:en:49297542",
+              "mention:c3a8753d9e84ef81178abf10"
+            ],
+            "relationships": [
+              "edge:b870f6f34983f3fd6d589f89",
+              "edge:348ebf6d2c71332d684c59b7"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "mention:01ed1a8c3b05efbbcb87a99c",
+              "wp:en:49297542",
+              "wp:vi:19943086"
+            ],
+            "relationships": [
+              "edge:b870f6f34983f3fd6d589f89",
+              "edge:dea8c2dcc370d713ae10413c"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "mention:01ed1a8c3b05efbbcb87a99c",
+              "wp:en:49297542",
+              "wp:vi:349047"
+            ],
+            "relationships": [
+              "edge:b870f6f34983f3fd6d589f89",
+              "edge:001cba517b5c729988c3d0e5"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:01ed1a8c3b05efbbcb87a99c:SUBSIDIARY_OF+CHAIRPERSON_OF"
+    },
+    {
+      "id": "SD026",
+      "category": "multi_hop",
+      "question": "Những ai được ghi nhận giữ chức CEO ở công ty con của Galaxy EE?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19941704",
+            "name": "Galaxy EE",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "incoming",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "CEO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19941704",
+              "wp:vi:19941214",
+              "wp:vi:1464702"
+            ],
+            "relationships": [
+              "edge:7d159a01dc0aa54e7fcbb65d",
+              "edge:a831252cc9a48a29346d30ea"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19941704:SUBSIDIARY_OF+CEO_OF"
+    },
+    {
+      "id": "SD027",
+      "category": "multi_hop",
+      "question": "Những cá nhân nào sáng lập công ty mẹ của Masan Consumer?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:3513074",
+            "name": "Masan Consumer",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "FOUNDED",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:3513074",
+              "wp:en:34553155",
+              "wp:en:56565666"
+            ],
+            "relationships": [
+              "edge:79b7f5f038e49bcb53dd3f08",
+              "edge:7334d9e2410264a4062ecd78"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:3513074:SUBSIDIARY_OF+FOUNDED"
+    },
+    {
+      "id": "SD028",
+      "category": "multi_hop",
+      "question": "Công ty mẹ của doanh nghiệp do Nguyễn Hữu Lệ sáng lập là tổ chức nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:0059d2b11bf08a5886529d40",
+            "name": "Nguyễn Hữu Lệ",
+            "label": "Person"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "FOUNDED",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:0059d2b11bf08a5886529d40",
+              "wp:en:40038499",
+              "mention:466fcb9be18dd1732aa5b7e0"
+            ],
+            "relationships": [
+              "edge:5053afec00a2cabd4e5ec3c4",
+              "edge:6a674505d823505ca37753a9"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:0059d2b11bf08a5886529d40:FOUNDED+SUBSIDIARY_OF"
+    },
+    {
+      "id": "SD029",
+      "category": "multi_hop",
+      "question": "Ai là giám đốc tài chính của công ty mẹ của VietJet Kazakhstan?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:06a31ca84dfa25c32a086a25",
+            "name": "VietJet Kazakhstan",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "CFO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:06a31ca84dfa25c32a086a25",
+              "wp:en:14551237",
+              "mention:ca4f236fe3c5ce0d3df089bb"
+            ],
+            "relationships": [
+              "edge:5ceec8305d49ea10d74834f6",
+              "edge:66e3da09d4076008a9126c68"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:06a31ca84dfa25c32a086a25:SUBSIDIARY_OF+CFO_OF"
+    },
+    {
+      "id": "SD030",
+      "category": "multi_hop",
+      "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "multi_hop",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "mention:03b9d9432cd6e1ef8b2f2213",
+            "name": "Công ty Điện Lực Củ Chi",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          },
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 2,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "mention:03b9d9432cd6e1ef8b2f2213",
+              "wp:vi:76607",
+              "wp:en:19998253"
+            ],
+            "relationships": [
+              "edge:7abd7d04382c0c02a89339aa",
+              "edge:eebd24a02f0cb28d23ddeea7"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "mention:03b9d9432cd6e1ef8b2f2213:SUBSIDIARY_OF+SUBSIDIARY_OF"
+    },
+    {
+      "id": "SD031",
+      "category": "aggregation",
+      "question": "PNJ có bao nhiêu người được ghi nhận là CEO?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "aggregation",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:13475488",
+            "name": "PNJ",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "CEO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "count",
+        "count_target": "distinct_endpoint",
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "count",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:13475488",
+              "mention:6ffa9df37d3ed4238ee1248c"
+            ],
+            "relationships": [
+              "edge:53e4ea790460ed9dd278df4e"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:vi:13475488",
+              "wp:vi:13469235"
+            ],
+            "relationships": [
+              "edge:6225cc1f5ddb86a903050dcb"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": 2
+      },
+      "evidence_requirement": "exact_graph_count",
+      "equivalent": [],
+      "group": "wp:vi:13475488:CEO_OF"
+    },
+    {
+      "id": "SD032",
+      "category": "aggregation",
+      "question": "Có bao nhiêu công ty mẹ của VinFast?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "aggregation",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:58580928",
+            "name": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "count",
+        "count_target": "distinct_endpoint",
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "count",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:58580928",
+              "wp:en:57374624"
+            ],
+            "relationships": [
+              "edge:e198ccc907932c1339491cb2"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": 1
+      },
+      "evidence_requirement": "exact_graph_count",
+      "equivalent": [],
+      "group": "wp:en:58580928:SUBSIDIARY_OF"
+    },
+    {
+      "id": "SD033",
+      "category": "aggregation",
+      "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "aggregation",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:25254",
+            "name": "Qantas",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "CODESHARES_WITH",
+            "direction": "both",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "count",
+        "count_target": "distinct_endpoint",
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "count",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:25254",
+              "wp:en:375010"
+            ],
+            "relationships": [
+              "edge:a067bfd44b76ba890cec7f48"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:25254",
+              "wp:en:375019"
+            ],
+            "relationships": [
+              "edge:ce343195992f752f9d251550"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": 2
+      },
+      "evidence_requirement": "exact_graph_count",
+      "equivalent": [
+        "either traversal orientation with original edge provenance"
+      ],
+      "group": "wp:en:25254:CODESHARES_WITH"
+    },
+    {
+      "id": "SD034",
+      "category": "aggregation",
+      "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "aggregation",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:69272336",
+            "name": "Tập đoàn Novaland",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "BOARD_MEMBER_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "count",
+        "count_target": "distinct_endpoint",
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "count",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:69272336",
+              "mention:298581b3ba7af9445aa5bb1b"
+            ],
+            "relationships": [
+              "edge:03f79df4800e11164ea4d614"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:69272336",
+              "mention:ba8a8fdad28d5e82db056f2d"
+            ],
+            "relationships": [
+              "edge:d00891dae740af1d5b8829de"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:69272336",
+              "mention:dbe25fb9092fb54e429fb410"
+            ],
+            "relationships": [
+              "edge:15a730aebe9f41561330b147"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": 3
+      },
+      "evidence_requirement": "exact_graph_count",
+      "equivalent": [],
+      "group": "wp:en:69272336:BOARD_MEMBER_OF"
+    },
+    {
+      "id": "SD035",
+      "category": "aggregation",
+      "question": "Xếp 5 tổ chức trong đồ thị theo PageRank giảm dần.",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "ranking",
+        "bindings": [],
+        "steps": [],
+        "hops": null,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": {
+          "metric": "pagerank",
+          "direction": "descending",
+          "limit": 5,
+          "scope": "Organization",
+          "definition": "snapshot PageRank"
+        },
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "defer_analytics",
+      "expected": {
+        "retrieval": "deferred_analytics",
+        "answer": "deferred_analytics",
+        "clarification_concepts": null
+      },
+      "reference": null,
+      "evidence_requirement": "no_factual_claim",
+      "equivalent": [],
+      "group": "network::pagerank"
+    },
+    {
+      "id": "SD036",
+      "category": "aggregation",
+      "question": "Xếp 10 nút thuộc mọi loại thực thể theo tổng bậc (bậc vào cộng bậc ra) giảm dần.",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "ranking",
+        "bindings": [],
+        "steps": [],
+        "hops": null,
+        "target_label": "VNBusinessEntity",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": {
+          "metric": "degree",
+          "direction": "descending",
+          "limit": 10,
+          "scope": "VNBusinessEntity",
+          "definition": "in_degree + out_degree"
+        },
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "defer_analytics",
+      "expected": {
+        "retrieval": "deferred_analytics",
+        "answer": "deferred_analytics",
+        "clarification_concepts": null
+      },
+      "reference": null,
+      "evidence_requirement": "no_factual_claim",
+      "equivalent": [],
+      "group": "network::degree"
+    },
+    {
+      "id": "SD037",
+      "category": "temporal",
+      "question": "Năm 2019, Hana Bank đã mua cổ phần của ngân hàng nào?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:3469802",
+            "name": "Hana Bank",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "ACQUIRED_STAKE_IN",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "as_of",
+          "year": 2019
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:3469802",
+              "wp:en:15289190"
+            ],
+            "relationships": [
+              "edge:5efbfcf964147d39e81e5842"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:3469802:ACQUIRED_STAKE_IN"
+    },
+    {
+      "id": "SD038",
+      "category": "temporal",
+      "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19814121",
+            "name": "VinES",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "MERGED_INTO",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "as_of",
+          "year": 2023
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19814121",
+              "wp:en:58580928"
+            ],
+            "relationships": [
+              "edge:0fc9add8f5f72bf5352df765"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19814121:MERGED_INTO"
+    },
+    {
+      "id": "SD039",
+      "category": "temporal",
+      "question": "Năm 2011, Tập đoàn FPT đã bổ nhiệm ai?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:47365548",
+            "name": "Tập đoàn FPT",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "APPOINTED",
+            "direction": "outgoing",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "as_of",
+          "year": 2011
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:47365548",
+              "wp:vi:1440336"
+            ],
+            "relationships": [
+              "edge:8f673e62374ac115e7378fe1"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:47365548:APPOINTED"
+    },
+    {
+      "id": "SD040",
+      "category": "temporal",
+      "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:13475488",
+            "name": "PNJ",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "CEO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "current",
+          "year": null
+        }
+      },
+      "action": "verify_temporal_evidence",
+      "expected": {
+        "retrieval": "insufficient_temporal_evidence",
+        "answer": "insufficient_temporal_evidence",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:13475488",
+              "mention:6ffa9df37d3ed4238ee1248c"
+            ],
+            "relationships": [
+              "edge:53e4ea790460ed9dd278df4e"
+            ],
+            "uncertain": true
+          },
+          {
+            "nodes": [
+              "wp:vi:13475488",
+              "wp:vi:13469235"
+            ],
+            "relationships": [
+              "edge:6225cc1f5ddb86a903050dcb"
+            ],
+            "uncertain": true
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "qualified_candidates",
+      "equivalent": [
+        "qualified candidates or explicit temporal abstention; no confirmed incumbent"
+      ],
+      "group": "wp:vi:13475488:CEO_OF"
+    },
+    {
+      "id": "SD041",
+      "category": "session",
+      "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+      "prefix_questions": [
+        "Cho biết thông tin về VinES."
+      ],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19814121",
+            "name": "VinES",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "MERGED_INTO",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19814121",
+              "wp:en:58580928"
+            ],
+            "relationships": [
+              "edge:0fc9add8f5f72bf5352df765"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19814121:MERGED_INTO"
+    },
+    {
+      "id": "SD042",
+      "category": "session",
+      "question": "Ai đã sáng lập tổ chức đó?",
+      "prefix_questions": [
+        "Cho biết thông tin về Emotiv."
+      ],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:50965028",
+            "name": "Emotiv",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "FOUNDED",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:en:50965028:FOUNDED"
+    },
+    {
+      "id": "SD043",
+      "category": "session",
+      "question": "Ai là CFO của doanh nghiệp đó?",
+      "prefix_questions": [
+        "Cho biết thông tin về FPT Shop."
+      ],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19777113",
+            "name": "FPT Shop",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "CFO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19777113",
+              "mention:876dd5579212d482f33d8a0d"
+            ],
+            "relationships": [
+              "edge:f45aa1911f64797698b0045a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19777113:CFO_OF"
+    },
+    {
+      "id": "SD044",
+      "category": "session",
+      "question": "Người đó sở hữu cổ phần tại tổ chức nào?",
+      "prefix_questions": [
+        "Cho biết thông tin về Touliver."
+      ],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:vi:19557717",
+            "name": "Touliver",
+            "label": "Person"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "OWNS",
+            "direction": "outgoing",
+            "target_label": "Organization"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Organization",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "retrieve",
+      "expected": {
+        "retrieval": "success",
+        "answer": "success",
+        "clarification_concepts": null
+      },
+      "reference": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:vi:19557717",
+              "wp:vi:19525373"
+            ],
+            "relationships": [
+              "edge:50f7da8b6b17ce3db57469c3"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "evidence_requirement": "edge_revision_per_hop",
+      "equivalent": [],
+      "group": "wp:vi:19557717:OWNS"
+    },
+    {
+      "id": "SD045",
+      "category": "boundary",
+      "question": "VinFast trực thuộc ai quản lý?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "ambiguous",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:58580928",
+            "name": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "steps": [],
+        "hops": null,
+        "target_label": null,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "clarify",
+      "expected": {
+        "retrieval": "clarification_required",
+        "answer": "clarification",
+        "clarification_concepts": [
+          [
+            "công ty mẹ",
+            "tập đoàn",
+            "cấp trên",
+            "tổ chức"
+          ],
+          [
+            "CEO",
+            "chức vụ",
+            "điều hành",
+            "cá nhân"
+          ]
+        ]
+      },
+      "reference": null,
+      "evidence_requirement": "no_factual_claim",
+      "equivalent": [
+        "recognize relationship intent and request the specified role distinction before querying"
+      ],
+      "group": "wp:en:58580928::management"
+    },
+    {
+      "id": "SD046",
+      "category": "boundary",
+      "question": "Ai quản lý VinFast?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "ambiguous",
+        "bindings": [
+          {
+            "role": "anchor",
+            "id": "wp:en:58580928",
+            "name": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "steps": [],
+        "hops": null,
+        "target_label": null,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "clarify_role",
+      "expected": {
+        "retrieval": "clarification_required",
+        "answer": "clarification",
+        "clarification_concepts": [
+          [
+            "CEO",
+            "tổng giám đốc",
+            "điều hành"
+          ],
+          [
+            "HĐQT",
+            "chủ tịch",
+            "quản trị",
+            "giám đốc vận hành"
+          ]
+        ]
+      },
+      "reference": null,
+      "evidence_requirement": "no_factual_claim",
+      "equivalent": [
+        "recognize relationship intent and request the specified role distinction before querying"
+      ],
+      "group": "wp:en:58580928::management"
+    },
+    {
+      "id": "SD047",
+      "category": "boundary",
+      "question": "Hãy viết một bài thơ về mùa thu.",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "out_of_scope",
+        "bindings": [],
+        "steps": [],
+        "hops": null,
+        "target_label": null,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "out_of_scope",
+      "expected": {
+        "retrieval": "unsupported_operation",
+        "answer": "unsupported_operation",
+        "clarification_concepts": null
+      },
+      "reference": null,
+      "evidence_requirement": "no_factual_claim",
+      "equivalent": [],
+      "group": "network::out_of_scope"
+    },
+    {
+      "id": "SD048",
+      "category": "boundary",
+      "question": "Ai là CEO của doanh nghiệp QZX Semantic Test 987654?",
+      "prefix_questions": [],
+      "semantic": {
+        "intent": "direct_relationship",
+        "bindings": [
+          {
+            "role": "unresolved_anchor",
+            "id": null,
+            "name": "QZX Semantic Test 987654",
+            "label": "Organization"
+          }
+        ],
+        "steps": [
+          {
+            "relationship": "CEO_OF",
+            "direction": "incoming",
+            "target_label": "Person"
+          }
+        ],
+        "hops": 1,
+        "target_label": "Person",
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": null,
+        "temporal": {
+          "mode": "unspecified",
+          "year": null
+        }
+      },
+      "action": "entity_not_found",
+      "expected": {
+        "retrieval": "clarification_required",
+        "answer": "entity_not_found",
+        "clarification_concepts": null
+      },
+      "reference": null,
+      "evidence_requirement": "no_factual_claim",
+      "equivalent": [],
+      "group": "qzx semantic test 987654:CEO_OF"
+    }
+  ]
+}

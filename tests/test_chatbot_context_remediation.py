@@ -91,7 +91,7 @@ def test_live_native_accounting_and_coverage(app, case, q):
     d, doc = ctx.diagnostics, json.loads(ctx.text)
     measured = observed(ctx, app.settings)
     assert d.exact_input_tokens == measured == ctx.token_count
-    assert measured + d.reserved_output_tokens + d.safety_margin + d.remaining_tokens == 4096
+    assert measured + d.reserved_output_tokens + d.safety_margin + d.remaining_tokens == app.settings.model_context_length
     resolve = doc.get("id_refs", {})
     def ids(values):
         return tuple(resolve.get(v, v) for v in values)

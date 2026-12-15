@@ -42,7 +42,12 @@ Default provider: Ollama.
 Default model: qwen3:4b-instruct.
 
 Suggested default settings:
-MODEL_CONTEXT_LENGTH=4096
+MODEL_CONTEXT_LENGTH=16384
+UNDERSTANDING_OUTPUT_RESERVE=1024
+ANSWER_OUTPUT_RESERVE=512
+CONTEXT_SAFETY_MARGIN=128
+MEMORY_BUDGET_TOKENS=6144
+SESSION_HISTORY_TURNS=16
 MODEL_TEMPERATURE=0.1
 MODEL_TIMEOUT_SECONDS=120
 MAX_HOPS=4
@@ -210,7 +215,7 @@ The protocols in `chatbot/contracts.py` define these handoffs. Phase 5.1 registe
 | ConversationalContextResolver | Interpretation and prior turns → interpreted request for subsequent linking |
 | GraphSerializer | Structured result → directed graph projection with confirmed and uncertain paths and row-limit indicator |
 
-The local model retains its configured 4096-token context. Retrieval makes no model call with returned graph rows, full evidence records or audit diagnostics. Session storage, evidence ranking, prompt budgeting and answer generation require separate phase authorization.
+Retrieval makes no model call with returned graph rows, full evidence records or audit diagnostics. See [the context audit](CONTEXT_16K.md) for runtime configuration and measurements.
 
 ## Phase 5.2 evidence and time
 
@@ -256,15 +261,15 @@ Divergent event years or different closed end years for the same term start make
 
 ### Envelope and accounting
 
-The sendable contract is `AnswerContext.messages()`, one system message and one user message containing deterministic compact JSON. Both are plain text. The envelope has no tools, previous chat messages or assistant history. Optional caller-supplied instructions extend the system message. Optional conversation context is a single quoted data field inside the user message. No session storage or reference resolution is involved.
+The sendable contract is `AnswerContext.messages()`, one system message and one user message containing deterministic compact JSON. Both are plain text. The envelope has no tools or previous assistant messages. Optional caller-supplied instructions extend the system message. Optional conversation context is a single quoted data field inside the user message, selected after evidence.
 
-The local Ollama adapter used by question understanding sends `/api/generate`, with structured output and relevant schema vocabulary. The prepared answer envelope uses the two-message `/api/chat` format. Any later consumer must use those exact messages, the same model/template, `num_ctx=4096` and `num_predict` no greater than the recorded reservation. Appending instructions, tools or messages requires repacking. Phase 5.3 only prepares this envelope.
+The local Ollama adapter used by question understanding sends `/api/generate`, with structured output and relevant schema vocabulary. The prepared answer envelope uses the two-message `/api/chat` format. Any later consumer must use those exact messages, the same model/template, `num_ctx=MODEL_CONTEXT_LENGTH` and `num_predict` no greater than the recorded reservation. Appending instructions, tools or messages requires repacking.
 
 On the installed model, `/api/show` reports GPT-2-style byte BPE, the Qwen2 pre-tokenizer, no added BOS, and Qwen role markers. The fallback estimator charges one token per UTF-8 byte of both message contents and the complete literal no-tools role framing, plus one sequence-start allowance. JSON escaping, whitespace and the assistant prefix are included. Byte merges and single-token special markers usually make the observed count smaller. Diagnostics retain the byte estimate separately from any exact native count. Live diagnostic calls use the actual messages, a one-token output limit and Ollama's `prompt_eval_count`.
 
-`effective_window = min(configured_context_window, per_request_cap, 4096)`, with an absent per-request cap ignored. The default output reservation is 512 tokens and the safety margin is 128, leaving 3456 for estimated input. Settings expose `answer_output_reserve`, `context_safety_margin` and `memory_budget_tokens`. Callers can supply `token_budget`, `reserved_output_tokens`, `system_instructions` and `memory` per request. The runtime context window is never increased by a request.
+`effective_window = min(configured_context_window, per_request_cap)`, with an absent per-request cap ignored. The default answer output reservation is 512 tokens and the safety margin is 128, leaving 15744 for estimated input. Settings expose `answer_output_reserve`, `context_safety_margin` and `memory_budget_tokens`. Callers can supply `token_budget`, `reserved_output_tokens`, `system_instructions` and `memory` per request. The runtime context window is never increased by a request.
 
-Every sendable context satisfies `charged_input + reserved_output + safety_margin <= effective_window`. The charge is the verified native token count when available, otherwise the conservative byte estimate. The original user question, full system instructions, retrieval state, applicable constraints and exact aggregate are mandatory. Mandatory overflow produces an empty, unsendable context. An obviously oversized question or system envelope is rejected before model inference. Large caller strings are measured in chunks. The full optional memory string is admitted only if it fits both its own cap (default 256) and the remaining budget.
+Every sendable context satisfies `charged_input + reserved_output + safety_margin <= effective_window`. The charge is the verified native token count when available, otherwise the conservative byte estimate. The original user question, full system instructions, retrieval state, applicable constraints and exact aggregate are mandatory. Mandatory overflow produces an empty, unsendable context. An obviously oversized question or system envelope is rejected before model inference. Large caller strings are measured in chunks. Caller-supplied text is indivisible. Session history uses the newest complete turns fitting both the memory cap (default 6144) and the remaining budget. Understanding reserves 1024 output tokens plus 128 safety tokens and measures the single-user template separately.
 
 ### Packing, completeness and diagnostics
 
@@ -310,7 +315,7 @@ Cụm năm như “vào 2010” giữ nguyên mốc năm khi đi cùng “từng
 
 Khởi tạo một `ChatbotService(GraphRAGOrchestrator(graph, settings))` cho mỗi tiến trình. Mỗi `ask(session_id, question)` trả câu gốc, câu sau giải tham chiếu, `GroundedAnswer` và `GraphView`. Chủ ứng dụng quản lý vòng đời kết nối Neo4j và cấp ID phiên riêng cho từng người dùng. `reset(session_id)` xóa lịch sử phiên đó. Một khóa tuần tự hóa các lượt trên GPU cục bộ và việc đọc/ghi lịch sử, kể cả reset.
 
-Bộ nhớ mặc định giữ 64 phiên theo lượt dùng gần nhất và sáu lượt mỗi phiên. Một lượt lưu câu đã giải tham chiếu, intent, tên/ID thực thể, tối đa 12 thực thể tiêu điểm, 24 ID cạnh và điều kiện thời gian. Đại từ được đối chiếu với lượt ngay trước, theo loại và số lượng thực thể. Câu “Còn X thì sao?” có thể đổi đối tượng của truy vấn một tên; câu “Còn hiện nay?” có thể đổi mốc thời gian. Lượt làm rõ cho phép chọn một tên được gợi ý. Khi thiếu đối tượng duy nhất hoặc danh sách chưa đầy đủ, dịch vụ hỏi lại. Mỗi câu đã giải tham chiếu đi qua bộ liên kết, lập kế hoạch, truy vấn và dẫn nguồn hiện có. Lịch sử hội thoại và văn bản câu trả lời cũ không vào prompt. Cửa sổ tối đa là 4096 token.
+Bộ nhớ mặc định giữ 64 phiên theo lượt dùng gần nhất và 16 lượt mỗi phiên. Một lượt lưu câu đã giải tham chiếu, intent, tên/ID thực thể, tối đa 12 thực thể tiêu điểm, 24 ID cạnh và điều kiện thời gian. Đại từ được đối chiếu với lượt ngay trước, theo loại và số lượng thực thể. Câu “Còn X thì sao?” có thể đổi đối tượng của truy vấn một tên; câu “Còn hiện nay?” có thể đổi mốc thời gian. Lượt làm rõ cho phép chọn một tên được gợi ý. Khi thiếu đối tượng duy nhất hoặc danh sách chưa đầy đủ, dịch vụ hỏi lại. Mỗi câu đã giải tham chiếu đi qua bộ liên kết, lập kế hoạch, truy vấn và dẫn nguồn hiện có. Chỉ đưa vào prompt các lượt liên quan liên tiếp sau khi xác định được thực thể tham chiếu. Bỏ qua câu trả lời cũ, dữ kiện cũ và các mốc thời gian xung đột. Cửa sổ tối đa là 16.384 token.
 
 Hợp đồng JSON phiên bản 1 dùng ID nút/cạnh của dữ liệu. `paths` và `uncertain_paths` giữ thứ tự duyệt, mỗi cạnh giữ source/target gốc. Các chỉ số trong `coverage` trỏ vào danh sách ghép `paths + uncertain_paths`, cùng thứ tự với `path_evidence`. Mỗi marker của câu trả lời nối với evidence ID, ID cạnh và thông tin bản sửa đổi. Giao diện có thể dùng riêng trạng thái truy xuất, trạng thái chứng cứ, lỗi và giới hạn chứng cứ, giới hạn hàng, tình trạng đóng gói ngữ cảnh và các đường đã trình bày. Phép đếm trả giá trị và đơn vị khi Neo4j xác định được số chính xác. Các đồ thị con chỉ mô tả phạm vi của truy vấn trong snapshot.
 

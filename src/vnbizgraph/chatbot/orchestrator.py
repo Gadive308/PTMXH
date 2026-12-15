@@ -15,7 +15,6 @@ from .evidence import GraphEvidenceManager
 from .database import GraphConnection
 from .entity_linking import EntityLinker, Link, normalize
 from .models import LanguageModel, OllamaModel, create_model
-from .runner_tokens import RunnerTokens
 from .query_planning import QueryPlan, QueryPlanner
 from .schema import SchemaManager
 from .understanding import Interpretation, InterpretationError, QuestionUnderstanding, clarify_reference
@@ -43,6 +42,8 @@ class GraphRAGResult:
     evidence: EvidenceBundle | None = None
     context: AnswerContext | None = None
     answer: GroundedAnswer | None = None
+    history_available: int = 0
+    understanding_history_used: int = 0
 
     @property
     def retrieval(self) -> Retrieval | None:
@@ -75,18 +76,18 @@ class GraphRAGOrchestrator:
         self.planner = QueryPlanner(linker, self.schema, settings)
         self.compiler = ControlledCypher(self.schema, settings)
         self.evidence_manager = GraphEvidenceManager(graph)
-        tokenizer = RunnerTokens(settings) if isinstance(self.understanding.model, OllamaModel) else None
+        tokenizer = self.understanding.model.tokenizer if isinstance(self.understanding.model, OllamaModel) else None
         self.context_manager = BoundedContextManager(settings, tokenizer=tokenizer)
 
     def answer(self, question: str, *, token_budget: int | None = None, reserved_output_tokens: int | None = None,
-               memory: str = "", resolution: ResolvedQuestion | None = None) -> GraphRAGResult:
+               memory: str | tuple[str, ...] = "", resolution: ResolvedQuestion | None = None) -> GraphRAGResult:
         result = self.run(question, token_budget=token_budget, reserved_output_tokens=reserved_output_tokens,
                           memory=memory, system_instructions=INSTRUCTIONS, resolution=resolution)
         result.answer = HybridAnswerGenerator(self.understanding.model).generate(result)
         return result
 
     def run(self, question: str, *, token_budget: int | None = None, reserved_output_tokens: int | None = None,
-            memory: str = "", system_instructions: str = "", resolution: ResolvedQuestion | None = None) -> GraphRAGResult:
+            memory: str | tuple[str, ...] = "", system_instructions: str = "", resolution: ResolvedQuestion | None = None) -> GraphRAGResult:
         result = GraphRAGResult(question)
         budget = dict(token_budget=token_budget, reserved_output_tokens=reserved_output_tokens,
                       system_instructions=system_instructions)
@@ -99,6 +100,13 @@ class GraphRAGOrchestrator:
         try:
             if resolution and resolution.clarification:
                 interpreted = clarify_reference(question, resolution.clarification)
+            elif isinstance(memory, tuple) and memory:
+                result.history_available = len(memory)
+                def prepare(prompt):
+                    text, result.understanding_history_used = self.context_manager.understanding_prompt(
+                        prompt, memory, token_budget)
+                    return text
+                interpreted = self.understanding.interpret(question, prepare_prompt=prepare)
             else:
                 interpreted = self.understanding.interpret(question)
             result.understanding = interpreted

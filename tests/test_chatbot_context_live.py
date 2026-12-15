@@ -50,8 +50,8 @@ def test_live_context(app, case, question):
     assert d.outcome != "insufficient_context_budget" and d.remaining_tokens >= 0
     assert ctx.messages() == app.context_manager.prepare(result).messages()
     doc = json.loads(ctx.text)
-    assert doc["question"] == question and d.context_window == 4096
-    assert d.packed_input_estimate + d.remaining_tokens + d.safety_margin + d.reserved_output_tokens == 4096
+    assert doc["question"] == question and d.context_window == app.settings.model_context_length
+    assert d.packed_input_estimate + d.remaining_tokens + d.safety_margin + d.reserved_output_tokens == d.context_window
     assert len(d.retained_paths) + len(d.omitted_paths) == len(result.evidence.paths)
     if case == "path_count":
         assert doc["exact_count"]["value"] == result.retrieval.aggregation["count"]
@@ -72,7 +72,9 @@ def test_live_context(app, case, question):
         assert doc["graph_status"] == "insufficient_temporal_evidence" and doc["paths"][0]["temporal"] == "uncertain"
     runtime = None
     if case == "multi":
-        assert d.retained_paths and d.omitted_paths and d.before_input_estimate > 4096
+        small = app.context_manager.prepare(result, token_budget=4096).diagnostics
+        assert small.retained_paths and small.omitted_paths and d.before_input_estimate > 4096
+        assert len(d.retained_paths) >= len(small.retained_paths)
         runtime = observed(ctx, app.settings)
     if case == "path_count":
         # Exercise the full input allowance without modifying any original user constraint.

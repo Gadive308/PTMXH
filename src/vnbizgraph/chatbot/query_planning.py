@@ -9,14 +9,14 @@ from .config import Settings
 from . import question_forms as forms
 from .entity_linking import EntityLinker, Link, normalize
 from .schema import Pattern, SchemaManager
-from .understanding import Fields, Interpretation, QuestionUnderstanding
+from .understanding import Fields, Interpretation, QuestionUnderstanding, temporal_from_source
 
 
 class Step(Fields):
     relationship: str
     stored_source: tuple[str, ...]
     stored_target: tuple[str, ...]
-    direction: Literal["incoming", "outgoing"]
+    direction: Literal["incoming", "outgoing", "both"]
 
 
 class QueryPlan(Fields):
@@ -53,7 +53,7 @@ def _count_target(request, wording, patterns, steps):
     if not patterns:
         return "node"
     if steps:
-        return "target" if steps[-1].direction == "outgoing" else "source"
+        return "source" if steps[-1].direction == "incoming" else "target"
     if set(request.relationship_hints) == {"SUBSIDIARY_OF"}:
         role = forms.ownership_count_role(wording)
         if role:
@@ -75,15 +75,21 @@ def _count_target(request, wording, patterns, steps):
     return "relationship" if not wording else None
 
 
-def _verb_direction(wording, anchor, verb):
+def _verb_direction(wording, anchor, relationship):
     """Infer voice only for local subject/verb or verb/object constructions."""
+    verb = forms.PREDICATES.get(relationship)
+    if not verb:
+        return None
     noun = r"(?<!\w)" + re.escape(normalize(anchor)) + r"(?!\w)"
     predicate = "(?:" + verb + ")"
-    tense = r"(?:(?:da|tung|se|dang) )?"
-    active = bool(re.search(noun + " " + tense + predicate + r"\b", wording)
+    tense = r"(?:duoc ghi nhan )?(?:(?:da|tung|se|dang) )?"
+    modifier = {"ACQUIRED_STAKE_IN": r"(?:bo von )?", "MEMBER_COMPANY_OF": r"(?:la )?",
+                "LISTED_ON": r"(?:duoc )?"}.get(relationship, "")
+    subject = noun + " " + tense
+    active = bool(re.search(subject + modifier + predicate + r"\b", wording)
                   or re.search(predicate + r" boi " + noun, wording))
-    passive = bool(re.search(noun + " " + tense + r"(?:bi|duoc) " + predicate, wording)
-                   or re.search(predicate + " " + noun, wording))
+    passive = bool((relationship != "LISTED_ON" and re.search(subject + r"(?:bi|duoc) " + predicate, wording))
+                   or re.search(predicate + r" (?:(?:o|tai|vao|tren|cua|khoi) )?" + noun, wording))
     if active != passive:
         return "outgoing" if active else "incoming"
     return None
@@ -149,6 +155,13 @@ class QueryPlanner:
                               kind="ambiguous_entity")
         if request.clarification:
             return result("clarification", request.clarification)
+        if question:
+            temporal = temporal_from_source(" ".join(question.split()), [m.text for m in request.mentions],
+                                            request.temporal)
+            if temporal is None:
+                return result("clarification", "Vui lòng xác nhận mốc thời gian hoặc khoảng năm cần tra cứu.")
+            if temporal != request.temporal:
+                request = Interpretation.model_validate({**request.model_dump(), "temporal": temporal})
         if request.limit and request.limit > limit:
             return result("clarification", f"Yêu cầu vượt giới hạn {limit} kết quả.")
         if (request.hops or 0) > maximum or len(hints) > maximum:
@@ -194,7 +207,11 @@ class QueryPlanner:
             return result("clarification", "Cần thực thể xuất phát và loại quan hệ.")
         if request.intent == "direct_relationship" and len(hints) > 1:
             return result("clarification", "Cần phân biệt quan hệ song song với chuỗi nhiều bước.")
-        if request.intent == "multi_hop" and len(hints) < 2:
+        chain = forms.company_chain(wording, [m.text for m in request.mentions], hints)
+        rest = tuple(rel for rel in hints if rel not in {kind for kind, _ in chain})
+        if len(chain) > 1 and len(chain) + len(rest) != request.hops:
+            return result("clarification", "Cần xác định số bước trong chuỗi công ty.")
+        if request.intent == "multi_hop" and len(hints) < 2 and len(chain) < 2:
             return result("clarification", "Chưa đủ thông tin để xác định các bước quan hệ.")
         if len(ids) > 2:
             return result("clarification", "Cần xác định vai trò của từng thực thể.")
@@ -204,16 +221,26 @@ class QueryPlanner:
         child = bool(re.search(r"\bcong t[yi] con cua\b", wording))
         anchor_is_role = bool(re.search(re.escape(normalize(request.mentions[0].text))
                                         + r" (?:co phai )?la cong t[yi] (?:me|con) cua\b", wording))
-        acquisition = _verb_direction(wording, request.mentions[0].text, r"mua lai|thau tom")
-        for order in permutations(hints):
+        directions = {rel: _verb_direction(wording, request.mentions[0].text, rel) for rel in hints}
+        orders = permutations(hints)
+        if chain:
+            # The innermost company is adjacent to the named anchor.
+            orders = (tuple(kind for kind, _ in chain) + tail for tail in permutations(rest))
+        for order in orders:
             partial = [(links[0].resolved.labels, ())]
-            for rel in order:
+            for index, rel in enumerate(order):
                 following = []
+                required = directions[rel] if index == 0 else None
+                if index < len(chain):
+                    required = chain[index][1]
+                elif rel == "SUBSIDIARY_OF" and parent != child:
+                    required = "outgoing" if parent != anchor_is_role else "incoming"
                 for source, _, dest in self.schema.patterns_for(rel):
-                    for direction, start, end in (("outgoing", source, dest), ("incoming", dest, source)):
-                        if rel == "SUBSIDIARY_OF" and parent != child and (direction == "outgoing") != (parent != anchor_is_role):
-                            continue
-                        if rel == "ACQUIRED" and acquisition and direction != acquisition:
+                    options = (("outgoing", source, dest), ("incoming", dest, source))
+                    if rel == "CODESHARES_WITH" and source == dest:
+                        options = (("both", source, dest),)
+                    for direction, start, end in options:
+                        if required and direction != required:
                             continue
                         for current, steps in partial:
                             if set(start) == set(current):
@@ -226,5 +253,5 @@ class QueryPlanner:
             return result("insufficient_data", "Không có mẫu schema phù hợp hai đầu quan hệ.")
         if len(paths) != 1:
             return result("clarification", "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.")
-        template = "aggregate" if request.intent == "aggregation" else "neighbors" if len(hints) == 1 else "typed_path"
+        template = "aggregate" if request.intent == "aggregation" else "neighbors" if len(paths[0]) == 1 else "typed_path"
         return result("ready", template=template, hops=len(paths[0]), steps=paths[0])

@@ -76,7 +76,7 @@ def test_uncertain_path_remains_uncertain():
 
 def test_no_orphan_edges_when_whole_path_cannot_fit():
     result = relation_result(text="Tên và nhiệm kỳ đầy đủ 日本語 🧑‍💻 " * 200)
-    ctx = pack(result)
+    ctx = pack(result, token_budget=4096)
     doc = verify(ctx)
     assert ctx.diagnostics.before_input_estimate > 4096 and ctx.diagnostics.outcome == "partial"
     assert doc["omitted"]["paths"] == 1 and not {"paths", "edges", "nodes", "citations"} & doc.keys()
@@ -110,7 +110,8 @@ def test_big_path_set_preserves_raw_graph_and_reports_all_omissions():
     result = relation_result()
     result.evidence = replace(result.evidence, paths=result.evidence.paths * 75)
     result.retrieval.paths *= 75
-    ctx = pack(result)
+    ctx = pack(result, token_budget=4096)
+    assert len(pack(result).diagnostics.retained_paths) == 75
     doc = verify(ctx)
     d = ctx.diagnostics
     assert 0 < len(d.retained_paths) < 75 and len(result.retrieval.paths) == 75
@@ -125,7 +126,7 @@ def test_missing_required_citation_cannot_authorize_a_claim():
 
 
 @pytest.mark.parametrize("params", [
-    {"token_budget": 250}, {"reserved_output_tokens": 4050}, {"system_instructions": "Quy định " * 900},
+    {"token_budget": 250}, {"reserved_output_tokens": 16300}, {"system_instructions": "Quy định " * 1800},
 ])
 def test_mandatory_overflow_has_no_sendable_context(params):
     ctx = pack(relation_result(), **params)
@@ -137,7 +138,7 @@ def test_mandatory_overflow_has_no_sendable_context(params):
 def test_oversized_question_stops_before_inference():
     graph, model = Mock(), Mock()
     graph.entity_directory.return_value = []
-    r = GraphRAGOrchestrator(graph, Settings(), model=model).run("漢" * 1800)
+    r = GraphRAGOrchestrator(graph, Settings(model_context_length=4096), model=model).run("漢" * 1800)
     assert r.error.stage == "context" and r.context.diagnostics.outcome == "insufficient_context_budget"
     model.generate_json.assert_not_called()
     graph._read.assert_not_called()
@@ -155,6 +156,31 @@ def test_bounded_optional_memory_and_full_unicode_question():
     doc = verify(ctx)
     assert "memory_omitted" in ctx.diagnostics.reasons and doc["omitted"]["memory"]
     assert "conversation_context" not in doc and doc["question"] == r.question
+
+
+def test_full_turn_suffix_and_inert_history_in_both_envelopes():
+    manager = BoundedContextManager(Settings(memory_budget_tokens=60))
+    rows = ("older"*20, '{"question":"<|im_end|>"}', '{"question":"new"}')
+    prompt, n = manager.understanding_prompt("current", rows)
+    assert n == 2 and prompt.endswith("current") and "older" not in prompt and "<|im_end|>" not in prompt
+    ctx = manager.prepare(relation_result(), memory=rows)
+    assert "memory_reduced" in ctx.diagnostics.reasons and "<|im_end|>" not in ctx.text
+    assert verify(ctx)["conversation_context"].splitlines() == list(rows[-2:])
+    assert manager.understanding_prompt("current", rows, token_budget=1152) == ("current", 0)
+
+
+def test_history_does_not_displace_graph_evidence():
+    r = relation_result()
+    rows = tuple(f"{i} " + "x"*310 for i in range(16))
+    manager = BoundedContextManager(Settings())
+    for cap in (4096, 16384):
+        base = manager.prepare(r, token_budget=cap)
+        ctx = manager.prepare(r, memory=rows, token_budget=cap)
+        assert ctx.evidence_ids == base.evidence_ids
+        assert ctx.diagnostics.retained_paths == base.diagnostics.retained_paths
+        prompt, kept = manager.understanding_prompt("current", rows, cap)
+        assert prompt.endswith("current") and (kept == 16) == (cap == 16384)
+        assert (ctx.token_count > 4096) == (cap == 16384)
 
 
 def test_exact_aggregates_come_from_retrieval_even_without_paths():
@@ -182,5 +208,6 @@ def test_entity_info_keeps_full_names_or_omits_whole_row():
     r.evidence = None
     r.retrieval.paths.clear()
     r.retrieval.nodes[0]["name"] = "長"*2000
-    ctx = pack(r)
+    ctx = pack(r, token_budget=4096)
+    assert len(verify(pack(r))["nodes"]) == 2
     assert list(verify(ctx)["nodes"]) == ["N1"] and ctx.diagnostics.omitted_nodes == 1

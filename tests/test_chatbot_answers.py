@@ -129,9 +129,10 @@ def test_current_candidate_retains_uncertainty_and_conflict():
 
 def test_partial_packing_still_preserves_supported_list():
     r = relation_result(text="bằng chứng dài " * 200)
-    a = generate(r)
+    a = generate(r, token_budget=4096)
     assert not a.coverage.packed_paths and a.coverage.answered_paths == (0,)
     assert len(a.citations) == 2 and a.limitations and not a.answer_model_calls
+    assert generate(r).coverage.packed_paths == (0,)
 
 
 def test_detached_citation_never_authorizes_a_fact():

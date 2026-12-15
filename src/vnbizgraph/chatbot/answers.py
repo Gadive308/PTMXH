@@ -10,6 +10,7 @@ from requests import RequestException
 
 from .contracts import AnswerCitation, AnswerClaim, AnswerCoverage, GroundedAnswer
 from .entity_linking import normalize
+from .question_forms import MANAGEMENT_ROLE, PARENT_OR_MANAGER
 
 
 INSTRUCTIONS = ("Trả một đối tượng JSON. Với từng trường buoc_1, buoc_2… theo thứ tự, chọn cách diễn đạt "
@@ -212,6 +213,8 @@ def _aggregate(result):
             "relationship": "quan hệ", "path": "đường đi"}[unit]
     if plan.request.relationship_hints == ["SUBSIDIARY_OF"]:
         noun = {"source": "công ty con", "target": "công ty mẹ"}.get(unit, noun)
+    if unit == "target" and plan.steps and plan.steps[-1].direction == "both":
+        noun = "đối tác liên danh chuyến bay"
     scope = f" dài tối đa {plan.max_hops} bước" if unit == "path" else ""
     names = [link.resolved.name for link in plan.links if link.resolved]
     if names:
@@ -238,6 +241,8 @@ class HybridAnswerGenerator:
             kind = data.clarification_kind if data and status == "clarification_required" else status
             text = _STATES.get(kind, _STATES.get(status, _STATES["stage_error"]))
             if kind == "missing_reference" and data.reason:
+                text = data.reason
+            if kind == "missing_constraints" and data.reason in (MANAGEMENT_ROLE, PARENT_OR_MANAGER):
                 text = data.reason
             if kind == "ambiguous_entity":
                 names = [c.name for link in result.links if link.status == "ambiguous" for c in link.candidates]
@@ -299,6 +304,8 @@ class HybridAnswerGenerator:
         coverage = AnswerCoverage(len(paths), d.supported_paths, d.retained_paths, tuple(groups), uncertain,
                                   result.at_row_limit, unresolved)
         limits, qualifications = [], []
+        if any(c.relationship_type == "ACQUIRED" for c in claims):
+            qualifications.append("Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.")
         if unresolved:
             qualifications.append("Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.")
         if len(groups) < len(paths) or len(d.retained_paths) < len(paths):

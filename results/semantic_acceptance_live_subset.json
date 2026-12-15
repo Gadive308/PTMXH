@@ -1,0 +1,451 @@
+{
+  "source": "semantic_acceptance_live.xml",
+  "sha256": "d00fd7fa03828a8430b2def5f92e7af4b97f4a5a206b5b3e453ea6da319f9feb",
+  "suite": {
+    "tests": "523",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "595.031"
+  },
+  "live": [
+    {
+      "module": "test_chatbot_adapters_live",
+      "name": "test_live_model",
+      "status": "passed",
+      "seconds": 38.841
+    },
+    {
+      "module": "test_chatbot_adapters_live",
+      "name": "test_live_graph",
+      "status": "passed",
+      "seconds": 1.026
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[02]",
+      "status": "passed",
+      "seconds": 15.568
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[05]",
+      "status": "passed",
+      "seconds": 26.731
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[06A]",
+      "status": "passed",
+      "seconds": 34.457
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[N10]",
+      "status": "passed",
+      "seconds": 4.019
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[07A]",
+      "status": "passed",
+      "seconds": 3.257
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[N11]",
+      "status": "passed",
+      "seconds": 4.034
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[09A]",
+      "status": "passed",
+      "seconds": 5.111
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[09C]",
+      "status": "passed",
+      "seconds": 2.485
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[limit]",
+      "status": "passed",
+      "seconds": 5.504
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U01]",
+      "status": "passed",
+      "seconds": 14.143
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U02]",
+      "status": "passed",
+      "seconds": 9.407
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U03]",
+      "status": "passed",
+      "seconds": 5.741
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U04]",
+      "status": "passed",
+      "seconds": 7.749
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U05]",
+      "status": "passed",
+      "seconds": 4.778
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U06]",
+      "status": "passed",
+      "seconds": 2.816
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U07]",
+      "status": "passed",
+      "seconds": 4.564
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U08]",
+      "status": "passed",
+      "seconds": 4.029
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U09]",
+      "status": "passed",
+      "seconds": 0.067
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U10]",
+      "status": "passed",
+      "seconds": 2.295
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_answer_against_independent_reference[U11]",
+      "status": "passed",
+      "seconds": 35.463
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_company_spelling_end_to_end[c\\xf4ng ty]",
+      "status": "passed",
+      "seconds": 14.317
+    },
+    {
+      "module": "test_chatbot_answers_live",
+      "name": "test_company_spelling_end_to_end[c\\xf4ng ti]",
+      "status": "passed",
+      "seconds": 5.294
+    },
+    {
+      "module": "test_chatbot_context_live",
+      "name": "test_live_context[direct-Nh\\u1eefng ai l\\xe0 nh\\xe0 s\\xe1ng l\\u1eadp c\\u1ee7a BHD?]",
+      "status": "passed",
+      "seconds": 3.871
+    },
+    {
+      "module": "test_chatbot_context_live",
+      "name": "test_live_context[multi-Nh\\u1eefng ai \\u0111\\xe3 s\\xe1ng l\\u1eadp c\\xf4ng ty m\\u1eb9 c\\u1ee7a B\\xe1ch H\\xf3a Xanh?]",
+      "status": "passed",
+      "seconds": 12.694
+    },
+    {
+      "module": "test_chatbot_context_live",
+      "name": "test_live_context[implicit-B\\xe1ch H\\xf3a Xanh v\\xe0 Nguy\\u1ec5n \\u0110\\u1ee9c T\\xe0i c\\xf3 li\\xean h\\u1ec7 g\\xec v\\u1edbi nhau trong \\u0111\\u1ed3 th\\u1ecb?]",
+      "status": "passed",
+      "seconds": 3.541
+    },
+    {
+      "module": "test_chatbot_context_live",
+      "name": "test_live_context[current-Hi\\u1ec7n nay ai l\\xe0 t\\u1ed5ng gi\\xe1m \\u0111\\u1ed1c c\\u1ee7a TNI King Coffee?]",
+      "status": "passed",
+      "seconds": 3.378
+    },
+    {
+      "module": "test_chatbot_context_live",
+      "name": "test_live_context[path_count-H\\xe3y \\u0111\\u1ebfm s\\u1ed1 \\u0111\\u01b0\\u1eddng \\u0111i t\\u1eeb B\\xe1ch H\\xf3a Xanh t\\u1edbi Nguy\\u1ec5n \\u0110\\u1ee9c T\\xe0i trong t\\u1ed1i \\u0111a 3 b\\u01b0\\u1edbc.]",
+      "status": "passed",
+      "seconds": 14.275
+    },
+    {
+      "module": "test_chatbot_context_remediation",
+      "name": "test_live_mixed_analytics_stability",
+      "status": "passed",
+      "seconds": 37.234
+    },
+    {
+      "module": "test_chatbot_context_remediation",
+      "name": "test_live_native_accounting_and_coverage[BHD-Nh\\u1eefng ai l\\xe0 nh\\xe0 s\\xe1ng l\\u1eadp c\\u1ee7a BHD?]",
+      "status": "passed",
+      "seconds": 11.585
+    },
+    {
+      "module": "test_chatbot_context_remediation",
+      "name": "test_live_native_accounting_and_coverage[parent-Nh\\u1eefng ai \\u0111\\xe3 s\\xe1ng l\\u1eadp c\\xf4ng ty m\\u1eb9 c\\u1ee7a B\\xe1ch H\\xf3a Xanh?]",
+      "status": "passed",
+      "seconds": 30.283
+    },
+    {
+      "module": "test_chatbot_context_remediation",
+      "name": "test_live_native_accounting_and_coverage[connection-B\\xe1ch H\\xf3a Xanh v\\xe0 Nguy\\u1ec5n \\u0110\\u1ee9c T\\xe0i c\\xf3 li\\xean h\\u1ec7 g\\xec v\\u1edbi nhau trong \\u0111\\u1ed3 th\\u1ecb?]",
+      "status": "passed",
+      "seconds": 35.516
+    },
+    {
+      "module": "test_chatbot_context_remediation",
+      "name": "test_live_native_accounting_and_coverage[current-Hi\\u1ec7n nay ai l\\xe0 t\\u1ed5ng gi\\xe1m \\u0111\\u1ed1c c\\u1ee7a TNI King Coffee?]",
+      "status": "passed",
+      "seconds": 9.553
+    },
+    {
+      "module": "test_chatbot_context_remediation",
+      "name": "test_live_native_accounting_and_coverage[count-H\\xe3y \\u0111\\u1ebfm s\\u1ed1 \\u0111\\u01b0\\u1eddng \\u0111i t\\u1eeb B\\xe1ch H\\xf3a Xanh t\\u1edbi Nguy\\u1ec5n \\u0110\\u1ee9c T\\xe0i trong t\\u1ed1i \\u0111a 3 b\\u01b0\\u1edbc.]",
+      "status": "passed",
+      "seconds": 6.646
+    },
+    {
+      "module": "test_chatbot_cypher_live",
+      "name": "test_live_direct_and_entity",
+      "status": "passed",
+      "seconds": 0.718
+    },
+    {
+      "module": "test_chatbot_cypher_live",
+      "name": "test_live_two_hops_and_bounded_path",
+      "status": "passed",
+      "seconds": 0.284
+    },
+    {
+      "module": "test_chatbot_cypher_live",
+      "name": "test_live_count_and_empty",
+      "status": "passed",
+      "seconds": 0.255
+    },
+    {
+      "module": "test_chatbot_cypher_live",
+      "name": "test_live_relationship_population_and_temporal_uncertainty",
+      "status": "passed",
+      "seconds": 0.374
+    },
+    {
+      "module": "test_chatbot_evidence_live",
+      "name": "test_live_evidence_against_processed_files[direct]",
+      "status": "passed",
+      "seconds": 5.865
+    },
+    {
+      "module": "test_chatbot_evidence_live",
+      "name": "test_live_evidence_against_processed_files[two_hops]",
+      "status": "passed",
+      "seconds": 4.205
+    },
+    {
+      "module": "test_chatbot_evidence_live",
+      "name": "test_live_evidence_against_processed_files[current]",
+      "status": "passed",
+      "seconds": 3.429
+    },
+    {
+      "module": "test_chatbot_linking",
+      "name": "test_live_linking",
+      "status": "passed",
+      "seconds": 0.4
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_paths[direct]",
+      "status": "passed",
+      "seconds": 5.239
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_paths[multi_hop]",
+      "status": "passed",
+      "seconds": 3.688
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_paths[implicit]",
+      "status": "passed",
+      "seconds": 4.1
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_paths[explicit]",
+      "status": "passed",
+      "seconds": 3.774
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_paths[current]",
+      "status": "passed",
+      "seconds": 3.459
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_count[nodes]",
+      "status": "passed",
+      "seconds": 3.2
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_count[parents]",
+      "status": "passed",
+      "seconds": 4.015
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_count[subsidiaries]",
+      "status": "passed",
+      "seconds": 3.743
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_count[distinct_paths]",
+      "status": "passed",
+      "seconds": 4.107
+    },
+    {
+      "module": "test_chatbot_orchestrator_live",
+      "name": "test_live_orchestrated_path_budget",
+      "status": "passed",
+      "seconds": 5.359
+    },
+    {
+      "module": "test_chatbot_planning",
+      "name": "test_live_direct_plan",
+      "status": "passed",
+      "seconds": 0.401
+    },
+    {
+      "module": "test_chatbot_remediation",
+      "name": "test_live_parent_and_child_counts_match_independent_reference",
+      "status": "passed",
+      "seconds": 0.78
+    },
+    {
+      "module": "test_chatbot_remediation",
+      "name": "test_live_structured_path_count_includes_parallel_edges",
+      "status": "passed",
+      "seconds": 0.673
+    },
+    {
+      "module": "test_chatbot_schema_live",
+      "name": "test_export_matches_live_schema",
+      "status": "passed",
+      "seconds": 0.275
+    },
+    {
+      "module": "test_chatbot_service_live",
+      "name": "test_live_shared_neighbor[Ai l\\xe0 nh\\xe0 s\\xe1ng l\\u1eadp chung c\\u1ee7a VinSmart v\\xe0 WinMart?-VinSmart-WinMart-(a:Organization)<-[x:FOUNDED]-(common:Person)-[y:FOUNDED]->(b:Organization)-roles0]",
+      "status": "passed",
+      "seconds": 16.077
+    },
+    {
+      "module": "test_chatbot_service_live",
+      "name": "test_live_shared_neighbor[\\u0110\\u1ed7 Vi\\u1ec7t H\\xf9ng v\\xe0 Tr\\u01b0\\u01a1ng Gia B\\xecnh c\\xf9ng gi\\u1eef ch\\u1ee9c v\\u1ee5 t\\u1ea1i t\\u1ed5 ch\\u1ee9c n\\xe0o?-\\u0110\\u1ed7 Vi\\u1ec7t H\\xf9ng-Tr\\u01b0\\u01a1ng Gia B\\xecnh-(a:Person)-[x]->(common:Organization)<-[y]-(b:Person)-roles1]",
+      "status": "passed",
+      "seconds": 19.845
+    },
+    {
+      "module": "test_chatbot_service_live",
+      "name": "test_live_followup_and_aggregation",
+      "status": "passed",
+      "seconds": 15.278
+    },
+    {
+      "module": "test_chatbot_service_live",
+      "name": "test_live_open_discovery",
+      "status": "passed",
+      "seconds": 16.651
+    },
+    {
+      "module": "test_chatbot_service_live",
+      "name": "test_live_temporal_graph_includes_uncertain_edges",
+      "status": "passed",
+      "seconds": 3.63
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_meaning[Ai l\\xe0 t\\u1ed5ng gi\\xe1m \\u0111\\u1ed1c c\\u1ee7a FPT hi\\u1ec7n nay?-direct_relationship-mentions0-hints0-current-None]",
+      "status": "passed",
+      "seconds": 2.486
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_meaning[Ai t\\u1eebng gi\\u1eef ch\\u1ee9c ch\\u1ee7 t\\u1ecbch H\\u0110QT c\\u1ee7a FPT n\\u0103m 2015?-direct_relationship-mentions1-hints1-as_of-None]",
+      "status": "passed",
+      "seconds": 3.778
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_meaning[Ai s\\xe1ng l\\u1eadp c\\xf4ng ty m\\u1eb9 c\\u1ee7a VinFast?-multi_hop-mentions2-hints2-unspecified-None]",
+      "status": "passed",
+      "seconds": 3.148
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_meaning[Xep hang 5 doanh nghiep co PageRank cao nhat.-ranking-mentions3-hints3-unspecified-pagerank]",
+      "status": "passed",
+      "seconds": 3.772
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_meaning[T\\xecm \\u0111\\u01b0\\u1eddng n\\u1ed1i FPT v\\xe0 VNG trong m\\u1ea1ng.-path_search-mentions4-hints4-unspecified-None]",
+      "status": "passed",
+      "seconds": 3.185
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_meaning[\\xd4ng \\u1ea5y l\\xe0 ai?-ambiguous-mentions5-hints5-unspecified-None]",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_meaning[C\\xe1ch n\\u1ea5u canh chua nh\\u01b0 th\\u1ebf n\\xe0o?-out_of_scope-mentions6-hints6-unspecified-None]",
+      "status": "passed",
+      "seconds": 2.016
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_network_requests[M\\u1ea1ng doanh nghi\\u1ec7p c\\xf3 \\u0111\\u1eb7c t\\xednh th\\u1ebf gi\\u1edbi nh\\u1ecf kh\\xf4ng?-network_metrics-small_world]",
+      "status": "passed",
+      "seconds": 2.91
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_network_requests[C\\xf3 nh\\u1eefng c\\u1ed9ng \\u0111\\u1ed3ng n\\xe0o trong m\\u1ea1ng doanh nh\\xe2n?-community-community]",
+      "status": "passed",
+      "seconds": 2.961
+    },
+    {
+      "module": "test_chatbot_understanding_live",
+      "name": "test_live_network_requests[C\\xf4ng ty n\\xe0o thu\\u1ed9c l\\xf5i k-core c\\u1ee7a m\\u1ea1ng?-network_core-k_core]",
+      "status": "passed",
+      "seconds": 3.692
+    },
+    {
+      "module": "test_phase47_audit",
+      "name": "test_live_server_expires_idle_read_transaction",
+      "status": "passed",
+      "seconds": 2.566
+    }
+  ]
+}

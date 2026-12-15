@@ -5,6 +5,7 @@ import requests
 from pydantic import BaseModel
 
 from .config import Settings
+from .runner_tokens import RunnerTokens, TOKENIZER_ERRORS, render_prompt
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -18,6 +19,7 @@ class LanguageModel(Protocol):
 class OllamaModel:
     def __init__(self, settings: Settings):
         self.settings = settings
+        self.tokenizer = RunnerTokens(settings)
         self._size_verified = False
 
     def _post(self, path: str, payload: dict) -> dict:
@@ -60,14 +62,31 @@ class OllamaModel:
             raise ValueError("Empty prompt")
         if not self._size_verified:
             self._check_model()
+        reserve = self.settings.understanding_output_reserve
+        available = self.settings.model_context_length - reserve - self.settings.context_safety_margin
+        bound = len(render_prompt(prompt).encode("utf-8")) + 1
+        exact = None
+        if bound > available or self.tokenizer.runner:
+            try:
+                self.tokenizer.verify()
+                exact = self.tokenizer.count_prompt(prompt)
+            except TOKENIZER_ERRORS:
+                self.tokenizer.runner = None
+        if (exact if exact is not None else bound) > available:
+            raise ValueError("Understanding input exceeds context budget")
         payload = {"model": self.settings.model_name, "prompt": prompt, "stream": False,
-                   "options": {"num_ctx": min(4096, self.settings.model_context_length),
+                   "options": {"num_ctx": self.settings.model_context_length, "num_predict": reserve,
                                "temperature": self.settings.model_temperature}}
         if schema is not None:
             payload["format"] = schema
         reply = self._post("/api/generate", payload)
         text = reply.get("response")
-        if reply.get("done") is not True or not isinstance(text, str) or not text.strip():
+        used, generated = reply.get("prompt_eval_count"), reply.get("eval_count")
+        if (reply.get("done") is not True or reply.get("done_reason") != "stop"
+                or type(used) is not int or not 0 < used <= min(bound, available)
+                or (exact is not None and used != exact)
+                or type(generated) is not int or not 0 < generated <= reserve
+                or not isinstance(text, str) or not text.strip()):
             raise ValueError("Incomplete or empty Ollama generation")
         return text.strip()
 
@@ -76,11 +95,13 @@ class OllamaModel:
 
     def answer_chat(self, messages: list[dict], schema: dict, output_limit: int) -> dict:
         """One generation attempt using exactly the budgeted chat envelope."""
+        if type(output_limit) is not int or not 0 < output_limit < self.settings.model_context_length - self.settings.context_safety_margin:
+            raise ValueError("Invalid answer output reservation")
         if not self._size_verified:
             self._check_model()
         response = requests.post(self.settings.ollama_base_url.rstrip("/") + "/api/chat", json={
             "model": self.settings.model_name, "messages": messages, "stream": False, "format": schema,
-            "options": {"num_ctx": min(4096, self.settings.model_context_length), "num_predict": output_limit,
+            "options": {"num_ctx": self.settings.model_context_length, "num_predict": output_limit,
                         "temperature": 0}}, timeout=self.settings.model_timeout_seconds)
         response.raise_for_status()
         return response.json()

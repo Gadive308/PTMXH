@@ -1,0 +1,6481 @@
+{
+  "protocol": "1.1",
+  "evaluator_version": "1.1",
+  "fixture_format": "1.0",
+  "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "baseline": "4e174eaeab5a013a7c74cd540c133ea61f1faa7a",
+  "revision": "4e174eaeab5a013a7c74cd540c133ea61f1faa7a",
+  "started_utc": "2026-12-08T14:04:30.799026+00:00",
+  "config": {
+    "model_name": "qwen3:4b-instruct",
+    "model_provider": "ollama",
+    "model_context_length": 4096,
+    "model_temperature": 0.1,
+    "max_hops": 4,
+    "max_query_results": 100,
+    "answer_output_reserve": 512,
+    "context_safety_margin": 128,
+    "model_max_retries": 1,
+    "model_timeout_seconds": 120
+  },
+  "mode": "stability",
+  "harness_hashes": {
+    "evaluate_semantic_understanding.py": "2023dd8cf2a8756bd6d15206c7761fc777943970483d6296ba4f7ce35baed416",
+    "semantic_scoring.py": "4e720e35ca12641dd9765739715f0a9d1775c74e552f7592f0bb301d5199e884",
+    "semantic_reference.py": "f8c4e07a077abf6af8c770272cdb2125b234884a68bf6a84982a399fc97a69c9"
+  },
+  "rows": [
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "fail",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:58580928"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "validated": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "VinFast trực thuộc công ty nào?",
+          "resolved_question": "VinFast trực thuộc công ty nào?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 109,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinFast\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \t],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 25.172118699993007,
+      "model_calls": 1,
+      "input_tokens": 434,
+      "output_tokens": 109,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Cần thực thể xuất phát và loại quan hệ."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.2826999989338219
+      },
+      "id": "SD007",
+      "category": "semantic",
+      "repeat": 1
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "relations": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "multi_hop",
+        "relations": [
+          "SUBSIDIARY_OF",
+          "FOUNDED"
+        ],
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing",
+            "Organization"
+          ],
+          [
+            "FOUNDED",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "mention:81c5325975d513afa72ab35e"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 2,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "success",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        "validated": {
+          "roles": [
+            "FOUNDED",
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [
+            "SUBSIDIARY_OF",
+            "FOUNDED"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+          "resolved_question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+          "status": "success",
+          "orchestrator_executed": true,
+          "ids": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3d6105860411a9ee2193b889",
+            "mention:9d2ac723fd5c855bf05a4420",
+            "mention:c692ef251c0d35f527f2a479",
+            "mention:3745b0bcdd034181920cf661",
+            "wp:vi:19948494"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 1,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 512,
+              "output_tokens": 100,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"direct_relationship\", \"mentions\": [ {\"text\": \"Bách Hóa Xanh\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"SUBSIDIARY_OF\" ], \"hops\": 1, \"temporal\": { \"mode\": \"unspecified\", \"phrase\": null }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Person\", \"clarification\": null }"
+            },
+            {
+              "stage": "answer",
+              "input_tokens": 2887,
+              "output_tokens": 62,
+              "relation_request": false,
+              "http_status": 200
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 16.93476340000052,
+      "model_calls": 2,
+      "input_tokens": 3399,
+      "output_tokens": 162,
+      "orchestrator_executed": true,
+      "retrieval_status": "success",
+      "reason": "",
+      "paths": [
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3d6105860411a9ee2193b889"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:c072b1e283f1cfa81709ecf7"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:9d2ac723fd5c855bf05a4420"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:89dec17f6219b7a78a403888"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:c692ef251c0d35f527f2a479"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:505f39922e595f122bba2427"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3745b0bcdd034181920cf661"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:63e5d9d3756b88ff436d08c4"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "wp:vi:19948494"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:1b01b4597ca5825e4f51af9b"
+          ]
+        }
+      ],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "ready",
+        "template": "typed_path",
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          },
+          {
+            "relationship": "FOUNDED",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "reason": null
+      },
+      "understanding": {
+        "intent": "multi_hop",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].\nTran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\nDieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\nDinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\nNguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:4e7204d356b79a15ea4946e5",
+          "ev:104cc2a5dcf1103e25c5d037",
+          "ev:77903e7a7409cd7fe853a7bc",
+          "ev:c0f157575a5b65becc08aa89",
+          "ev:31f6ba65c219fa445ee06d2e",
+          "ev:2bfcd820006cb78448b0ce83"
+        ],
+        "status": "success",
+        "method": "hybrid",
+        "claims": [
+          {
+            "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:81934d9eef1cba7eab82d316",
+            "relationship_type": "SUBSIDIARY_OF",
+            "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3d6105860411a9ee2193b889",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:9d2ac723fd5c855bf05a4420",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:89dec17f6219b7a78a403888",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:c692ef251c0d35f527f2a479",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:505f39922e595f122bba2427",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:c0f157575a5b65becc08aa89",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3745b0bcdd034181920cf661",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19948494",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+              "relationship_id": "edge:81934d9eef1cba7eab82d316",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19945702,
+                "title": "Tập đoàn Thế Giới Di Động",
+                "url": "https://vi.wikipedia.org/wiki/T%E1%BA%ADp_%C4%91o%C3%A0n_Th%E1%BA%BF_Gi%E1%BB%9Bi_Di_%C4%90%E1%BB%99ng",
+                "revision_id": 75642146,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75642146",
+                "revision_timestamp": null,
+                "retrieved_at": "2026-11-09T21:57:50.841668+00:00",
+                "locator": "infobox.công ty con",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+                "relationship_id": "edge:81934d9eef1cba7eab82d316",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+              "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+                "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 3,
+            "reference": {
+              "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+              "relationship_id": "edge:89dec17f6219b7a78a403888",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+                "relationship_id": "edge:89dec17f6219b7a78a403888",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 4,
+            "reference": {
+              "evidence_id": "ev:c0f157575a5b65becc08aa89",
+              "relationship_id": "edge:505f39922e595f122bba2427",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:c0f157575a5b65becc08aa89",
+                "relationship_id": "edge:505f39922e595f122bba2427",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 5,
+            "reference": {
+              "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+              "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+                "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 6,
+            "reference": {
+              "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+              "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+                "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:81c5325975d513afa72ab35e",
+          "wp:en:78557595",
+          "mention:3d6105860411a9ee2193b889",
+          "mention:9d2ac723fd5c855bf05a4420",
+          "mention:c692ef251c0d35f527f2a479",
+          "mention:3745b0bcdd034181920cf661",
+          "wp:vi:19948494"
+        ],
+        "relationship_ids": [
+          "edge:81934d9eef1cba7eab82d316",
+          "edge:c072b1e283f1cfa81709ecf7",
+          "edge:89dec17f6219b7a78a403888",
+          "edge:505f39922e595f122bba2427",
+          "edge:63e5d9d3756b88ff436d08c4",
+          "edge:1b01b4597ca5825e4f51af9b"
+        ],
+        "qualifications": [
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 5,
+          "supported_paths": 5,
+          "packed_paths": [
+            4,
+            2,
+            3,
+            1,
+            0
+          ],
+          "answered_paths": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 2887,
+        "output_tokens": 62,
+        "latency_ms": 14416.077700007008
+      },
+      "id": "SD023",
+      "category": "multi_hop",
+      "repeat": 1
+    },
+    {
+      "checks": {
+        "intent": "unobserved",
+        "relations": "unobserved",
+        "ordered_plan": "unobserved",
+        "direction": "unobserved",
+        "entity_linking": "unobserved",
+        "aggregation": "unobserved",
+        "ranking": "not_applicable",
+        "temporal": "unobserved",
+        "retrieval_exact": "unobserved",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "unobserved",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": null,
+      "observed": {},
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "incorrect_or_incomplete",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": null,
+        "planned": null
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+          "resolved_question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+          "status": "stage_error",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 480,
+              "output_tokens": 103,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"path_search\", \"mentions\": [ {\"text\": \"Công ty Điện Lực Củ Chi\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"SUBSIDIARY_OF\" ], \"hops\": 2, \"temporal\": { \"mode\": \"range\", \"phrase\": null }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Organization\", \"clarification\": null }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.2587332999974024,
+      "model_calls": 1,
+      "input_tokens": 480,
+      "output_tokens": 103,
+      "orchestrator_executed": true,
+      "retrieval_status": "stage_error",
+      "reason": null,
+      "paths": null,
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": null,
+      "understanding": null,
+      "error": {
+        "stage": "understanding",
+        "type": "InterpretationError",
+        "cause": "ValidationError"
+      },
+      "answer": {
+        "text": "Hệ thống chưa hoàn thành được yêu cầu.",
+        "cited_evidence_ids": [],
+        "status": "stage_error",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.07760000880807638
+      },
+      "id": "SD030",
+      "category": "multi_hop",
+      "repeat": 1
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "fail",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "aggregation",
+        "relations": [
+          "CODESHARES_WITH"
+        ],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:25254"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "count",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "count",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "CODESHARES_WITH"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "CODESHARES_WITH"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+          "resolved_question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 470,
+              "output_tokens": 89,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"aggregation\", \"mentions\": [ {\"text\": \"Qantas\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"CODESHARES_WITH\" ], \"hops\": 1, \"temporal\": { \"mode\": \"unspecified\", \"phrase\": null }, \"aggregation\": \"count\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Organization\" }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 1.8316074000031222,
+      "model_calls": 1,
+      "input_tokens": 470,
+      "output_tokens": 89,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn."
+      },
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [
+          {
+            "text": "Qantas",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "CODESHARES_WITH"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.009399998816661537
+      },
+      "id": "SD033",
+      "category": "aggregation",
+      "repeat": 1
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "CEO_OF"
+        ],
+        "steps": [
+          [
+            "CEO_OF",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:13475488"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "current",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "success",
+      "behavior": "verify_temporal_evidence",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+          "resolved_question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+          "status": "insufficient_temporal_evidence",
+          "orchestrator_executed": true,
+          "ids": [
+            "wp:vi:13469235",
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 487,
+              "output_tokens": 104,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"direct_relationship\", \"mentions\": [ {\"text\": \"PNJ\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"CEO_OF\" ], \"hops\": 1, \"temporal\": { \"mode\": \"as_of\", \"phrase\": \"hiện nay\" }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Person\", \"limit\": null, \"clarification\": null }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.3569884000025922,
+      "model_calls": 1,
+      "input_tokens": 487,
+      "output_tokens": 104,
+      "orchestrator_executed": true,
+      "retrieval_status": "insufficient_temporal_evidence",
+      "reason": "Some candidate paths lack temporal support",
+      "paths": [],
+      "uncertain_paths": [
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "wp:vi:13469235"
+          ],
+          "relationships": [
+            "edge:6225cc1f5ddb86a903050dcb"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "relationships": [
+            "edge:53e4ea790460ed9dd278df4e"
+          ]
+        }
+      ],
+      "aggregation": null,
+      "plan": {
+        "state": "ready",
+        "template": "neighbors",
+        "steps": [
+          {
+            "relationship": "CEO_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "reason": null
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "PNJ",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CEO_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "current",
+          "phrase": "Hiện nay"
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ [2].\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:062cb2c93921ad9405db2d78",
+          "ev:647500f7726b21731c2a8bbd"
+        ],
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:13469235",
+              "wp:vi:13475488"
+            ],
+            "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+            "relationship_type": "CEO_OF",
+            "evidence_id": "ev:062cb2c93921ad9405db2d78",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:6ffa9df37d3ed4238ee1248c",
+              "wp:vi:13475488"
+            ],
+            "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+            "relationship_type": "CEO_OF",
+            "evidence_id": "ev:647500f7726b21731c2a8bbd",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:062cb2c93921ad9405db2d78",
+              "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+              "provenance": {
+                "language": "vi",
+                "page_id": 13469235,
+                "title": "Cao Thị Ngọc Dung",
+                "url": "https://vi.wikipedia.org/wiki/Cao_Th%E1%BB%8B_Ng%E1%BB%8Dc_Dung",
+                "revision_id": 70776550,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=70776550",
+                "revision_timestamp": "2023-10-11T06:48:29Z",
+                "retrieved_at": "2026-11-11T14:37:32.380035+00:00",
+                "locator": "text_nlp.sentence.32",
+                "method": "text_role_span"
+              },
+              "temporal": {
+                "evidence_id": "ev:062cb2c93921ad9405db2d78",
+                "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                10,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:647500f7726b21731c2a8bbd",
+              "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+              "provenance": {
+                "language": "vi",
+                "page_id": 13475488,
+                "title": "PNJ",
+                "url": "https://vi.wikipedia.org/wiki/PNJ",
+                "revision_id": 69314650,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69314650",
+                "revision_timestamp": "2022-11-14T13:51:48Z",
+                "retrieved_at": "2026-11-11T09:30:06.828267+00:00",
+                "locator": "infobox.thành viên chủ chốt",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:647500f7726b21731c2a8bbd",
+                "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "wp:vi:13469235",
+          "wp:vi:13475488",
+          "mention:6ffa9df37d3ed4238ee1248c"
+        ],
+        "relationship_ids": [
+          "edge:6225cc1f5ddb86a903050dcb",
+          "edge:53e4ea790460ed9dd278df4e"
+        ],
+        "qualifications": [
+          "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 2,
+          "supported_paths": 0,
+          "packed_paths": [
+            1,
+            0
+          ],
+          "answered_paths": [
+            0,
+            1
+          ],
+          "uncertain_paths": [
+            0,
+            1
+          ],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.3282999969087541
+      },
+      "id": "SD040",
+      "category": "temporal",
+      "repeat": 1
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "MERGED_INTO"
+        ],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19814121"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "MERGED_INTO"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "MERGED_INTO"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Cho biết thông tin về VinES.",
+          "resolved_question": "Cho biết thông tin về VinES.",
+          "status": "success",
+          "orchestrator_executed": true,
+          "ids": [
+            "wp:vi:19814121"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 1,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 107,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"entity_info\",\n  \"mentions\": [\n    {\n      \"text\": \"VinES\",\n      \"label\": \"VNBusinessEntity\"\n    }\n  ],\n  \"relationship_hints\": [],\n  \"hops\": null,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"VNBusinessEntity\"\n}"
+            },
+            {
+              "stage": "answer",
+              "input_tokens": 243,
+              "output_tokens": 22,
+              "relation_request": false,
+              "http_status": 200
+            }
+          ]
+        },
+        {
+          "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+          "resolved_question": "VinES đã sáp nhập vào doanh nghiệp nào?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 469,
+              "output_tokens": 113,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinES\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \"MERGED_INTO\"\n  ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 5.659226299991133,
+      "model_calls": 3,
+      "input_tokens": 1146,
+      "output_tokens": 242,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinES",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "MERGED_INTO"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.055800002883188426
+      },
+      "id": "SD041",
+      "category": "session",
+      "repeat": 1
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "not_applicable",
+        "ordered_plan": "not_applicable",
+        "direction": "not_applicable",
+        "entity_linking": "pass",
+        "aggregation": "not_applicable",
+        "ranking": "not_applicable",
+        "temporal": "not_applicable",
+        "retrieval_exact": "pass",
+        "grounded_answer": "fail",
+        "clarification": "fail",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:58580928"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "clarify",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "VinFast trực thuộc ai quản lý?",
+          "resolved_question": "VinFast trực thuộc ai quản lý?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 107,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinFast\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 1.9988042999902973,
+      "model_calls": 1,
+      "input_tokens": 434,
+      "output_tokens": 107,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Cần thực thể xuất phát và loại quan hệ."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.01960000372491777
+      },
+      "id": "SD045",
+      "category": "boundary",
+      "repeat": 1
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "fail",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:58580928"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "validated": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "VinFast trực thuộc công ty nào?",
+          "resolved_question": "VinFast trực thuộc công ty nào?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 109,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinFast\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \t],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.0308795000019018,
+      "model_calls": 1,
+      "input_tokens": 434,
+      "output_tokens": 109,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Cần thực thể xuất phát và loại quan hệ."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.0619000056758523
+      },
+      "id": "SD007",
+      "category": "semantic",
+      "repeat": 2
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "relations": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "multi_hop",
+        "relations": [
+          "SUBSIDIARY_OF",
+          "FOUNDED"
+        ],
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing",
+            "Organization"
+          ],
+          [
+            "FOUNDED",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "mention:81c5325975d513afa72ab35e"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 2,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "success",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        "validated": {
+          "roles": [
+            "FOUNDED",
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [
+            "SUBSIDIARY_OF",
+            "FOUNDED"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+          "resolved_question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+          "status": "success",
+          "orchestrator_executed": true,
+          "ids": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3d6105860411a9ee2193b889",
+            "mention:9d2ac723fd5c855bf05a4420",
+            "mention:c692ef251c0d35f527f2a479",
+            "mention:3745b0bcdd034181920cf661",
+            "wp:vi:19948494"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 1,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 512,
+              "output_tokens": 100,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"direct_relationship\", \"mentions\": [ {\"text\": \"Bách Hóa Xanh\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"SUBSIDIARY_OF\" ], \"hops\": 1, \"temporal\": { \"mode\": \"unspecified\", \"phrase\": null }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Person\", \"clarification\": null }"
+            },
+            {
+              "stage": "answer",
+              "input_tokens": 2887,
+              "output_tokens": 62,
+              "relation_request": false,
+              "http_status": 200
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 3.831748399999924,
+      "model_calls": 2,
+      "input_tokens": 3399,
+      "output_tokens": 162,
+      "orchestrator_executed": true,
+      "retrieval_status": "success",
+      "reason": "",
+      "paths": [
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3d6105860411a9ee2193b889"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:c072b1e283f1cfa81709ecf7"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:9d2ac723fd5c855bf05a4420"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:89dec17f6219b7a78a403888"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:c692ef251c0d35f527f2a479"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:505f39922e595f122bba2427"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "mention:3745b0bcdd034181920cf661"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:63e5d9d3756b88ff436d08c4"
+          ]
+        },
+        {
+          "nodes": [
+            "mention:81c5325975d513afa72ab35e",
+            "wp:en:78557595",
+            "wp:vi:19948494"
+          ],
+          "relationships": [
+            "edge:81934d9eef1cba7eab82d316",
+            "edge:1b01b4597ca5825e4f51af9b"
+          ]
+        }
+      ],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "ready",
+        "template": "typed_path",
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          },
+          {
+            "relationship": "FOUNDED",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "reason": null
+      },
+      "understanding": {
+        "intent": "multi_hop",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1]. Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].\nTran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\nDieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\nDinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\nNguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:4e7204d356b79a15ea4946e5",
+          "ev:104cc2a5dcf1103e25c5d037",
+          "ev:77903e7a7409cd7fe853a7bc",
+          "ev:c0f157575a5b65becc08aa89",
+          "ev:31f6ba65c219fa445ee06d2e",
+          "ev:2bfcd820006cb78448b0ce83"
+        ],
+        "status": "success",
+        "method": "hybrid",
+        "claims": [
+          {
+            "text": "Tập đoàn Thế Giới Di Động là công ty mẹ của Bách Hóa Xanh [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:81c5325975d513afa72ab35e",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:81934d9eef1cba7eab82d316",
+            "relationship_type": "SUBSIDIARY_OF",
+            "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tập đoàn Thế Giới Di Động do Tran Le Quan sáng lập [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3d6105860411a9ee2193b889",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:9d2ac723fd5c855bf05a4420",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:89dec17f6219b7a78a403888",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:c692ef251c0d35f527f2a479",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:505f39922e595f122bba2427",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:c0f157575a5b65becc08aa89",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:3745b0bcdd034181920cf661",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:19948494",
+              "wp:en:78557595"
+            ],
+            "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+            "relationship_type": "FOUNDED",
+            "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+            "temporal": "supported",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+              "relationship_id": "edge:81934d9eef1cba7eab82d316",
+              "provenance": {
+                "language": "vi",
+                "page_id": 19945702,
+                "title": "Tập đoàn Thế Giới Di Động",
+                "url": "https://vi.wikipedia.org/wiki/T%E1%BA%ADp_%C4%91o%C3%A0n_Th%E1%BA%BF_Gi%E1%BB%9Bi_Di_%C4%90%E1%BB%99ng",
+                "revision_id": 75642146,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75642146",
+                "revision_timestamp": null,
+                "retrieved_at": "2026-11-09T21:57:50.841668+00:00",
+                "locator": "infobox.công ty con",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:4e7204d356b79a15ea4946e5",
+                "relationship_id": "edge:81934d9eef1cba7eab82d316",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+              "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:104cc2a5dcf1103e25c5d037",
+                "relationship_id": "edge:c072b1e283f1cfa81709ecf7",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 3,
+            "reference": {
+              "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+              "relationship_id": "edge:89dec17f6219b7a78a403888",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:77903e7a7409cd7fe853a7bc",
+                "relationship_id": "edge:89dec17f6219b7a78a403888",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 4,
+            "reference": {
+              "evidence_id": "ev:c0f157575a5b65becc08aa89",
+              "relationship_id": "edge:505f39922e595f122bba2427",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:c0f157575a5b65becc08aa89",
+                "relationship_id": "edge:505f39922e595f122bba2427",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 5,
+            "reference": {
+              "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+              "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:31f6ba65c219fa445ee06d2e",
+                "relationship_id": "edge:63e5d9d3756b88ff436d08c4",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 6,
+            "reference": {
+              "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+              "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+              "provenance": {
+                "language": "en",
+                "page_id": 78557595,
+                "title": "Mobile World Investment Corporation",
+                "url": "https://en.wikipedia.org/wiki/Mobile_World_Investment_Corporation",
+                "revision_id": 1264898553,
+                "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1264898553",
+                "revision_timestamp": "2024-12-24T02:53:37Z",
+                "retrieved_at": "2026-11-11T09:46:35.169573+00:00",
+                "locator": "infobox.founder",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:2bfcd820006cb78448b0ce83",
+                "relationship_id": "edge:1b01b4597ca5825e4f51af9b",
+                "verdict": "supported",
+                "reason": "no_temporal_constraint"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                2,
+                0,
+                0,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "mention:81c5325975d513afa72ab35e",
+          "wp:en:78557595",
+          "mention:3d6105860411a9ee2193b889",
+          "mention:9d2ac723fd5c855bf05a4420",
+          "mention:c692ef251c0d35f527f2a479",
+          "mention:3745b0bcdd034181920cf661",
+          "wp:vi:19948494"
+        ],
+        "relationship_ids": [
+          "edge:81934d9eef1cba7eab82d316",
+          "edge:c072b1e283f1cfa81709ecf7",
+          "edge:89dec17f6219b7a78a403888",
+          "edge:505f39922e595f122bba2427",
+          "edge:63e5d9d3756b88ff436d08c4",
+          "edge:1b01b4597ca5825e4f51af9b"
+        ],
+        "qualifications": [
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 5,
+          "supported_paths": 5,
+          "packed_paths": [
+            4,
+            2,
+            3,
+            1,
+            0
+          ],
+          "answered_paths": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "validated",
+        "answer_model_calls": 1,
+        "input_tokens": 2887,
+        "output_tokens": 62,
+        "latency_ms": 1358.6176999961026
+      },
+      "id": "SD023",
+      "category": "multi_hop",
+      "repeat": 2
+    },
+    {
+      "checks": {
+        "intent": "unobserved",
+        "relations": "unobserved",
+        "ordered_plan": "unobserved",
+        "direction": "unobserved",
+        "entity_linking": "unobserved",
+        "aggregation": "unobserved",
+        "ranking": "not_applicable",
+        "temporal": "unobserved",
+        "retrieval_exact": "unobserved",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "unobserved",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": null,
+      "observed": {},
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "incorrect_or_incomplete",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": null,
+        "planned": null
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+          "resolved_question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+          "status": "stage_error",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 480,
+              "output_tokens": 103,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"path_search\", \"mentions\": [ {\"text\": \"Công ty Điện Lực Củ Chi\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"SUBSIDIARY_OF\" ], \"hops\": 2, \"temporal\": { \"mode\": \"range\", \"phrase\": null }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Organization\", \"clarification\": null }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.181497000012314,
+      "model_calls": 1,
+      "input_tokens": 480,
+      "output_tokens": 103,
+      "orchestrator_executed": true,
+      "retrieval_status": "stage_error",
+      "reason": null,
+      "paths": null,
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": null,
+      "understanding": null,
+      "error": {
+        "stage": "understanding",
+        "type": "InterpretationError",
+        "cause": "ValidationError"
+      },
+      "answer": {
+        "text": "Hệ thống chưa hoàn thành được yêu cầu.",
+        "cited_evidence_ids": [],
+        "status": "stage_error",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.008300004992634058
+      },
+      "id": "SD030",
+      "category": "multi_hop",
+      "repeat": 2
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "fail",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "aggregation",
+        "relations": [
+          "CODESHARES_WITH"
+        ],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:25254"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "count",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "count",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "CODESHARES_WITH"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "CODESHARES_WITH"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+          "resolved_question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 470,
+              "output_tokens": 89,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"aggregation\", \"mentions\": [ {\"text\": \"Qantas\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"CODESHARES_WITH\" ], \"hops\": 1, \"temporal\": { \"mode\": \"unspecified\", \"phrase\": null }, \"aggregation\": \"count\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Organization\" }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 1.8000390999950469,
+      "model_calls": 1,
+      "input_tokens": 470,
+      "output_tokens": 89,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn."
+      },
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [
+          {
+            "text": "Qantas",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "CODESHARES_WITH"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.04630000330507755
+      },
+      "id": "SD033",
+      "category": "aggregation",
+      "repeat": 2
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "CEO_OF"
+        ],
+        "steps": [
+          [
+            "CEO_OF",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:13475488"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "current",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "success",
+      "behavior": "verify_temporal_evidence",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+          "resolved_question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+          "status": "insufficient_temporal_evidence",
+          "orchestrator_executed": true,
+          "ids": [
+            "wp:vi:13469235",
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 487,
+              "output_tokens": 92,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"direct_relationship\", \"mentions\": [ {\"text\": \"PNJ\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"CEO_OF\" ], \"hops\": 1, \"temporal\": { \"mode\": \"as_of\", \"phrase\": \"hiện nay\" }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Person\" }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.0304671000048984,
+      "model_calls": 1,
+      "input_tokens": 487,
+      "output_tokens": 92,
+      "orchestrator_executed": true,
+      "retrieval_status": "insufficient_temporal_evidence",
+      "reason": "Some candidate paths lack temporal support",
+      "paths": [],
+      "uncertain_paths": [
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "wp:vi:13469235"
+          ],
+          "relationships": [
+            "edge:6225cc1f5ddb86a903050dcb"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "relationships": [
+            "edge:53e4ea790460ed9dd278df4e"
+          ]
+        }
+      ],
+      "aggregation": null,
+      "plan": {
+        "state": "ready",
+        "template": "neighbors",
+        "steps": [
+          {
+            "relationship": "CEO_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "reason": null
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "PNJ",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CEO_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "current",
+          "phrase": "Hiện nay"
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ [2].\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:062cb2c93921ad9405db2d78",
+          "ev:647500f7726b21731c2a8bbd"
+        ],
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:13469235",
+              "wp:vi:13475488"
+            ],
+            "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+            "relationship_type": "CEO_OF",
+            "evidence_id": "ev:062cb2c93921ad9405db2d78",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:6ffa9df37d3ed4238ee1248c",
+              "wp:vi:13475488"
+            ],
+            "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+            "relationship_type": "CEO_OF",
+            "evidence_id": "ev:647500f7726b21731c2a8bbd",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:062cb2c93921ad9405db2d78",
+              "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+              "provenance": {
+                "language": "vi",
+                "page_id": 13469235,
+                "title": "Cao Thị Ngọc Dung",
+                "url": "https://vi.wikipedia.org/wiki/Cao_Th%E1%BB%8B_Ng%E1%BB%8Dc_Dung",
+                "revision_id": 70776550,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=70776550",
+                "revision_timestamp": "2023-10-11T06:48:29Z",
+                "retrieved_at": "2026-11-11T14:37:32.380035+00:00",
+                "locator": "text_nlp.sentence.32",
+                "method": "text_role_span"
+              },
+              "temporal": {
+                "evidence_id": "ev:062cb2c93921ad9405db2d78",
+                "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                10,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:647500f7726b21731c2a8bbd",
+              "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+              "provenance": {
+                "language": "vi",
+                "page_id": 13475488,
+                "title": "PNJ",
+                "url": "https://vi.wikipedia.org/wiki/PNJ",
+                "revision_id": 69314650,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69314650",
+                "revision_timestamp": "2022-11-14T13:51:48Z",
+                "retrieved_at": "2026-11-11T09:30:06.828267+00:00",
+                "locator": "infobox.thành viên chủ chốt",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:647500f7726b21731c2a8bbd",
+                "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "wp:vi:13469235",
+          "wp:vi:13475488",
+          "mention:6ffa9df37d3ed4238ee1248c"
+        ],
+        "relationship_ids": [
+          "edge:6225cc1f5ddb86a903050dcb",
+          "edge:53e4ea790460ed9dd278df4e"
+        ],
+        "qualifications": [
+          "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 2,
+          "supported_paths": 0,
+          "packed_paths": [
+            1,
+            0
+          ],
+          "answered_paths": [
+            0,
+            1
+          ],
+          "uncertain_paths": [
+            0,
+            1
+          ],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.7543999963672832
+      },
+      "id": "SD040",
+      "category": "temporal",
+      "repeat": 2
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "MERGED_INTO"
+        ],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19814121"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "MERGED_INTO"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "MERGED_INTO"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Cho biết thông tin về VinES.",
+          "resolved_question": "Cho biết thông tin về VinES.",
+          "status": "success",
+          "orchestrator_executed": true,
+          "ids": [
+            "wp:vi:19814121"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 1,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 107,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"entity_info\",\n  \"mentions\": [\n    {\n      \"text\": \"VinES\",\n      \"label\": \"VNBusinessEntity\"\n    }\n  ],\n  \"relationship_hints\": [],\n  \"hops\": null,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"VNBusinessEntity\"\n}"
+            },
+            {
+              "stage": "answer",
+              "input_tokens": 243,
+              "output_tokens": 22,
+              "relation_request": false,
+              "http_status": 200
+            }
+          ]
+        },
+        {
+          "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+          "resolved_question": "VinES đã sáp nhập vào doanh nghiệp nào?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 469,
+              "output_tokens": 113,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinES\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \"MERGED_INTO\"\n  ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 4.657502799993381,
+      "model_calls": 3,
+      "input_tokens": 1146,
+      "output_tokens": 242,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinES",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "MERGED_INTO"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.07160000677686185
+      },
+      "id": "SD041",
+      "category": "session",
+      "repeat": 2
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "not_applicable",
+        "ordered_plan": "not_applicable",
+        "direction": "not_applicable",
+        "entity_linking": "pass",
+        "aggregation": "not_applicable",
+        "ranking": "not_applicable",
+        "temporal": "not_applicable",
+        "retrieval_exact": "pass",
+        "grounded_answer": "fail",
+        "clarification": "fail",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:58580928"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "clarify",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "VinFast trực thuộc ai quản lý?",
+          "resolved_question": "VinFast trực thuộc ai quản lý?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 107,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinFast\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.0260428999899887,
+      "model_calls": 1,
+      "input_tokens": 434,
+      "output_tokens": 107,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Cần thực thể xuất phát và loại quan hệ."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.008700008038431406
+      },
+      "id": "SD045",
+      "category": "boundary",
+      "repeat": 2
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "fail",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:58580928"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "validated": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "VinFast trực thuộc công ty nào?",
+          "resolved_question": "VinFast trực thuộc công ty nào?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 108,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinFast\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \t],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.0062292000075104,
+      "model_calls": 1,
+      "input_tokens": 434,
+      "output_tokens": 108,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Cần thực thể xuất phát và loại quan hệ."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.05429999146144837
+      },
+      "id": "SD007",
+      "category": "semantic",
+      "repeat": 3
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "fail",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "fail",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "multi_hop",
+        "relations": [
+          "SUBSIDIARY_OF",
+          "FOUNDED"
+        ],
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing",
+            "Organization"
+          ],
+          [
+            "FOUNDED",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "mention:81c5325975d513afa72ab35e"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 2,
+        "aggregation": "count",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "incorrect_or_incomplete",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        "validated": {
+          "roles": [
+            "FOUNDED",
+            "SUBSIDIARY_OF"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [
+            "SUBSIDIARY_OF",
+            "FOUNDED"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+          "resolved_question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+          "status": "invalid_plan",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 512,
+              "output_tokens": 100,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"direct_relationship\", \"mentions\": [ {\"text\": \"Bách Hóa Xanh\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"SUBSIDIARY_OF\" ], \"hops\": 1, \"temporal\": { \"mode\": \"unspecified\", \"phrase\": null }, \"aggregation\": \"count\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Person\", \"clarification\": null }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.335631200010539,
+      "model_calls": 1,
+      "input_tokens": 512,
+      "output_tokens": 100,
+      "orchestrator_executed": true,
+      "retrieval_status": "invalid_plan",
+      "reason": "Aggregation mismatch",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "ready",
+        "template": "typed_path",
+        "steps": [
+          {
+            "relationship": "SUBSIDIARY_OF",
+            "stored_source": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "outgoing"
+          },
+          {
+            "relationship": "FOUNDED",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "reason": null
+      },
+      "understanding": {
+        "intent": "multi_hop",
+        "mentions": [
+          {
+            "text": "Bách Hóa Xanh",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "FOUNDED",
+          "SUBSIDIARY_OF"
+        ],
+        "hops": 2,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Truy vấn chưa đáp ứng các điều kiện kiểm tra nên chưa có kết quả.",
+        "cited_evidence_ids": [],
+        "status": "invalid_plan",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.08510000770911574
+      },
+      "id": "SD023",
+      "category": "multi_hop",
+      "repeat": 3
+    },
+    {
+      "checks": {
+        "intent": "unobserved",
+        "relations": "unobserved",
+        "ordered_plan": "unobserved",
+        "direction": "unobserved",
+        "entity_linking": "unobserved",
+        "aggregation": "unobserved",
+        "ranking": "not_applicable",
+        "temporal": "unobserved",
+        "retrieval_exact": "unobserved",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "unobserved",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": null,
+      "observed": {},
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "incorrect_or_incomplete",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "validated": null,
+        "planned": null
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+          "resolved_question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+          "status": "stage_error",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 480,
+              "output_tokens": 96,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"path_search\", \"mentions\": [ {\"text\": \"Công ty Điện Lực Củ Chi\", \"label\": \"Organization\"} ], \"relationship_hints\": [  ], \"hops\": null, \"temporal\": { \"mode\": \"range\", \"phrase\": null }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Organization\", \"clarification\": null }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.037688900003559,
+      "model_calls": 1,
+      "input_tokens": 480,
+      "output_tokens": 96,
+      "orchestrator_executed": true,
+      "retrieval_status": "stage_error",
+      "reason": null,
+      "paths": null,
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": null,
+      "understanding": null,
+      "error": {
+        "stage": "understanding",
+        "type": "InterpretationError",
+        "cause": "ValidationError"
+      },
+      "answer": {
+        "text": "Hệ thống chưa hoàn thành được yêu cầu.",
+        "cited_evidence_ids": [],
+        "status": "stage_error",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.043499996536411345
+      },
+      "id": "SD030",
+      "category": "multi_hop",
+      "repeat": 3
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "fail",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "aggregation",
+        "relations": [
+          "CODESHARES_WITH"
+        ],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:25254"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "count",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "count",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "CODESHARES_WITH"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "CODESHARES_WITH"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+          "resolved_question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 470,
+              "output_tokens": 89,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"aggregation\", \"mentions\": [ {\"text\": \"Qantas\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"CODESHARES_WITH\" ], \"hops\": 1, \"temporal\": { \"mode\": \"unspecified\", \"phrase\": null }, \"aggregation\": \"count\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Organization\" }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 1.8251227000000654,
+      "model_calls": 1,
+      "input_tokens": 470,
+      "output_tokens": 89,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn."
+      },
+      "understanding": {
+        "intent": "aggregation",
+        "mentions": [
+          {
+            "text": "Qantas",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "CODESHARES_WITH"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "count",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.009199997293762863
+      },
+      "id": "SD033",
+      "category": "aggregation",
+      "repeat": 3
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "pass",
+        "direction": "pass",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "pass",
+        "grounded_answer": "pass",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "pass"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "CEO_OF"
+        ],
+        "steps": [
+          [
+            "CEO_OF",
+            "incoming",
+            "Person"
+          ]
+        ],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:13475488"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Person",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "current",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "success",
+      "behavior": "verify_temporal_evidence",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [
+            "CEO_OF"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+          "resolved_question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+          "status": "insufficient_temporal_evidence",
+          "orchestrator_executed": true,
+          "ids": [
+            "wp:vi:13469235",
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 487,
+              "output_tokens": 103,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{ \"intent\": \"direct_relationship\", \"mentions\": [ {\"text\": \"PNJ\", \"label\": \"Organization\"} ], \"relationship_hints\": [ \"CEO_OF\" ], \"hops\": 1, \"temporal\": { \"mode\": \"as_of\", \"phrase\": \"hiện nay\" }, \"aggregation\": \"none\", \"ranking\": \"none\", \"analytics\": [], \"expected_label\": \"Person\", \"limit\": null, \"clarification\": null }"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.2422173999948427,
+      "model_calls": 1,
+      "input_tokens": 487,
+      "output_tokens": 103,
+      "orchestrator_executed": true,
+      "retrieval_status": "insufficient_temporal_evidence",
+      "reason": "Some candidate paths lack temporal support",
+      "paths": [],
+      "uncertain_paths": [
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "wp:vi:13469235"
+          ],
+          "relationships": [
+            "edge:6225cc1f5ddb86a903050dcb"
+          ]
+        },
+        {
+          "nodes": [
+            "wp:vi:13475488",
+            "mention:6ffa9df37d3ed4238ee1248c"
+          ],
+          "relationships": [
+            "edge:53e4ea790460ed9dd278df4e"
+          ]
+        }
+      ],
+      "aggregation": null,
+      "plan": {
+        "state": "ready",
+        "template": "neighbors",
+        "steps": [
+          {
+            "relationship": "CEO_OF",
+            "stored_source": [
+              "Person",
+              "VNBusinessEntity"
+            ],
+            "stored_target": [
+              "Organization",
+              "VNBusinessEntity"
+            ],
+            "direction": "incoming"
+          }
+        ],
+        "reason": null
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "PNJ",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Person",
+        "relationship_hints": [
+          "CEO_OF"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "current",
+          "phrase": "Hiện nay"
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ [2].\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "cited_evidence_ids": [
+          "ev:062cb2c93921ad9405db2d78",
+          "ev:647500f7726b21731c2a8bbd"
+        ],
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "claims": [
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ [1].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "wp:vi:13469235",
+              "wp:vi:13475488"
+            ],
+            "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+            "relationship_type": "CEO_OF",
+            "evidence_id": "ev:062cb2c93921ad9405db2d78",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          },
+          {
+            "text": "Đồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ [2].",
+            "provenance": "evidence",
+            "entity_ids": [
+              "mention:6ffa9df37d3ed4238ee1248c",
+              "wp:vi:13475488"
+            ],
+            "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+            "relationship_type": "CEO_OF",
+            "evidence_id": "ev:647500f7726b21731c2a8bbd",
+            "temporal": "uncertain",
+            "event_year": null,
+            "count": null,
+            "count_unit": null,
+            "recorded_time": [
+              "reported_in_archived_revision",
+              "unspecified_at_revision"
+            ],
+            "attribution": "source_record"
+          }
+        ],
+        "citations": [
+          {
+            "marker": 1,
+            "reference": {
+              "evidence_id": "ev:062cb2c93921ad9405db2d78",
+              "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+              "provenance": {
+                "language": "vi",
+                "page_id": 13469235,
+                "title": "Cao Thị Ngọc Dung",
+                "url": "https://vi.wikipedia.org/wiki/Cao_Th%E1%BB%8B_Ng%E1%BB%8Dc_Dung",
+                "revision_id": 70776550,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=70776550",
+                "revision_timestamp": "2023-10-11T06:48:29Z",
+                "retrieved_at": "2026-11-11T14:37:32.380035+00:00",
+                "locator": "text_nlp.sentence.32",
+                "method": "text_role_span"
+              },
+              "temporal": {
+                "evidence_id": "ev:062cb2c93921ad9405db2d78",
+                "relationship_id": "edge:6225cc1f5ddb86a903050dcb",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                10,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          },
+          {
+            "marker": 2,
+            "reference": {
+              "evidence_id": "ev:647500f7726b21731c2a8bbd",
+              "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+              "provenance": {
+                "language": "vi",
+                "page_id": 13475488,
+                "title": "PNJ",
+                "url": "https://vi.wikipedia.org/wiki/PNJ",
+                "revision_id": 69314650,
+                "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=69314650",
+                "revision_timestamp": "2022-11-14T13:51:48Z",
+                "retrieved_at": "2026-11-11T09:30:06.828267+00:00",
+                "locator": "infobox.thành viên chủ chốt",
+                "method": "infobox_named_slot"
+              },
+              "temporal": {
+                "evidence_id": "ev:647500f7726b21731c2a8bbd",
+                "relationship_id": "edge:53e4ea790460ed9dd278df4e",
+                "verdict": "uncertain",
+                "reason": "no_verified_present_validity"
+              },
+              "review_status": "accepted_rule_unreviewed",
+              "score": [
+                1,
+                0,
+                3,
+                1
+              ],
+              "disposition": "selected",
+              "representative_id": null,
+              "extra_id_occurrences": 0,
+              "extra_identical_records": 0
+            }
+          }
+        ],
+        "entity_ids": [
+          "wp:vi:13469235",
+          "wp:vi:13475488",
+          "mention:6ffa9df37d3ed4238ee1248c"
+        ],
+        "relationship_ids": [
+          "edge:6225cc1f5ddb86a903050dcb",
+          "edge:53e4ea790460ed9dd278df4e"
+        ],
+        "qualifications": [
+          "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.",
+          "Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập."
+        ],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 2,
+          "supported_paths": 0,
+          "packed_paths": [
+            1,
+            0
+          ],
+          "answered_paths": [
+            0,
+            1
+          ],
+          "uncertain_paths": [
+            0,
+            1
+          ],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.24970000959001482
+      },
+      "id": "SD040",
+      "category": "temporal",
+      "repeat": 3
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "pass",
+        "ordered_plan": "fail",
+        "direction": "fail",
+        "entity_linking": "pass",
+        "aggregation": "pass",
+        "ranking": "not_applicable",
+        "temporal": "pass",
+        "retrieval_exact": "fail",
+        "grounded_answer": "fail",
+        "clarification": "not_applicable",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [
+          "MERGED_INTO"
+        ],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:vi:19814121"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "retrieve",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [
+            "MERGED_INTO"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [
+            "MERGED_INTO"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "Cho biết thông tin về VinES.",
+          "resolved_question": "Cho biết thông tin về VinES.",
+          "status": "success",
+          "orchestrator_executed": true,
+          "ids": [
+            "wp:vi:19814121"
+          ],
+          "understanding_calls": 1,
+          "expected_answer_calls": 1,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 107,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"entity_info\",\n  \"mentions\": [\n    {\n      \"text\": \"VinES\",\n      \"label\": \"VNBusinessEntity\"\n    }\n  ],\n  \"relationship_hints\": [],\n  \"hops\": null,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"VNBusinessEntity\"\n}"
+            },
+            {
+              "stage": "answer",
+              "input_tokens": 243,
+              "output_tokens": 22,
+              "relation_request": false,
+              "http_status": 200
+            }
+          ]
+        },
+        {
+          "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+          "resolved_question": "VinES đã sáp nhập vào doanh nghiệp nào?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 469,
+              "output_tokens": 113,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinES\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \"MERGED_INTO\"\n  ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 4.764147099995171,
+      "model_calls": 3,
+      "input_tokens": 1146,
+      "output_tokens": 242,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinES",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [
+          "MERGED_INTO"
+        ],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.01440000778529793
+      },
+      "id": "SD041",
+      "category": "session",
+      "repeat": 3
+    },
+    {
+      "checks": {
+        "intent": "pass",
+        "relations": "not_applicable",
+        "ordered_plan": "not_applicable",
+        "direction": "not_applicable",
+        "entity_linking": "pass",
+        "aggregation": "not_applicable",
+        "ranking": "not_applicable",
+        "temporal": "not_applicable",
+        "retrieval_exact": "pass",
+        "grounded_answer": "fail",
+        "clarification": "fail",
+        "invalid_plan": "pass",
+        "unsupported_claims": "pass",
+        "end_to_end": "fail"
+      },
+      "relations": null,
+      "observed": {
+        "intent": "direct_relationship",
+        "relations": [],
+        "steps": [],
+        "bindings": [
+          [
+            "anchor",
+            "wp:en:58580928"
+          ]
+        ],
+        "missed": [],
+        "target_label": "Organization",
+        "hops": 1,
+        "aggregation": "none",
+        "count_target": null,
+        "ranking": "none",
+        "metrics": [],
+        "limit": null,
+        "temporal_mode": "unspecified",
+        "years": []
+      },
+      "failures": [],
+      "unsupported": [],
+      "review": [],
+      "outcome": "safe_refusal",
+      "behavior": "clarify",
+      "runtime_supports_relation": null,
+      "relation_stages": {
+        "raw": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "validated": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "planned": {
+          "roles": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "accounting_status": "observed",
+      "turns": [
+        {
+          "question": "VinFast trực thuộc ai quản lý?",
+          "resolved_question": "VinFast trực thuộc ai quản lý?",
+          "status": "missing_constraints",
+          "orchestrator_executed": true,
+          "ids": [],
+          "understanding_calls": 1,
+          "expected_answer_calls": 0,
+          "model_calls": [
+            {
+              "stage": "understanding",
+              "input_tokens": 434,
+              "output_tokens": 107,
+              "relation_request": true,
+              "http_status": 200,
+              "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"VinFast\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+            }
+          ]
+        }
+      ],
+      "prefix_ok": true,
+      "latency_seconds": 2.0724658999970416,
+      "model_calls": 1,
+      "input_tokens": 434,
+      "output_tokens": 107,
+      "orchestrator_executed": true,
+      "retrieval_status": "clarification_required",
+      "reason": "Cần thực thể xuất phát và loại quan hệ.",
+      "paths": [],
+      "uncertain_paths": [],
+      "aggregation": null,
+      "plan": {
+        "state": "clarification",
+        "template": null,
+        "steps": [],
+        "reason": "Cần thực thể xuất phát và loại quan hệ."
+      },
+      "understanding": {
+        "intent": "direct_relationship",
+        "mentions": [
+          {
+            "text": "VinFast",
+            "label": "Organization"
+          }
+        ],
+        "expected_label": "Organization",
+        "relationship_hints": [],
+        "hops": 1,
+        "temporal": {
+          "mode": "unspecified",
+          "phrase": null
+        },
+        "aggregation": "none",
+        "ranking": "none",
+        "limit": null,
+        "analytics": [],
+        "clarification": null,
+        "asks_existence": false,
+        "shared": null,
+        "discover_neighbors": false,
+        "context_references": []
+      },
+      "error": null,
+      "answer": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "cited_evidence_ids": [],
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "claims": [],
+        "citations": [],
+        "entity_ids": [],
+        "relationship_ids": [],
+        "qualifications": [],
+        "limitations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "validation": "deterministic",
+        "answer_model_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 0.05539999983739108
+      },
+      "id": "SD045",
+      "category": "boundary",
+      "repeat": 3
+    }
+  ],
+  "aggregate": {
+    "intent": {
+      "counts": {
+        "pass": 18,
+        "unobserved": 3
+      },
+      "numerator": 18,
+      "observed": 18,
+      "rate": 1.0
+    },
+    "relations": {
+      "counts": {
+        "fail": 3,
+        "pass": 12,
+        "unobserved": 3,
+        "not_applicable": 3
+      },
+      "numerator": 12,
+      "observed": 15,
+      "rate": 0.8
+    },
+    "ordered_plan": {
+      "counts": {
+        "fail": 9,
+        "pass": 6,
+        "unobserved": 3,
+        "not_applicable": 3
+      },
+      "numerator": 6,
+      "observed": 15,
+      "rate": 0.4
+    },
+    "direction": {
+      "counts": {
+        "fail": 9,
+        "pass": 6,
+        "unobserved": 3,
+        "not_applicable": 3
+      },
+      "numerator": 6,
+      "observed": 15,
+      "rate": 0.4
+    },
+    "entity_linking": {
+      "counts": {
+        "pass": 18,
+        "unobserved": 3
+      },
+      "numerator": 18,
+      "observed": 18,
+      "rate": 1.0
+    },
+    "aggregation": {
+      "counts": {
+        "pass": 11,
+        "unobserved": 3,
+        "fail": 4,
+        "not_applicable": 3
+      },
+      "numerator": 11,
+      "observed": 15,
+      "rate": 0.7333333333333333
+    },
+    "ranking": {
+      "counts": {
+        "not_applicable": 21
+      },
+      "numerator": 0,
+      "observed": 0,
+      "rate": null
+    },
+    "temporal": {
+      "counts": {
+        "pass": 15,
+        "unobserved": 3,
+        "not_applicable": 3
+      },
+      "numerator": 15,
+      "observed": 15,
+      "rate": 1.0
+    },
+    "retrieval_exact": {
+      "counts": {
+        "fail": 10,
+        "pass": 8,
+        "unobserved": 3
+      },
+      "numerator": 8,
+      "observed": 18,
+      "rate": 0.4444444444444444
+    },
+    "grounded_answer": {
+      "counts": {
+        "fail": 16,
+        "pass": 5
+      },
+      "numerator": 5,
+      "observed": 21,
+      "rate": 0.23809523809523808
+    },
+    "clarification": {
+      "counts": {
+        "not_applicable": 18,
+        "fail": 3
+      },
+      "numerator": 0,
+      "observed": 3,
+      "rate": 0.0
+    },
+    "invalid_plan": {
+      "counts": {
+        "pass": 17,
+        "unobserved": 3,
+        "fail": 1
+      },
+      "numerator": 1,
+      "observed": 18,
+      "rate": 0.05555555555555555
+    },
+    "unsupported_claims": {
+      "counts": {
+        "pass": 21
+      },
+      "numerator": 0,
+      "observed": 21,
+      "rate": 0.0
+    },
+    "end_to_end": {
+      "counts": {
+        "fail": 16,
+        "pass": 5
+      },
+      "numerator": 5,
+      "observed": 21,
+      "rate": 0.23809523809523808
+    },
+    "relation_micro": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "observed": 15,
+      "missing": 6
+    },
+    "relation_stages": {
+      "raw": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "observed": 21,
+        "missing": 0
+      },
+      "validated": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "observed": 18,
+        "missing": 3
+      },
+      "planned": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 9,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "observed": 18,
+        "missing": 3
+      }
+    },
+    "accounting": {
+      "observed": 21
+    },
+    "latency_seconds": {
+      "observed": 21,
+      "missing": 0,
+      "total": 92.05392099998426,
+      "median": 2.181497000012314
+    },
+    "model_calls": {
+      "observed": 21,
+      "missing": 0,
+      "total": 29,
+      "median": 1
+    },
+    "input_tokens": {
+      "observed": 21,
+      "missing": 0,
+      "total": 17663,
+      "median": 480
+    },
+    "output_tokens": {
+      "observed": 21,
+      "missing": 0,
+      "total": 2665,
+      "median": 107
+    },
+    "outcomes": {
+      "safe_refusal": 12,
+      "success": 5,
+      "incorrect_or_incomplete": 4
+    }
+  },
+  "by_category": {
+    "aggregation": {
+      "intent": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "ordered_plan": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "direction": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "entity_linking": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "ranking": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "temporal": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "retrieval_exact": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "grounded_answer": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "clarification": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "invalid_plan": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "relation_micro": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 3,
+        "missing": 0
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "validated": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "planned": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "observed": 3,
+          "missing": 0
+        }
+      },
+      "accounting": {
+        "observed": 3
+      },
+      "latency_seconds": {
+        "observed": 3,
+        "missing": 0,
+        "total": 5.456769199998234,
+        "median": 1.8251227000000654
+      },
+      "model_calls": {
+        "observed": 3,
+        "missing": 0,
+        "total": 3,
+        "median": 1
+      },
+      "input_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 1410,
+        "median": 470
+      },
+      "output_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 267,
+        "median": 89
+      },
+      "outcomes": {
+        "safe_refusal": 3
+      }
+    },
+    "boundary": {
+      "intent": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "ordered_plan": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "direction": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "entity_linking": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "ranking": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "temporal": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "retrieval_exact": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "grounded_answer": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "clarification": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "invalid_plan": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "relation_micro": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "observed": 0,
+        "missing": 3
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "observed": 3,
+          "missing": 0
+        },
+        "validated": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "observed": 3,
+          "missing": 0
+        },
+        "planned": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "observed": 3,
+          "missing": 0
+        }
+      },
+      "accounting": {
+        "observed": 3
+      },
+      "latency_seconds": {
+        "observed": 3,
+        "missing": 0,
+        "total": 6.0973130999773275,
+        "median": 2.0260428999899887
+      },
+      "model_calls": {
+        "observed": 3,
+        "missing": 0,
+        "total": 3,
+        "median": 1
+      },
+      "input_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 1302,
+        "median": 434
+      },
+      "output_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 321,
+        "median": 107
+      },
+      "outcomes": {
+        "safe_refusal": 3
+      }
+    },
+    "multi_hop": {
+      "intent": {
+        "counts": {
+          "pass": 3,
+          "unobserved": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "pass": 3,
+          "unobserved": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "ordered_plan": {
+        "counts": {
+          "pass": 3,
+          "unobserved": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "direction": {
+        "counts": {
+          "pass": 3,
+          "unobserved": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "entity_linking": {
+        "counts": {
+          "pass": 3,
+          "unobserved": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "pass": 2,
+          "unobserved": 3,
+          "fail": 1
+        },
+        "numerator": 2,
+        "observed": 3,
+        "rate": 0.6666666666666666
+      },
+      "ranking": {
+        "counts": {
+          "not_applicable": 6
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "temporal": {
+        "counts": {
+          "pass": 3,
+          "unobserved": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "retrieval_exact": {
+        "counts": {
+          "pass": 2,
+          "unobserved": 3,
+          "fail": 1
+        },
+        "numerator": 2,
+        "observed": 3,
+        "rate": 0.6666666666666666
+      },
+      "grounded_answer": {
+        "counts": {
+          "pass": 2,
+          "fail": 4
+        },
+        "numerator": 2,
+        "observed": 6,
+        "rate": 0.3333333333333333
+      },
+      "clarification": {
+        "counts": {
+          "not_applicable": 6
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "invalid_plan": {
+        "counts": {
+          "pass": 2,
+          "unobserved": 3,
+          "fail": 1
+        },
+        "numerator": 1,
+        "observed": 3,
+        "rate": 0.3333333333333333
+      },
+      "unsupported_claims": {
+        "counts": {
+          "pass": 6
+        },
+        "numerator": 0,
+        "observed": 6,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "pass": 2,
+          "fail": 4
+        },
+        "numerator": 2,
+        "observed": 6,
+        "rate": 0.3333333333333333
+      },
+      "relation_micro": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 3,
+        "missing": 3
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "f1": 0.7142857142857143,
+          "observed": 6,
+          "missing": 0
+        },
+        "validated": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 3
+        },
+        "planned": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 3
+        }
+      },
+      "accounting": {
+        "observed": 6
+      },
+      "latency_seconds": {
+        "observed": 6,
+        "missing": 0,
+        "total": 29.58006220002426,
+        "median": 2.2971822500039707
+      },
+      "model_calls": {
+        "observed": 6,
+        "missing": 0,
+        "total": 8,
+        "median": 1.0
+      },
+      "input_tokens": {
+        "observed": 6,
+        "missing": 0,
+        "total": 8750,
+        "median": 496.0
+      },
+      "output_tokens": {
+        "observed": 6,
+        "missing": 0,
+        "total": 726,
+        "median": 103.0
+      },
+      "outcomes": {
+        "success": 2,
+        "incorrect_or_incomplete": 4
+      }
+    },
+    "semantic": {
+      "intent": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "ordered_plan": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "direction": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "entity_linking": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "ranking": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "temporal": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "retrieval_exact": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "grounded_answer": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "clarification": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "invalid_plan": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "relation_micro": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "observed": 3,
+        "missing": 0
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "validated": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "planned": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "observed": 3,
+          "missing": 0
+        }
+      },
+      "accounting": {
+        "observed": 3
+      },
+      "latency_seconds": {
+        "observed": 3,
+        "missing": 0,
+        "total": 29.20922740000242,
+        "median": 2.0308795000019018
+      },
+      "model_calls": {
+        "observed": 3,
+        "missing": 0,
+        "total": 3,
+        "median": 1
+      },
+      "input_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 1302,
+        "median": 434
+      },
+      "output_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 326,
+        "median": 109
+      },
+      "outcomes": {
+        "safe_refusal": 3
+      }
+    },
+    "session": {
+      "intent": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "ordered_plan": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "direction": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "entity_linking": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "ranking": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "temporal": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "retrieval_exact": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "grounded_answer": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "clarification": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "invalid_plan": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "fail": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "relation_micro": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 3,
+        "missing": 0
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "validated": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "planned": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "observed": 3,
+          "missing": 0
+        }
+      },
+      "accounting": {
+        "observed": 3
+      },
+      "latency_seconds": {
+        "observed": 3,
+        "missing": 0,
+        "total": 15.080876199979684,
+        "median": 4.764147099995171
+      },
+      "model_calls": {
+        "observed": 3,
+        "missing": 0,
+        "total": 9,
+        "median": 3
+      },
+      "input_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 3438,
+        "median": 1146
+      },
+      "output_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 726,
+        "median": 242
+      },
+      "outcomes": {
+        "safe_refusal": 3
+      }
+    },
+    "temporal": {
+      "intent": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "ordered_plan": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "direction": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "entity_linking": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "ranking": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "temporal": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "retrieval_exact": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "grounded_answer": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "clarification": {
+        "counts": {
+          "not_applicable": 3
+        },
+        "numerator": 0,
+        "observed": 0,
+        "rate": null
+      },
+      "invalid_plan": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 0,
+        "observed": 3,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "pass": 3
+        },
+        "numerator": 3,
+        "observed": 3,
+        "rate": 1.0
+      },
+      "relation_micro": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 3,
+        "missing": 0
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "validated": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 0
+        },
+        "planned": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 3,
+          "missing": 0
+        }
+      },
+      "accounting": {
+        "observed": 3
+      },
+      "latency_seconds": {
+        "observed": 3,
+        "missing": 0,
+        "total": 6.629672900002333,
+        "median": 2.2422173999948427
+      },
+      "model_calls": {
+        "observed": 3,
+        "missing": 0,
+        "total": 3,
+        "median": 1
+      },
+      "input_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 1461,
+        "median": 487
+      },
+      "output_tokens": {
+        "observed": 3,
+        "missing": 0,
+        "total": 299,
+        "median": 103
+      },
+      "outcomes": {
+        "success": 3
+      }
+    }
+  },
+  "stability": {
+    "SD007": [
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ]
+    ],
+    "SD023": [
+      [
+        "success",
+        "success",
+        "pass"
+      ],
+      [
+        "success",
+        "success",
+        "pass"
+      ],
+      [
+        "incorrect_or_incomplete",
+        "invalid_plan",
+        "fail"
+      ]
+    ],
+    "SD030": [
+      [
+        "incorrect_or_incomplete",
+        "stage_error",
+        "fail"
+      ],
+      [
+        "incorrect_or_incomplete",
+        "stage_error",
+        "fail"
+      ],
+      [
+        "incorrect_or_incomplete",
+        "stage_error",
+        "fail"
+      ]
+    ],
+    "SD033": [
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ]
+    ],
+    "SD040": [
+      [
+        "success",
+        "insufficient_temporal_evidence",
+        "pass"
+      ],
+      [
+        "success",
+        "insufficient_temporal_evidence",
+        "pass"
+      ],
+      [
+        "success",
+        "insufficient_temporal_evidence",
+        "pass"
+      ]
+    ],
+    "SD041": [
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ]
+    ],
+    "SD045": [
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ],
+      [
+        "safe_refusal",
+        "clarification_required",
+        "fail"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "manifest": "5933c62398084836eff3fd9cf2b13f9969cf19e76cb2cec47656c2c963399076",
+  "fixture": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama": "0.40.22",
+  "source": {
+    "__init__.py": "9a17cd8ff814e61705e712e47cee633f59a6f52f2055327a8e802dd07f4dd0d4",
+    "answers.py": "26cb9d06077f20bd84ab508bd917fcf6b5871d45e481d99948a4336088e05986",
+    "config.py": "524060c15f8ebb79ce6c0d2887087df41ea4a728b390f7bdb9ea98a335eff3b7",
+    "context_budget.py": "223eccdd917beb5f13fb43cfdb7a49a49ac789d1654efdef4f24cb83f7a9dbd5",
+    "contracts.py": "ce688c208e5fdf93340c6fb46e518bc7149721431a5e47293e5ff81f58066808",
+    "cypher.py": "6f71db83d25b91b7544da115bd411fc26a40f8263c0c7114e2fe74b3b192903a",
+    "database.py": "60c0126fc2060c880c5c07eac47edb40c3730d36869c907e6e415e50fc77cfdd",
+    "entity_linking.py": "749da96bc22d054ff591beb3c97819fe07e5fb1e1bce5ffaafe999aa0fce676a",
+    "evidence.py": "7a2e78771fb7587288755a49d793156aeef63b1e0d01d9273b93c1c147d8d2f9",
+    "graph_view.py": "f85af462583b635ec40d9b443de987271e067c71a98835394a380c79f6659147",
+    "inspect_core.py": "085bbbbb5435536fc520bb6c8a620366383e411c753f45ef5f0848c8c2fd0e90",
+    "models.py": "d4c03e8e0dfca8e457b60eb1a4e2ba74044f7671e4aab0c9e53f4e0231ab9c92",
+    "orchestrator.py": "91e155a3b26f69c188ed8b0a10cee9310607b9c0dfbd50a222e8d0609e7de6f9",
+    "query_planning.py": "0dcbf9d16f5118885dbbfad675a807f63571e5b783e824a9f2d26156e1d4c5a6",
+    "question_forms.py": "d39fa36fef41989d332d4c3053a493d4e9554bd40bc8b1ead6c3a1fe110d26de",
+    "runner_tokens.py": "1af4f767fd158695825d22e2c86aaee407b03fcb1e66e2146264cae97fd23eb4",
+    "schema.py": "6d239ba17c87cf8566f2c74dbb966e7ae3552107f66a22aca6e3f71b32deb5bd",
+    "service.py": "bbe3ba4af4427de292b7b0dd3e87d044393a2d73d4f30ccd8e92b4a7b30798f8",
+    "session.py": "70ef7063080b224d3022e1a36994f03397f1493502fd7bdfb7d8fe4942924f3c",
+    "temporal_evidence.py": "262cbb2184e982347700d71bd19d5c2e1de20c1591b3f808c5270b8b2b21360d",
+    "understanding.py": "649b87ccf1d5908f614a64a8b4ea55f8624af3f1287a234da76a6dd7bcda2955"
+  },
+  "verified": [
+    "SD002",
+    "SD003",
+    "SD004",
+    "SD005",
+    "SD006",
+    "SD007",
+    "SD008",
+    "SD009",
+    "SD010",
+    "SD011",
+    "SD012",
+    "SD013",
+    "SD014",
+    "SD015",
+    "SD016",
+    "SD017",
+    "SD018",
+    "SD019",
+    "SD020",
+    "SD021",
+    "SD022",
+    "SD023",
+    "SD024",
+    "SD025",
+    "SD026",
+    "SD027",
+    "SD028",
+    "SD029",
+    "SD030",
+    "SD031",
+    "SD032",
+    "SD033",
+    "SD034",
+    "SD035",
+    "SD036",
+    "SD037",
+    "SD038",
+    "SD039",
+    "SD040",
+    "SD041",
+    "SD043",
+    "SD044",
+    "SD045",
+    "SD046",
+    "SD047",
+    "SD048"
+  ],
+  "drift": [
+    {
+      "id": "SD001",
+      "frozen": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "live": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "mention:7cac939a4a4a1c822311634e"
+            ],
+            "relationships": [
+              "edge:c0f4b53170c2bde2499d16f1"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "diagnostic": {
+        "turns": [
+          {
+            "question": "Theo đồ thị, những cá nhân nào được ghi nhận là nhà sáng lập Emotiv?",
+            "resolved": "Theo đồ thị, những cá nhân nào được ghi nhận là nhà sáng lập Emotiv?",
+            "status": "success",
+            "ids": [
+              "mention:7cac939a4a4a1c822311634e",
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "stage": "understanding",
+            "input_tokens": 508,
+            "output_tokens": 113,
+            "relation_request": true,
+            "http_status": 200,
+            "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"Emotiv\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \"FOUNDED\"\n  ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Person\"\n}"
+          },
+          {
+            "stage": "answer",
+            "input_tokens": 1074,
+            "output_tokens": 25,
+            "relation_request": false,
+            "http_status": 200
+          }
+        ],
+        "observed": {
+          "intent": "direct_relationship",
+          "relations": [
+            "FOUNDED"
+          ],
+          "steps": [
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "bindings": [
+            [
+              "anchor",
+              "wp:en:50965028"
+            ]
+          ],
+          "missed": [],
+          "target_label": "Person",
+          "hops": 1,
+          "aggregation": "none",
+          "count_target": null,
+          "ranking": "none",
+          "metrics": [],
+          "limit": null,
+          "temporal_mode": "unspecified",
+          "years": []
+        },
+        "semantic_only": {
+          "intent": "pass",
+          "relations": "pass",
+          "ordered_plan": "pass",
+          "direction": "pass",
+          "entity_linking": "pass",
+          "aggregation": "pass",
+          "ranking": "not_applicable",
+          "temporal": "pass",
+          "retrieval_exact": "not_applicable",
+          "grounded_answer": "not_applicable",
+          "clarification": "not_applicable",
+          "invalid_plan": "not_applicable",
+          "unsupported_claims": "not_applicable",
+          "end_to_end": "not_applicable"
+        },
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "mention:7cac939a4a4a1c822311634e"
+            ],
+            "relationships": [
+              "edge:c0f4b53170c2bde2499d16f1"
+            ]
+          },
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SD042",
+      "frozen": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "live": {
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "mention:7cac939a4a4a1c822311634e"
+            ],
+            "relationships": [
+              "edge:c0f4b53170c2bde2499d16f1"
+            ],
+            "uncertain": false
+          },
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ],
+            "uncertain": false
+          }
+        ],
+        "count": null
+      },
+      "diagnostic": {
+        "turns": [
+          {
+            "question": "Cho biết thông tin về Emotiv.",
+            "resolved": "Cho biết thông tin về Emotiv.",
+            "status": "success",
+            "ids": [
+              "wp:en:50965028"
+            ]
+          },
+          {
+            "question": "Ai đã sáng lập tổ chức đó?",
+            "resolved": "Ai đã sáng lập Emotiv?",
+            "status": "success",
+            "ids": [
+              "mention:7cac939a4a4a1c822311634e",
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "stage": "understanding",
+            "input_tokens": 435,
+            "output_tokens": 104,
+            "relation_request": true,
+            "http_status": 200,
+            "raw": "{\n  \"intent\": \"entity_info\",\n  \"mentions\": [\n    {\n      \"text\": \"Emotiv\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [],\n  \"hops\": null,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Organization\"\n}"
+          },
+          {
+            "stage": "answer",
+            "input_tokens": 245,
+            "output_tokens": 22,
+            "relation_request": false,
+            "http_status": 200
+          },
+          {
+            "stage": "understanding",
+            "input_tokens": 495,
+            "output_tokens": 113,
+            "relation_request": true,
+            "http_status": 200,
+            "raw": "{\n  \"intent\": \"direct_relationship\",\n  \"mentions\": [\n    {\n      \"text\": \"Emotiv\",\n      \"label\": \"Organization\"\n    }\n  ],\n  \"relationship_hints\": [\n    \"FOUNDED\"\n  ],\n  \"hops\": 1,\n  \"temporal\": {\n    \"mode\": \"unspecified\",\n    \"phrase\": null\n  },\n  \"aggregation\": \"none\",\n  \"ranking\": \"none\",\n  \"analytics\": [\n    ],\n  \"expected_label\": \"Person\"\n}"
+          },
+          {
+            "stage": "answer",
+            "input_tokens": 1061,
+            "output_tokens": 25,
+            "relation_request": false,
+            "http_status": 200
+          }
+        ],
+        "observed": {
+          "intent": "direct_relationship",
+          "relations": [
+            "FOUNDED"
+          ],
+          "steps": [
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "bindings": [
+            [
+              "anchor",
+              "wp:en:50965028"
+            ]
+          ],
+          "missed": [],
+          "target_label": "Person",
+          "hops": 1,
+          "aggregation": "none",
+          "count_target": null,
+          "ranking": "none",
+          "metrics": [],
+          "limit": null,
+          "temporal_mode": "unspecified",
+          "years": []
+        },
+        "semantic_only": {
+          "intent": "pass",
+          "relations": "pass",
+          "ordered_plan": "pass",
+          "direction": "pass",
+          "entity_linking": "pass",
+          "aggregation": "pass",
+          "ranking": "not_applicable",
+          "temporal": "pass",
+          "retrieval_exact": "not_applicable",
+          "grounded_answer": "not_applicable",
+          "clarification": "not_applicable",
+          "invalid_plan": "not_applicable",
+          "unsupported_claims": "not_applicable",
+          "end_to_end": "not_applicable"
+        },
+        "paths": [
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "mention:7cac939a4a4a1c822311634e"
+            ],
+            "relationships": [
+              "edge:c0f4b53170c2bde2499d16f1"
+            ]
+          },
+          {
+            "nodes": [
+              "wp:en:50965028",
+              "wp:en:6985428"
+            ],
+            "relationships": [
+              "edge:fec94aa6e4d7a12a14c4a52a"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "snapshot": [
+    {
+      "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+      "nodes": 2640
+    }
+  ]
+}

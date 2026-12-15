@@ -1,0 +1,657 @@
+{
+  "test": "mocked structured model + fake entity directory, real schema, validation, planner and compiler; no graph reads",
+  "original": [
+    {
+      "question": "ABC đã mua lại công ty nào gần nhất?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC mua lại công ty nào năm ngoái?",
+      "proposed": {
+        "mode": "range",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC mua lại công ty nào?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "năm 2010"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Mention or time phrase is absent from the question",
+      "compiled": false
+    },
+    {
+      "question": "ABC mua lại công ty nào?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": "không",
+      "state": "ready",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": true,
+      "reason": null,
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trong quá khứ?",
+      "proposed": {
+        "mode": "historical",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "ready",
+      "temporal": {
+        "mode": "historical",
+        "phrase": "trong quá khứ"
+      },
+      "compiled": true,
+      "reason": null,
+      "filter": {
+        "this_year": 2026
+      }
+    },
+    {
+      "question": "ABC đã mua lại công ty nào sau năm 2020?",
+      "proposed": {
+        "mode": "range",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "ready",
+      "temporal": {
+        "mode": "after",
+        "phrase": "sau năm 2020"
+      },
+      "compiled": true,
+      "reason": null,
+      "filter": {
+        "year": 2020
+      }
+    }
+  ],
+  "additional": [
+    {
+      "question": "ABC đã mua lại công ty nào gần nhất?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào gần nhất?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trong quá khứ?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "ready",
+      "temporal": {
+        "mode": "historical",
+        "phrase": "trong quá khứ"
+      },
+      "compiled": true,
+      "reason": null,
+      "filter": {
+        "this_year": 2026
+      }
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trong quá khứ?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "ready",
+      "temporal": {
+        "mode": "historical",
+        "phrase": "trong quá khứ"
+      },
+      "compiled": true,
+      "reason": null,
+      "filter": {
+        "this_year": 2026
+      }
+    },
+    {
+      "question": "ABC đã mua lại công ty nào đầu tiên?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào đầu tiên?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào lần đầu?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào lần đầu?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trước kia?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trước kia?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào mới đây?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào mới đây?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào vừa rồi?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào vừa rồi?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trong thời gian qua?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trong thời gian qua?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào vào đầu năm 2019?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unsupported sub-year constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào vào đầu năm 2019?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unsupported sub-year constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào năm nay?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào năm nay?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào quý 2 năm 2020?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2020"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào quý 2 năm 2020?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2020"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào mùa hè năm 2020?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2020"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào mùa hè năm 2020?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2020"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trước tháng 5 năm 2019?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2019"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào trước tháng 5 năm 2019?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2019"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào năm 2020 hoặc 2021?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2020"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào năm 2020 hoặc 2021?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "as_of",
+        "phrase": "năm 2020"
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào vào ngày 10/12/2020?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unsupported sub-year constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào vào ngày 10/12/2020?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unsupported sub-year constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào giai đoạn 2017–2019?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "ready",
+      "temporal": {
+        "mode": "range",
+        "phrase": "2017–2019"
+      },
+      "compiled": true,
+      "reason": null,
+      "filter": {
+        "year": 2017,
+        "end_year": 2019
+      }
+    },
+    {
+      "question": "ABC đã mua lại công ty nào giai đoạn 2017–2019?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "ready",
+      "temporal": {
+        "mode": "range",
+        "phrase": "2017–2019"
+      },
+      "compiled": true,
+      "reason": null,
+      "filter": {
+        "year": 2017,
+        "end_year": 2019
+      }
+    },
+    {
+      "question": "ABC đã mua lại công ty nào cách đây hai năm?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào cách đây hai năm?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào thời gian gần đây?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào thời gian gần đây?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào gần đây nhất?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unresolved time constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào gần đây nhất?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "clarification",
+      "temporal": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "compiled": false,
+      "reason": "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?",
+      "filter": {}
+    },
+    {
+      "question": "ABC đã mua lại công ty nào tính đến cuối năm 2022?",
+      "proposed": {
+        "mode": "as_of",
+        "phrase": "không có"
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unsupported sub-year constraint",
+      "compiled": false
+    },
+    {
+      "question": "ABC đã mua lại công ty nào tính đến cuối năm 2022?",
+      "proposed": {
+        "mode": "unspecified",
+        "phrase": null
+      },
+      "draft_clarification": null,
+      "state": "InterpretationError",
+      "reason": "Unsupported sub-year constraint",
+      "compiled": false
+    }
+  ]
+}
