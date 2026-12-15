@@ -139,7 +139,7 @@ def health(request: Request):
             "status": "ready" if ready else "degraded",
             "neo4j": neo4j_ok,
             "ollama_model_available": ollama_ok,
-            "model": settings.model_name,
+            "model": getattr(settings, "model_display_name", None) or settings.model_name,
             "api_version": "1.0.0",
         },
     )

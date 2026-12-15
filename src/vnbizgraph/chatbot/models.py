@@ -1,5 +1,7 @@
+import hashlib
 import time
 from typing import Protocol, TypeVar
+from urllib.parse import urlparse
 
 import requests
 from pydantic import BaseModel
@@ -61,7 +63,7 @@ class OllamaModel:
         if not self._size_verified:
             self._check_model()
         payload = {"model": self.settings.model_name, "prompt": prompt, "stream": False,
-                   "options": {"num_ctx": min(4096, self.settings.model_context_length),
+                   "options": {"num_ctx": self.settings.model_context_length,
                                "temperature": self.settings.model_temperature}}
         if schema is not None:
             payload["format"] = schema
@@ -80,7 +82,7 @@ class OllamaModel:
             self._check_model()
         response = requests.post(self.settings.ollama_base_url.rstrip("/") + "/api/chat", json={
             "model": self.settings.model_name, "messages": messages, "stream": False, "format": schema,
-            "options": {"num_ctx": min(4096, self.settings.model_context_length), "num_predict": output_limit,
+            "options": {"num_ctx": self.settings.model_context_length, "num_predict": output_limit,
                         "temperature": 0}}, timeout=self.settings.model_timeout_seconds)
         response.raise_for_status()
         return response.json()
@@ -96,6 +98,20 @@ OPENAI_PROVIDERS = frozenset({
     "openai_compat",
     "compatible",
 })
+
+
+def _closed_schema(value):
+    """Require closed objects for providers that enforce strict JSON schemas."""
+    if isinstance(value, dict):
+        result = {key: _closed_schema(item) for key, item in value.items()}
+        if result.get("type") == "object" or "properties" in result:
+            result["additionalProperties"] = False
+            if isinstance(result.get("properties"), dict):
+                result["required"] = list(result["properties"])
+        return result
+    if isinstance(value, list):
+        return [_closed_schema(item) for item in value]
+    return value
 
 
 def _parameter_count(entry: dict) -> int | None:
@@ -117,10 +133,24 @@ class OpenAICompatibleModel:
         self._verified = False
 
     def _headers(self) -> dict[str, str]:
-        headers = {"Content-Type": "application/json"}
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "vnbizgraph/1.0",
+        }
         key = self.settings.openai_api_key.get_secret_value()
         if key:
             headers["Authorization"] = f"Bearer {key}"
+        if (
+            self.settings.openai_session_id
+            or urlparse(self.base_url).hostname == "opencode.ai"
+        ):
+            session = self.settings.openai_session_id or (
+                "ses_vnbizgraph_"
+                + hashlib.sha256(
+                    f"{self.base_url}|{self.settings.model_name}".encode()
+                ).hexdigest()[:16]
+            )
+            headers["x-opencode-session"] = session
         return headers
 
     def _request(self, method: str, path: str, payload: dict | None = None) -> dict:
@@ -196,7 +226,10 @@ class OpenAICompatibleModel:
         if schema is not None:
             payload["response_format"] = {
                 "type": "json_schema",
-                "json_schema": {"name": "response", "schema": schema},
+                "json_schema": {
+                    "name": "response",
+                    "schema": _closed_schema(schema),
+                },
             }
         return self._request("POST", "/chat/completions", payload)
 

@@ -85,7 +85,8 @@ def validate_paths(graph, case, result, rows, check):
             examples.append(dict(marker=item.marker, evidence_id=ref.evidence_id,
                                  excerpt=(original.get("raw_excerpt") or "")[:420]))
     if case.get("temporal") == "current":
-        check(a.qualifications and all(c.temporal == "uncertain" for c in a.claims) and "hiện nay" in a.text,
+        check(a.qualifications and all(c.temporal == "uncertain" for c in a.claims)
+              and "hiện nay" in " ".join(a.qualifications),
               "present-day validity overstated")
     return examples
 

@@ -214,7 +214,7 @@ class BoundedContextManager:
         self.tokenizer = tokenizer
 
     def _budget(self, token_budget, reserved_output_tokens):
-        window = min(self.settings.model_context_length, 4096)
+        window = self.settings.model_context_length
         if token_budget is not None:
             if type(token_budget) is not int or token_budget < 1:
                 raise ValueError("token_budget must be a positive integer")

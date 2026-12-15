@@ -120,6 +120,18 @@ function MessageItem({
 
       <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-[var(--surface)] px-4 py-3 text-sm leading-relaxed text-slate-800 dark:border-slate-800 dark:text-slate-200">
         <p className="whitespace-pre-wrap">{message.answer.text}</p>
+        {message.answer.limitations.length > 0 ? (
+          <div className="mt-2 border-t border-slate-200 pt-2 dark:border-slate-800">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Giới hạn
+            </p>
+            <ul className="mt-0.5 list-inside list-disc space-y-0.5 text-xs text-slate-500 dark:text-slate-400">
+              {message.answer.limitations.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
 
       <div className="mt-1 flex items-center gap-0.5">

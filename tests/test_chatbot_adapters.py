@@ -164,3 +164,18 @@ def test_openai_env_aliases(tmp_path, monkeypatch):
     settings = Settings.load(path)
     assert settings.openai_base_url == "http://localhost:9000/v1"
     assert settings.openai_api_key.get_secret_value() == "from-model-key"
+
+
+def test_openai_session_header_for_opencode_endpoint():
+    settings = Settings(
+        model_provider="openai",
+        model_name="deepseek-v4.1-flash",
+        openai_base_url="https://opencode.ai/inference/go/openai/v1",
+        openai_session_id="ses_test_123",
+    )
+    with patch("requests.get", return_value=response({"data": [{"id": "deepseek-v4.1-flash"}]})) as get:
+        model = create_model(settings)
+        assert model.health_check()
+        headers = get.call_args.kwargs["headers"]
+        assert headers["x-opencode-session"] == "ses_test_123"
+        assert headers["User-Agent"] == "vnbizgraph/1.0"

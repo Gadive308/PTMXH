@@ -36,7 +36,7 @@ def relation_result(hops=2, text="Ghi nhận trong bản sửa đổi.", uncerta
 
 
 def pack(result, **kwargs):
-    return BoundedContextManager(Settings()).prepare(result, **kwargs)
+    return BoundedContextManager(Settings(model_context_length=4096)).prepare(result, **kwargs)
 
 
 def verify(context):
@@ -137,7 +137,7 @@ def test_mandatory_overflow_has_no_sendable_context(params):
 def test_oversized_question_stops_before_inference():
     graph, model = Mock(), Mock()
     graph.entity_directory.return_value = []
-    r = GraphRAGOrchestrator(graph, Settings(), model=model).run("漢" * 1800)
+    r = GraphRAGOrchestrator(graph, Settings(), model=model).run("漢" * 12000)
     assert r.error.stage == "context" and r.context.diagnostics.outcome == "insufficient_context_budget"
     model.generate_json.assert_not_called()
     graph._read.assert_not_called()
@@ -184,3 +184,10 @@ def test_entity_info_keeps_full_names_or_omits_whole_row():
     r.retrieval.nodes[0]["name"] = "長"*2000
     ctx = pack(r)
     assert list(verify(ctx)["nodes"]) == ["N1"] and ctx.diagnostics.omitted_nodes == 1
+
+
+def test_default_context_window_is_expanded_beyond_4096():
+    result = relation_result()
+    ctx = BoundedContextManager(Settings()).prepare(result)
+    assert ctx.diagnostics.context_window == Settings().model_context_length == 32768
+    assert ctx.token_count + ctx.diagnostics.reserved_output_tokens + ctx.diagnostics.safety_margin <= 32768

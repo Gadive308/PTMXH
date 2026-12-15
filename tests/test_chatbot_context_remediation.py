@@ -62,7 +62,7 @@ live = pytest.mark.skipif(os.getenv("CHATBOT_LIVE_TESTS") != "1", reason="requir
 
 @pytest.fixture(scope="module")
 def app():
-    settings = Settings.load()
+    settings = Settings.load().model_copy(update={"model_context_length": 4096})
     with GraphConnection(settings) as graph:
         yield GraphRAGOrchestrator(graph, settings)
 

@@ -17,7 +17,7 @@ def generate(r, mutate=None, native=False, **budget):
     tokenizer = Mock() if native else None
     if native:
         tokenizer.count.side_effect = lambda system, text: (len(system) + len(text)) // 2 + 16
-    r.context = BoundedContextManager(Settings(), tokenizer).prepare(r, system_instructions=INSTRUCTIONS, **budget)
+    r.context = BoundedContextManager(Settings(model_context_length=4096), tokenizer).prepare(r, system_instructions=INSTRUCTIONS, **budget)
     model = Mock()
 
     def chat(messages, schema, limit):
@@ -58,7 +58,8 @@ def test_conflicting_bindings_report_evidence_failure_for_undated_question():
     answer = generate(result)
     assert answer.status == "insufficient_evidence"
     assert not answer.claims and not answer.coverage.uncertain_paths
-    assert "mã chứng cứ" in answer.text and "thời gian" not in answer.text
+    assert "mã chứng cứ" in " ".join(answer.qualifications)
+    assert "thời gian" not in answer.text and not answer.qualifications == ()
 
 
 def wrong_content(reply, body, case):
@@ -124,7 +125,9 @@ def test_current_candidate_retains_uncertainty_and_conflict():
     r.evidence = replace(r.evidence, issues=(SimpleNamespace(kind="temporal_conflict", relationship_id="R0"),))
     a = generate(r)
     assert a.status == "insufficient_temporal_evidence" and not a.answer_model_calls
-    assert a.claims[0].temporal == "uncertain" and "hiện nay" in a.text and "mâu thuẫn" in a.text
+    assert a.claims[0].temporal == "uncertain"
+    assert "hiện nay" in " ".join(a.qualifications) and "mâu thuẫn" in " ".join(a.qualifications)
+    assert "hiện nay" not in a.text and "mâu thuẫn" not in a.text
 
 
 def test_partial_packing_still_preserves_supported_list():
@@ -143,7 +146,7 @@ def test_detached_citation_never_authorizes_a_fact():
 
 def test_overflow_never_invokes_model(core):
     app, graph, model = core
-    a = app.answer("漢" * 5000).answer
+    a = app.answer("漢" * 12000).answer
     assert a.status == "insufficient_context_budget" and not model.mock_calls
     graph._read.assert_not_called()
 
@@ -164,7 +167,8 @@ def test_snapshot_date_and_shared_hops_are_preserved():
     assert len(a.claims) == len(a.citations) == 1
     assert a.coverage.answered_paths == (0, 1)
     assert a.claims[0].recorded_time == ("current_as_reported",)
-    assert "Hiệu lực hiện nay chưa được xác nhận" in a.text
+    assert "Hiệu lực hiện nay chưa được xác nhận" in " ".join(a.qualifications)
+    assert "Hiệu lực hiện nay chưa được xác nhận" not in a.text
 
 
 def test_exact_runtime_undercount_is_rejected_even_with_room():
@@ -183,5 +187,43 @@ def test_pronoun_only_role_source_is_a_graph_candidate(uncertain):
     assert a.status == ("insufficient_temporal_evidence" if uncertain else "insufficient_evidence")
     assert a.claims[0].attribution == "unresolved_subject"
     assert a.coverage.unresolved_subject_paths == (0,)
-    assert "Đồ thị gợi ý" in a.text and "chưa xác định rõ danh tính" in a.text
+    assert "Đồ thị gợi ý" in a.text
+    assert "chưa xác định rõ danh tính" in " ".join(a.qualifications)
+    assert "chưa xác định rõ danh tính" not in a.text
     assert a.citations[0].reference.evidence_id == "E0"
+
+
+def test_summary_line_and_relation_phrasing():
+    from types import SimpleNamespace
+    from vnbizgraph.chatbot.answers import _summary_line, readings
+
+    plan = SimpleNamespace(
+        template="neighbors",
+        links=[SimpleNamespace(resolved=SimpleNamespace(name="Elite"))],
+    )
+    result = SimpleNamespace(plan=plan)
+    claims = [
+        SimpleNamespace(relationship_type="FOUNDED"),
+        SimpleNamespace(relationship_type="FOUNDED"),
+    ]
+    assert _summary_line(result, 2, claims) == (
+        "Đồ thị ghi nhận 2 quan hệ sáng lập liên quan đến Elite."
+    )
+    assert _summary_line(result, 1, claims) is None
+    assert _summary_line(
+        SimpleNamespace(plan=SimpleNamespace(template="bounded_path", links=[])),
+        2,
+        claims,
+    ) == "Đồ thị ghi nhận 2 đường đi phù hợp."
+    edge = {"type": "RESIGNED_FROM", "source": "p", "target": "o"}
+    nodes = {"p": {"name": "A"}, "o": {"name": "B"}}
+    assert readings(edge, nodes, 1, False) == ("A từ nhiệm khỏi B [1].",)
+
+
+def test_answer_text_excludes_qualifications_and_limitations():
+    result = relation_result(text="bằng chứng dài " * 200)
+    result.evidence = replace(result.evidence, limitations=("edge_lookup_limit",))
+    answer = generate(result)
+    for text in (*answer.qualifications, *answer.limitations):
+        assert text not in answer.text
+    assert answer.qualifications or answer.limitations

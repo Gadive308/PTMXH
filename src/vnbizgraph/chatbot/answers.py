@@ -37,6 +37,20 @@ _VERBS = {
     "ACQUIRED_STAKE_IN": "mua cổ phần của", "DIVESTED": "thoái vốn khỏi", "MERGED_INTO": "sáp nhập vào",
     "MEMBER_COMPANY_OF": "là công ty thành viên của", "LISTED_ON": "niêm yết trên",
     "CODESHARES_WITH": "có thỏa thuận liên danh chuyến bay với", "APPOINTED": "bổ nhiệm", "DISMISSED": "miễn nhiệm",
+    "RESIGNED_FROM": "từ nhiệm khỏi",
+}
+_RELATION_NOUNS = {
+    "FOUNDED": "quan hệ sáng lập", "CEO_OF": "quan hệ tổng giám đốc",
+    "CHAIRPERSON_OF": "quan hệ chủ tịch", "PRESIDENT_OF": "quan hệ chủ tịch",
+    "VICE_CHAIRPERSON_OF": "quan hệ phó chủ tịch", "DEPUTY_CEO_OF": "quan hệ phó tổng giám đốc",
+    "DIRECTOR_OF": "quan hệ giám đốc", "CFO_OF": "quan hệ giám đốc tài chính",
+    "COO_OF": "quan hệ giám đốc vận hành", "BOARD_MEMBER_OF": "quan hệ thành viên HĐQT",
+    "SUBSIDIARY_OF": "quan hệ công ty con", "MEMBER_COMPANY_OF": "quan hệ thành viên tập đoàn",
+    "OWNS": "quan hệ sở hữu", "LISTED_ON": "quan hệ niêm yết", "ACQUIRED": "quan hệ mua lại",
+    "ACQUIRED_STAKE_IN": "quan hệ mua cổ phần", "DIVESTED": "quan hệ thoái vốn",
+    "MERGED_INTO": "quan hệ sáp nhập", "APPOINTED": "quan hệ bổ nhiệm",
+    "DISMISSED": "quan hệ miễn nhiệm", "RESIGNED_FROM": "quan hệ từ nhiệm",
+    "CODESHARES_WITH": "quan hệ liên danh",
 }
 _STATES = {
     "empty": "Đồ thị chưa có kết quả phù hợp. Dữ liệu hiện có chưa đủ để kết luận về thực tế.",
@@ -203,6 +217,31 @@ def _path_slots(result, doc):
     return groups, citations
 
 
+def _summary_line(result, result_count, claims):
+    if result_count <= 1:
+        return None
+    template = getattr(result.plan, "template", None)
+    if template == "bounded_path":
+        return f"Đồ thị ghi nhận {result_count} đường đi phù hợp."
+    types = {claim.relationship_type for claim in claims if claim.relationship_type}
+    names = [
+        link.resolved.name for link in getattr(result.plan, "links", ())
+        if link.resolved
+    ]
+    if (
+        template in ("neighbors", "typed_path", "shared_neighbor")
+        and len(types) == 1
+        and result_count == len(claims)
+    ):
+        kind = next(iter(types))
+        noun = _RELATION_NOUNS.get(kind, f"quan hệ {kind}")
+        scope = f" liên quan đến {', '.join(names)}" if names else ""
+        return f"Đồ thị ghi nhận {result_count} {noun}{scope}."
+    if template in ("neighbors", "typed_path", "shared_neighbor", "bounded_path"):
+        return f"Đồ thị ghi nhận {result_count} kết quả phù hợp với truy vấn."
+    return None
+
+
 def _aggregate(result):
     plan = result.plan
     unit = plan.count_target
@@ -253,7 +292,17 @@ class HybridAnswerGenerator:
             for n in data.nodes:
                 label = "một tổ chức" if "Organization" in n["labels"] else "một cá nhân" if "Person" in n["labels"] else "một thực thể"
                 name = n["name"]
-                variants = (f"{name} là {label} trong đồ thị.", f"Đồ thị ghi nhận {name} là {label}.")
+                aliases = []
+                for alias in n.get("aliases") or []:
+                    if not isinstance(alias, str):
+                        continue
+                    cleaned = alias.strip().rstrip(". ")
+                    if (cleaned and normalize(cleaned) != normalize(name)
+                            and cleaned not in aliases):
+                        aliases.append(cleaned)
+                alias_note = f" Tên khác: {', '.join(aliases[:3])}." if aliases else ""
+                variants = (f"{name} là {label} trong đồ thị.{alias_note}",
+                            f"Đồ thị ghi nhận {name} là {label}.{alias_note}")
                 slots.append(_Slot(AnswerClaim(variants[0], "graph", (n["id"],)), variants,
                                    doc.get("nodes", {}).get(n["id"]) == {"name": name, "labels": n["labels"]}))
             groups, citations = {}, {}
@@ -270,7 +319,7 @@ class HybridAnswerGenerator:
             lines, validation, calls, prompt, output = _realize(self.model, ctx, model_slots)
             method = ("model" if len(model_slots) == len(all_slots) else "hybrid") if lines else "fallback"
             realized = {id(s): v for s, v in zip(model_slots, lines)}
-        lines = []
+        line_groups = []
         units = groups.values() if groups else ([s] for s in all_slots)
         shared = set()
         for group in units:
@@ -279,13 +328,23 @@ class HybridAnswerGenerator:
                 claim = replace(slot.claim, text=realized.get(id(slot), slot.claim.text))
                 # List answers can share an intermediate company. Cite that step once.
                 fact = (claim.relationship_id, claim.evidence_id, claim.temporal)
-                if result.plan.template == "typed_path" and fact in shared:
+                if fact in shared:
                     continue
                 shared.add(fact)
                 claims.append(claim)
                 phrases.append(claim.text)
             if phrases:
-                lines.append(" ".join(phrases))
+                line_groups.append(" ".join(phrases))
+        lines = []
+        result_count = len(groups) if groups else len(all_slots)
+        if line_groups:
+            summary = _summary_line(result, result_count, claims)
+            if summary:
+                lines.append(summary)
+            if len(line_groups) > 1:
+                lines.extend(f"- {line}" for line in line_groups)
+            else:
+                lines.append(line_groups[0])
         d = ctx.diagnostics
         paths = result.evidence.paths
         binding_conflicts = {r.relationship_id for r in result.evidence.references
@@ -330,7 +389,7 @@ class HybridAnswerGenerator:
             status = "insufficient_temporal_evidence"
         elif status == "success" and groups and all(i in unresolved for i in groups):
             status = "insufficient_evidence"
-        return GroundedAnswer("\n".join(lines + qualifications + limits), tuple(citations), status, method, tuple(claims),
+        return GroundedAnswer("\n".join(lines), tuple(citations), status, method, tuple(claims),
                               tuple(citations.values()), tuple(dict.fromkeys(n for c in claims for n in c.entity_ids)),
                               tuple(dict.fromkeys(c.relationship_id for c in claims if c.relationship_id)),
                               tuple(qualifications), tuple(limits), coverage, validation, calls, prompt, output)

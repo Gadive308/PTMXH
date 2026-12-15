@@ -60,10 +60,6 @@ export function AnswerDetails({ answer, graph }: { answer: GroundedAnswer; graph
         </div>
       ) : null}
 
-      {answer.qualifications.length > 0 ? (
-        <Warnings title="Lưu ý" items={answer.qualifications} tone="amber" />
-      ) : null}
-
       {answer.limitations.length > 0 ? (
         <Warnings title="Giới hạn" items={answer.limitations} tone="slate" />
       ) : null}
