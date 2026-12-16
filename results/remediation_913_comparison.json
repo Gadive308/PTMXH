@@ -1,0 +1,1374 @@
+{
+  "checkpoint": "e2af30c",
+  "population": 48,
+  "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "observed_both": 46,
+  "method": "Locked scorer. Diagnostic fields follow mp911, distinct from semantic exact.",
+  "offline": {
+    "local": {
+      "n": 46,
+      "exact": {
+        "pass": 45,
+        "unobserved": 1
+      },
+      "before": {
+        "pass": 45,
+        "unobserved": 1
+      },
+      "matched": {
+        "intent": 46,
+        "entities": 46,
+        "relation_types": 46,
+        "hops": 46,
+        "target": 46,
+        "aggregation": 46,
+        "ranking": 46,
+        "limit": 46,
+        "analytics": 46,
+        "temporal": 46
+      },
+      "prior_matched": {
+        "intent": 46,
+        "entities": 46,
+        "relation_types": 46,
+        "hops": 46,
+        "target": 46,
+        "aggregation": 46,
+        "ranking": 46,
+        "limit": 46,
+        "analytics": 46,
+        "temporal": 46
+      },
+      "changes": {}
+    },
+    "remote": {
+      "n": 46,
+      "exact": {
+        "pass": 45,
+        "unobserved": 1
+      },
+      "before": {
+        "pass": 44,
+        "fail": 1,
+        "unobserved": 1
+      },
+      "matched": {
+        "intent": 46,
+        "entities": 46,
+        "relation_types": 46,
+        "hops": 46,
+        "target": 46,
+        "aggregation": 46,
+        "ranking": 46,
+        "limit": 46,
+        "analytics": 46,
+        "temporal": 46
+      },
+      "prior_matched": {
+        "intent": 46,
+        "entities": 46,
+        "relation_types": 46,
+        "hops": 46,
+        "target": 45,
+        "aggregation": 46,
+        "ranking": 46,
+        "limit": 46,
+        "analytics": 46,
+        "temporal": 46
+      },
+      "changes": {
+        "SD011": [
+          "expected_label"
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "context": 16384,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 41,
+      "incorrect_or_incomplete": 4,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "end_to_end": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 32,
+        "fail": 11,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5439
+        }
+      },
+      "answer": {
+        "calls": 38,
+        "input_tokens": {
+          "observed": 38,
+          "total": 38562
+        },
+        "output_tokens": {
+          "observed": 38,
+          "total": 1665
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 265.7728650998906,
+      "median": 5.486653499989188
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    },
+    "config": {
+      "model_name": "qwen3:4b-instruct",
+      "model_provider": "ollama",
+      "model_context_length": 16384,
+      "model_temperature": 0.1,
+      "max_hops": 4,
+      "max_query_results": 100,
+      "answer_output_reserve": 512,
+      "context_safety_margin": 128,
+      "model_max_retries": 1,
+      "model_timeout_seconds": 120
+    },
+    "model_runtime": [
+      {
+        "name": "qwen3:4b-instruct",
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "context_length": 16384,
+        "size": 5417384015,
+        "size_vram": 4295250410
+      }
+    ],
+    "exit": 2,
+    "compiled_turns": 43,
+    "total_turns": 49,
+    "aggregate": {
+      "intent": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "numerator": 46,
+        "observed": 46,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "numerator": 41,
+        "observed": 41,
+        "rate": 1.0
+      },
+      "ordered_plan": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 40,
+          "not_applicable": 6
+        },
+        "numerator": 40,
+        "observed": 40,
+        "rate": 1.0
+      },
+      "direction": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 40,
+          "not_applicable": 6
+        },
+        "numerator": 40,
+        "observed": 40,
+        "rate": 1.0
+      },
+      "entity_linking": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "numerator": 43,
+        "observed": 43,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "numerator": 43,
+        "observed": 43,
+        "rate": 1.0
+      },
+      "ranking": {
+        "counts": {
+          "unobserved": 3,
+          "not_applicable": 44,
+          "pass": 1
+        },
+        "numerator": 1,
+        "observed": 1,
+        "rate": 1.0
+      },
+      "temporal": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "numerator": 41,
+        "observed": 41,
+        "rate": 1.0
+      },
+      "retrieval_exact": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "numerator": 46,
+        "observed": 46,
+        "rate": 1.0
+      },
+      "grounded_answer": {
+        "counts": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "numerator": 43,
+        "observed": 43,
+        "rate": 1.0
+      },
+      "clarification": {
+        "counts": {
+          "unobserved": 2,
+          "not_applicable": 44,
+          "pass": 2
+        },
+        "numerator": 2,
+        "observed": 2,
+        "rate": 1.0
+      },
+      "invalid_plan": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "numerator": 0,
+        "observed": 46,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "counts": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "numerator": 0,
+        "observed": 43,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "unobserved": 6,
+          "pass": 42
+        },
+        "numerator": 42,
+        "observed": 42,
+        "rate": 1.0
+      },
+      "relation_micro": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 41,
+        "missing": 7
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 42,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333,
+          "observed": 46,
+          "missing": 2
+        },
+        "validated": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 46,
+          "missing": 2
+        },
+        "planned": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9795918367346939,
+          "f1": 0.9896907216494846,
+          "observed": 46,
+          "missing": 2
+        }
+      },
+      "accounting": {
+        "unobserved": 2,
+        "observed": 46
+      },
+      "latency_seconds": {
+        "observed": 46,
+        "missing": 2,
+        "total": 265.7728650998906,
+        "median": 5.486653499989188
+      },
+      "model_calls": {
+        "observed": 46,
+        "missing": 2,
+        "total": 87,
+        "median": 2.0
+      },
+      "input_tokens": {
+        "observed": 46,
+        "missing": 2,
+        "total": 61881,
+        "median": 1222.0
+      },
+      "output_tokens": {
+        "observed": 46,
+        "missing": 2,
+        "total": 7104,
+        "median": 149.0
+      },
+      "outcomes": {
+        "evaluation_error": 2,
+        "success": 41,
+        "incorrect_or_incomplete": 4,
+        "expected_unsupported": 1
+      }
+    },
+    "stage_seconds": {
+      "understanding": 173.36448580012075,
+      "linking": 0.059825200063642114,
+      "planning": 0.057110599998850375,
+      "compilation": 0.010112399817444384,
+      "retrieval": 0.2476144000829663,
+      "pack": 5.422102300130064,
+      "answer": 86.3421477000229
+    },
+    "unconfirmed": {
+      "SD001": {
+        "error": "Reference mismatch: SD001",
+        "review": null,
+        "checks": {
+          "intent": "unobserved",
+          "relations": "unobserved",
+          "ordered_plan": "unobserved",
+          "direction": "unobserved",
+          "entity_linking": "unobserved",
+          "aggregation": "unobserved",
+          "ranking": "unobserved",
+          "temporal": "unobserved",
+          "retrieval_exact": "unobserved",
+          "grounded_answer": "unobserved",
+          "clarification": "unobserved",
+          "invalid_plan": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "exact": "unobserved",
+          "mentions": "unobserved",
+          "raw_mentions": "unobserved"
+        }
+      },
+      "SD010": {
+        "error": null,
+        "review": [
+          "independent prose review: Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận."
+        ],
+        "checks": {
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved"
+        }
+      },
+      "SD036": {
+        "error": null,
+        "review": [],
+        "checks": {
+          "ranking": "unobserved",
+          "end_to_end": "unobserved",
+          "exact": "unobserved"
+        }
+      },
+      "SD037": {
+        "error": null,
+        "review": [
+          "independent prose review: Phạm vi thời gian được hỏi: Năm 2019."
+        ],
+        "checks": {
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved"
+        }
+      },
+      "SD039": {
+        "error": null,
+        "review": [
+          "independent prose review: Phạm vi thời gian được hỏi: Năm 2011."
+        ],
+        "checks": {
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "raw_mentions": "fail"
+        }
+      },
+      "SD042": {
+        "error": "Reference mismatch: SD042",
+        "review": null,
+        "checks": {
+          "intent": "unobserved",
+          "relations": "unobserved",
+          "ordered_plan": "unobserved",
+          "direction": "unobserved",
+          "entity_linking": "unobserved",
+          "aggregation": "unobserved",
+          "ranking": "unobserved",
+          "temporal": "unobserved",
+          "retrieval_exact": "unobserved",
+          "grounded_answer": "unobserved",
+          "clarification": "unobserved",
+          "invalid_plan": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "exact": "unobserved",
+          "mentions": "unobserved",
+          "raw_mentions": "unobserved"
+        }
+      }
+    },
+    "compiled_last": 40,
+    "multi_hop": {
+      "pass": 8
+    },
+    "paths": 52,
+    "citations": {
+      "bound_and_verified": 60,
+      "observed": 60
+    },
+    "diagnostic_fields": {
+      "intent": {
+        "raw": 36,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "entities": {
+        "raw": 35,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "relation_types": {
+        "raw": 41,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "hops": {
+        "raw": 37,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "target": {
+        "raw": 43,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "aggregation": {
+        "raw": 44,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "ranking": {
+        "raw": 46,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "limit": {
+        "raw": 46,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "analytics": {
+        "raw": 46,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "temporal": {
+        "raw": 41,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      }
+    }
+  },
+  "candidate": {
+    "context": 16384,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 41,
+      "incorrect_or_incomplete": 4,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "end_to_end": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 33,
+        "fail": 10,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5456
+        }
+      },
+      "answer": {
+        "calls": 38,
+        "input_tokens": {
+          "observed": 38,
+          "total": 38562
+        },
+        "output_tokens": {
+          "observed": 38,
+          "total": 1664
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 358.96925589983584,
+      "median": 7.702566799998749
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    },
+    "config": {
+      "model_name": "qwen3:4b-instruct",
+      "model_provider": "ollama",
+      "model_context_length": 16384,
+      "model_temperature": 0.1,
+      "max_hops": 4,
+      "max_query_results": 100,
+      "answer_output_reserve": 512,
+      "context_safety_margin": 128,
+      "model_max_retries": 1,
+      "model_timeout_seconds": 120
+    },
+    "model_runtime": [
+      {
+        "name": "qwen3:4b-instruct",
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "context_length": 16384,
+        "size": 5417384015,
+        "size_vram": 4295250410
+      }
+    ],
+    "exit": 2,
+    "compiled_turns": 43,
+    "total_turns": 49,
+    "aggregate": {
+      "intent": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "numerator": 46,
+        "observed": 46,
+        "rate": 1.0
+      },
+      "relations": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "numerator": 41,
+        "observed": 41,
+        "rate": 1.0
+      },
+      "ordered_plan": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 40,
+          "not_applicable": 6
+        },
+        "numerator": 40,
+        "observed": 40,
+        "rate": 1.0
+      },
+      "direction": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 40,
+          "not_applicable": 6
+        },
+        "numerator": 40,
+        "observed": 40,
+        "rate": 1.0
+      },
+      "entity_linking": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "numerator": 43,
+        "observed": 43,
+        "rate": 1.0
+      },
+      "aggregation": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "numerator": 43,
+        "observed": 43,
+        "rate": 1.0
+      },
+      "ranking": {
+        "counts": {
+          "unobserved": 3,
+          "not_applicable": 44,
+          "pass": 1
+        },
+        "numerator": 1,
+        "observed": 1,
+        "rate": 1.0
+      },
+      "temporal": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "numerator": 41,
+        "observed": 41,
+        "rate": 1.0
+      },
+      "retrieval_exact": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "numerator": 46,
+        "observed": 46,
+        "rate": 1.0
+      },
+      "grounded_answer": {
+        "counts": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "numerator": 43,
+        "observed": 43,
+        "rate": 1.0
+      },
+      "clarification": {
+        "counts": {
+          "unobserved": 2,
+          "not_applicable": 44,
+          "pass": 2
+        },
+        "numerator": 2,
+        "observed": 2,
+        "rate": 1.0
+      },
+      "invalid_plan": {
+        "counts": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "numerator": 0,
+        "observed": 46,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "counts": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "numerator": 0,
+        "observed": 43,
+        "rate": 0.0
+      },
+      "end_to_end": {
+        "counts": {
+          "unobserved": 6,
+          "pass": 42
+        },
+        "numerator": 42,
+        "observed": 42,
+        "rate": 1.0
+      },
+      "relation_micro": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "observed": 41,
+        "missing": 7
+      },
+      "relation_stages": {
+        "raw": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.7916666666666666,
+          "f1": 0.8837209302325582,
+          "observed": 46,
+          "missing": 2
+        },
+        "validated": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "observed": 46,
+          "missing": 2
+        },
+        "planned": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9795918367346939,
+          "f1": 0.9896907216494846,
+          "observed": 46,
+          "missing": 2
+        }
+      },
+      "accounting": {
+        "unobserved": 2,
+        "observed": 46
+      },
+      "latency_seconds": {
+        "observed": 46,
+        "missing": 2,
+        "total": 358.96925589983584,
+        "median": 7.702566799998749
+      },
+      "model_calls": {
+        "observed": 46,
+        "missing": 2,
+        "total": 87,
+        "median": 2.0
+      },
+      "input_tokens": {
+        "observed": 46,
+        "missing": 2,
+        "total": 61881,
+        "median": 1222.0
+      },
+      "output_tokens": {
+        "observed": 46,
+        "missing": 2,
+        "total": 7120,
+        "median": 151.5
+      },
+      "outcomes": {
+        "evaluation_error": 2,
+        "success": 41,
+        "incorrect_or_incomplete": 4,
+        "expected_unsupported": 1
+      }
+    },
+    "stage_seconds": {
+      "understanding": 163.27059239996015,
+      "linking": 0.056195100041804835,
+      "planning": 0.04312009990098886,
+      "compilation": 0.008078700135229155,
+      "retrieval": 0.1502990999724716,
+      "pack": 7.402200100012124,
+      "answer": 187.90644240012625
+    },
+    "unconfirmed": {
+      "SD001": {
+        "error": "Reference mismatch: SD001",
+        "review": null,
+        "checks": {
+          "intent": "unobserved",
+          "relations": "unobserved",
+          "ordered_plan": "unobserved",
+          "direction": "unobserved",
+          "entity_linking": "unobserved",
+          "aggregation": "unobserved",
+          "ranking": "unobserved",
+          "temporal": "unobserved",
+          "retrieval_exact": "unobserved",
+          "grounded_answer": "unobserved",
+          "clarification": "unobserved",
+          "invalid_plan": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "exact": "unobserved",
+          "mentions": "unobserved",
+          "raw_mentions": "unobserved"
+        }
+      },
+      "SD010": {
+        "error": null,
+        "review": [
+          "independent prose review: Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận."
+        ],
+        "checks": {
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved"
+        }
+      },
+      "SD036": {
+        "error": null,
+        "review": [],
+        "checks": {
+          "ranking": "unobserved",
+          "end_to_end": "unobserved",
+          "exact": "unobserved"
+        }
+      },
+      "SD037": {
+        "error": null,
+        "review": [
+          "independent prose review: Phạm vi thời gian được hỏi: Năm 2019."
+        ],
+        "checks": {
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved"
+        }
+      },
+      "SD039": {
+        "error": null,
+        "review": [
+          "independent prose review: Phạm vi thời gian được hỏi: Năm 2011."
+        ],
+        "checks": {
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "raw_mentions": "fail"
+        }
+      },
+      "SD042": {
+        "error": "Reference mismatch: SD042",
+        "review": null,
+        "checks": {
+          "intent": "unobserved",
+          "relations": "unobserved",
+          "ordered_plan": "unobserved",
+          "direction": "unobserved",
+          "entity_linking": "unobserved",
+          "aggregation": "unobserved",
+          "ranking": "unobserved",
+          "temporal": "unobserved",
+          "retrieval_exact": "unobserved",
+          "grounded_answer": "unobserved",
+          "clarification": "unobserved",
+          "invalid_plan": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "exact": "unobserved",
+          "mentions": "unobserved",
+          "raw_mentions": "unobserved"
+        }
+      }
+    },
+    "compiled_last": 40,
+    "multi_hop": {
+      "pass": 8
+    },
+    "paths": 52,
+    "citations": {
+      "bound_and_verified": 60,
+      "observed": 60
+    },
+    "diagnostic_fields": {
+      "intent": {
+        "raw": 36,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "entities": {
+        "raw": 36,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "relation_types": {
+        "raw": 39,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "hops": {
+        "raw": 37,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "target": {
+        "raw": 43,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "aggregation": {
+        "raw": 44,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "ranking": {
+        "raw": 46,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "limit": {
+        "raw": 46,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "analytics": {
+        "raw": 46,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      },
+      "temporal": {
+        "raw": 41,
+        "validated": 46,
+        "regressed": 0,
+        "n": 46
+      }
+    }
+  },
+  "paired": {
+    "intent": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "relations": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ordered_plan": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "direction": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "entity_linking": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "aggregation": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ranking": {
+      "n": 1,
+      "before": 1,
+      "after": 1,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "temporal": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "retrieval_exact": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "grounded_answer": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "clarification": {
+      "n": 2,
+      "before": 2,
+      "after": 2,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "invalid_plan": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "unsupported_claims": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "end_to_end": {
+      "n": 42,
+      "before": 42,
+      "after": 42,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "exact": {
+      "n": 45,
+      "before": 45,
+      "after": 45,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "mentions": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "raw_mentions": {
+      "n": 43,
+      "before": 32,
+      "after": 33,
+      "lost": [
+        "SD038"
+      ],
+      "gained": [
+        "SD021",
+        "SD028"
+      ],
+      "no_longer_observed": []
+    }
+  },
+  "regressions": {
+    "ag98_final_backend": {
+      "tests": 691,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0
+    },
+    "remediation_913_backend": {
+      "tests": 765,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "baseline_missing": 0,
+      "added": 74
+    },
+    "remediation_913_historical": {
+      "tests": 29,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0
+    }
+  },
+  "delta": {
+    "input_tokens": 0,
+    "output_tokens": 16,
+    "model_calls": 0,
+    "latency_seconds": 93.19639079994522,
+    "median_seconds": 2.2159133000095608
+  },
+  "raw_field_transitions": {
+    "intent": {
+      "gained": [],
+      "lost": []
+    },
+    "entities": {
+      "gained": [
+        "SD021",
+        "SD028"
+      ],
+      "lost": [
+        "SD038"
+      ]
+    },
+    "relation_types": {
+      "gained": [],
+      "lost": [
+        "SD025",
+        "SD026"
+      ]
+    },
+    "hops": {
+      "gained": [],
+      "lost": []
+    },
+    "target": {
+      "gained": [],
+      "lost": []
+    },
+    "aggregation": {
+      "gained": [],
+      "lost": []
+    },
+    "ranking": {
+      "gained": [],
+      "lost": []
+    },
+    "limit": {
+      "gained": [],
+      "lost": []
+    },
+    "analytics": {
+      "gained": [],
+      "lost": []
+    },
+    "temporal": {
+      "gained": [],
+      "lost": []
+    }
+  }
+}

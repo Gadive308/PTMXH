@@ -6,6 +6,7 @@ from ..api_models import AnalyticsResponse, NodeAnalyticsResponse
 
 from ..storage import ROOT
 from .contracts import AnswerClaim, GroundedAnswer
+from .understanding import snapshot_scope
 
 
 def _load_results():
@@ -50,7 +51,7 @@ def _ranking(request, summary, rows, metric):
     key = {"pagerank": "pagerank", "degree": "degree", "k_core": "core_number"}.get(metric)
     if not key or request.ranking not in ("ascending", "descending") or not request.limit:
         return _deferred()
-    rows = [n for n in rows if not request.expected_label or n["type"] == request.expected_label]
+    rows = [n for n in rows if request.expected_label in (None, "VNBusinessEntity", n["type"])]
     if not rows or any(not isfinite(n[key]) or n[key] < 0 for n in rows):
         return _deferred()
     descending = request.ranking == "descending"
@@ -73,6 +74,9 @@ def answer_analytics(request):
             or request.asks_existence or request.shared or request.discover_neighbors):
         return _deferred()
     metric = request.analytics[0]
+    scope, projection = snapshot_scope(metric)
+    if request.projection not in (None, projection) or request.analytics_scope not in (None, scope):
+        return _deferred()
     if metric == "degree" and request.degree_definition != "distinct_neighbors":
         return _deferred()
     try:
@@ -118,6 +122,9 @@ def _global(intent, summary, nodes, metric):
     elif metric == "average_path_length":
         text = (f"Trong thành phần liên thông lớn nhất ({sm['largest_component_size']} nút), "
                 f"đường đi ngắn nhất trung bình dài {_num(sm['average_shortest_path_lcc'])} bước.")
+    elif metric == "diameter":
+        text = (f"Đường kính của thành phần liên thông lớn nhất ({sm['largest_component_size']} nút) "
+                f"là {_num(sm['diameter_lcc'])} bước.")
     elif metric == "clustering":
         text = f"Hệ số phân cụm trung bình của mạng vô hướng đơn là {_num(sm['average_clustering'])}."
     elif metric == "components":

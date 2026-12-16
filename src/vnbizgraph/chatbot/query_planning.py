@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import Field
 
 from .config import Settings
-from . import question_forms as forms
+from . import question_forms as forms, semantic_trace
 from .entity_linking import EntityLinker, Link, normalize
 from .schema import Pattern, SchemaManager
 from .understanding import Fields, Interpretation, QuestionUnderstanding, temporal_from_source
@@ -88,7 +88,8 @@ def _verb_direction(wording, anchor, relationship):
     subject = noun + " " + tense
     active = bool(re.search(subject + modifier + predicate + r"\b", wording)
                   or re.search(predicate + r" boi " + noun, wording))
-    passive = bool((relationship != "LISTED_ON" and re.search(subject + r"(?:bi|duoc) " + predicate, wording))
+    agent = r"(?:(?:don vi|cong t[yi]|to chuc|doanh nghiep|nguoi) nao |ai )?"
+    passive = bool((relationship != "LISTED_ON" and re.search(subject + r"(?:bi|duoc) " + agent + predicate, wording))
                    or re.search(predicate + r" (?:(?:o|tai|vao|tren|cua|khoi) )?" + noun, wording))
     if active != passive:
         return "outgoing" if active else "incoming"
@@ -127,7 +128,7 @@ class QueryPlanner:
                 count_target = _count_target(request, wording, patterns, steps)
                 if count_target is None:
                     state, reason, template = "clarification", "Cần xác định đối tượng được đếm và vai trò của nó.", None
-            return QueryPlan(request=request, state=state, reason=reason, template=template,
+            plan = QueryPlan(request=request, state=state, reason=reason, template=template,
                              clarification_kind=(kind or "missing_constraints") if state=="clarification" else None,
                              count_target=count_target,
                              distinct_endpoints=template == "aggregate" and not ids and hints == ("SUBSIDIARY_OF",)
@@ -135,6 +136,8 @@ class QueryPlanner:
                              entity_ids=ids, steps=steps, max_hops=hops, limit=limit, links=links,
                              allowed_patterns=patterns, path_direction="both" if template == "bounded_path" or
                              (count_target == "path" and not steps) else None)
+            semantic_trace.planned(plan)
+            return plan
 
         if any(label and not self.schema.has_label(label) for label in labels):
             return result("insufficient_data", "Nhãn yêu cầu không có trong schema.")
@@ -176,7 +179,10 @@ class QueryPlanner:
                 return result("clarification", "Cần hai thực thể phân biệt có vai trò phù hợp.")
             return result("ready", template="shared_neighbor", hops=2)
         if request.intent == "path_search" or forms.path_count(wording):
-            depth = forms.depth_in(wording)
+            names = [m.text for m in request.mentions]
+            operation, depth = forms.path_form(wording, names)
+            if request.discover_neighbors:
+                depth = forms.discovery_depth(wording, names) if wording else request.hops
             if depth is not None and not 1 <= depth <= maximum:
                 return result("clarification", f"Vui lòng chọn độ sâu từ 1 đến {maximum} bước.")
             if request.discover_neighbors and len(ids) == 1 and depth:
@@ -188,11 +194,14 @@ class QueryPlanner:
             if forms.path_count(wording):
                 if not depth:
                     return result("clarification", f"Bạn muốn đếm đường đi trong tối đa bao nhiêu bước (1–{maximum})?")
-                if hints or not forms.supported_path_count(wording, [m.text for m in request.mentions]):
+                if (hints or operation != "count" or request.intent != "aggregation"
+                        or request.aggregation != "count" or request.hops not in (None, depth)):
                     return result("insufficient_data", "Chỉ hỗ trợ đếm đường giữa hai tên với số bước tối đa, đi hai chiều.")
+                request = request.model_copy(update={"hops": depth})
                 return result("ready", template="aggregate", hops=depth)
-            names = [m.text for m in request.mentions]
-            if wording and not re.search(r"\bduong\b", wording) and not forms.connection_question(wording, names):
+            if depth and request.hops not in (None, depth):
+                return result("clarification", "Cần xác nhận giới hạn số bước.")
+            if wording and (operation != "connect" or hints or request.aggregation != "none"):
                 return result("clarification", "Bạn muốn kiểm tra một quan hệ cụ thể hay tìm đường giữa hai thực thể?")
             return result("ready", template="bounded_path", hops=depth or request.hops or maximum)
         if request.intent == "aggregation" and not hints:
@@ -217,10 +226,11 @@ class QueryPlanner:
             return result("clarification", "Cần xác định vai trò của từng thực thể.")
         target = links[1].resolved.labels if len(ids) == 2 else ()
         paths = []
-        parent = bool(re.search(r"\bcong t[yi] me cua\b", wording))
-        child = bool(re.search(r"\bcong t[yi] con cua\b", wording))
+        company = r"(?:cong t[yi]|doanh nghiep|to chuc)"
+        parent = bool(re.search(r"\b" + company + r" me cua\b", wording))
+        child = bool(re.search(r"\b" + company + r" con cua\b", wording))
         anchor_is_role = bool(re.search(re.escape(normalize(request.mentions[0].text))
-                                        + r" (?:co phai )?la cong t[yi] (?:me|con) cua\b", wording))
+                                        + r" (?:co phai )?la " + company + r" (?:me|con) cua\b", wording))
         directions = {rel: _verb_direction(wording, request.mentions[0].text, rel) for rel in hints}
         orders = permutations(hints)
         if chain:

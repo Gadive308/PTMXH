@@ -16,6 +16,7 @@ from .database import GraphConnection
 from .entity_linking import EntityLinker, Link, normalize
 from .models import LanguageModel, ModelAdapter, create_model
 from .query_planning import QueryPlan, QueryPlanner
+from . import semantic_trace
 from .schema import SchemaManager
 from .understanding import Interpretation, InterpretationError, QuestionUnderstanding, clarify_reference
 
@@ -134,12 +135,14 @@ class GraphRAGOrchestrator:
             stage, started = "compilation", perf_counter()
             execution = self.compiler.execute_detailed(self.graph, result.plan)
             result.execution = execution
+            semantic_trace.record("execution", compiled=bool(execution.compiled), status=result.status)
             result.latency_ms[stage] = execution.compilation_ms
             if execution.retrieval_ms is not None:
                 result.latency_ms["retrieval"] = execution.retrieval_ms
         except (ValueError, RequestException, Neo4jError, DriverError, OSError) as exc:
             result.latency_ms[stage] = (perf_counter() - started) * 1000
             cause = exc.__cause__ if isinstance(exc, InterpretationError) else exc
+            semantic_trace.failure(stage, exc)
             result.error = StageError(stage, type(exc).__name__, type(cause).__name__)
         result.evidence = self.evidence_manager.bundle(result)
         result.context = self.context_manager.prepare(result, memory=memory, **budget)

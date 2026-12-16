@@ -821,3 +821,9 @@ Chưa xác minh Luna ≤9B. Chưa đánh giá holdout hoặc độ ổn định.
 Đã hoàn tất [kiểm toán](MILESTONE_9_12_ARCHITECTURE_AUDIT.md), [kiểm kê 39 nhóm quy tắc](GRAPH_RAG_RULE_INVENTORY.md) và [đối chiếu 48 ca cùng 9 nhóm kiểm tra ngoại tuyến](../results/architecture_audit_912.json). Trên 46 cặp quan sát, Qwen được sửa khớp 23 ca, Luna 14 ca. Không thấy khớp thành lệch trên 10 trường đã chấm. Có 19 cặp khác QU nhưng 46/46 bản ghi kế hoạch giống nhau trên bốn trường lưu. SD011 khác nhãn dùng để lọc. Đã tái hiện giới hạn nhận diện đường đi và phạm vi metric LCC.
 
 Không chạy lại benchmark, gọi model hay thay đổi pipeline, đối chứng hoặc dữ liệu. Chưa đánh giá holdout. Dừng ở 9.12, chờ phê duyệt [đề xuất 9.13](MILESTONE_9_13_REMEDIATION_PLAN.md) cho đường đi, metric và nhãn đích.
+
+## 16/12/2026 — Milestone 9.13 · Khắc phục ngữ nghĩa và analytics
+
+**CONDITIONAL PASS.** Đã sửa nhận diện đường có giới hạn, phân biệt metric với phạm vi liên thông, suy nhãn đích theo vai trò và thêm truy vết tùy chọn. Hồi quy chẩn đoán 13 → 49/49. Backend 765/765 gồm đủ 691 ca cũ, lịch sử 29/29. Hai câu lỗi 9.10 đạt trên Qwen local. Phát lại 46 draft mỗi bên giữ Qwen 45 và đưa Luna 44 → 45 exact, không gọi remote.
+
+Một lượt development Qwen 4B 16K giữ 45/48 ngữ nghĩa, 46/48 truy xuất, 42/48 đầu cuối, 60/60 trích dẫn và không có kế hoạch sai đã chạy. Hai đối chứng Emotiv vẫn lệch. Trung vị tăng 5,487 → 7,703 giây, tập trung ở AG. Chưa đo holdout. Dừng ở [nghiệm thu 9.13](MILESTONE_9_13_ACCEPTANCE.md) cùng [so sánh](../results/remediation_913_comparison.json) và [chẩn đoán](../results/remediation_913_diagnostics.json).

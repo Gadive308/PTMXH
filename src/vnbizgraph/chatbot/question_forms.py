@@ -47,7 +47,7 @@ def company_chain(wording, names, hints):
     if len(names) != 1 or "SUBSIDIARY_OF" not in hints:
         return ()
     text = mask_names(wording, names)
-    match = re.search(r"\b((?:cong t[yi] (?:me|con) cua )+)(?:" + _ORG + r" do )?@", text)
+    match = re.search(r"\b((?:" + _ORG + r" (?:me|con) cua )+)(?:" + _ORG + r" do )?@", text)
     if not match:
         return ()
     steps = []
@@ -58,7 +58,7 @@ def company_chain(wording, names, hints):
         if len(verbs) != 1:
             return ()
         steps.append((verbs[0], "outgoing"))
-    roles = re.findall(r"cong t[yi] (me|con) cua", match[1])
+    roles = re.findall(_ORG + r" (me|con) cua", match[1])
     steps.extend(("SUBSIDIARY_OF", "outgoing" if role == "me" else "incoming") for role in reversed(roles))
     return tuple(steps)
 
@@ -67,12 +67,22 @@ def wants_count(wording):
     return bool(re.search(r"\b(?:" + _COUNT + r"|may (?=nguoi|cong t[yi]|doanh nghiep|to chuc|doi tac|thanh vien))\b", wording))
 
 
+def requested_labels(wording):
+    """Read the interrogative noun phrase after masking names, including short modifiers."""
+    labels = set()
+    modifier = r"(?: (?!cua |tai |va |hoac |nao |la |ai |doanh nghiep |cong ty |to chuc |nguoi )\w+){0,3}"
+    for label, noun in (("Person", r"ca nhan|nguoi|doanh nhan"),
+                        ("Organization", _ORG + r"|ngan hang|tap doan|don vi|hang|so giao dich")):
+        if re.search(r"\b(?:" + noun + ")" + modifier + r" nao\b", wording):
+            labels.add(label)
+    if re.search(r"\b(?:ai|(?:bao nhieu|may) (?:nguoi|ca nhan))\b", wording):
+        labels.add("Person")
+    return labels
+
+
 def requested_label(wording):
-    if re.search(r"\b(?:ai|(?:ca nhan|nguoi|doanh nhan) nao|(?:bao nhieu|may) (?:nguoi|ca nhan))\b", wording):
-        return "Person"
-    if re.search(r"\b(?:ngan hang|tap doan|don vi|doanh nghiep|to chuc|cong t[yi]|hang|so giao dich) nao\b", wording):
-        return "Organization"
-    return None
+    labels = requested_labels(wording)
+    return next(iter(labels)) if len(labels) == 1 else None
 
 
 def named_span(span):
@@ -255,23 +265,33 @@ def plain_relation(wording, predicates):
     return bool(requested_label(left) and re.fullmatch(r"(?:(?:cua|tai|cho|o) )?@", right))
 
 
-def connection_question(wording, mentions):
+def path_form(wording, mentions):
+    """Consume one upper bound and a complete endpoint expression, never a free 'qua'."""
     if len(mentions) != 2:
-        return False
+        return None, None
     text = mask_names(wording, mentions).strip(" ?!.")
-    text = re.sub(r"\b(?:truc tiep|(?:toi da |khong qua )?(?:\d+|mot|hai|ba|bon) buoc)\b", "", text)
-    text = " ".join(text.split())
+    text = re.sub(r'["“«]@["”»]', "@", text)
+    depth = depth_in(text)
+    bound = r"\b(?:(?:(?:qua|trong) )?(?:toi da|khong qua) |trong )" + _DEPTH.pattern
+    text = re.sub(bound + r"|\btruc tiep\b", "", text, count=1)
+    text = " ".join(text.replace(",", " ").split())
+    pair = r"(?:tu @ (?:den|toi) @|giua @ (?:va|voi) @)"
+    counted = _PATH_COUNT.sub("count", text, count=1)
+    if re.fullmatch(r"(?:hay )?count " + pair + _PLACE, counted):
+        return "count", depth
     relation = r"(?:moi )?(?:lien he|lien quan|quan he|ket noi|lien ket)"
-    return bool(re.fullmatch(r"(?:cho biet |hay cho biet )?(?:"
+    if re.fullmatch(r"(?:(?:hay )?(?:cho biet|tim|chi ra) )?(?:"
+        r"(?:co )?(?:cac )?duong(?: di| noi| dan)? (?:" + pair + r"|@ (?:va|voi) @)(?: khong)?|"
         r"@ (?:va|voi) @ (?:co )?" + relation + r"(?: (?:gi|nao|the nao|nhu the nao|voi nhau|khong))*|"
         r"@ (?:co )?" + relation + r"(?: gi)? (?:den|toi|voi) @(?: (?:khong|the nao|nhu the nao))?|"
-        + relation + r" giua @ va @(?: la gi| nhu the nao)?)" + _PLACE, text))
+        + relation + r" giua @ va @(?: la gi| nhu the nao)?)" + _PLACE, text):
+        return "connect", depth
+    return None, depth
+
+
+def connection_question(wording, mentions):
+    return path_form(wording, mentions)[0] == "connect"
 
 
 def supported_path_count(wording, mentions):
-    """Only unrestricted, bounded trails between two named endpoints in either direction."""
-    text = mask_names(wording, mentions).strip(" ?!.")
-    text = _PATH_COUNT.sub("count", text, count=1)
-    text = re.sub(r"\b(?:(?:trong )?(?:toi da |khong qua )?|trong )" + _DEPTH.pattern, "", text)
-    return bool(re.fullmatch(r"(?:hay )?count (?:tu @ (?:den|toi) @|giua @ (?:va|voi) @)" + _PLACE,
-                             " ".join(text.split())))
+    return path_form(wording, mentions)[0] == "count"

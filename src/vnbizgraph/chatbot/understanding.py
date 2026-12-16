@@ -7,20 +7,20 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 
 from .models import LanguageModel, ModelAdapter
-from . import question_forms as forms
+from . import question_forms as forms, semantic_trace
 from .schema import SchemaManager
 
 
 Intent = Literal["entity_info", "direct_relationship", "multi_hop", "path_search", "aggregation",
                  "ranking", "network_metrics", "community", "network_core", "ambiguous", "out_of_scope"]
 Metric = Literal["pagerank", "degree", "clustering", "average_path_length", "components",
-                 "small_world", "community", "k_core", "centrality"]
+                 "small_world", "community", "k_core", "centrality", "diameter"]
 
 # Language cues select relevant entries from the active schema, never graph facts.
 _CUES = {
     **forms.PREDICATES,
     "FOUNDED": forms.PREDICATES["FOUNDED"] + r"|founder",
-    "SUBSIDIARY_OF": forms.PREDICATES["SUBSIDIARY_OF"] + r"|cong t[yi] (?:me|con)|subsidiary",
+    "SUBSIDIARY_OF": forms.PREDICATES["SUBSIDIARY_OF"] + r"|(?:cong t[yi]|doanh nghiep|to chuc) (?:me|con)|subsidiary",
     "OWNS": forms.PREDICATES["OWNS"] + r"|co dong",
     "CEO_OF": r"(?<!pho )(?:tong giam doc|tgd)|(?<!deputy )(?<!pho )ceo",
     "DEPUTY_CEO_OF": r"pho (?:tong giam doc|tgd|ceo)|deputy ceo",
@@ -35,10 +35,20 @@ _CUES = {
 }
 
 _METRICS = {"pagerank": r"page\s*rank", "degree": r"degree|tong bac|(?:lang gieng|hang xom) (?:khac nhau|phan biet)|nhieu ket noi|bac (?:cua (?:nut|dinh)|nut|dinh|vao|ra|trung binh|ket noi|cao nhat|thap nhat)|(?:nut|dinh) co bac",
-            "clustering": r"gom cum|phan cum|clustering", "average_path_length": r"(?:do dai|duong di|khoang cach).*trung binh|trung binh.*(?:duong di ngan nhat|khoang cach)|average (?:shortest )?path length",
+            "clustering": r"gom cum|phan cum|clustering",
+            "average_path_length": r"(?:do dai (?:cua )?)?(?:duong di|khoang cach)(?: ngan nhat)? trung binh|"
+                                   r"(?:do dai )?trung binh (?:cua )?(?:duong di(?: ngan nhat)?|khoang cach)|average (?:shortest )?path length",
+            "diameter": r"duong kinh|diameter",
             "components": r"thanh phan lien thong", "small_world": r"the gioi nho|small[- ]world",
             "community": r"cong dong|community|louvain", "k_core": r"loi (?:cua )?mang|k[- ]core",
-            "centrality": r"trung tam|centrality"}
+            "centrality": r"trung tam|centrality|closeness|betweenness"}
+_LCC = r"\b(?:thanh phan (?:lien thong )?lon nhat|largest connected component|lcc)\b"
+_COMPONENT_METRICS = {"average_path_length", "diameter", "small_world"}
+
+
+def snapshot_scope(metric):
+    return ("largest_connected_component" if metric in _COMPONENT_METRICS else "whole_graph",
+            "directed" if metric == "pagerank" else "undirected")
 
 
 _fold = forms.fold
@@ -68,20 +78,23 @@ def _analytics_request(wording, hints):
     # Quoted names/titles are data. A technical noun inside an office or founder
     # question is not an instruction to compute that metric.
     wording = re.sub(r'"[^"]*"|“[^”]*”|«[^»]*»', " ", wording)
-    metrics = [m for m, cue in _METRICS.items() if re.search(r"\b(?:" + cue + r")\b", wording)]
-    scope = re.search(r"\b(?:mang|do thi|nut|dinh|network|graph)\b", wording)
+    # Remove a component modifier only for the measurement it qualifies.
+    subject = re.sub(_LCC, " ", wording)
+    metrics = [m for m, cue in _METRICS.items() if re.search(r"\b(?:" + cue + r")\b", subject)]
+    if not metrics and re.search(_LCC, wording):
+        metrics = ["components"]
+    scope = re.search(r"\b(?:mang|do thi|nut|dinh|network|graph|thanh phan lien thong)\b|" + _LCC, wording)
     technical = re.search(r"\b(?:page\s*rank|k[- ]core|louvain|small[- ]world)\b", wording)
     ranking = re.search(r"\b(?:xep hang|top|cao nhat|thap nhat|giam dan|tang dan)\b", wording)
     instruction = re.search(r"\b(?:tinh|do luong|tim|phan tich|phat hien|xac dinh|phan ra|diem|chi so|"
                             r"(?:nam trong|thuoc) loi|la bao nhieu)\b", wording)
     if (hints and not ranking) or re.search(r"\b(?:dich cum tu|dich sang|viet truyen|ten phim)\b", wording):
         return [], None
-    if "average_path_length" not in metrics and re.search(r"\b(?:tim duong|duong (?:di|noi) (?:tu|giua))\b", wording):
+    if not _COMPONENT_METRICS.intersection(metrics) and re.search(r"\b(?:tim duong|duong (?:di|noi) (?:tu|giua))\b", wording):
         return [], None
-    if not (set(metrics) & {"small_world", "average_path_length", "pagerank", "community", "k_core"}):
-        return metrics, None
-    if not metrics or not (scope or technical and (instruction or ranking)):
-        return metrics if scope else [], None
+    if not metrics or not (scope or (technical or "degree" in metrics) and (instruction or ranking)
+                           or "average_path_length" in metrics and instruction):
+        return metrics if not technical else [], None
     if ranking:
         return metrics, "ranking"
     if set(metrics) == {"k_core"}:
@@ -89,6 +102,42 @@ def _analytics_request(wording, hints):
     if set(metrics) == {"community"}:
         return metrics, "community"
     return metrics, "network_metrics"
+
+
+def _analytics_constraints(values, wording, metrics):
+    """Bind scope independently of the requested statistic and its ranking population."""
+    component = bool(re.search(_LCC, wording))
+    whole = bool(re.search(r"\b(?:toan (?:bo )?|ca )(?:mang|do thi)|\b(?:mang|do thi) (?:day du|tong the)\b", wording))
+    subset = re.search(r"\b(?:(?:mang|do thi) con|chi (?:gom|tinh|xet|cho)|cong dong \d+|"
+                       r"theo tung|moi thanh phan|lien thong (?:manh|yeu)|co trong so|"
+                       r"mat do|density|betweenness|closeness)\b", wording)
+    directed = bool(re.search(r"\b(?:co huong|directed|mot chieu)\b", wording))
+    undirected = bool(re.search(r"\b(?:vo huong|undirected|hai chieu)\b", wording))
+    if component:
+        values["analytics_scope"] = "largest_connected_component"
+    elif whole:
+        values["analytics_scope"] = "whole_graph"
+    if directed or undirected:
+        values["projection"] = "directed" if directed else "undirected"
+    if len(metrics) == 1 and metrics[0] in ("average_path_length", "diameter"):
+        # Unknown names, subsets and extra conditions must not become the default LCC.
+        residual = re.sub(_METRICS[metrics[0]], " ", re.sub(_LCC, " ", wording))
+        residual = re.sub(r"\b(?:giua (?:cac |hai )?(?:nut|dinh)|(?:toan bo |toan |ca )?(?:do thi|mang(?: luoi)?)"
+                          r"(?: doanh nghiep| doanh nhan)?|(?:vo|co) huong|trong|tren|cua|la|bao nhieu|"
+                          r"hay|tinh|cho (?:toi )?biet|do dai|bang|gi|nay)\b", " ", residual)
+        subset = subset or re.search(r"\w", residual)
+    membership = re.search(r"\b(?:thuoc (?:ve )?cong dong|thanh vien (?:cua )?cong dong)\b", wording)
+    if subset or membership or (directed and undirected) or (whole and component):
+        values["analytics_scope"] = "unsupported"
+    if (values.get("analytics_scope") == "unsupported" or
+            (whole and _COMPONENT_METRICS.intersection(metrics)) or
+            (component and not _COMPONENT_METRICS.intersection(metrics))):
+        values["clarification"] = "Vui lòng xác nhận phạm vi đồ thị và chỉ số cần tính."
+    if len(metrics) == 1 and values["intent"] != "ranking" and not values.get("analytics_scope"):
+        # Record the only available population. Component answers always name it explicitly.
+        values["analytics_scope"] = snapshot_scope(metrics[0])[0]
+    if len(metrics) != 1:
+        values["clarification"] = "Bạn muốn xem chỉ số nào trước?"
 
 
 class Fields(BaseModel):
@@ -125,6 +174,8 @@ class ContextReference(Fields):
 
 
 class Interpretation(_Draft):
+    analytics_scope: Literal["whole_graph", "largest_connected_component", "unsupported"] | None = None
+    projection: Literal["directed", "undirected"] | None = None
     degree_definition: Literal["in_degree + out_degree", "distinct_neighbors", "in_degree", "out_degree"] | None = None
     asks_existence: bool = False
     shared: Literal["founder", "founded_organization", "affiliation"] | None = None
@@ -277,16 +328,19 @@ def _refine_relation(values, wording, hints, schema):
     count = forms.wants_count(surface)
     label = forms.requested_label(surface)
     listing = label or re.search(r"\b(?:liet ke|danh sach|nhung|cac)\b", surface)
-    if len(names) == 1 and (len(hints) == 1 or chain):
+    if len(names) == 1:
+        if len(forms.requested_labels(surface)) > 1:
+            values["clarification"] = "Bạn muốn tìm cá nhân hay tổ chức?"
+            return
         if label and schema.has_label(label):
             values["expected_label"] = label
-        elif (count or listing) and len(hints) == 1:
-            # Infer the requested side only if the schema makes it unique.
+        elif len(hints) == 1 and depth == 1:
             anchor = values["mentions"][0]["label"]
             ends = {kind for source, _, target in schema.patterns_for(next(iter(hints)))
-                    for start, end in ((source, target), (target, source)) if anchor in start
+                    for start, end in ((source, target), (target, source))
+                    if not anchor or anchor in start
                     for kind in end if kind != "VNBusinessEntity"}
-            if len(ends) == 1:
+            if len(ends) == 1 and (count or listing or values["expected_label"] in (None, "VNBusinessEntity")):
                 values["expected_label"] = ends.pop()
     if len(hints) > 1 and not chain:
         return
@@ -365,6 +419,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
             options = {"token_budget": token_budget} if token_budget is not None else {}
             draft = self.model.generate_json(prompt, draft_type, **options)
             values = draft_type.model_validate(draft.model_dump() if isinstance(draft, BaseModel) else draft).model_dump()
+            semantic_trace.interpretation("draft", values)
             if not hints and not metrics and values["intent"] != "out_of_scope":
                 subject = forms.identity_subject(folded, values["mentions"])
                 if subject is not None:
@@ -389,8 +444,12 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                     else:
                         values.update(intent="ambiguous", clarification="Bạn muốn xếp hạng tăng dần hay giảm dần?")
                 values["aggregation"] = "count" if re.search(
-                    r"\b(?:bao nhieu (?:nut|dinh|cong dong)|dem|so luong|tong so)\b", folded) else "none"
+                    r"\b(?:bao nhieu (?:nut|dinh)|dem|so luong|tong so)\b", folded) else "none"
+                if metrics in (["components"], ["community"]) and re.search(
+                        r"\b(?:dem|so luong|tong so|bao nhieu) (?:thanh phan lien thong|cong dong)\b", folded):
+                    values["aggregation"] = "none"
             if values["intent"] == "out_of_scope":
+                semantic_trace.record("validation", outcome="out_of_scope")
                 return _outside()
             # These intents return a path, a metric, or a clarification rather than an entity.
             if values["intent"] in ("path_search", "network_metrics", "ambiguous", "out_of_scope"):
@@ -403,7 +462,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
             if analytic_intent:
                 descriptor = r"(?:(?:toan bo|toan) )?(?:mang|do thi)(?: (?:luoi|quan he|doanh nghiep|doanh nhan|nay))*"
                 generic.update(_fold(m["text"]) for m in values["mentions"] if
-                               re.fullmatch(descriptor, _fold(m["text"])) or any(
+                               re.fullmatch(descriptor, _fold(m["text"])) or re.fullmatch(_LCC, _fold(m["text"])) or any(
                                    re.fullmatch(_METRICS[metric], _fold(m["text"])) for metric in metrics))
             values["mentions"] = [m for m in values["mentions"] if (_fold(m["text"]) not in generic or _fold(m["text"]) in quoted)
                                   and not re.fullmatch(role_or_date, _fold(m["text"]))]
@@ -416,13 +475,19 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
             values["analytics"] = metrics
             if values["intent"] == "network_metrics" and len(metrics) == 1:
                 values["intent"] = {"k_core": "network_core", "community": "community"}.get(metrics[0], "network_metrics")
-            if values["intent"] in ("network_core", "community", "ranking", "multi_hop", "direct_relationship"):
-                for label, cue in (("Organization", r"(?:cong t[yi]|doanh nghiep|to chuc) nao"),
-                                   ("Person", r"ai|(?:nguoi|doanh nhan) nao")):
-                    if self.schema.has_label(label) and re.match(r"^(?:(?:cac|nhung) )?" + "(?:" + cue + r")\b", folded):
-                        values["expected_label"] = label
-                        break
-                if re.search(r"\bcong dong nao\b", folded):
+            if values["intent"] in ("network_core", "community", "ranking"):
+                surface = forms.mask_names(folded, [m["text"] for m in values["mentions"]])
+                target = forms.requested_label(surface)
+                if values["intent"] == "ranking":
+                    group = re.search(r"\b(?:top|xep(?: hang)?|danh sach) (?:\d+ )?(?:cac )?"
+                                      r"(cong t[yi]|doanh nghiep|to chuc|nguoi|ca nhan|doanh nhan)\b", surface)
+                    if group:
+                        target = "Person" if group[1] in ("nguoi", "ca nhan", "doanh nhan") else "Organization"
+                    if "moi loai" in surface and values["expected_label"] in ("Person", "Organization"):
+                        target = "VNBusinessEntity"
+                if target and self.schema.has_label(target):
+                    values["expected_label"] = target
+                if re.search(r"\bcong dong nao\b", surface):
                     values["expected_label"] = None
             if values["clarification"] and _fold(values["clarification"]) in ("none", "null", "khong", "khong co"):
                 values["clarification"] = None
@@ -436,8 +501,10 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                     values["limit"] = int(limit[1])
             if values["limit"] is not None and not re.search(r"\b"+str(values["limit"])+r"\b", folded):
                 raise ValueError("Unsupported numeric limit")
+            semantic_trace.interpretation("normalized", values)
             if not analytic_intent:
                 _refine_relation(values, folded, hints, self.schema)
+                semantic_trace.interpretation("relation_roles", values)
             names = [m["text"] for m in values["mentions"]]
             values["temporal"] = _temporal(question, values["temporal"], names)
             shared = forms.shared_question(folded, names)
@@ -451,10 +518,14 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                               relationship_hints=[], aggregation="none", clarification=None,
                               expected_label="Person" if re.search(r"\b(?:ai|nhung nguoi nao) (?:trong |qua |toi da |\d)", folded)
                               else "Organization" if "nhung to chuc nao" in folded else None)
-            if not hints and len(names) == 2 and forms.connection_question(folded, names):
-                depth = forms.depth_in(folded)
-                values.update(intent="path_search", expected_label=None, hops=depth if depth and depth<=4 else None,
-                              clarification=None)
+            operation, depth = forms.path_form(folded, names)
+            if not hints and operation == "connect":
+                values.update(intent="path_search", expected_label=None, hops=depth if depth and depth <= 4 else None,
+                              aggregation="none", clarification=None)
+            elif not operation and not metrics and not forms.path_count(folded) and re.search(
+                    r"\b(?:tim duong|duong (?:di|noi|dan) (?:tu|giua|qua)|(?:lien he|ket noi|lien quan) .*qua )",
+                    forms.mask_names(folded, names)) and discovery is None:
+                values["clarification"] = "Vui lòng xác định hai đầu và giới hạn tối đa cho đường đi."
             if forms.path_count(folded):
                 depth = forms.depth_in(folded)
                 values.update(intent="aggregation", aggregation="count", expected_label=None,
@@ -471,10 +542,17 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                 values["degree_definition"] = _degree_definition(folded)
                 if not values["degree_definition"]:
                     values["clarification"] = "Bạn muốn tính bậc vào, bậc ra, tổng bậc hay số láng giềng khác nhau?"
+            if metrics and values["intent"] in ("network_metrics", "ranking", "community", "network_core"):
+                _analytics_constraints(values, forms.mask_names(folded, names), metrics)
+                if values["intent"] == "ranking" and re.search(r"\b(?:thap nhat|tang dan)\b", folded) and re.search(
+                        r"\b(?:cao nhat|giam dan)\b", folded):
+                    values["clarification"] = "Bạn muốn xếp hạng tăng dần hay giảm dần?"
             if forms.unresolved_time(folded, names, values["temporal"]):
                 values["clarification"] = "Bạn muốn tra cứu năm nào hoặc khoảng từ năm nào đến năm nào?"
             try:
+                semantic_trace.interpretation("constraints", values)
                 request = Interpretation.model_validate(values)
+                semantic_trace.record("validation", outcome="clarification" if request.clarification else "valid")
             except ValueError:
                 # A draft can explicitly abstain while choosing an inconsistent graph intent.
                 # A bounded scope-only decision may decline it, never authorize a read.
@@ -490,4 +568,5 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                 return _outside()
             return self.qualify_mentions(request, question) if self.qualify_mentions else request
         except ValueError as exc:
+            semantic_trace.failure("validation", exc)
             raise InterpretationError("Không thể xác thực cách diễn giải câu hỏi.") from exc

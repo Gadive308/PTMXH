@@ -20,7 +20,8 @@ Phạm vi là giao tiếp nội bộ giữa bộ hiểu câu, phiên, liên kế
 | temporal | Đối tượng mode và phrase. Câu không ràng buộc dùng unspecified và null. Khi có ràng buộc, phrase giữ đoạn thời gian trong nguồn. Chỉ dùng kết quả sau xác thực và kiểm tra clarification. |
 | aggregation | none, count, sum, average, min, max, group_by. Compiler hiện chỉ hỗ trợ count khi xác định được đơn vị. Truy vấn direct_relationship hoặc multi_hop không mang phép tổng hợp. |
 | ranking, limit | none, ascending, descending và số nguyên dương có căn cứ trong câu hoặc null. Xếp hạng cần có chiều, vượt giới hạn thì hỏi lại. |
-| analytics | pagerank, degree, clustering, average_path_length, components, small_world, community, k_core, centrality. |
+| analytics | pagerank, degree, clustering, average_path_length, components, small_world, community, k_core, centrality, diameter. Từ vựng không bảo đảm snapshot có giá trị để trả. |
+| analytics_scope, projection | Sau QU, tùy chọn. Phạm vi whole_graph, largest_connected_component hoặc unsupported. Chiều directed hoặc undirected nếu có yêu cầu tường minh. null giữ mặc định của metric. |
 | degree_definition | Trường bổ sung tùy chọn sau xác thực. Có giá trị chỉ với degree trong ranking hoặc network_metrics. Không thuộc schema draft của model. |
 | clarification, context_references | Lý do cần làm rõ hoặc null và danh sách cụm tham chiếu gồm text, number (singular hoặc plural). Còn yêu cầu làm rõ thì không chạy truy vấn dữ kiện. |
 | asks_existence, shared, discover_neighbors | Cờ kiểm tra tồn tại, loại quan hệ chung (founder, founded_organization, affiliation hoặc null), cờ khám phá lân cận. Do bước tinh chỉnh nội bộ thiết lập. |
@@ -32,6 +33,12 @@ Phạm vi là giao tiếp nội bộ giữa bộ hiểu câu, phiên, liên kế
 3. QueryPlan chứa request, links, entity_ids, allowed_patterns, steps, max_hops, limit, template và state. Với đường định kiểu, đọc steps theo thứ tự từ thực thể neo. stored_source và stored_target là nhãn hai đầu theo chiều lưu. outgoing đi từ nguồn tới đích, incoming đi ngược. both chỉ dành cho CODESHARES_WITH có hai đầu cùng nhãn. Giữ từng bước khi loại cạnh lặp. Đường không định kiểu có path_direction riêng, giới hạn chiều sâu và điều kiện đầu cuối.
 4. Với count, phân biệt node, source, target, relationship và path. Đếm thực thể đích phân biệt khác đếm số cạnh hay đường. Không trả số chính xác nếu còn ứng viên chưa được chứng minh hoặc vượt trần tài nguyên.
 5. state có thể là ready, clarification hoặc insufficient_data. Compiler xác thực lại kế hoạch, chặn mẫu hoặc chiều không phù hợp, kiểm tra ID, schema và giới hạn. Kế hoạch analytics hiện dừng ở deferred_analytics. Kế hoạch sẵn sàng chưa bảo đảm có dữ liệu trả lời.
+
+## Ràng buộc đường đi và nhãn đích từ 9.13
+
+- QU và planner dùng chung `path_form` trên câu đã che tên. Cụm “qua tối đa N bước” giới hạn trên, cho phép từ 1 tới N cạnh, cả hai chiều. “Trực tiếp” giới hạn một cạnh. Đếm đường cần giới hạn từ nguồn. Hai tên phải phân giải thành hai ID khác nhau. Tìm đường kết nối không chứng minh có quan hệ trực tiếp cụ thể.
+- Đường phải qua trung gian dù có tên hay chưa biết tên, đúng N bước, ngắn nhất, có hướng hoặc còn điều kiện ngoài mẫu đều không được hạ thành duyệt hai chiều tự do. Tách biệt tìm lân cận, kiểm tra tồn tại một quan hệ và chuỗi định kiểu. Chuỗi công ty đọc từ trong ra ngoài, kể cả vai trò lặp. Danh sách hints không cấp thứ tự.
+- Đọc kiểu được hỏi từ cụm nghi vấn ngoài tên, kể cả bổ ngữ ngắn. Với một neo và một bước, xét thêm hai đầu khả dĩ theo schema. Planner đối chiếu nhãn thực sau liên kết, chiều và đích từng bước. Không có đường hợp lệ thì dừng. Nhiều hướng hoặc kiểu đích chưa phân biệt được thì hỏi lại. Xếp hạng mọi loại chấp nhận cả null và VNBusinessEntity.
 
 ## Thời gian
 
@@ -52,6 +59,13 @@ Sau bước tinh chỉnh cuối, kiểm tra phần thời gian còn sót ngoài 
 - Tổng bậc dùng `in_degree + out_degree`, tính từng quan hệ, bao gồm quan hệ song song. Một self-loop đóng góp hai. Chỉ có thể đối chiếu trực tiếp với số cạnh kề trong snapshot không có self-loop. Bậc vào và bậc ra đứng riêng có giá trị in_degree và out_degree.
 - Số láng giềng phân biệt dùng distinct_neighbors theo đồ thị vô hướng đơn đã gộp cạnh và bỏ self-loop. Trường degree trong node_metrics có ý nghĩa này. Không thay metric này bằng tổng bậc.
 - Khi thiếu căn cứ hoặc mâu thuẫn, hỏi lại. Không có truy vấn tính toán mới. Tích hợp sau phải chuyển cả định nghĩa, phạm vi nhãn và chiều xếp hạng.
+
+### Trả từ snapshot và truy vết nội bộ từ 9.13
+
+- Compiler giữ `deferred_analytics`. Chỉ khi bật `snapshot_analytics_answers` và đủ điều kiện, orchestrator mới có thể trả câu từ snapshot đã kiểm tra. Trạng thái truy xuất và trạng thái câu trả lời có thể khác nhau. Không dùng snapshot cho câu có neo, lọc cạnh, năm, nhiều metric hoặc phép tổng hợp chưa hỗ trợ.
+- PageRank dùng chiều lưu. Xếp hạng hỗ trợ PageRank, số láng giềng phân biệt và core_number với chiều và hạn mức. Tổng bậc, bậc vào, bậc ra vẫn hoãn. Không suy ra độ trung tâm khác từ PageRank.
+- Thành phần, phân cụm trung bình, Louvain và lõi dùng mạng vô hướng đơn. Độ dài trung bình và đường kính dùng lần lượt average_shortest_path_lcc và diameter_lcc. So sánh thế giới nhỏ cũng dùng thành phần liên thông lớn nhất. Khi nguồn chỉ nói “của mạng” hoặc “của đồ thị”, câu trả lời nêu rõ phạm vi thực. Yêu cầu tường minh toàn mạng cho metric LCC, phạm vi khác hoặc chiều không tương thích sẽ hỏi lại hoặc hoãn. Không đổi sang trung bình trên tất cả cặp có thể tới nhau.
+- Dùng `with capture_semantics() as events:` từ `vnbizgraph.chatbot.semantic_trace` bao quanh lượt gọi. Danh sách cục bộ ghi hình chiếu draft đã qua schema, chuẩn hóa, vai trò, ràng buộc, xác thực, request và plan hiệu lực, hợp đồng snapshot nếu có và trạng thái thực thi. Trường changed so với bước ngay trước. Không ghi prompt, câu hỏi, tên, ID, nội dung lỗi hoặc cấu hình. Draft hỏng schema chỉ có loại lỗi và vị trí trường nếu lấy được. Không tạo log mặc định hay trường API mới.
 
 ## Hội thoại, model và lỗi
 
