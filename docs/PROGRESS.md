@@ -803,3 +803,21 @@ Ollama 16K và hợp đồng đa provider trên mock đạt nghiệm thu kỹ th
 Đã ghép 3f3cbaf vào integration/v2 trên nền 16d67a3. Đã xử lý xung đột, chưa commit. Backend 691/691 gồm 74 live, lịch sử 29/29, frontend 28/28 và build đạt. Development giữ 45/48 ngữ nghĩa, 46/48 truy xuất và 42/48 đầu cuối. Hai đối chứng Emotiv vẫn lệch snapshot.
 
 Sáu demo khớp đối chứng, 26/26 phát biểu về cạnh khớp nguồn. Rubric gốc 4/12 ở cả hai bản, kiểm tra bổ sung 14/15. Q10 còn lỗi xác thực QU. Analytics snapshot chỉ bật tường minh. Remote thật và holdout độc lập còn chờ. Dừng tại [nghiệm thu kỹ thuật 9.8](MILESTONE_9_8_ACCEPTANCE.md).
+
+## 16/12/2026 — Milestone 9.10 · Remote và context 128K
+
+**Đã hoàn tất kiểm chứng, đạt có điều kiện.** Sau khi được phép gửi dữ liệu thử công khai, đã xác minh `gpt-6-luna` của OpenAI qua OpenCode Go trên 15/15 phản hồi. Smoke test 131.072 với Neo4j thật đạt 8/10 lượt, trung vị 3,18 giây. 10 POST QU, 5 POST AG hợp lệ, 10/10 lượt trích dẫn khớp bản lưu. Web hiển thị đủ hai nhà sáng lập và hai nguồn. Một câu đường đi yêu cầu làm rõ, một câu analytics lỗi xác thực QU. Cạnh công ty mẹ của The Society Management khớp đích liên kết wiki nhưng khác tên hiển thị, cần lưu ý khi diễn giải.
+
+Trần remote 131.072 dựa trên giới hạn endpoint công bố. QU và AG đã nhận lần lượt 17.518 và 17.667 token vào. Chưa đo sát 128K. Chưa xác minh tổng tham số, chỉ thử nghiệm. Local giữ 16.384. Kiểm thử tập trung 92/92. Dừng tại [báo cáo 9.10](MILESTONE_9_10_ACCEPTANCE.md) và [số liệu](../results/milestone_9_10.json).
+
+## 16/12/2026 — Milestone 9.11 · So sánh model trên development 16K
+
+Đã xác minh và dùng lại Qwen 9.8, chạy đúng một lượt GPT-6 Luna qua OpenCode Go. Giữ 48 ID gồm SD001 và SD042 lệch đối chứng Emotiv, 46 ca quan sát chung. Theo thứ tự Qwen / Luna, khớp ngữ nghĩa 45 / 44, truy xuất hoặc dừng đúng 46 / 46, đầu cuối 42 / 41. SD011 khác nhãn đích dù trả cùng sự kiện. Mỗi bản khớp 60/60 trích dẫn và 52/52 đường đã truy xuất. Trung vị đầu cuối 5,487 / 4,195 giây. Remote 87 POST, ước tính 0,01535 USD quy đổi.
+
+Chưa xác minh Luna ≤9B. Chưa đánh giá holdout hoặc độ ổn định. Không sửa pipeline, scorer, fixture, snapshot hay cấu hình runtime. Dừng tại [báo cáo 9.11](MILESTONE_9_11_MODEL_COMPARISON.md) cùng [lượt remote](../results/mp911_remote_development.json), [so sánh](../results/mp911_comparison.json), [phân tích lỗi](../results/mp911_error_analysis.json) và [hiệu năng](../results/mp911_performance.json).
+
+## 16/12/2026 — Milestone 9.12 · Kiểm toán kiến trúc GraphRAG
+
+Đã hoàn tất [kiểm toán](MILESTONE_9_12_ARCHITECTURE_AUDIT.md), [kiểm kê 39 nhóm quy tắc](GRAPH_RAG_RULE_INVENTORY.md) và [đối chiếu 48 ca cùng 9 nhóm kiểm tra ngoại tuyến](../results/architecture_audit_912.json). Trên 46 cặp quan sát, Qwen được sửa khớp 23 ca, Luna 14 ca. Không thấy khớp thành lệch trên 10 trường đã chấm. Có 19 cặp khác QU nhưng 46/46 bản ghi kế hoạch giống nhau trên bốn trường lưu. SD011 khác nhãn dùng để lọc. Đã tái hiện giới hạn nhận diện đường đi và phạm vi metric LCC.
+
+Không chạy lại benchmark, gọi model hay thay đổi pipeline, đối chứng hoặc dữ liệu. Chưa đánh giá holdout. Dừng ở 9.12, chờ phê duyệt [đề xuất 9.13](MILESTONE_9_13_REMEDIATION_PLAN.md) cho đường đi, metric và nhãn đích.

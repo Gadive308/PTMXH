@@ -1,0 +1,2000 @@
+{
+  "date": "2026-12-16",
+  "base": "68b6622",
+  "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+  "deployment": {
+    "profile": {
+      "base_url": "https://opencode.ai/inference/go/openai/v1",
+      "model_id": "gpt-6-luna",
+      "advertised_context": 1050000,
+      "max_output": 128000,
+      "require_model_limits": true,
+      "total_parameters": null,
+      "trust_total_metadata": false,
+      "auth": "bearer",
+      "structured_mode": "json_schema",
+      "output_parameter": "max_tokens",
+      "temperature_supported": false,
+      "reasoning": true,
+      "tokens_per_byte": 1,
+      "framing_tokens": 256
+    },
+    "canonical_id": "openai/gpt-6-luna",
+    "owned_by": "opencode",
+    "recommended_api": "responses",
+    "tested_api": "chat/completions",
+    "unique_model_matches": 1,
+    "limit": {
+      "context": 1050000,
+      "input": 922000,
+      "output": 128000
+    },
+    "zdr": false,
+    "parameter_count_verified": false,
+    "academic_compliant": null,
+    "enforced_health": "unverified_parameters",
+    "structured_probe": {
+      "input": 43,
+      "output": 12,
+      "finish_reason": "stop",
+      "schema_valid": true
+    },
+    "truncation_probe": {
+      "max_tokens": 16,
+      "finish_reason": "length",
+      "rejected": true
+    },
+    "timeout_and_429": "mock_only",
+    "model_origin": "OpenAI",
+    "gateway": "OpenCode Go",
+    "model_documentation": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "gateway_documentation": "https://opencode.ai/docs/console/models",
+    "independent_weights_verified": false
+  },
+  "budgets": [
+    {
+      "context": 16384,
+      "source": "authenticated model limits and operator cap",
+      "input_tokens": {
+        "understanding": 15232,
+        "answer": 15744,
+        "auxiliary": 15232
+      },
+      "reserve": {
+        "understanding": 1024,
+        "answer": 512,
+        "auxiliary": 1024
+      },
+      "margin": 128,
+      "memory": 6144
+    },
+    {
+      "context": 131072,
+      "source": "authenticated model limits and operator cap",
+      "input_tokens": {
+        "understanding": 129920,
+        "answer": 130432,
+        "auxiliary": 129920
+      },
+      "reserve": {
+        "understanding": 1024,
+        "answer": 512,
+        "auxiliary": 1024
+      },
+      "margin": 128,
+      "memory": 6144
+    }
+  ],
+  "live_neo4j_remote_qu_local_count": [
+    {
+      "case": "parents",
+      "question": "Có bao nhiêu tổ chức là công ty mẹ của doanh nghiệp khác?",
+      "window": 16384,
+      "usage": {
+        "stage": "understanding",
+        "counting_method": "estimated_profile_bytes",
+        "estimated_input_tokens": 5737,
+        "exact_input_tokens": null,
+        "input_tokens": 886,
+        "output_tokens": 179,
+        "reasoning_tokens": 109,
+        "cached_tokens": 0,
+        "usage_source": "provider_reported",
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      "http": 1,
+      "QU_ms": 2259,
+      "AG_ms": 0.02,
+      "AG_requests": 0,
+      "method": "deterministic",
+      "status": "success",
+      "template": "aggregate",
+      "count_target": "target",
+      "relationship": [
+        "SUBSIDIARY_OF"
+      ],
+      "reference": 124,
+      "count": 124,
+      "claim_matches": true,
+      "semantic_ok": true,
+      "answer_ok": true
+    },
+    {
+      "case": "organization",
+      "question": "Có bao nhiêu tổ chức trong đồ thị?",
+      "window": 16384,
+      "usage": {
+        "stage": "understanding",
+        "counting_method": "estimated_profile_bytes",
+        "estimated_input_tokens": 5539,
+        "exact_input_tokens": null,
+        "input_tokens": 841,
+        "output_tokens": 123,
+        "reasoning_tokens": 59,
+        "cached_tokens": 0,
+        "usage_source": "provider_reported",
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      "http": 1,
+      "QU_ms": 1784,
+      "AG_ms": 0.03,
+      "AG_requests": 0,
+      "method": "deterministic",
+      "status": "success",
+      "template": "aggregate",
+      "count_target": "node",
+      "relationship": [],
+      "reference": 1806,
+      "count": 1806,
+      "claim_matches": true,
+      "semantic_ok": true,
+      "answer_ok": true
+    }
+  ],
+  "remote_synthetic_16k": [
+    {
+      "case": "direct",
+      "question": "Ai sáng lập ZetaDemo?",
+      "synthetic": true,
+      "window": 16384,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 5773,
+          "exact_input_tokens": null,
+          "input_tokens": 905,
+          "output_tokens": 136,
+          "reasoning_tokens": 56,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "stage": "answer",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 3240,
+          "exact_input_tokens": null,
+          "input_tokens": 599,
+          "output_tokens": 102,
+          "reasoning_tokens": 71,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 2,
+      "QU_ms": 1614,
+      "AG_ms": 1563,
+      "error": null,
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "correct_qu": true,
+      "correct_ag": true,
+      "semantic_ok": true,
+      "answer_ok": true,
+      "refs": [
+        "E0"
+      ]
+    },
+    {
+      "case": "direction",
+      "question": "NovaDemo có phải là công ty con của ZetaDemo không?",
+      "resolved": "NovaDemo có phải là công ty con của ZetaDemo không?",
+      "synthetic": true,
+      "window": 16384,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 5711,
+          "exact_input_tokens": null,
+          "input_tokens": 885,
+          "output_tokens": 171,
+          "reasoning_tokens": 80,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "stage": "answer",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 3280,
+          "exact_input_tokens": null,
+          "input_tokens": 593,
+          "output_tokens": 73,
+          "reasoning_tokens": 44,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 2,
+      "QU_ms": 1803,
+      "AG_ms": 1274.3,
+      "error": null,
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "template": "neighbors",
+      "ids": [
+        "N2",
+        "N0"
+      ],
+      "hops": 1,
+      "steps": [
+        [
+          "SUBSIDIARY_OF",
+          "outgoing"
+        ]
+      ],
+      "temporal": "unspecified",
+      "refs": [
+        "E1"
+      ],
+      "answer": "Có.\nNovaDemo là công ty con của ZetaDemo [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "semantic_ok": true,
+      "answer_ok": true
+    },
+    {
+      "case": "path",
+      "question": "Nguyễn Thử Nghiệm và NovaDemo có liên hệ gì với nhau qua tối đa 2 bước?",
+      "resolved": "Nguyễn Thử Nghiệm và NovaDemo có liên hệ gì với nhau qua tối đa 2 bước?",
+      "synthetic": true,
+      "window": 16384,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 5606,
+          "exact_input_tokens": null,
+          "input_tokens": 854,
+          "output_tokens": 233,
+          "reasoning_tokens": 144,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 1,
+      "QU_ms": 2287,
+      "AG_ms": 0.0,
+      "error": null,
+      "status": "clarification_required",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "template": null,
+      "ids": [
+        "N1",
+        "N2"
+      ],
+      "hops": 0,
+      "steps": [],
+      "temporal": "unspecified",
+      "refs": [],
+      "answer": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+      "semantic_ok": false,
+      "answer_ok": false
+    },
+    {
+      "case": "temporal",
+      "question": "Hiện nay ai là tổng giám đốc của ZetaDemo?",
+      "resolved": "Hiện nay ai là tổng giám đốc của ZetaDemo?",
+      "synthetic": true,
+      "window": 16384,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 5687,
+          "exact_input_tokens": null,
+          "input_tokens": 880,
+          "output_tokens": 149,
+          "reasoning_tokens": 68,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 1,
+      "QU_ms": 1703,
+      "AG_ms": 0.2,
+      "error": null,
+      "status": "insufficient_temporal_evidence",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "template": "neighbors",
+      "ids": [
+        "N0"
+      ],
+      "hops": 1,
+      "steps": [
+        [
+          "CEO_OF",
+          "incoming"
+        ]
+      ],
+      "temporal": "current",
+      "refs": [
+        "E2"
+      ],
+      "answer": "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị ghi nhận một khả năng: Nguyễn Thử Nghiệm giữ chức tổng giám đốc của ZetaDemo (ghi nhận lịch sử) [1].",
+      "semantic_ok": true,
+      "answer_ok": true
+    },
+    {
+      "case": "profile",
+      "question": "ZetaDemo là tổ chức nào?",
+      "resolved": "ZetaDemo là tổ chức nào?",
+      "synthetic": true,
+      "window": 16384,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 5514,
+          "exact_input_tokens": null,
+          "input_tokens": 839,
+          "output_tokens": 143,
+          "reasoning_tokens": 67,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "stage": "answer",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 2152,
+          "exact_input_tokens": null,
+          "input_tokens": 342,
+          "output_tokens": 98,
+          "reasoning_tokens": 69,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 2,
+      "QU_ms": 1812,
+      "AG_ms": 1538.3,
+      "error": null,
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "template": "entity_by_id",
+      "ids": [
+        "N0"
+      ],
+      "hops": 0,
+      "steps": [],
+      "temporal": "unspecified",
+      "refs": [],
+      "answer": "Đồ thị ghi nhận ZetaDemo là một tổ chức.",
+      "semantic_ok": true,
+      "answer_ok": true
+    },
+    {
+      "case": "followup",
+      "question": "Ai sáng lập công ty đó?",
+      "resolved": "Ai sáng lập ZetaDemo?",
+      "synthetic": true,
+      "window": 16384,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 5773,
+          "exact_input_tokens": null,
+          "input_tokens": 905,
+          "output_tokens": 211,
+          "reasoning_tokens": 131,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "stage": "answer",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 3240,
+          "exact_input_tokens": null,
+          "input_tokens": 599,
+          "output_tokens": 150,
+          "reasoning_tokens": 119,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 2,
+      "QU_ms": 2298,
+      "AG_ms": 2303.4,
+      "error": null,
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "template": "neighbors",
+      "ids": [
+        "N0"
+      ],
+      "hops": 1,
+      "steps": [
+        [
+          "FOUNDED",
+          "incoming"
+        ]
+      ],
+      "temporal": "unspecified",
+      "refs": [
+        "E0"
+      ],
+      "answer": "Nguyễn Thử Nghiệm sáng lập ZetaDemo [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "semantic_ok": true,
+      "answer_ok": true
+    },
+    {
+      "case": "path_explicit",
+      "question": "Tìm đường đi giữa Nguyễn Thử Nghiệm và NovaDemo trong tối đa 2 bước?",
+      "resolved": "Tìm đường đi giữa Nguyễn Thử Nghiệm và NovaDemo trong tối đa 2 bước?",
+      "synthetic": true,
+      "window": 16384,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 5608,
+          "exact_input_tokens": null,
+          "input_tokens": 852,
+          "output_tokens": 188,
+          "reasoning_tokens": 99,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "stage": "answer",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 4253,
+          "exact_input_tokens": null,
+          "input_tokens": 868,
+          "output_tokens": 120,
+          "reasoning_tokens": 70,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 2,
+      "QU_ms": 2065,
+      "AG_ms": 2280.6,
+      "error": null,
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "template": "bounded_path",
+      "ids": [
+        "N1",
+        "N2"
+      ],
+      "hops": 2,
+      "steps": [],
+      "temporal": "unspecified",
+      "refs": [
+        "E0",
+        "E1"
+      ],
+      "answer": "Nguyễn Thử Nghiệm sáng lập ZetaDemo [1]. NovaDemo là công ty con của ZetaDemo [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "semantic_ok": true,
+      "answer_ok": true
+    }
+  ],
+  "remote_qu_only_16k": [
+    {
+      "metric": "average_path_length",
+      "input": 848,
+      "output": 189,
+      "reasoning": 124,
+      "ms": 1993,
+      "requests": 1,
+      "finish_reason": "stop",
+      "semantic_ok": false,
+      "error": "InterpretationError/ValidationError"
+    },
+    {
+      "metric": "pagerank_top3",
+      "input": 852,
+      "output": 154,
+      "reasoning": 87,
+      "ms": 1929,
+      "requests": 1,
+      "finish_reason": "stop",
+      "semantic_ok": true
+    }
+  ],
+  "capacity": {
+    "near_128k_tested": false,
+    "synthetic_probe": {
+      "input": 16750,
+      "output": 12,
+      "finish_reason": "stop"
+    },
+    "post_pack_injection": {
+      "synthetic": true,
+      "window": 131072,
+      "usage": [
+        {
+          "stage": "understanding",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 39038,
+          "exact_input_tokens": null,
+          "input_tokens": 17518,
+          "output_tokens": 189,
+          "reasoning_tokens": 109,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "stage": "answer",
+          "counting_method": "estimated_profile_bytes",
+          "estimated_input_tokens": 36505,
+          "exact_input_tokens": null,
+          "input_tokens": 17212,
+          "output_tokens": 83,
+          "reasoning_tokens": 52,
+          "cached_tokens": 0,
+          "usage_source": "provider_reported",
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ],
+      "http": 3,
+      "QU_ms": 2438,
+      "AG_ms": 1650,
+      "error": null,
+      "status": "success",
+      "method": "fallback",
+      "validation": "token_mismatch",
+      "correct_qu": true,
+      "correct_ag": true,
+      "model_answer_accepted": false,
+      "note": "AG fallback after token_mismatch. correct_ag refers only to the local rendered text."
+    },
+    "pre_pack_answer": {
+      "synthetic": true,
+      "window": 131072,
+      "usage": {
+        "stage": "answer",
+        "counting_method": "estimated_profile_bytes",
+        "estimated_input_tokens": 37670,
+        "exact_input_tokens": null,
+        "input_tokens": 17667,
+        "output_tokens": 134,
+        "reasoning_tokens": 58,
+        "cached_tokens": 0,
+        "usage_source": "provider_reported",
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      "http": 2,
+      "AG_ms": 1886,
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "citations": 2,
+      "correct_ag": true
+    },
+    "largest_accepted_input": {
+      "understanding": 17518,
+      "answer": 17667
+    }
+  },
+  "local_neo4j_fixed_drafts_no_remote": [
+    {
+      "question": "Ai sáng lập Elite Model Management?",
+      "resolved": "Ai sáng lập Elite Model Management?",
+      "status": "success",
+      "method": "fallback",
+      "paths": 2,
+      "uncertain_paths": 0,
+      "edges": [
+        [
+          "John Casablancas",
+          "FOUNDED",
+          "Elite Model Management"
+        ],
+        [
+          "Alain Kittler",
+          "FOUNDED",
+          "Elite Model Management"
+        ]
+      ],
+      "checked_citations": 2
+    },
+    {
+      "question": "VinFast có phải là công ty con của Tập đoàn Vingroup không?",
+      "resolved": "VinFast có phải là công ty con của Tập đoàn Vingroup không?",
+      "status": "success",
+      "method": "fallback",
+      "paths": 1,
+      "uncertain_paths": 0,
+      "edges": [
+        [
+          "VinFast",
+          "SUBSIDIARY_OF",
+          "Tập đoàn Vingroup"
+        ]
+      ],
+      "checked_citations": 1
+    },
+    {
+      "question": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+      "resolved": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+      "status": "success",
+      "method": "fallback",
+      "paths": 1,
+      "uncertain_paths": 0,
+      "edges": [
+        [
+          "Alain Kittler",
+          "FOUNDED",
+          "Elite Model Management"
+        ],
+        [
+          "The Society Management",
+          "SUBSIDIARY_OF",
+          "Elite Model Management"
+        ]
+      ],
+      "checked_citations": 2
+    },
+    {
+      "question": "Hiện nay ai là tổng giám đốc của Vingroup?",
+      "resolved": "Hiện nay ai là tổng giám đốc của Vingroup?",
+      "status": "insufficient_temporal_evidence",
+      "method": "deterministic",
+      "paths": 0,
+      "uncertain_paths": 4,
+      "edges": [
+        [
+          "Nguyễn Việt Quang",
+          "CEO_OF",
+          "Tập đoàn Vingroup"
+        ],
+        [
+          "Phạm Nhật Vượng",
+          "CEO_OF",
+          "Tập đoàn Vingroup"
+        ],
+        [
+          "Lê Thị Thu Thủy",
+          "CEO_OF",
+          "Tập đoàn Vingroup"
+        ],
+        [
+          "Dương Thị Mai Hoa",
+          "CEO_OF",
+          "Tập đoàn Vingroup"
+        ]
+      ],
+      "checked_citations": 4
+    },
+    {
+      "question": "FPT Software là tổ chức nào?",
+      "resolved": "FPT Software là tổ chức nào?",
+      "status": "success",
+      "method": "fallback",
+      "paths": 0,
+      "uncertain_paths": 0,
+      "edges": [],
+      "checked_citations": 0
+    },
+    {
+      "question": "Công ty đó đã mua lại công ty nào?",
+      "resolved": "FPT Software đã mua lại công ty nào?",
+      "status": "success",
+      "method": "fallback",
+      "paths": 1,
+      "uncertain_paths": 0,
+      "edges": [
+        [
+          "FPT Software",
+          "ACQUIRED",
+          "RWE IT Slovakia"
+        ]
+      ],
+      "checked_citations": 1
+    }
+  ],
+  "runtime": {
+    "web_health": 200,
+    "neo4j": true,
+    "provider": "openai-compatible",
+    "model": "gpt-6-luna",
+    "effective_context_length": 131072,
+    "ollama_model_available": false,
+    "ui_identity_verified": true,
+    "ui_pagerank_top3": "deterministic",
+    "ui_average_path": "stage_error",
+    "ui_unknown_entity": "entity_not_found",
+    "live_remote_ag_on_neo4j_evidence": true,
+    "web_founders": {
+      "http": 200,
+      "method": "hybrid",
+      "model": "gpt-6-luna",
+      "founders": [
+        "John Casablancas",
+        "Alain Kittler"
+      ],
+      "citation_markers": [
+        1,
+        2
+      ],
+      "separate_from_timed_cases": true
+    }
+  },
+  "tests": {
+    "targeted_passed": 92
+  },
+  "live_131072": {
+    "model": "gpt-6-luna",
+    "context": 131072,
+    "health_gets": 1,
+    "health_get_ms": 765.86,
+    "case_count": 10,
+    "matched_model_responses": 15,
+    "stop_responses": 15,
+    "stage_totals": {
+      "understanding": {
+        "requests": 10,
+        "median_stage_ms": 2092.61,
+        "median_http_ms": 2086.3,
+        "input_tokens": 8675,
+        "output_tokens": 1716,
+        "reasoning_tokens": 924,
+        "cached_tokens": 0
+      },
+      "answer": {
+        "requests": 5,
+        "median_stage_ms": 1990.17,
+        "median_http_ms": 1987.06,
+        "input_tokens": 4489,
+        "output_tokens": 660,
+        "reasoning_tokens": 477,
+        "cached_tokens": 0
+      }
+    },
+    "median_end_to_end_ms": 3180.26,
+    "answers_matching_snapshot": 8,
+    "complete_answers": 8,
+    "unsupported_claims_detected_in_answered_cases": 0,
+    "validated_remote_ag": 5,
+    "methods": {
+      "model": 4,
+      "hybrid": 1,
+      "deterministic": 5
+    },
+    "citation_occurrences": 10,
+    "distinct_evidence_ids": 9,
+    "source_identity_caveat": "The Society Management, infobox.parent, oldid=1383366703, [[Elite Model Management|Elite World Group]]",
+    "audit": {
+      "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+      "nodes": 2640,
+      "edges": 2731,
+      "top3": [
+        [
+          "Sở Giao dịch Chứng khoán Hà Nội",
+          0.0682923
+        ],
+        [
+          "Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh",
+          0.06586939
+        ],
+        [
+          "Vietnam Airlines",
+          0.01734812
+        ]
+      ],
+      "largest_component": 1562,
+      "average_shortest_path": 4.70399568220575,
+      "two_hop_nodes": [
+        "Alain Kittler",
+        "Elite Model Management",
+        "The Society Management"
+      ],
+      "profile": [
+        {
+          "name": "FPT Software",
+          "alias_verified": true
+        }
+      ],
+      "parent_count": 124,
+      "citation_checks": [
+        {
+          "case": "founders",
+          "marker": 1,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "founders",
+          "marker": 2,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "direction",
+          "marker": 1,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "current",
+          "marker": 1,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "current",
+          "marker": 2,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "current",
+          "marker": 3,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "current",
+          "marker": 4,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "followup",
+          "marker": 1,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "path_explicit",
+          "marker": 1,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        },
+        {
+          "case": "path_explicit",
+          "marker": 2,
+          "binding_and_marker": true,
+          "matched_revision_title_locator": true
+        }
+      ]
+    },
+    "cases": [
+      {
+        "case": "founders",
+        "question": "Ai sáng lập Elite Model Management?",
+        "resolved": "Ai sáng lập Elite Model Management?",
+        "ms": 3816.87,
+        "requests": 2,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5787,
+            "exact_input_tokens": null,
+            "input_tokens": 905,
+            "output_tokens": 138,
+            "reasoning_tokens": 58,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 1720.73,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 1721.68,
+            "accepted_by_adapter": true
+          },
+          {
+            "stage": "answer",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 4847,
+            "exact_input_tokens": null,
+            "input_tokens": 1066,
+            "output_tokens": 132,
+            "reasoning_tokens": 103,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2055.09,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2055.94,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 1745.35,
+          "linking": 1.42,
+          "planning": 1.28,
+          "compilation": 0.24,
+          "retrieval": 4.74,
+          "answer": 2056.62
+        },
+        "status": "success",
+        "error": null,
+        "intent": "direct_relationship",
+        "temporal": "unspecified",
+        "template": "neighbors",
+        "steps": [
+          [
+            "FOUNDED",
+            "incoming"
+          ]
+        ],
+        "hops": 1,
+        "edge_check": true,
+        "edges": {
+          "edge:384875a71ca36227054fe0ce": [
+            "John Casablancas",
+            "FOUNDED",
+            "Elite Model Management"
+          ],
+          "edge:acd3822a6f43417bc7ed1f25": [
+            "Alain Kittler",
+            "FOUNDED",
+            "Elite Model Management"
+          ]
+        },
+        "citations": [
+          {
+            "marker": 1,
+            "evidence": "ev:0d68539e271e8478b7f7ec61",
+            "edge": "edge:384875a71ca36227054fe0ce",
+            "revision_url": "https://en.wikipedia.org/w/index.php?oldid=996664557",
+            "locator": "infobox.founders",
+            "title": "Elite Model Management",
+            "temporal": "supported"
+          },
+          {
+            "marker": 2,
+            "evidence": "ev:349c019e8fb9f0ec08711efc",
+            "edge": "edge:acd3822a6f43417bc7ed1f25",
+            "revision_url": "https://en.wikipedia.org/w/index.php?oldid=871279485",
+            "locator": "infobox.founder",
+            "title": "Elite Model Management",
+            "temporal": "supported"
+          }
+        ],
+        "coverage": {
+          "retrieved_paths": 2,
+          "supported_paths": 2,
+          "packed_paths": [
+            0,
+            1
+          ],
+          "answered_paths": [
+            0,
+            1
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "success",
+        "method": "hybrid",
+        "validation": "validated",
+        "claims": [
+          {
+            "edge": "edge:384875a71ca36227054fe0ce",
+            "ref": "ev:0d68539e271e8478b7f7ec61",
+            "year": null,
+            "attribution": "source_record"
+          },
+          {
+            "edge": "edge:acd3822a6f43417bc7ed1f25",
+            "ref": "ev:349c019e8fb9f0ec08711efc",
+            "year": null,
+            "attribution": "source_record"
+          }
+        ],
+        "answer": "Elite Model Management do John Casablancas sáng lập [1]. Alain Kittler sáng lập Elite Model Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "Đủ cả John Casablancas và Alain Kittler theo hai cạnh FOUNDED. Mỗi người có một trích dẫn."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 1,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "direction",
+        "question": "VinFast có phải là công ty con của Tập đoàn Vingroup không?",
+        "resolved": "VinFast có phải là công ty con của Tập đoàn Vingroup không?",
+        "ms": 4080.79,
+        "requests": 2,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5734,
+            "exact_input_tokens": null,
+            "input_tokens": 887,
+            "output_tokens": 203,
+            "reasoning_tokens": 108,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2235.97,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2236.72,
+            "accepted_by_adapter": true
+          },
+          {
+            "stage": "answer",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5069,
+            "exact_input_tokens": null,
+            "input_tokens": 1118,
+            "output_tokens": 116,
+            "reasoning_tokens": 85,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 1822.52,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 1823.23,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 2243.34,
+          "linking": 2.7,
+          "planning": 1.15,
+          "compilation": 0.19,
+          "retrieval": 3.59,
+          "answer": 1823.87
+        },
+        "status": "success",
+        "error": null,
+        "intent": "direct_relationship",
+        "temporal": "unspecified",
+        "template": "neighbors",
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing"
+          ]
+        ],
+        "hops": 1,
+        "edge_check": true,
+        "edges": {
+          "edge:e198ccc907932c1339491cb2": [
+            "VinFast",
+            "SUBSIDIARY_OF",
+            "Tập đoàn Vingroup"
+          ]
+        },
+        "citations": [
+          {
+            "marker": 1,
+            "evidence": "ev:0a126a6570f8d2c64069d978",
+            "edge": "edge:e198ccc907932c1339491cb2",
+            "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=72051763",
+            "locator": "infobox.công ty mẹ",
+            "title": "VinFast",
+            "temporal": "supported"
+          }
+        ],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 1,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "success",
+        "method": "model",
+        "validation": "validated",
+        "claims": [
+          {
+            "edge": "edge:e198ccc907932c1339491cb2",
+            "ref": "ev:0a126a6570f8d2c64069d978",
+            "year": null,
+            "attribution": "source_record"
+          }
+        ],
+        "answer": "Có.\nVinFast là công ty con của Tập đoàn Vingroup [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "VinFast là nguồn và Tập đoàn Vingroup là đích của SUBSIDIARY_OF."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 1,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "path",
+        "question": "Alain Kittler và The Society Management có liên hệ gì với nhau qua tối đa 2 bước?",
+        "resolved": "Alain Kittler và The Society Management có liên hệ gì với nhau qua tối đa 2 bước?",
+        "ms": 2543.65,
+        "requests": 1,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5601,
+            "exact_input_tokens": null,
+            "input_tokens": 853,
+            "output_tokens": 224,
+            "reasoning_tokens": 136,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2531.9,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2532.8,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 2539.27,
+          "linking": 2.89,
+          "planning": 0.71,
+          "compilation": 0.17,
+          "answer": 0.04
+        },
+        "status": "clarification_required",
+        "error": null,
+        "intent": "path_search",
+        "temporal": "unspecified",
+        "template": null,
+        "steps": [],
+        "hops": 0,
+        "edge_check": null,
+        "edges": {},
+        "citations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "missing_constraints",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "claims": [],
+        "answer": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "evaluation": {
+          "semantic_ok": null,
+          "correct_vs_snapshot": false,
+          "complete": false,
+          "unsupported_claim_observed": null,
+          "review": "Đã nhận path_search. Planner yêu cầu làm rõ, không truy xuất dù Neo4j có một đường hai bước."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 0,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "path_explicit",
+        "question": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+        "resolved": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+        "ms": 3922.08,
+        "requests": 2,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5603,
+            "exact_input_tokens": null,
+            "input_tokens": 851,
+            "output_tokens": 146,
+            "reasoning_tokens": 58,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 1909.98,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 1910.79,
+            "accepted_by_adapter": true
+          },
+          {
+            "stage": "answer",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 4883,
+            "exact_input_tokens": null,
+            "input_tokens": 1085,
+            "output_tokens": 109,
+            "reasoning_tokens": 60,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 1987.06,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 1989.74,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 1914.61,
+          "linking": 1.61,
+          "planning": 0.32,
+          "compilation": 0.22,
+          "retrieval": 6.88,
+          "answer": 1990.17
+        },
+        "status": "success",
+        "error": null,
+        "intent": "path_search",
+        "temporal": "unspecified",
+        "template": "bounded_path",
+        "steps": [],
+        "hops": 2,
+        "edge_check": true,
+        "edges": {
+          "edge:acd3822a6f43417bc7ed1f25": [
+            "Alain Kittler",
+            "FOUNDED",
+            "Elite Model Management"
+          ],
+          "edge:afd47683b2fec7af73d04ada": [
+            "The Society Management",
+            "SUBSIDIARY_OF",
+            "Elite Model Management"
+          ]
+        },
+        "citations": [
+          {
+            "marker": 1,
+            "evidence": "ev:349c019e8fb9f0ec08711efc",
+            "edge": "edge:acd3822a6f43417bc7ed1f25",
+            "revision_url": "https://en.wikipedia.org/w/index.php?oldid=871279485",
+            "locator": "infobox.founder",
+            "title": "Elite Model Management",
+            "temporal": "supported"
+          },
+          {
+            "marker": 2,
+            "evidence": "ev:5534970e3f4d0a48d505ed34",
+            "edge": "edge:afd47683b2fec7af73d04ada",
+            "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1383366703",
+            "locator": "infobox.parent",
+            "title": "The Society Management",
+            "temporal": "supported"
+          }
+        ],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 1,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "success",
+        "method": "model",
+        "validation": "validated",
+        "claims": [
+          {
+            "edge": "edge:acd3822a6f43417bc7ed1f25",
+            "ref": "ev:349c019e8fb9f0ec08711efc",
+            "year": null,
+            "attribution": "source_record"
+          },
+          {
+            "edge": "edge:afd47683b2fec7af73d04ada",
+            "ref": "ev:5534970e3f4d0a48d505ed34",
+            "year": null,
+            "attribution": "source_record"
+          }
+        ],
+        "answer": "Alain Kittler sáng lập Elite Model Management [1]. The Society Management là công ty con của Elite Model Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "Đúng đường duy nhất và chiều hai cạnh. Nguồn thứ hai có đích liên kết Elite Model Management và nhãn Elite World Group. Chưa xác minh hai pháp nhân đồng nhất."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 1,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "current",
+        "question": "Hiện nay ai là tổng giám đốc của Vingroup?",
+        "resolved": "Hiện nay ai là tổng giám đốc của Vingroup?",
+        "ms": 2047.71,
+        "requests": 1,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5687,
+            "exact_input_tokens": null,
+            "input_tokens": 879,
+            "output_tokens": 140,
+            "reasoning_tokens": 60,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2025.7,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2026.38,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 2033.58,
+          "linking": 0.74,
+          "planning": 0.44,
+          "compilation": 0.18,
+          "retrieval": 3.61,
+          "answer": 2.55
+        },
+        "status": "insufficient_temporal_evidence",
+        "error": null,
+        "intent": "direct_relationship",
+        "temporal": "current",
+        "template": "neighbors",
+        "steps": [
+          [
+            "CEO_OF",
+            "incoming"
+          ]
+        ],
+        "hops": 1,
+        "edge_check": true,
+        "edges": {
+          "edge:57aab8a9cdc6aee5c4bf1606": [
+            "Nguyễn Việt Quang",
+            "CEO_OF",
+            "Tập đoàn Vingroup"
+          ],
+          "edge:619d5272dbb0619c6546427c": [
+            "Phạm Nhật Vượng",
+            "CEO_OF",
+            "Tập đoàn Vingroup"
+          ],
+          "edge:8f38e3cc594a99b2551cb3c2": [
+            "Lê Thị Thu Thủy",
+            "CEO_OF",
+            "Tập đoàn Vingroup"
+          ],
+          "edge:90d7f2aed7857f14fea662f8": [
+            "Dương Thị Mai Hoa",
+            "CEO_OF",
+            "Tập đoàn Vingroup"
+          ]
+        },
+        "citations": [
+          {
+            "marker": 1,
+            "evidence": "ev:e074f9eec0d2d36d36901eff",
+            "edge": "edge:619d5272dbb0619c6546427c",
+            "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=5207718",
+            "locator": "infobox.key people",
+            "title": "Tập đoàn Vingroup",
+            "temporal": "uncertain"
+          },
+          {
+            "marker": 2,
+            "evidence": "ev:47a83306198bc5f44de98105",
+            "edge": "edge:57aab8a9cdc6aee5c4bf1606",
+            "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=75646114",
+            "locator": "text_nlp.sentence.107",
+            "title": "Vinhomes Times City",
+            "temporal": "uncertain"
+          },
+          {
+            "marker": 3,
+            "evidence": "ev:94ce48c26240ac7ba7dd6f2a",
+            "edge": "edge:8f38e3cc594a99b2551cb3c2",
+            "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=57318309",
+            "locator": "text_nlp.sentence.140",
+            "title": "VinFast",
+            "temporal": "uncertain"
+          },
+          {
+            "marker": 4,
+            "evidence": "ev:2b7a23ad8617d79ed22918d5",
+            "edge": "edge:90d7f2aed7857f14fea662f8",
+            "revision_url": "https://vi.wikipedia.org/w/index.php?oldid=20049162",
+            "locator": "list.line.7",
+            "title": "Tập đoàn Vingroup",
+            "temporal": "uncertain"
+          }
+        ],
+        "coverage": {
+          "retrieved_paths": 4,
+          "supported_paths": 0,
+          "packed_paths": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "answered_paths": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uncertain_paths": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "claims": [
+          {
+            "edge": "edge:619d5272dbb0619c6546427c",
+            "ref": "ev:e074f9eec0d2d36d36901eff",
+            "year": null,
+            "attribution": "source_record"
+          },
+          {
+            "edge": "edge:57aab8a9cdc6aee5c4bf1606",
+            "ref": "ev:47a83306198bc5f44de98105",
+            "year": null,
+            "attribution": "source_record"
+          },
+          {
+            "edge": "edge:8f38e3cc594a99b2551cb3c2",
+            "ref": "ev:94ce48c26240ac7ba7dd6f2a",
+            "year": null,
+            "attribution": "source_record"
+          },
+          {
+            "edge": "edge:90d7f2aed7857f14fea662f8",
+            "ref": "ev:2b7a23ad8617d79ed22918d5",
+            "year": null,
+            "attribution": "source_record"
+          }
+        ],
+        "answer": "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị ghi nhận một khả năng: Phạm Nhật Vượng giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Nguyễn Việt Quang giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [2].\nĐồ thị ghi nhận một khả năng: Lê Thị Thu Thủy giữ chức tổng giám đốc của Tập đoàn Vingroup (ghi nhận lịch sử) [3].\nĐồ thị ghi nhận một khả năng: Dương Thị Mai Hoa giữ chức tổng giám đốc của Tập đoàn Vingroup (tại thời điểm nguồn ghi nhận) [4].",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "Bốn cạnh CEO_OF không xác nhận hiện tại. Câu trả lời cảnh báo rõ và nêu đủ bốn ghi nhận."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 0,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "aggregate",
+        "question": "Có bao nhiêu tổ chức là công ty mẹ của doanh nghiệp khác?",
+        "resolved": "Có bao nhiêu tổ chức là công ty mẹ của doanh nghiệp khác?",
+        "ms": 2338.24,
+        "requests": 1,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5737,
+            "exact_input_tokens": null,
+            "input_tokens": 886,
+            "output_tokens": 193,
+            "reasoning_tokens": 123,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2318.22,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2319.58,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 2327.73,
+          "linking": 0.01,
+          "planning": 1.0,
+          "compilation": 0.07,
+          "retrieval": 8.9,
+          "answer": 0.03
+        },
+        "status": "success",
+        "error": null,
+        "intent": "aggregation",
+        "temporal": "unspecified",
+        "template": "aggregate",
+        "steps": [],
+        "hops": 1,
+        "edge_check": null,
+        "edges": {},
+        "citations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "claims": [
+          {
+            "edge": null,
+            "ref": null,
+            "year": null,
+            "attribution": "graph"
+          }
+        ],
+        "answer": "Trong đồ thị có 124 công ty mẹ khác nhau phù hợp với truy vấn.",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "124 đích Organization phân biệt của SUBSIDIARY_OF, loại tự nối."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 0,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "network",
+        "question": "Top 3 nút có PageRank cao nhất là những nút nào?",
+        "resolved": "Top 3 nút có PageRank cao nhất là những nút nào?",
+        "ms": 2111.79,
+        "requests": 1,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5574,
+            "exact_input_tokens": null,
+            "input_tokens": 852,
+            "output_tokens": 116,
+            "reasoning_tokens": 49,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 1995.8,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 1996.66,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 2001.51,
+          "linking": 0.01,
+          "planning": 0.12,
+          "compilation": 0.08,
+          "answer": 109.54
+        },
+        "status": "deferred_analytics",
+        "error": null,
+        "intent": "ranking",
+        "temporal": "unspecified",
+        "template": "analytics",
+        "steps": [],
+        "hops": 0,
+        "edge_check": null,
+        "edges": {},
+        "citations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "claims": [
+          {
+            "edge": null,
+            "ref": null,
+            "year": null,
+            "attribution": "graph"
+          }
+        ],
+        "answer": "Top 3 nút theo PageRank có hướng (giảm dần)\n1. Sở Giao dịch Chứng khoán Hà Nội — 0,0682923\n2. Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh — 0,06586939\n3. Vietnam Airlines — 0,01734812\nNguồn phân tích mạng từ snapshot e9f449833b83 tổng hợp nhiều thời điểm.",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "Khớp thứ tự, tên và điểm PageRank làm tròn của cả ba nút tính lại cục bộ từ Neo4j."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 0,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "average",
+        "question": "Đường đi trung bình trong thành phần liên thông lớn nhất là bao nhiêu?",
+        "resolved": "Đường đi trung bình trong thành phần liên thông lớn nhất là bao nhiêu?",
+        "ms": 2152.61,
+        "requests": 1,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5605,
+            "exact_input_tokens": null,
+            "input_tokens": 848,
+            "output_tokens": 154,
+            "reasoning_tokens": 89,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2146.91,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2147.66,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 2151.63,
+          "answer": 0.08
+        },
+        "status": "stage_error",
+        "error": {
+          "stage": "understanding",
+          "type": "InterpretationError",
+          "cause": "ValidationError"
+        },
+        "intent": null,
+        "temporal": null,
+        "template": null,
+        "steps": [],
+        "hops": null,
+        "edge_check": null,
+        "edges": {},
+        "citations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "stage_error",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "claims": [],
+        "answer": "Hệ thống chưa hoàn thành được yêu cầu.",
+        "evaluation": {
+          "semantic_ok": false,
+          "correct_vs_snapshot": false,
+          "complete": false,
+          "unsupported_claim_observed": null,
+          "review": "QU bị ValidationError, không trả số. Đối chứng là 4,7039956822 bước trên thành phần lớn nhất gồm 1.562 nút."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 0,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "profile",
+        "question": "FPT Software là tổ chức nào?",
+        "resolved": "FPT Software là tổ chức nào?",
+        "ms": 4459.01,
+        "requests": 2,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5518,
+            "exact_input_tokens": null,
+            "input_tokens": 839,
+            "output_tokens": 149,
+            "reasoning_tokens": 73,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 1875.71,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 1876.53,
+            "accepted_by_adapter": true
+          },
+          {
+            "stage": "answer",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 2364,
+            "exact_input_tokens": null,
+            "input_tokens": 429,
+            "output_tokens": 186,
+            "reasoning_tokens": 146,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2558.1,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2558.33,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 1882.64,
+          "linking": 1.79,
+          "planning": 0.8,
+          "compilation": 0.13,
+          "retrieval": 14.58,
+          "answer": 2558.56
+        },
+        "status": "success",
+        "error": null,
+        "intent": "entity_info",
+        "temporal": "unspecified",
+        "template": "entity_by_id",
+        "steps": [],
+        "hops": 0,
+        "edge_check": null,
+        "edges": {},
+        "citations": [],
+        "coverage": {
+          "retrieved_paths": 0,
+          "supported_paths": 0,
+          "packed_paths": [],
+          "answered_paths": [],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "success",
+        "method": "model",
+        "validation": "validated",
+        "claims": [
+          {
+            "edge": null,
+            "ref": null,
+            "year": null,
+            "attribution": "graph"
+          }
+        ],
+        "answer": "FPT Software là một tổ chức trong đồ thị. Tên khác được ghi nhận gồm FPT Software Company Limited.",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "Khớp Organization và bí danh FPT Software Company Limited. Nguồn là thuộc tính nút."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 1,
+          "auxiliary": 0
+        }
+      },
+      {
+        "case": "followup",
+        "question": "Công ty này đã mua lại công ty nào?",
+        "resolved": "FPT Software đã mua lại công ty nào?",
+        "ms": 4506.23,
+        "requests": 2,
+        "calls": [
+          {
+            "stage": "understanding",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 5681,
+            "exact_input_tokens": null,
+            "input_tokens": 875,
+            "output_tokens": 253,
+            "reasoning_tokens": 170,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 2716.7,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 2718.15,
+            "accepted_by_adapter": true
+          },
+          {
+            "stage": "answer",
+            "counting_method": "estimated_profile_bytes",
+            "estimated_input_tokens": 3796,
+            "exact_input_tokens": null,
+            "input_tokens": 791,
+            "output_tokens": 117,
+            "reasoning_tokens": 83,
+            "cached_tokens": 0,
+            "usage_source": "provider_reported",
+            "finish_reason": "stop",
+            "truncated": false,
+            "post_ms": 1760.78,
+            "attempts": 1,
+            "exact_model": true,
+            "ms": 1761.62,
+            "accepted_by_adapter": true
+          }
+        ],
+        "stages_ms": {
+          "understanding": 2724.85,
+          "linking": 6.14,
+          "planning": 3.35,
+          "compilation": 0.19,
+          "retrieval": 3.94,
+          "answer": 1762.03
+        },
+        "status": "success",
+        "error": null,
+        "intent": "direct_relationship",
+        "temporal": "unspecified",
+        "template": "neighbors",
+        "steps": [
+          [
+            "ACQUIRED",
+            "outgoing"
+          ]
+        ],
+        "hops": 1,
+        "edge_check": true,
+        "edges": {
+          "edge:9c36feffff3c611a89aa995b": [
+            "FPT Software",
+            "ACQUIRED",
+            "RWE IT Slovakia"
+          ]
+        },
+        "citations": [
+          {
+            "marker": 1,
+            "evidence": "ev:ca803086917e1706b6858904",
+            "edge": "edge:9c36feffff3c611a89aa995b",
+            "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1263365611",
+            "locator": "text_nlp.sentence.21",
+            "title": "FPT Software",
+            "temporal": "supported"
+          }
+        ],
+        "coverage": {
+          "retrieved_paths": 1,
+          "supported_paths": 1,
+          "packed_paths": [
+            0
+          ],
+          "answered_paths": [
+            0
+          ],
+          "uncertain_paths": [],
+          "row_limit": false,
+          "unresolved_subject_paths": []
+        },
+        "answer_status": "success",
+        "method": "model",
+        "validation": "validated",
+        "claims": [
+          {
+            "edge": "edge:9c36feffff3c611a89aa995b",
+            "ref": "ev:ca803086917e1706b6858904",
+            "year": "2014",
+            "attribution": "source_record"
+          }
+        ],
+        "answer": "RWE IT Slovakia được FPT Software mua lại vào năm 2014 [1].\nChỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "evaluation": {
+          "semantic_ok": true,
+          "correct_vs_snapshot": true,
+          "complete": true,
+          "unsupported_claim_observed": false,
+          "review": "Giải đúng chủ thể FPT Software. Đúng cạnh ACQUIRED, RWE IT Slovakia và năm 2014. Giữ cảnh báo phạm vi thương vụ."
+        },
+        "stage_requests": {
+          "understanding": 1,
+          "answer": 1,
+          "auxiliary": 0
+        }
+      }
+    ]
+  }
+}

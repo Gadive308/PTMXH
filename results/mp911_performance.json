@@ -1,0 +1,3691 @@
+{
+  "protocol": "Generation HTTP only incl. prefix and auxiliary QU. Stage latency for turns with generation. End-to-end includes prefix, excludes reference checks. P95 is nearest rank. Local HTTP failures inferred from observed status, no local power cost measured.",
+  "quota_percent_order": [
+    "5h",
+    "week",
+    "month"
+  ],
+  "run": {
+    "exit_code": 2,
+    "generation_posts": 87,
+    "metadata_status": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "pre": [
+      1,
+      10,
+      43
+    ],
+    "post": [
+      1,
+      10,
+      43
+    ]
+  },
+  "preflight_estimate_usd": 0.01437459,
+  "preflight_upper_usd": 0.3354624,
+  "price_per_million_usd": {
+    "input": 0.1,
+    "cached_read": 0.01,
+    "output": 0.5
+  },
+  "billing": "Usage equivalent from model metadata, not an invoice or marginal subscription charge.",
+  "local": {
+    "stages": {
+      "understanding": {
+        "requests": 49,
+        "input_tokens": 23319,
+        "output_tokens": 5439,
+        "reasoning_tokens": null,
+        "cached_tokens": null,
+        "missing_usage": 0,
+        "retries": 0,
+        "timeout": 0,
+        "http_errors": 0,
+        "latency_ms": {
+          "n": 49,
+          "total": 173364.486,
+          "median": 3443.319,
+          "p95": 4493.052,
+          "maximum": 4678.933
+        },
+        "per_request_input": {
+          "n": 49,
+          "total": 23319,
+          "median": 473,
+          "p95": 514,
+          "maximum": 525
+        },
+        "per_request_output": {
+          "n": 49,
+          "total": 5439,
+          "median": 111,
+          "p95": 140,
+          "maximum": 149
+        }
+      },
+      "answer": {
+        "requests": 38,
+        "input_tokens": 38562,
+        "output_tokens": 1665,
+        "reasoning_tokens": null,
+        "cached_tokens": null,
+        "missing_usage": 0,
+        "retries": 0,
+        "timeout": 0,
+        "http_errors": 0,
+        "latency_ms": {
+          "n": 38,
+          "total": 86341.061,
+          "median": 1792.559,
+          "p95": 3710.007,
+          "maximum": 5489.942
+        },
+        "per_request_input": {
+          "n": 38,
+          "total": 38562,
+          "median": 763.0,
+          "p95": 2906,
+          "maximum": 3661
+        },
+        "per_request_output": {
+          "n": 38,
+          "total": 1665,
+          "median": 42.0,
+          "p95": 74,
+          "maximum": 89
+        }
+      },
+      "end_to_end": {
+        "requests": 87,
+        "input_tokens": 61881,
+        "output_tokens": 7104,
+        "reasoning_tokens": null,
+        "cached_tokens": null,
+        "missing_usage": 0,
+        "retries": 0,
+        "timeout": 0,
+        "http_errors": 0,
+        "latency_ms": {
+          "n": 46,
+          "total": 265772.865,
+          "median": 5486.653,
+          "p95": 9443.657,
+          "maximum": 13342.369
+        },
+        "per_request_input": {
+          "n": 87,
+          "total": 61881,
+          "median": 500,
+          "p95": 1320,
+          "maximum": 3661
+        },
+        "per_request_output": {
+          "n": 87,
+          "total": 7104,
+          "median": 96,
+          "p95": 133,
+          "maximum": 149
+        }
+      }
+    },
+    "compiled": 43,
+    "other_stages_ms": {
+      "linking": {
+        "n": 49,
+        "total": 59.825,
+        "median": 0.854,
+        "p95": 3.06,
+        "maximum": 3.474
+      },
+      "planning": {
+        "n": 49,
+        "total": 57.109,
+        "median": 0.512,
+        "p95": 5.126,
+        "maximum": 7.827
+      },
+      "compilation": {
+        "n": 49,
+        "total": 10.11,
+        "median": 0.113,
+        "p95": 0.844,
+        "maximum": 1.195
+      },
+      "retrieval": {
+        "n": 43,
+        "total": 247.614,
+        "median": 4.379,
+        "p95": 14.667,
+        "maximum": 21.596
+      },
+      "packing": {
+        "n": 49,
+        "total": 5422.106,
+        "median": 103.569,
+        "p95": 158.965,
+        "maximum": 555.011
+      }
+    },
+    "no_model_answer_ms": {
+      "n": 11,
+      "total": 1.088,
+      "median": 0.017,
+      "p95": 0.758,
+      "maximum": 0.758
+    },
+    "turns": [
+      {
+        "id": "SD002",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3522.768,
+          "linking": 0.912,
+          "planning": 0.319,
+          "compilation": 0.174,
+          "retrieval": 2.671,
+          "answer": 1808.135,
+          "packing": 555.011
+        },
+        "session_inclusive_case_ms": 5894.441,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 468,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 733,
+          "output_tokens": 45
+        }
+      },
+      {
+        "id": "SD003",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3275.343,
+          "linking": 0.634,
+          "planning": 0.259,
+          "compilation": 0.108,
+          "retrieval": 2.674,
+          "answer": 1618.966,
+          "packing": 85.518
+        },
+        "session_inclusive_case_ms": 4986.967,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 465,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 729,
+          "output_tokens": 44
+        }
+      },
+      {
+        "id": "SD004",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 4420.998,
+          "linking": 0.628,
+          "planning": 0.23,
+          "compilation": 0.108,
+          "retrieval": 2.642,
+          "answer": 2507.716,
+          "packing": 121.831
+        },
+        "session_inclusive_case_ms": 7057.33,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 471,
+          "output_tokens": 133
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1607,
+          "output_tokens": 47
+        }
+      },
+      {
+        "id": "SD005",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 4139.169,
+          "linking": 0.649,
+          "planning": 0.242,
+          "compilation": 0.119,
+          "retrieval": 2.498,
+          "answer": 2174.401,
+          "packing": 52.812
+        },
+        "session_inclusive_case_ms": 6374.056,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 470,
+          "output_tokens": 136
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 743,
+          "output_tokens": 50
+        }
+      },
+      {
+        "id": "SD006",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3671.306,
+          "linking": 0.668,
+          "planning": 0.441,
+          "compilation": 0.106,
+          "retrieval": 3.423,
+          "answer": 1655.747,
+          "packing": 142.63
+        },
+        "session_inclusive_case_ms": 5476.948,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 479,
+          "output_tokens": 102
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 795,
+          "output_tokens": 42
+        }
+      },
+      {
+        "id": "SD007",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3455.304,
+          "linking": 0.749,
+          "planning": 0.563,
+          "compilation": 0.129,
+          "retrieval": 6.576,
+          "answer": 5489.942,
+          "packing": 45.556
+        },
+        "session_inclusive_case_ms": 9002.646,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 466,
+          "output_tokens": 114
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1154,
+          "output_tokens": 27
+        }
+      },
+      {
+        "id": "SD008",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3856.598,
+          "linking": 0.894,
+          "planning": 0.892,
+          "compilation": 0.136,
+          "retrieval": 4.508,
+          "answer": 1243.77,
+          "packing": 117.306
+        },
+        "session_inclusive_case_ms": 5231.392,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 478,
+          "output_tokens": 123
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 807,
+          "output_tokens": 38
+        }
+      },
+      {
+        "id": "SD009",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3935.405,
+          "linking": 0.731,
+          "planning": 0.745,
+          "compilation": 0.11,
+          "retrieval": 5.654,
+          "answer": 1115.79,
+          "packing": 139.01
+        },
+        "session_inclusive_case_ms": 5201.996,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 505,
+          "output_tokens": 130
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 713,
+          "output_tokens": 25
+        }
+      },
+      {
+        "id": "SD010",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3695.987,
+          "linking": 0.658,
+          "planning": 0.563,
+          "compilation": 0.101,
+          "retrieval": 12.757,
+          "answer": 1531.349,
+          "packing": 143.466
+        },
+        "session_inclusive_case_ms": 5387.685,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 481,
+          "output_tokens": 121
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 781,
+          "output_tokens": 33
+        }
+      },
+      {
+        "id": "SD011",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 4389.647,
+          "linking": 0.673,
+          "planning": 0.48,
+          "compilation": 0.101,
+          "retrieval": 2.427,
+          "answer": 1474.616,
+          "packing": 172.518
+        },
+        "session_inclusive_case_ms": 6043.353,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 471,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 728,
+          "output_tokens": 31
+        }
+      },
+      {
+        "id": "SD012",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3867.629,
+          "linking": 0.624,
+          "planning": 0.665,
+          "compilation": 0.097,
+          "retrieval": 3.44,
+          "answer": 1434.956,
+          "packing": 158.965
+        },
+        "session_inclusive_case_ms": 5483.333,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 495,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 694,
+          "output_tokens": 28
+        }
+      },
+      {
+        "id": "SD013",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3575.255,
+          "linking": 0.636,
+          "planning": 0.528,
+          "compilation": 0.103,
+          "retrieval": 3.979,
+          "answer": 3532.295,
+          "packing": 149.179
+        },
+        "session_inclusive_case_ms": 7266.211,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 473,
+          "output_tokens": 111
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 728,
+          "output_tokens": 46
+        }
+      },
+      {
+        "id": "SD014",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3409.57,
+          "linking": 0.918,
+          "planning": 0.669,
+          "compilation": 0.129,
+          "retrieval": 3.709,
+          "answer": 1610.834,
+          "packing": 91.217
+        },
+        "session_inclusive_case_ms": 5122.569,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 472,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 750,
+          "output_tokens": 44
+        }
+      },
+      {
+        "id": "SD015",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3443.319,
+          "linking": 0.678,
+          "planning": 0.239,
+          "compilation": 0.159,
+          "retrieval": 3.08,
+          "answer": 3697.141,
+          "packing": 92.43
+        },
+        "session_inclusive_case_ms": 7240.446,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 472,
+          "output_tokens": 110
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 776,
+          "output_tokens": 35
+        }
+      },
+      {
+        "id": "SD016",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3311.474,
+          "linking": 0.854,
+          "planning": 0.274,
+          "compilation": 0.112,
+          "retrieval": 2.923,
+          "answer": 1524.09,
+          "packing": 138.408
+        },
+        "session_inclusive_case_ms": 4981.453,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 473,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1320,
+          "output_tokens": 28
+        }
+      },
+      {
+        "id": "SD017",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3914.848,
+          "linking": 0.708,
+          "planning": 0.77,
+          "compilation": 0.107,
+          "retrieval": 2.451,
+          "answer": 1510.429,
+          "packing": 117.29
+        },
+        "session_inclusive_case_ms": 5560.229,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 479,
+          "output_tokens": 124
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 808,
+          "output_tokens": 42
+        }
+      },
+      {
+        "id": "SD018",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3140.141,
+          "linking": 0.673,
+          "planning": 0.756,
+          "compilation": 0.107,
+          "retrieval": 3.284,
+          "answer": 3478.553,
+          "packing": 111.983
+        },
+        "session_inclusive_case_ms": 6750.581,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 479,
+          "output_tokens": 99
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 3661,
+          "output_tokens": 39
+        }
+      },
+      {
+        "id": "SD019",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3477.932,
+          "linking": 0.743,
+          "planning": 0.683,
+          "compilation": 0.119,
+          "retrieval": 19.199,
+          "answer": 1219.323,
+          "packing": 117.859
+        },
+        "session_inclusive_case_ms": 4840.302,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 497,
+          "output_tokens": 107
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 696,
+          "output_tokens": 28
+        }
+      },
+      {
+        "id": "SD020",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3420.907,
+          "linking": 0.543,
+          "planning": 0.512,
+          "compilation": 0.107,
+          "retrieval": 4.96,
+          "answer": 1169.349,
+          "packing": 120.242
+        },
+        "session_inclusive_case_ms": 4724.619,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 500,
+          "output_tokens": 111
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 696,
+          "output_tokens": 27
+        }
+      },
+      {
+        "id": "SD021",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3312.974,
+          "linking": 0.832,
+          "planning": 0.195,
+          "compilation": 0.101,
+          "retrieval": 21.596,
+          "answer": 1599.523,
+          "packing": 103.577
+        },
+        "session_inclusive_case_ms": 5053.84,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 471,
+          "output_tokens": 111
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 726,
+          "output_tokens": 44
+        }
+      },
+      {
+        "id": "SD022",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3651.25,
+          "linking": 0.665,
+          "planning": 0.686,
+          "compilation": 0.104,
+          "retrieval": 2.291,
+          "answer": 1668.7,
+          "packing": 137.67
+        },
+        "session_inclusive_case_ms": 5489.974,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 476,
+          "output_tokens": 122
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 789,
+          "output_tokens": 43
+        }
+      },
+      {
+        "id": "SD023",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3858.542,
+          "linking": 1.485,
+          "planning": 2.211,
+          "compilation": 0.201,
+          "retrieval": 11.379,
+          "answer": 3499.285,
+          "packing": 45.261
+        },
+        "session_inclusive_case_ms": 7424.973,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 512,
+          "output_tokens": 100
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 2887,
+          "output_tokens": 62
+        }
+      },
+      {
+        "id": "SD024",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 4678.933,
+          "linking": 1.538,
+          "planning": 2.178,
+          "compilation": 0.192,
+          "retrieval": 3.514,
+          "answer": 3051.005,
+          "packing": 91.657
+        },
+        "session_inclusive_case_ms": 7833.218,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 525,
+          "output_tokens": 149
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1289,
+          "output_tokens": 89
+        }
+      },
+      {
+        "id": "SD025",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3163.731,
+          "linking": 1.597,
+          "planning": 3.646,
+          "compilation": 1.195,
+          "retrieval": 5.058,
+          "answer": 3266.505,
+          "packing": 140.44
+        },
+        "session_inclusive_case_ms": 6594.735,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 524,
+          "output_tokens": 105
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 2906,
+          "output_tokens": 68
+        }
+      },
+      {
+        "id": "SD026",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3259.853,
+          "linking": 2.505,
+          "planning": 7.827,
+          "compilation": 0.844,
+          "retrieval": 12.184,
+          "answer": 2447.162,
+          "packing": 108.097
+        },
+        "session_inclusive_case_ms": 5845.927,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 506,
+          "output_tokens": 102
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1288,
+          "output_tokens": 65
+        }
+      },
+      {
+        "id": "SD027",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3256.543,
+          "linking": 2.098,
+          "planning": 4.137,
+          "compilation": 0.196,
+          "retrieval": 4.315,
+          "answer": 1776.982,
+          "packing": 74.768
+        },
+        "session_inclusive_case_ms": 5124.394,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 509,
+          "output_tokens": 96
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1080,
+          "output_tokens": 53
+        }
+      },
+      {
+        "id": "SD028",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 4528.632,
+          "linking": 2.19,
+          "planning": 5.126,
+          "compilation": 0.215,
+          "retrieval": 6.673,
+          "answer": 1867.412,
+          "packing": 47.284
+        },
+        "session_inclusive_case_ms": 6463.073,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 514,
+          "output_tokens": 142
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1164,
+          "output_tokens": 53
+        }
+      },
+      {
+        "id": "SD029",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3436.495,
+          "linking": 2.773,
+          "planning": 6.669,
+          "compilation": 0.187,
+          "retrieval": 4.637,
+          "answer": 2367.881,
+          "packing": 88.568
+        },
+        "session_inclusive_case_ms": 5911.806,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 504,
+          "output_tokens": 92
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1101,
+          "output_tokens": 66
+        }
+      },
+      {
+        "id": "SD030",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3262.033,
+          "linking": 1.47,
+          "planning": 5.019,
+          "compilation": 0.689,
+          "retrieval": 5.217,
+          "answer": 2386.352,
+          "packing": 107.706
+        },
+        "session_inclusive_case_ms": 5774.915,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 480,
+          "output_tokens": 103
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1261,
+          "output_tokens": 74
+        }
+      },
+      {
+        "id": "SD031",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3289.116,
+          "linking": 2.361,
+          "planning": 1.811,
+          "compilation": 0.164,
+          "retrieval": 5.52,
+          "answer": 0.1,
+          "packing": 75.772
+        },
+        "session_inclusive_case_ms": 3375.753,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 469,
+          "output_tokens": 94
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD032",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3861.993,
+          "linking": 3.474,
+          "planning": 0.466,
+          "compilation": 0.166,
+          "retrieval": 4.452,
+          "answer": 0.072,
+          "packing": 76.183
+        },
+        "session_inclusive_case_ms": 3947.676,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 470,
+          "output_tokens": 123
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD033",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2845.75,
+          "linking": 2.201,
+          "planning": 0.925,
+          "compilation": 0.22,
+          "retrieval": 3.488,
+          "answer": 0.039,
+          "packing": 128.261
+        },
+        "session_inclusive_case_ms": 2981.876,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 470,
+          "output_tokens": 89
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD034",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3546.762,
+          "linking": 3.347,
+          "planning": 0.274,
+          "compilation": 0.359,
+          "retrieval": 5.51,
+          "answer": 0.036,
+          "packing": 105.61
+        },
+        "session_inclusive_case_ms": 3663.128,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 475,
+          "output_tokens": 116
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD035",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3222.782,
+          "linking": 0.05,
+          "planning": 0.973,
+          "compilation": 0.29,
+          "answer": 0.017,
+          "packing": 50.091
+        },
+        "session_inclusive_case_ms": 3275.07,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 442,
+          "output_tokens": 104
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD036",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3345.127,
+          "linking": 0.01,
+          "planning": 0.175,
+          "compilation": 0.084,
+          "answer": 0.017,
+          "packing": 80.829
+        },
+        "session_inclusive_case_ms": 3426.961,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 454,
+          "output_tokens": 110
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD037",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3079.983,
+          "linking": 1.467,
+          "planning": 1.193,
+          "compilation": 0.962,
+          "retrieval": 8.7,
+          "answer": 3601.054,
+          "packing": 72.792
+        },
+        "session_inclusive_case_ms": 6771.878,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 479,
+          "output_tokens": 96
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 743,
+          "output_tokens": 43
+        }
+      },
+      {
+        "id": "SD038",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3483.53,
+          "linking": 1.49,
+          "planning": 1.897,
+          "compilation": 0.304,
+          "retrieval": 2.848,
+          "answer": 3324.238,
+          "packing": 101.111
+        },
+        "session_inclusive_case_ms": 6930.667,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 474,
+          "output_tokens": 118
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 740,
+          "output_tokens": 31
+        }
+      },
+      {
+        "id": "SD039",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3328.659,
+          "linking": 3.06,
+          "planning": 0.36,
+          "compilation": 0.282,
+          "retrieval": 4.958,
+          "answer": 3710.007,
+          "packing": 150.872
+        },
+        "session_inclusive_case_ms": 7205.299,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 473,
+          "output_tokens": 111
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 786,
+          "output_tokens": 35
+        }
+      },
+      {
+        "id": "SD040",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3201.77,
+          "linking": 2.792,
+          "planning": 0.491,
+          "compilation": 0.213,
+          "retrieval": 4.379,
+          "answer": 0.758,
+          "packing": 64.363
+        },
+        "session_inclusive_case_ms": 3286.342,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 487,
+          "output_tokens": 92
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD041",
+        "turn": 1,
+        "prefix": true,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3233.653,
+          "linking": 0.664,
+          "planning": 0.09,
+          "compilation": 0.079,
+          "retrieval": 14.667,
+          "answer": 2981.998,
+          "packing": 107.608
+        },
+        "session_inclusive_case_ms": null,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 434,
+          "output_tokens": 103
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 243,
+          "output_tokens": 61
+        }
+      },
+      {
+        "id": "SD041",
+        "turn": 2,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3659.571,
+          "linking": 1.004,
+          "planning": 0.162,
+          "compilation": 0.113,
+          "retrieval": 2.887,
+          "answer": 3214.226,
+          "packing": 121.105
+        },
+        "session_inclusive_case_ms": 13342.369,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 469,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 726,
+          "output_tokens": 31
+        }
+      },
+      {
+        "id": "SD043",
+        "turn": 1,
+        "prefix": true,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3197.896,
+          "linking": 0.925,
+          "planning": 0.149,
+          "compilation": 0.111,
+          "retrieval": 8.333,
+          "answer": 1461.281,
+          "packing": 65.105
+        },
+        "session_inclusive_case_ms": null,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 435,
+          "output_tokens": 104
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 245,
+          "output_tokens": 37
+        }
+      },
+      {
+        "id": "SD043",
+        "turn": 2,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3762.592,
+          "linking": 0.859,
+          "planning": 0.15,
+          "compilation": 0.111,
+          "retrieval": 2.518,
+          "answer": 1738.745,
+          "packing": 101.469
+        },
+        "session_inclusive_case_ms": 10345.442,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 464,
+          "output_tokens": 113
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 728,
+          "output_tokens": 41
+        }
+      },
+      {
+        "id": "SD044",
+        "turn": 1,
+        "prefix": true,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3231.401,
+          "linking": 0.725,
+          "planning": 0.105,
+          "compilation": 0.097,
+          "retrieval": 7.252,
+          "answer": 1525.921,
+          "packing": 47.405
+        },
+        "session_inclusive_case_ms": null,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 435,
+          "output_tokens": 105
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 245,
+          "output_tokens": 42
+        }
+      },
+      {
+        "id": "SD044",
+        "turn": 2,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3466.116,
+          "linking": 0.585,
+          "planning": 0.14,
+          "compilation": 0.094,
+          "retrieval": 2.383,
+          "answer": 1055.382,
+          "packing": 103.569
+        },
+        "session_inclusive_case_ms": 9443.657,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 497,
+          "output_tokens": 107
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 696,
+          "output_tokens": 28
+        }
+      },
+      {
+        "id": "SD045",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3085.925,
+          "linking": 0.659,
+          "planning": 0.041,
+          "compilation": 0.077,
+          "answer": 0.014,
+          "packing": 88.425
+        },
+        "session_inclusive_case_ms": 3175.566,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 434,
+          "output_tokens": 107
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD046",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3293.563,
+          "linking": 1.062,
+          "planning": 0.052,
+          "compilation": 0.09,
+          "answer": 0.015,
+          "packing": 62.889
+        },
+        "session_inclusive_case_ms": 3358.138,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 432,
+          "output_tokens": 107
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD047",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2402.659,
+          "linking": 0.005,
+          "planning": 0.057,
+          "compilation": 0.05,
+          "answer": 0.01,
+          "packing": 101.163
+        },
+        "session_inclusive_case_ms": 2504.397,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 437,
+          "output_tokens": 66
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD048",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 4493.052,
+          "linking": 2.359,
+          "planning": 0.074,
+          "compilation": 0.088,
+          "answer": 0.01,
+          "packing": 99.225
+        },
+        "session_inclusive_case_ms": 4595.231,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 474,
+          "output_tokens": 140
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    ]
+  },
+  "remote": {
+    "stages": {
+      "understanding": {
+        "requests": 49,
+        "input_tokens": 43476,
+        "output_tokens": 9064,
+        "reasoning_tokens": 4994,
+        "cached_tokens": 0,
+        "missing_usage": 0,
+        "retries": 0,
+        "timeout": 0,
+        "http_errors": 0,
+        "latency_ms": {
+          "n": 49,
+          "total": 117887.939,
+          "median": 2257.003,
+          "p95": 3647.848,
+          "maximum": 3888.468
+        },
+        "per_request_input": {
+          "n": 49,
+          "total": 43476,
+          "median": 885,
+          "p95": 932,
+          "maximum": 942
+        },
+        "per_request_output": {
+          "n": 49,
+          "total": 9064,
+          "median": 170,
+          "p95": 252,
+          "maximum": 462
+        },
+        "estimate_usd": 0.0088796,
+        "finish": {
+          "stop": 49
+        },
+        "exact_model": 49,
+        "http_ms": {
+          "n": 49,
+          "total": 115977.906,
+          "median": 2244.167,
+          "p95": 3637.56,
+          "maximum": 3882.322
+        }
+      },
+      "answer": {
+        "requests": 38,
+        "input_tokens": 40954,
+        "output_tokens": 4755,
+        "reasoning_tokens": 3016,
+        "cached_tokens": 0,
+        "missing_usage": 0,
+        "retries": 0,
+        "timeout": 0,
+        "http_errors": 0,
+        "latency_ms": {
+          "n": 38,
+          "total": 76809.233,
+          "median": 1929.588,
+          "p95": 2906.644,
+          "maximum": 2996.65
+        },
+        "per_request_input": {
+          "n": 38,
+          "total": 40954,
+          "median": 794.0,
+          "p95": 2952,
+          "maximum": 3527
+        },
+        "per_request_output": {
+          "n": 38,
+          "total": 4755,
+          "median": 105.5,
+          "p95": 244,
+          "maximum": 300
+        },
+        "estimate_usd": 0.0064729,
+        "finish": {
+          "stop": 38
+        },
+        "exact_model": 38,
+        "http_ms": {
+          "n": 38,
+          "total": 75128.575,
+          "median": 1913.441,
+          "p95": 2803.62,
+          "maximum": 2903.362
+        }
+      },
+      "end_to_end": {
+        "requests": 87,
+        "input_tokens": 84430,
+        "output_tokens": 13819,
+        "reasoning_tokens": 8010,
+        "cached_tokens": 0,
+        "missing_usage": 0,
+        "retries": 0,
+        "timeout": 0,
+        "http_errors": 0,
+        "latency_ms": {
+          "n": 46,
+          "total": 195433.24,
+          "median": 4194.962,
+          "p95": 8530.302,
+          "maximum": 8961.784
+        },
+        "per_request_input": {
+          "n": 87,
+          "total": 84430,
+          "median": 882,
+          "p95": 1602,
+          "maximum": 3527
+        },
+        "per_request_output": {
+          "n": 87,
+          "total": 13819,
+          "median": 158,
+          "p95": 247,
+          "maximum": 462
+        },
+        "estimate_usd": 0.0153525,
+        "finish": {
+          "stop": 87
+        },
+        "exact_model": 87
+      }
+    },
+    "compiled": 43,
+    "other_stages_ms": {
+      "linking": {
+        "n": 49,
+        "total": 136.767,
+        "median": 1.496,
+        "p95": 7.647,
+        "maximum": 10.515
+      },
+      "planning": {
+        "n": 49,
+        "total": 58.364,
+        "median": 0.956,
+        "p95": 3.825,
+        "maximum": 7.499
+      },
+      "compilation": {
+        "n": 49,
+        "total": 13.69,
+        "median": 0.172,
+        "p95": 0.783,
+        "maximum": 1.201
+      },
+      "retrieval": {
+        "n": 43,
+        "total": 210.181,
+        "median": 4.272,
+        "p95": 8.401,
+        "maximum": 22.713
+      },
+      "packing": {
+        "n": 49,
+        "total": 47.418,
+        "median": 0.589,
+        "p95": 2.993,
+        "maximum": 3.331
+      }
+    },
+    "no_model_answer_ms": {
+      "n": 11,
+      "total": 0.874,
+      "median": 0.028,
+      "p95": 0.572,
+      "maximum": 0.572
+    },
+    "turns": [
+      {
+        "id": "SD002",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3348.453,
+          "linking": 0.751,
+          "planning": 0.288,
+          "compilation": 0.147,
+          "retrieval": 2.152,
+          "answer": 2256.467,
+          "packing": 0.652
+        },
+        "session_inclusive_case_ms": 5612.503,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 880,
+          "output_tokens": 159
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 802,
+          "output_tokens": 81
+        }
+      },
+      {
+        "id": "SD003",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3647.848,
+          "linking": 1.165,
+          "planning": 0.318,
+          "compilation": 0.143,
+          "retrieval": 4.665,
+          "answer": 1784.817,
+          "packing": 1.031
+        },
+        "session_inclusive_case_ms": 5447.856,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 876,
+          "output_tokens": 130
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 780,
+          "output_tokens": 91
+        }
+      },
+      {
+        "id": "SD004",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2054.185,
+          "linking": 1.665,
+          "planning": 0.475,
+          "compilation": 0.16,
+          "retrieval": 6.71,
+          "answer": 1835.155,
+          "packing": 2.993
+        },
+        "session_inclusive_case_ms": 3907.552,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 882,
+          "output_tokens": 160
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1602,
+          "output_tokens": 122
+        }
+      },
+      {
+        "id": "SD005",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1970.818,
+          "linking": 0.97,
+          "planning": 0.308,
+          "compilation": 0.167,
+          "retrieval": 2.652,
+          "answer": 2023.271,
+          "packing": 0.262
+        },
+        "session_inclusive_case_ms": 4000.592,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 881,
+          "output_tokens": 138
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 782,
+          "output_tokens": 150
+        }
+      },
+      {
+        "id": "SD006",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2460.886,
+          "linking": 1.394,
+          "planning": 1.288,
+          "compilation": 0.176,
+          "retrieval": 3.414,
+          "answer": 1714.35,
+          "packing": 0.862
+        },
+        "session_inclusive_case_ms": 4187.963,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 889,
+          "output_tokens": 179
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 854,
+          "output_tokens": 78
+        }
+      },
+      {
+        "id": "SD007",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2537.11,
+          "linking": 1.245,
+          "planning": 0.893,
+          "compilation": 0.13,
+          "retrieval": 6.044,
+          "answer": 2035.789,
+          "packing": 1.676
+        },
+        "session_inclusive_case_ms": 4595.302,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 879,
+          "output_tokens": 237
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1105,
+          "output_tokens": 70
+        }
+      },
+      {
+        "id": "SD008",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3825.309,
+          "linking": 1.538,
+          "planning": 1.695,
+          "compilation": 0.193,
+          "retrieval": 2.755,
+          "answer": 2009.799,
+          "packing": 0.457
+        },
+        "session_inclusive_case_ms": 5845.806,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 893,
+          "output_tokens": 462
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 884,
+          "output_tokens": 86
+        }
+      },
+      {
+        "id": "SD009",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3888.468,
+          "linking": 1.428,
+          "planning": 1.184,
+          "compilation": 0.156,
+          "retrieval": 2.445,
+          "answer": 1939.012,
+          "packing": 0.495
+        },
+        "session_inclusive_case_ms": 5835.998,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 914,
+          "output_tokens": 166
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 722,
+          "output_tokens": 108
+        }
+      },
+      {
+        "id": "SD010",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2736.91,
+          "linking": 1.639,
+          "planning": 1.066,
+          "compilation": 0.149,
+          "retrieval": 2.361,
+          "answer": 1823.064,
+          "packing": 0.448
+        },
+        "session_inclusive_case_ms": 4568.559,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 888,
+          "output_tokens": 239
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 804,
+          "output_tokens": 101
+        }
+      },
+      {
+        "id": "SD011",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2664.684,
+          "linking": 6.601,
+          "planning": 5.906,
+          "compilation": 0.723,
+          "retrieval": 7.421,
+          "answer": 1647.24,
+          "packing": 0.419
+        },
+        "session_inclusive_case_ms": 4339.962,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 882,
+          "output_tokens": 177
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 711,
+          "output_tokens": 90
+        }
+      },
+      {
+        "id": "SD012",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2179.904,
+          "linking": 1.278,
+          "planning": 1.099,
+          "compilation": 0.138,
+          "retrieval": 4.272,
+          "answer": 1722.347,
+          "packing": 2.448
+        },
+        "session_inclusive_case_ms": 3917.037,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 905,
+          "output_tokens": 177
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 722,
+          "output_tokens": 99
+        }
+      },
+      {
+        "id": "SD013",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2027.911,
+          "linking": 3.787,
+          "planning": 1.394,
+          "compilation": 0.242,
+          "retrieval": 3.435,
+          "answer": 1553.526,
+          "packing": 0.5
+        },
+        "session_inclusive_case_ms": 3594.079,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 885,
+          "output_tokens": 169
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 788,
+          "output_tokens": 100
+        }
+      },
+      {
+        "id": "SD014",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2075.199,
+          "linking": 1.263,
+          "planning": 2.087,
+          "compilation": 0.756,
+          "retrieval": 4.331,
+          "answer": 2356.325,
+          "packing": 0.423
+        },
+        "session_inclusive_case_ms": 4445.342,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 884,
+          "output_tokens": 159
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 771,
+          "output_tokens": 151
+        }
+      },
+      {
+        "id": "SD015",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2340.77,
+          "linking": 8.315,
+          "planning": 1.126,
+          "compilation": 0.172,
+          "retrieval": 4.863,
+          "answer": 2996.65,
+          "packing": 0.517
+        },
+        "session_inclusive_case_ms": 5384.074,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 883,
+          "output_tokens": 193
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 783,
+          "output_tokens": 89
+        }
+      },
+      {
+        "id": "SD016",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2404.019,
+          "linking": 0.994,
+          "planning": 0.353,
+          "compilation": 0.132,
+          "retrieval": 4.699,
+          "answer": 2149.049,
+          "packing": 0.423
+        },
+        "session_inclusive_case_ms": 4566.785,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 888,
+          "output_tokens": 156
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1235,
+          "output_tokens": 155
+        }
+      },
+      {
+        "id": "SD017",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2143.926,
+          "linking": 1.342,
+          "planning": 1.254,
+          "compilation": 0.15,
+          "retrieval": 3.673,
+          "answer": 1793.754,
+          "packing": 0.988
+        },
+        "session_inclusive_case_ms": 3955.353,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 893,
+          "output_tokens": 170
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 981,
+          "output_tokens": 97
+        }
+      },
+      {
+        "id": "SD018",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2550.269,
+          "linking": 1.496,
+          "planning": 1.36,
+          "compilation": 0.158,
+          "retrieval": 6.42,
+          "answer": 2284.899,
+          "packing": 2.107
+        },
+        "session_inclusive_case_ms": 4855.068,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 892,
+          "output_tokens": 252
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 3527,
+          "output_tokens": 162
+        }
+      },
+      {
+        "id": "SD019",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1878.146,
+          "linking": 1.997,
+          "planning": 2.058,
+          "compilation": 0.34,
+          "retrieval": 2.69,
+          "answer": 1674.754,
+          "packing": 0.312
+        },
+        "session_inclusive_case_ms": 3564.19,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 908,
+          "output_tokens": 128
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 725,
+          "output_tokens": 95
+        }
+      },
+      {
+        "id": "SD020",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1985.552,
+          "linking": 1.117,
+          "planning": 1.057,
+          "compilation": 0.172,
+          "retrieval": 2.378,
+          "answer": 1654.639,
+          "packing": 0.587
+        },
+        "session_inclusive_case_ms": 3650.009,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 913,
+          "output_tokens": 143
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 738,
+          "output_tokens": 85
+        }
+      },
+      {
+        "id": "SD021",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2567.31,
+          "linking": 5.403,
+          "planning": 0.695,
+          "compilation": 0.378,
+          "retrieval": 4.684,
+          "answer": 1857.11,
+          "packing": 1.113
+        },
+        "session_inclusive_case_ms": 4443.733,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 882,
+          "output_tokens": 196
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 785,
+          "output_tokens": 116
+        }
+      },
+      {
+        "id": "SD022",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1850.439,
+          "linking": 4.203,
+          "planning": 1.521,
+          "compilation": 0.15,
+          "retrieval": 4.021,
+          "answer": 1648.789,
+          "packing": 0.896
+        },
+        "session_inclusive_case_ms": 3517.36,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 892,
+          "output_tokens": 161
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 860,
+          "output_tokens": 75
+        }
+      },
+      {
+        "id": "SD023",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3133.755,
+          "linking": 0.886,
+          "planning": 1.096,
+          "compilation": 0.106,
+          "retrieval": 3.261,
+          "answer": 2323.249,
+          "packing": 1.0
+        },
+        "session_inclusive_case_ms": 5468.18,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 931,
+          "output_tokens": 247
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 2952,
+          "output_tokens": 223
+        }
+      },
+      {
+        "id": "SD024",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2406.644,
+          "linking": 1.433,
+          "planning": 1.379,
+          "compilation": 0.197,
+          "retrieval": 6.981,
+          "answer": 2906.644,
+          "packing": 0.598
+        },
+        "session_inclusive_case_ms": 5328.107,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 941,
+          "output_tokens": 244
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1535,
+          "output_tokens": 244
+        }
+      },
+      {
+        "id": "SD025",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2411.453,
+          "linking": 2.14,
+          "planning": 1.215,
+          "compilation": 0.155,
+          "retrieval": 5.837,
+          "answer": 2806.021,
+          "packing": 2.841
+        },
+        "session_inclusive_case_ms": 5238.98,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 942,
+          "output_tokens": 238
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 2933,
+          "output_tokens": 300
+        }
+      },
+      {
+        "id": "SD026",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1912.153,
+          "linking": 5.516,
+          "planning": 3.825,
+          "compilation": 1.201,
+          "retrieval": 8.401,
+          "answer": 2057.763,
+          "packing": 3.331
+        },
+        "session_inclusive_case_ms": 4008.496,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 922,
+          "output_tokens": 157
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1395,
+          "output_tokens": 149
+        }
+      },
+      {
+        "id": "SD027",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2244.578,
+          "linking": 5.894,
+          "planning": 7.499,
+          "compilation": 0.516,
+          "retrieval": 5.776,
+          "answer": 1920.165,
+          "packing": 2.522
+        },
+        "session_inclusive_case_ms": 4201.961,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 927,
+          "output_tokens": 182
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1137,
+          "output_tokens": 137
+        }
+      },
+      {
+        "id": "SD028",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2198.033,
+          "linking": 1.234,
+          "planning": 2.221,
+          "compilation": 0.185,
+          "retrieval": 2.937,
+          "answer": 2580.248,
+          "packing": 0.669
+        },
+        "session_inclusive_case_ms": 4790.804,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 932,
+          "output_tokens": 161
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1264,
+          "output_tokens": 224
+        }
+      },
+      {
+        "id": "SD029",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 3300.395,
+          "linking": 3.384,
+          "planning": 2.384,
+          "compilation": 0.151,
+          "retrieval": 3.208,
+          "answer": 1912.287,
+          "packing": 0.433
+        },
+        "session_inclusive_case_ms": 5226.346,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 924,
+          "output_tokens": 196
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1214,
+          "output_tokens": 133
+        }
+      },
+      {
+        "id": "SD030",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2327.363,
+          "linking": 0.997,
+          "planning": 0.956,
+          "compilation": 0.15,
+          "retrieval": 1.835,
+          "answer": 2062.154,
+          "packing": 0.316
+        },
+        "session_inclusive_case_ms": 4396.257,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 894,
+          "output_tokens": 198
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 1623,
+          "output_tokens": 136
+        }
+      },
+      {
+        "id": "SD031",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2308.078,
+          "linking": 1.349,
+          "planning": 2.883,
+          "compilation": 0.925,
+          "retrieval": 5.128,
+          "answer": 0.019,
+          "packing": 0.151
+        },
+        "session_inclusive_case_ms": 2319.112,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 878,
+          "output_tokens": 185
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD032",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2927.328,
+          "linking": 2.243,
+          "planning": 0.452,
+          "compilation": 0.152,
+          "retrieval": 3.799,
+          "answer": 0.042,
+          "packing": 0.414
+        },
+        "session_inclusive_case_ms": 2936.052,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 882,
+          "output_tokens": 301
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD033",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2673.715,
+          "linking": 3.411,
+          "planning": 1.191,
+          "compilation": 0.322,
+          "retrieval": 5.159,
+          "answer": 0.058,
+          "packing": 0.589
+        },
+        "session_inclusive_case_ms": 2685.367,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 885,
+          "output_tokens": 191
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD034",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2452.295,
+          "linking": 1.206,
+          "planning": 0.233,
+          "compilation": 0.155,
+          "retrieval": 2.766,
+          "answer": 0.028,
+          "packing": 0.295
+        },
+        "session_inclusive_case_ms": 2458.415,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 885,
+          "output_tokens": 208
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD035",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2033.51,
+          "linking": 0.006,
+          "planning": 0.083,
+          "compilation": 0.055,
+          "answer": 0.01,
+          "packing": 0.118
+        },
+        "session_inclusive_case_ms": 2034.382,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 852,
+          "output_tokens": 130
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD036",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1959.26,
+          "linking": 0.008,
+          "planning": 0.149,
+          "compilation": 0.071,
+          "answer": 0.014,
+          "packing": 0.191
+        },
+        "session_inclusive_case_ms": 1960.387,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 866,
+          "output_tokens": 148
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD037",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2063.158,
+          "linking": 1.435,
+          "planning": 0.646,
+          "compilation": 0.508,
+          "retrieval": 2.818,
+          "answer": 1559.439,
+          "packing": 0.578
+        },
+        "session_inclusive_case_ms": 3633.629,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 888,
+          "output_tokens": 166
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 798,
+          "output_tokens": 87
+        }
+      },
+      {
+        "id": "SD038",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1971.762,
+          "linking": 1.402,
+          "planning": 0.291,
+          "compilation": 0.197,
+          "retrieval": 2.499,
+          "answer": 1528.828,
+          "packing": 1.629
+        },
+        "session_inclusive_case_ms": 3510.88,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 883,
+          "output_tokens": 159
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 719,
+          "output_tokens": 61
+        }
+      },
+      {
+        "id": "SD039",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2460.656,
+          "linking": 1.255,
+          "planning": 0.273,
+          "compilation": 0.188,
+          "retrieval": 2.917,
+          "answer": 1865.719,
+          "packing": 0.454
+        },
+        "session_inclusive_case_ms": 4335.017,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 883,
+          "output_tokens": 233
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 790,
+          "output_tokens": 105
+        }
+      },
+      {
+        "id": "SD040",
+        "turn": 1,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2219.737,
+          "linking": 4.522,
+          "planning": 0.575,
+          "compilation": 0.271,
+          "retrieval": 5.09,
+          "answer": 0.572,
+          "packing": 1.814
+        },
+        "session_inclusive_case_ms": 2240.966,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 896,
+          "output_tokens": 166
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD041",
+        "turn": 1,
+        "prefix": true,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2198.665,
+          "linking": 2.645,
+          "planning": 0.255,
+          "compilation": 0.204,
+          "retrieval": 6.998,
+          "answer": 2530.424,
+          "packing": 0.427
+        },
+        "session_inclusive_case_ms": null,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 839,
+          "output_tokens": 167
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 527,
+          "output_tokens": 158
+        }
+      },
+      {
+        "id": "SD041",
+        "turn": 2,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2236.701,
+          "linking": 1.594,
+          "planning": 0.242,
+          "compilation": 0.252,
+          "retrieval": 2.868,
+          "answer": 1544.084,
+          "packing": 0.474
+        },
+        "session_inclusive_case_ms": 8530.302,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 880,
+          "output_tokens": 179
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 709,
+          "output_tokens": 79
+        }
+      },
+      {
+        "id": "SD043",
+        "turn": 1,
+        "prefix": true,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2187.714,
+          "linking": 5.158,
+          "planning": 0.446,
+          "compilation": 0.352,
+          "retrieval": 22.713,
+          "answer": 2200.973,
+          "packing": 0.695
+        },
+        "session_inclusive_case_ms": null,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 840,
+          "output_tokens": 161
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 425,
+          "output_tokens": 153
+        }
+      },
+      {
+        "id": "SD043",
+        "turn": 2,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2670.816,
+          "linking": 5.108,
+          "planning": 0.514,
+          "compilation": 0.377,
+          "retrieval": 5.873,
+          "answer": 1457.825,
+          "packing": 3.144
+        },
+        "session_inclusive_case_ms": 8572.25,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 875,
+          "output_tokens": 150
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 779,
+          "output_tokens": 66
+        }
+      },
+      {
+        "id": "SD044",
+        "turn": 1,
+        "prefix": true,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2165.1,
+          "linking": 1.467,
+          "planning": 0.126,
+          "compilation": 0.106,
+          "retrieval": 7.583,
+          "answer": 2185.065,
+          "packing": 0.983
+        },
+        "session_inclusive_case_ms": null,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 839,
+          "output_tokens": 140
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 469,
+          "output_tokens": 193
+        }
+      },
+      {
+        "id": "SD044",
+        "turn": 2,
+        "prefix": false,
+        "compiled": true,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1964.376,
+          "linking": 7.586,
+          "planning": 1.355,
+          "compilation": 0.783,
+          "retrieval": 9.649,
+          "answer": 2607.539,
+          "packing": 1.941
+        },
+        "session_inclusive_case_ms": 8961.784,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 907,
+          "output_tokens": 129
+        },
+        "answer": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 724,
+          "output_tokens": 106
+        }
+      },
+      {
+        "id": "SD045",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2379.972,
+          "linking": 7.126,
+          "planning": 0.19,
+          "compilation": 0.419,
+          "answer": 0.041,
+          "packing": 0.71
+        },
+        "session_inclusive_case_ms": 2390.415,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 839,
+          "output_tokens": 214
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD046",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2257.003,
+          "linking": 10.515,
+          "planning": 0.289,
+          "compilation": 0.512,
+          "answer": 0.052,
+          "packing": 0.934
+        },
+        "session_inclusive_case_ms": 2271.172,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 837,
+          "output_tokens": 178
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD047",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 1679.884,
+          "linking": 0.009,
+          "planning": 0.054,
+          "compilation": 0.083,
+          "answer": 0.015,
+          "packing": 0.247
+        },
+        "session_inclusive_case_ms": 1684.139,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 841,
+          "output_tokens": 109
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "id": "SD048",
+        "turn": 1,
+        "prefix": false,
+        "compiled": false,
+        "retained_history": [
+          0,
+          0
+        ],
+        "stage_ms": {
+          "understanding": 2005.719,
+          "linking": 7.647,
+          "planning": 0.117,
+          "compilation": 0.165,
+          "answer": 0.023,
+          "packing": 0.311
+        },
+        "session_inclusive_case_ms": 2014.715,
+        "understanding": {
+          "requests": 1,
+          "expected": 1,
+          "retries": 0,
+          "input_tokens": 879,
+          "output_tokens": 176
+        },
+        "answer": {
+          "requests": 0,
+          "expected": 0,
+          "retries": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    ]
+  },
+  "accounting_note": "Unchanged evaluator only marks Ollama accounting as observed. Remote statistics sum captured HTTP calls from turns. Local uses stored generation requests. Metadata GETs, tokenization and quota checks excluded. No live remote request outside the single development pass except read-only metadata and usage checks.",
+  "paired_faster_remote": 43,
+  "auxiliary_generation_requests": {
+    "local": 0,
+    "remote": 0
+  },
+  "remote_provider_limits_usd_minimum": {
+    "rolling": 3,
+    "weekly": 7.5,
+    "monthly": 15
+  },
+  "minimum_preflight_headroom_usd_with_rounding_buffer": 2.94
+}

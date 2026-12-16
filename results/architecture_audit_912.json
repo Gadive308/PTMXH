@@ -1,0 +1,3547 @@
+{
+  "milestone": "9.12",
+  "branch": "integration/v2",
+  "date": "2026-12-16",
+  "scope": {
+    "mode": "offline_audit",
+    "benchmark_runs": 0,
+    "model_calls": 0,
+    "database_queries": 0,
+    "holdout_access": false,
+    "production_changes": false,
+    "remediation_implemented": false,
+    "parameter_cap_billion": 9,
+    "remote_parameters_verified": false,
+    "runtime_context": {
+      "local": 16384,
+      "remote": 131072
+    },
+    "prior_comparison_context": 16384
+  },
+  "provenance": {
+    "artifact_sha256": {
+      "results/ag98_final_development.json": "267345cc7e6db7d0a8762587c169a2ad6819ad8454ca117b7b09d0eb232827fa",
+      "results/mp911_remote_development.json": "a4b1c2e8cf8547dd79602012f1a5843d10d3d62f1617fc1383246c8301d2f98f",
+      "results/ag98_final_trace.json": "d5ca8b9ddcb181cebb491120595eb36584a0055f51048ca9a00b76e1c120bada",
+      "results/mp911_comparison.json": "058aec61c35ca8abbc50c37ae03f7ed168ff5740fc076efb30e370e5a695e2a2",
+      "results/mp911_performance.json": "e3b41a7b2bf1bd2f4c4388492d41560ee3a2d2d747896c75313f63851f9161dc",
+      "results/mp911_error_analysis.json": "934f07b394c5837ee986fdbf1b0a74062dbcf53d67e839bed4b8048512f65c8c",
+      "results/ag98_final_quality.json": "9e3affb09cc587d2d2a8956041d2bf220454b4a6fe200925ecdfad1a67d38584",
+      "results/milestone_9_10.json": "5861fb14abd8c8119923a0831af65ad844ca68b7ba71ce8c5ae807573d6f28b6",
+      "results/chatbot_schema.json": "8ff2ccc488c0f464db758e878f674e504029cc884854f4e8ee50bf41823ab044"
+    },
+    "current_source_and_harness_sha256": {
+      "src/vnbizgraph/chatbot/__init__.py": "9a17cd8ff814e61705e712e47cee633f59a6f52f2055327a8e802dd07f4dd0d4",
+      "src/vnbizgraph/chatbot/analytics.py": "fcd687eaa552bdeb8cf2699a87fa6e1dfb73b0fb76331a413774c77f4ca96458",
+      "src/vnbizgraph/chatbot/answers.py": "8767fe643d8786ecdfe226b95f01dcb51823149773297eaa71d148d486d11df6",
+      "src/vnbizgraph/chatbot/config.py": "9438421a36dd2d7699881d65e9ac23092b4924ac2ba1f2dfb8a20b8c6e5c9535",
+      "src/vnbizgraph/chatbot/context_budget.py": "d0eb174e7d5871a9f1e9d07f4f44ac414121c131efcdfde84fc49faefbabb5f4",
+      "src/vnbizgraph/chatbot/contracts.py": "2e41f8ff33d5dacc4db9806d42f81606a413f471be4367fbef03a5371d498d11",
+      "src/vnbizgraph/chatbot/cypher.py": "4303d182d6007e5a609cef6d476dd59d8f8d97c201477412402ebabf17d20b59",
+      "src/vnbizgraph/chatbot/database.py": "60c0126fc2060c880c5c07eac47edb40c3730d36869c907e6e415e50fc77cfdd",
+      "src/vnbizgraph/chatbot/entity_linking.py": "749da96bc22d054ff591beb3c97819fe07e5fb1e1bce5ffaafe999aa0fce676a",
+      "src/vnbizgraph/chatbot/evidence.py": "7a2e78771fb7587288755a49d793156aeef63b1e0d01d9273b93c1c147d8d2f9",
+      "src/vnbizgraph/chatbot/graph_view.py": "f85af462583b635ec40d9b443de987271e067c71a98835394a380c79f6659147",
+      "src/vnbizgraph/chatbot/inspect_core.py": "085bbbbb5435536fc520bb6c8a620366383e411c753f45ef5f0848c8c2fd0e90",
+      "src/vnbizgraph/chatbot/models.py": "949a2ce2b75edeb806371fe681af5ed0cb29b46168def3ae4e3311569dbb2936",
+      "src/vnbizgraph/chatbot/orchestrator.py": "2831006269b577082b07c6846fbc10fdae7f3394170a8b02e179483502e18253",
+      "src/vnbizgraph/chatbot/query_planning.py": "18a30b12674a2c003ad22c0eece87f4da8ce126c423efc9438de63ebed578c04",
+      "src/vnbizgraph/chatbot/question_forms.py": "016ce8c39994a9486af587f0a5adcf302d6952588eabbeea4f6a3c9db6fcfdae",
+      "src/vnbizgraph/chatbot/runner_tokens.py": "25ff7c4c9a6efb892cca1c043a02997b6ce936e8fcba5dff0185f1feb6092247",
+      "src/vnbizgraph/chatbot/schema.py": "6d239ba17c87cf8566f2c74dbb966e7ae3552107f66a22aca6e3f71b32deb5bd",
+      "src/vnbizgraph/chatbot/service.py": "6b2f41fe34ba20e94a888fce46374b538afc0205fe7e18ec6643fe19745d6c9c",
+      "src/vnbizgraph/chatbot/session.py": "d118dfd9da4f3fdcdd806a6343c3c41d79917e651769484880c459c8d6c983fd",
+      "src/vnbizgraph/chatbot/temporal_evidence.py": "262cbb2184e982347700d71bd19d5c2e1de20c1591b3f808c5270b8b2b21360d",
+      "src/vnbizgraph/chatbot/understanding.py": "17d9daa9e87619180563f160ccba67a31d21f259820d939940c97398f5e5c67a",
+      "scripts/launcher.py": "773ee6722f45674302c7e3d47105c45a0d87e41071c4b32ee234e204497d55a0",
+      "src/vnbizgraph/analysis.py": "a7218160b41ab1ee91f0cc4943df57f944d7fa3182cf63e719e644c9fd798022",
+      "src/vnbizgraph/network_metrics.py": "436b38fde3fb21d9e7a5a3b8bb4f015c5a93e78241708f96608cff399b01b50b",
+      "src/vnbizgraph/api.py": "654aaff4bb95466687bd8c6a1b26ea5d5d5fcd167f6f2b4f0bcc164b57705ef7",
+      "scripts/run_qu_acceptance.py": "66f38f6bdee24b1ace3f1c3832d816381c5487519bcf1daa0c34c7b7f6718f86",
+      "scripts/evaluate_semantic_understanding.py": "2023dd8cf2a8756bd6d15206c7761fc777943970483d6296ba4f7ce35baed416",
+      "scripts/semantic_scoring.py": "4e720e35ca12641dd9765739715f0a9d1775c74e552f7592f0bb301d5199e884",
+      "scripts/semantic_reference.py": "f8c4e07a077abf6af8c770272cdb2125b234884a68bf6a84982a399fc97a69c9"
+    },
+    "source_check": "27 current_sha256 + 3 harness hashes match mp911_comparison.equivalence. See 9.11 for 24/27 direct local matches and 3 reviewed differences.",
+    "previous_run_hashes_rechecked": [
+      "local_report",
+      "local_trace",
+      "remote_report"
+    ],
+    "snapshot": "Theo xác minh 9.11, không đọc lại Neo4j.",
+    "data_path": "mp911_comparison.json → pairs[id] → local / remote → raw_draft, validated, observed, plan, checks, answer"
+  },
+  "method": {
+    "fields": [
+      "intent",
+      "entities",
+      "relation_types",
+      "hops",
+      "target",
+      "aggregation",
+      "ranking",
+      "limit",
+      "analytics",
+      "temporal"
+    ],
+    "observations": "Lượt cuối, sau phân giải phiên. So lại chuyển trạng thái từ raw_fields và validated_fields đã lưu. Không chạy lại scorer.",
+    "limits": "validated gộp refinement, validation và qualification. Quan hệ so theo tập. Không có chiều, thứ tự bước, binding và đơn vị đếm độc lập ở draft. Các trạng thái khớp có thể gồm mặc định.",
+    "labels": {
+      "retained": "đúng → đúng",
+      "repaired": "sai → đúng",
+      "regressed": "đúng → sai",
+      "unresolved": "sai → sai",
+      "unobserved": "thiếu đối chứng trước QU"
+    },
+    "downstream": "Không xác định được ca draft khớp bị bác sai trong 46 cặp. SD036 thiếu quan sát. P1, P2 và P4 là kiểm tra giới hạn ngoài mẫu."
+  },
+  "benchmark": {
+    "n": 48,
+    "paired": 46,
+    "counts": {
+      "local": {
+        "all_48": {
+          "unobserved": 2,
+          "retained": 23,
+          "repaired": 23
+        },
+        "by_field": {
+          "intent": {
+            "retained": 36,
+            "repaired": 10
+          },
+          "entities": {
+            "retained": 35,
+            "repaired": 11
+          },
+          "relation_types": {
+            "retained": 41,
+            "repaired": 5
+          },
+          "hops": {
+            "retained": 37,
+            "repaired": 9
+          },
+          "target": {
+            "retained": 43,
+            "repaired": 3
+          },
+          "aggregation": {
+            "retained": 44,
+            "repaired": 2
+          },
+          "ranking": {
+            "retained": 46
+          },
+          "limit": {
+            "retained": 46
+          },
+          "analytics": {
+            "retained": 46
+          },
+          "temporal": {
+            "retained": 41,
+            "repaired": 5
+          }
+        },
+        "template": {
+          "neighbors": 28,
+          "typed_path": 8,
+          "aggregate": 4,
+          "analytics": 2,
+          "clarification": 3,
+          "insufficient_data": 1
+        },
+        "raw_exact_to_semantic": {
+          "pass": 22,
+          "unobserved": 1
+        },
+        "raw_exact_to_status": {
+          "success": 20,
+          "deferred_analytics": 2,
+          "unsupported_operation": 1
+        },
+        "answer_methods": {
+          "model": 30,
+          "hybrid": 5,
+          "deterministic": 11
+        },
+        "totals": {
+          "citations": 60,
+          "claims": 64,
+          "cited_claims": 60,
+          "citation_sources_valid": 60,
+          "citation_bindings_valid": 60,
+          "markers_valid": 60,
+          "warning_count": 42,
+          "duplicates": 0,
+          "retrieved": 52,
+          "answered": 52,
+          "packed": 52,
+          "uncertain": 2,
+          "unresolved_subjects": 0
+        }
+      },
+      "remote": {
+        "all_48": {
+          "unobserved": 2,
+          "retained": 31,
+          "repaired": 14,
+          "unresolved": 1
+        },
+        "by_field": {
+          "intent": {
+            "retained": 44,
+            "repaired": 2
+          },
+          "entities": {
+            "retained": 43,
+            "repaired": 3
+          },
+          "relation_types": {
+            "retained": 46
+          },
+          "hops": {
+            "retained": 43,
+            "repaired": 3
+          },
+          "target": {
+            "retained": 36,
+            "repaired": 9,
+            "unresolved": 1
+          },
+          "aggregation": {
+            "retained": 46
+          },
+          "ranking": {
+            "retained": 46
+          },
+          "limit": {
+            "retained": 46
+          },
+          "analytics": {
+            "retained": 46
+          },
+          "temporal": {
+            "retained": 45,
+            "repaired": 1
+          }
+        },
+        "template": {
+          "neighbors": 28,
+          "typed_path": 8,
+          "aggregate": 4,
+          "analytics": 2,
+          "clarification": 3,
+          "insufficient_data": 1
+        },
+        "raw_exact_to_semantic": {
+          "pass": 30,
+          "unobserved": 1
+        },
+        "raw_exact_to_status": {
+          "success": 26,
+          "deferred_analytics": 2,
+          "insufficient_temporal_evidence": 1,
+          "unsupported_operation": 1,
+          "clarification_required": 1
+        },
+        "answer_methods": {
+          "model": 30,
+          "hybrid": 5,
+          "deterministic": 11
+        },
+        "totals": {
+          "citations": 60,
+          "claims": 64,
+          "cited_claims": 60,
+          "citation_sources_valid": 60,
+          "citation_bindings_valid": 60,
+          "markers_valid": 60,
+          "warning_count": 42,
+          "duplicates": 0,
+          "retrieved": 52,
+          "answered": 52,
+          "packed": 52,
+          "uncertain": 2,
+          "unresolved_subjects": 0
+        }
+      }
+    },
+    "local_remote_transitions": {
+      "retained/retained": 14,
+      "repaired/retained": 17,
+      "retained/repaired": 8,
+      "retained/unresolved": 1,
+      "repaired/repaired": 6
+    },
+    "paired_differences": {
+      "text": [
+        "SD017",
+        "SD023",
+        "SD025",
+        "SD028"
+      ],
+      "claims": [],
+      "warnings": [],
+      "coverage": [],
+      "source_ids": [],
+      "validated": [
+        "SD007",
+        "SD008",
+        "SD010",
+        "SD011",
+        "SD012",
+        "SD017",
+        "SD018",
+        "SD022",
+        "SD023",
+        "SD024",
+        "SD029",
+        "SD030",
+        "SD032",
+        "SD036",
+        "SD038",
+        "SD039",
+        "SD041",
+        "SD043",
+        "SD046"
+      ],
+      "plan": [],
+      "observation": [
+        "SD011",
+        "SD036"
+      ],
+      "retrieval": []
+    },
+    "validated_key_differences": {
+      "mentions": 18,
+      "expected_label": 2
+    },
+    "metrics": {
+      "semantic_exact": {
+        "local": {
+          "unobserved": 3,
+          "pass": 45
+        },
+        "remote": {
+          "unobserved": 3,
+          "pass": 44,
+          "fail": 1
+        },
+        "jointly_decidable": {
+          "n": 45,
+          "local": {
+            "pass": 45
+          },
+          "remote": {
+            "pass": 44,
+            "fail": 1
+          }
+        },
+        "gained": [],
+        "lost": [
+          "SD011"
+        ]
+      },
+      "intent": {
+        "local": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "jointly_decidable": {
+          "n": 46,
+          "local": {
+            "pass": 46
+          },
+          "remote": {
+            "pass": 46
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "relations": {
+        "local": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "jointly_decidable": {
+          "n": 41,
+          "local": {
+            "pass": 41
+          },
+          "remote": {
+            "pass": 41
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "ordered_plan": {
+        "local": {
+          "unobserved": 2,
+          "pass": 40,
+          "not_applicable": 6
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 39,
+          "fail": 1,
+          "not_applicable": 6
+        },
+        "jointly_decidable": {
+          "n": 40,
+          "local": {
+            "pass": 40
+          },
+          "remote": {
+            "pass": 39,
+            "fail": 1
+          }
+        },
+        "gained": [],
+        "lost": [
+          "SD011"
+        ]
+      },
+      "direction": {
+        "local": {
+          "unobserved": 2,
+          "pass": 40,
+          "not_applicable": 6
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 40,
+          "not_applicable": 6
+        },
+        "jointly_decidable": {
+          "n": 40,
+          "local": {
+            "pass": 40
+          },
+          "remote": {
+            "pass": 40
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "entity_linking": {
+        "local": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "jointly_decidable": {
+          "n": 43,
+          "local": {
+            "pass": 43
+          },
+          "remote": {
+            "pass": 43
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "aggregation": {
+        "local": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 43,
+          "not_applicable": 3
+        },
+        "jointly_decidable": {
+          "n": 43,
+          "local": {
+            "pass": 43
+          },
+          "remote": {
+            "pass": 43
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "ranking": {
+        "local": {
+          "unobserved": 3,
+          "not_applicable": 44,
+          "pass": 1
+        },
+        "remote": {
+          "unobserved": 3,
+          "not_applicable": 44,
+          "pass": 1
+        },
+        "jointly_decidable": {
+          "n": 1,
+          "local": {
+            "pass": 1
+          },
+          "remote": {
+            "pass": 1
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "temporal": {
+        "local": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 41,
+          "not_applicable": 5
+        },
+        "jointly_decidable": {
+          "n": 41,
+          "local": {
+            "pass": 41
+          },
+          "remote": {
+            "pass": 41
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "retrieval_exact": {
+        "local": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "jointly_decidable": {
+          "n": 46,
+          "local": {
+            "pass": 46
+          },
+          "remote": {
+            "pass": 46
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "grounded_answer": {
+        "local": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "remote": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "jointly_decidable": {
+          "n": 43,
+          "local": {
+            "pass": 43
+          },
+          "remote": {
+            "pass": 43
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "clarification": {
+        "local": {
+          "unobserved": 2,
+          "not_applicable": 44,
+          "pass": 2
+        },
+        "remote": {
+          "unobserved": 2,
+          "not_applicable": 44,
+          "pass": 2
+        },
+        "jointly_decidable": {
+          "n": 2,
+          "local": {
+            "pass": 2
+          },
+          "remote": {
+            "pass": 2
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "invalid_plan": {
+        "local": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "remote": {
+          "unobserved": 2,
+          "pass": 46
+        },
+        "jointly_decidable": {
+          "n": 46,
+          "local": {
+            "pass": 46
+          },
+          "remote": {
+            "pass": 46
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "unsupported_claims": {
+        "local": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "remote": {
+          "unobserved": 5,
+          "pass": 43
+        },
+        "jointly_decidable": {
+          "n": 43,
+          "local": {
+            "pass": 43
+          },
+          "remote": {
+            "pass": 43
+          }
+        },
+        "gained": [],
+        "lost": []
+      },
+      "end_to_end": {
+        "local": {
+          "unobserved": 6,
+          "pass": 42
+        },
+        "remote": {
+          "unobserved": 6,
+          "pass": 41,
+          "fail": 1
+        },
+        "jointly_decidable": {
+          "n": 42,
+          "local": {
+            "pass": 42
+          },
+          "remote": {
+            "pass": 41,
+            "fail": 1
+          }
+        },
+        "gained": [],
+        "lost": [
+          "SD011"
+        ]
+      }
+    },
+    "cases": [
+      {
+        "id": "SD001",
+        "category": "direct",
+        "local": {
+          "transition": "unobserved",
+          "reason": "Reference mismatch: SD001"
+        },
+        "remote": {
+          "transition": "unobserved",
+          "reason": "Reference mismatch: SD001"
+        }
+      },
+      {
+        "id": "SD002",
+        "category": "direct",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "COO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "COO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD003",
+        "category": "direct",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CFO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CFO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD004",
+        "category": "direct",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities",
+            "aggregation"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "BOARD_MEMBER_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "BOARD_MEMBER_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD005",
+        "category": "direct",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "PRESIDENT_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "PRESIDENT_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD006",
+        "category": "direct",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "relation_types"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "LISTED_ON",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "LISTED_ON",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD007",
+        "category": "semantic",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD008",
+        "category": "semantic",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "temporal"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MEMBER_COMPANY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MEMBER_COMPANY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD009",
+        "category": "semantic",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD010",
+        "category": "semantic",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "unobserved"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "unobserved"
+        }
+      },
+      {
+        "id": "SD011",
+        "category": "semantic",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "unresolved",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [
+            "target"
+          ],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "fail",
+          "end_to_end": "fail"
+        }
+      },
+      {
+        "id": "SD012",
+        "category": "semantic",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "OWNS",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "OWNS",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD013",
+        "category": "semantic",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED_STAKE_IN",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED_STAKE_IN",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD014",
+        "category": "semantic",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities",
+            "temporal"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "DIVESTED",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "DIVESTED",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD015",
+        "category": "semantic",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "APPOINTED",
+              "outgoing",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "APPOINTED",
+              "outgoing",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD016",
+        "category": "semantic",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CODESHARES_WITH",
+              "symmetric",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CODESHARES_WITH",
+              "symmetric",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD017",
+        "category": "direction",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD018",
+        "category": "direction",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "incoming",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "incoming",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD019",
+        "category": "direction",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "OWNS",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "OWNS",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD020",
+        "category": "direction",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "FOUNDED",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "FOUNDED",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD021",
+        "category": "direction",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED_STAKE_IN",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED_STAKE_IN",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD022",
+        "category": "direction",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MEMBER_COMPANY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MEMBER_COMPANY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD023",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "relation_types",
+            "hops"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD024",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "entities",
+            "hops"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "CHAIRPERSON_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "CHAIRPERSON_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD025",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "hops",
+            "aggregation",
+            "temporal"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "CHAIRPERSON_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "temporal"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "CHAIRPERSON_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD026",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "hops"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "incoming",
+              "Organization"
+            ],
+            [
+              "CEO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "incoming",
+              "Organization"
+            ],
+            [
+              "CEO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD027",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "relation_types",
+            "hops"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "FOUNDED",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD028",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "entities",
+            "relation_types",
+            "hops"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "FOUNDED",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "FOUNDED",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD029",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "relation_types",
+            "hops"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "CFO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "CFO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD030",
+        "category": "multi_hop",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "temporal"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "typed_path",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ],
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD031",
+        "category": "aggregation",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "CEO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "hops"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "CEO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD032",
+        "category": "aggregation",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD033",
+        "category": "aggregation",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "CODESHARES_WITH",
+              "symmetric",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "CODESHARES_WITH",
+              "symmetric",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD034",
+        "category": "aggregation",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "BOARD_MEMBER_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "aggregate",
+          "steps": [
+            [
+              "BOARD_MEMBER_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD035",
+        "category": "aggregation",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "analytics",
+          "steps": [],
+          "status": "deferred_analytics",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "analytics",
+          "steps": [],
+          "status": "deferred_analytics",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD036",
+        "category": "aggregation",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "analytics",
+          "steps": [],
+          "status": "deferred_analytics",
+          "semantic": "unobserved",
+          "end_to_end": "unobserved"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "analytics",
+          "steps": [],
+          "status": "deferred_analytics",
+          "semantic": "unobserved",
+          "end_to_end": "unobserved"
+        }
+      },
+      {
+        "id": "SD037",
+        "category": "temporal",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED_STAKE_IN",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "unobserved"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "ACQUIRED_STAKE_IN",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "unobserved"
+        }
+      },
+      {
+        "id": "SD038",
+        "category": "temporal",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD039",
+        "category": "temporal",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "APPOINTED",
+              "outgoing",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "unobserved"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "APPOINTED",
+              "outgoing",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "unobserved"
+        }
+      },
+      {
+        "id": "SD040",
+        "category": "temporal",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "temporal"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CEO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "insufficient_temporal_evidence",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CEO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "insufficient_temporal_evidence",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD041",
+        "category": "session",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD042",
+        "category": "session",
+        "local": {
+          "transition": "unobserved",
+          "reason": "Reference mismatch: SD042"
+        },
+        "remote": {
+          "transition": "unobserved",
+          "reason": "Reference mismatch: SD042"
+        }
+      },
+      {
+        "id": "SD043",
+        "category": "session",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CFO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "CFO_OF",
+              "incoming",
+              "Person"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD044",
+        "category": "session",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "OWNS",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "ready",
+          "template": "neighbors",
+          "steps": [
+            [
+              "OWNS",
+              "outgoing",
+              "Organization"
+            ]
+          ],
+          "status": "success",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD045",
+        "category": "boundary",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "clarification",
+          "template": null,
+          "steps": [],
+          "status": "clarification_required",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "clarification",
+          "template": null,
+          "steps": [],
+          "status": "clarification_required",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD046",
+        "category": "boundary",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "clarification",
+          "template": null,
+          "steps": [],
+          "status": "clarification_required",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "final_mismatch": [],
+          "state": "clarification",
+          "template": null,
+          "steps": [],
+          "status": "clarification_required",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD047",
+        "category": "boundary",
+        "local": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "insufficient_data",
+          "template": null,
+          "steps": [],
+          "status": "unsupported_operation",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "insufficient_data",
+          "template": null,
+          "steps": [],
+          "status": "unsupported_operation",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      },
+      {
+        "id": "SD048",
+        "category": "boundary",
+        "local": {
+          "transition": "repaired",
+          "raw_mismatch": [
+            "entities"
+          ],
+          "final_mismatch": [],
+          "state": "clarification",
+          "template": null,
+          "steps": [],
+          "status": "clarification_required",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        },
+        "remote": {
+          "transition": "retained",
+          "raw_mismatch": [],
+          "final_mismatch": [],
+          "state": "clarification",
+          "template": null,
+          "steps": [],
+          "status": "clarification_required",
+          "semantic": "pass",
+          "end_to_end": "pass"
+        }
+      }
+    ],
+    "projection_audit": {
+      "stored_fields": [
+        "state",
+        "template",
+        "steps",
+        "reason"
+      ],
+      "equal_stored_plans": 46,
+      "equal_observed_bindings": 46,
+      "mention_label_only_change": {
+        "ids": [
+          "SD007",
+          "SD008",
+          "SD010",
+          "SD011",
+          "SD012",
+          "SD017",
+          "SD018",
+          "SD022",
+          "SD023",
+          "SD024",
+          "SD029",
+          "SD030",
+          "SD032",
+          "SD038",
+          "SD039",
+          "SD041",
+          "SD043",
+          "SD046"
+        ],
+        "local": "Organization",
+        "remote": "VNBusinessEntity",
+        "text_changed": false
+      },
+      "target_local_remote": {
+        "SD011": [
+          "Organization",
+          "VNBusinessEntity"
+        ],
+        "SD036": [
+          "VNBusinessEntity",
+          null
+        ]
+      },
+      "different_validated_equal_observation": [
+        "SD007",
+        "SD008",
+        "SD010",
+        "SD012",
+        "SD017",
+        "SD018",
+        "SD022",
+        "SD023",
+        "SD024",
+        "SD029",
+        "SD030",
+        "SD032",
+        "SD038",
+        "SD039",
+        "SD041",
+        "SD043",
+        "SD046"
+      ],
+      "sources": [
+        "scripts/evaluate_semantic_understanding.py:202-203",
+        "query_planning.py:22-36,124-137,245-255",
+        "entity_linking.py:88-94",
+        "cypher.py:193-207,280"
+      ],
+      "limit": "Kế hoạch lưu không chứa request hoặc bộ tham số. SD011 có nhãn lọc khác theo mã dù kết quả quan sát trùng. Chưa đối chiếu toàn bộ tham số thực thi."
+    }
+  },
+  "diagnostics": {
+    "P1": "plan_linked, cố định path_search, hops 2, hai Link giả Person và Organization. Đổi câu chữ và ràng buộc.",
+    "P2": "Stub network_metrics, analytics đơn hoặc rỗng, không neo. Qua schema động và interpret. Chỉ gọi answer_analytics khi len != 1, dừng trước đọc số liệu.",
+    "P3": "Phát lại raw_draft trên context[-1].resolved. SD011 thêm Link giả Organization.",
+    "P4": "Stub direct_relationship, Organization, đích Person, FOUNDED, 1 bước. Đổi vị từ hoặc tên giả.",
+    "P5": "company_chain, một tên An Bình và SUBSIDIARY_OF.",
+    "P6": "_verb_direction, An Bình và ACQUIRED.",
+    "P7": "_temporal với unspecified và kiểm unresolved_time, ẩn An Bình và Minh Châu.",
+    "P8": "references đơn lẻ, không giả định lịch sử.",
+    "P9": "Phát lại draft SD023 và SD030 với một Link giả Organization, gọi plan_linked.",
+    "isolation": "SchemaManager.load, Settings() mặc định, socket.connect bị chặn, không compiler, DB hoặc model. P1/P2/P4 dùng dữ liệu kiểm soát, không khôi phục phản hồi thất lạc."
+  },
+  "probes": {
+    "P1": [
+      {
+        "question": "Alain Kittler và The Society Management có liên hệ gì với nhau qua tối đa 2 bước?",
+        "depth": 2,
+        "connection": false,
+        "plan": {
+          "state": "clarification",
+          "template": null,
+          "depth": 0,
+          "reason": "Bạn muốn kiểm tra một quan hệ cụ thể hay tìm đường giữa hai thực thể?",
+          "steps": []
+        }
+      },
+      {
+        "question": "Alain Kittler và The Society Management có liên hệ gì với nhau tối đa 2 bước?",
+        "depth": 2,
+        "connection": true,
+        "plan": {
+          "state": "ready",
+          "template": "bounded_path",
+          "depth": 2,
+          "reason": null,
+          "steps": []
+        }
+      },
+      {
+        "question": "Alain Kittler và The Society Management có liên hệ gì với nhau qua đúng 2 bước?",
+        "depth": 2,
+        "connection": false,
+        "plan": {
+          "state": "insufficient_data",
+          "template": null,
+          "depth": 0,
+          "reason": "Chưa hỗ trợ ràng buộc chiều, độ dài chính xác hoặc lọc đường đi này.",
+          "steps": []
+        }
+      },
+      {
+        "question": "Alain Kittler và The Society Management có liên hệ gì với nhau có hướng qua tối đa 2 bước?",
+        "depth": 2,
+        "connection": false,
+        "plan": {
+          "state": "insufficient_data",
+          "template": null,
+          "depth": 0,
+          "reason": "Chưa hỗ trợ ràng buộc chiều, độ dài chính xác hoặc lọc đường đi này.",
+          "steps": []
+        }
+      },
+      {
+        "question": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+        "depth": 2,
+        "connection": false,
+        "plan": {
+          "state": "ready",
+          "template": "bounded_path",
+          "depth": 2,
+          "reason": null,
+          "steps": []
+        }
+      }
+    ],
+    "P2": [
+      {
+        "question": "Đường đi trung bình trong thành phần liên thông lớn nhất là bao nhiêu?",
+        "draft": [
+          "average_path_length"
+        ],
+        "lexical": [
+          [],
+          null
+        ],
+        "maxItems": 0,
+        "error": "ValidationError",
+        "detail": "List should have at most 0 items after validation, not 1"
+      },
+      {
+        "question": "Đường đi trung bình trong thành phần liên thông lớn nhất là bao nhiêu?",
+        "draft": [],
+        "lexical": [
+          [],
+          null
+        ],
+        "maxItems": 0,
+        "error": "ValidationError",
+        "detail": "Value error, Missing network metric"
+      },
+      {
+        "question": "Đường đi trung bình trong thành phần liên thông lớn nhất của đồ thị là bao nhiêu?",
+        "draft": [
+          "average_path_length"
+        ],
+        "lexical": [
+          [
+            "average_path_length",
+            "components"
+          ],
+          "network_metrics"
+        ],
+        "maxItems": 2,
+        "final": [
+          "average_path_length",
+          "components"
+        ],
+        "intent": "network_metrics",
+        "plan": {
+          "state": "ready",
+          "template": "analytics",
+          "depth": 0,
+          "reason": null,
+          "steps": []
+        },
+        "answer_status": "deferred_analytics"
+      },
+      {
+        "question": "Đường đi trung bình trong thành phần liên thông lớn nhất của đồ thị là bao nhiêu?",
+        "draft": [],
+        "lexical": [
+          [
+            "average_path_length",
+            "components"
+          ],
+          "network_metrics"
+        ],
+        "maxItems": 2,
+        "final": [
+          "average_path_length",
+          "components"
+        ],
+        "intent": "network_metrics",
+        "plan": {
+          "state": "ready",
+          "template": "analytics",
+          "depth": 0,
+          "reason": null,
+          "steps": []
+        },
+        "answer_status": "deferred_analytics"
+      },
+      {
+        "question": "Độ dài đường đi trung bình của đồ thị là bao nhiêu?",
+        "draft": [
+          "average_path_length"
+        ],
+        "lexical": [
+          [
+            "average_path_length"
+          ],
+          "network_metrics"
+        ],
+        "maxItems": 1,
+        "final": [
+          "average_path_length"
+        ],
+        "intent": "network_metrics",
+        "plan": {
+          "state": "ready",
+          "template": "analytics",
+          "depth": 0,
+          "reason": null,
+          "steps": []
+        }
+      },
+      {
+        "question": "Độ dài đường đi trung bình của đồ thị là bao nhiêu?",
+        "draft": [],
+        "lexical": [
+          [
+            "average_path_length"
+          ],
+          "network_metrics"
+        ],
+        "maxItems": 1,
+        "final": [
+          "average_path_length"
+        ],
+        "intent": "network_metrics",
+        "plan": {
+          "state": "ready",
+          "template": "analytics",
+          "depth": 0,
+          "reason": null,
+          "steps": []
+        }
+      }
+    ],
+    "P3": [
+      {
+        "id": "SD011",
+        "model": "local",
+        "question": "VinES đã sáp nhập vào doanh nghiệp tiếp nhận nào?",
+        "cue": null,
+        "before": "Organization",
+        "after": "Organization",
+        "recorded": "Organization",
+        "plan": {
+          "state": "ready",
+          "template": "neighbors",
+          "depth": 1,
+          "reason": null,
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "SD011",
+        "model": "remote",
+        "question": "VinES đã sáp nhập vào doanh nghiệp tiếp nhận nào?",
+        "cue": null,
+        "before": "VNBusinessEntity",
+        "after": "VNBusinessEntity",
+        "recorded": "VNBusinessEntity",
+        "plan": {
+          "state": "ready",
+          "template": "neighbors",
+          "depth": 1,
+          "reason": null,
+          "steps": [
+            [
+              "MERGED_INTO",
+              "outgoing"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "SD038",
+        "model": "local",
+        "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+        "cue": "Organization",
+        "before": "Organization",
+        "after": "Organization",
+        "recorded": "Organization",
+        "plan": null
+      },
+      {
+        "id": "SD038",
+        "model": "remote",
+        "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+        "cue": "Organization",
+        "before": "VNBusinessEntity",
+        "after": "Organization",
+        "recorded": "Organization",
+        "plan": null
+      },
+      {
+        "id": "SD041",
+        "model": "local",
+        "question": "VinES đã sáp nhập vào doanh nghiệp nào?",
+        "cue": "Organization",
+        "before": "Organization",
+        "after": "Organization",
+        "recorded": "Organization",
+        "plan": null
+      },
+      {
+        "id": "SD041",
+        "model": "remote",
+        "question": "VinES đã sáp nhập vào doanh nghiệp nào?",
+        "cue": "Organization",
+        "before": "VNBusinessEntity",
+        "after": "Organization",
+        "recorded": "Organization",
+        "plan": null
+      }
+    ],
+    "P4": [
+      {
+        "question": "Ai sáng lập An Bình?",
+        "hints": [
+          "FOUNDED"
+        ],
+        "maxItems": 1,
+        "result": [
+          "FOUNDED"
+        ]
+      },
+      {
+        "question": "Ai dựng nên An Bình?",
+        "hints": [],
+        "maxItems": 0,
+        "result": {
+          "error": "ValidationError",
+          "detail": "List should have at most 0 items after validation, not 1"
+        }
+      },
+      {
+        "question": "Ai sáng lập Công ty Chủ Tịch Xanh?",
+        "hints": [
+          "CHAIRPERSON_OF",
+          "FOUNDED"
+        ],
+        "maxItems": 2,
+        "result": [
+          "FOUNDED"
+        ]
+      }
+    ],
+    "P5": [
+      {
+        "question": "Công ty mẹ của công ty mẹ của An Bình là ai?",
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing"
+          ],
+          [
+            "SUBSIDIARY_OF",
+            "outgoing"
+          ]
+        ]
+      },
+      {
+        "question": "Doanh nghiệp mẹ của công ty mẹ của An Bình là ai?",
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing"
+          ]
+        ]
+      },
+      {
+        "question": "Công ty con của công ty mẹ của An Bình là gì?",
+        "steps": [
+          [
+            "SUBSIDIARY_OF",
+            "outgoing"
+          ],
+          [
+            "SUBSIDIARY_OF",
+            "incoming"
+          ]
+        ]
+      }
+    ],
+    "P6": [
+      {
+        "question": "An Bình đã mua lại công ty nào?",
+        "direction": "outgoing"
+      },
+      {
+        "question": "An Bình được mua lại bởi ai?",
+        "direction": "incoming"
+      },
+      {
+        "question": "An Bình được đơn vị nào mua lại?",
+        "direction": null
+      }
+    ],
+    "P7": [
+      {
+        "question": "Ai sáng lập An Bình năm 2010?",
+        "parsed": {
+          "mode": "as_of",
+          "phrase": "năm 2010"
+        },
+        "residual": false
+      },
+      {
+        "question": "Ai sáng lập An Bình năm 2010 và mua lại Minh Châu năm 2020?",
+        "parsed": {
+          "mode": "as_of",
+          "phrase": "năm 2010"
+        },
+        "residual": true
+      },
+      {
+        "question": "Ai sáng lập An Bình đầu năm 2010?",
+        "parsed": "Unsupported sub-year constraint",
+        "residual": null
+      },
+      {
+        "question": "Ai sáng lập An Bình từ 2020 đến 2010?",
+        "parsed": "Reversed year range",
+        "residual": null
+      }
+    ],
+    "P8": [
+      {
+        "question": "Công ty đó đã mua lại ai?",
+        "references": [
+          {
+            "text": "Công ty đó",
+            "number": "singular"
+          }
+        ]
+      },
+      {
+        "question": "Đơn vị vừa nêu đã mua lại ai?",
+        "references": []
+      },
+      {
+        "question": "Công ty do An Bình sáng lập là gì?",
+        "references": []
+      }
+    ],
+    "P9": [
+      {
+        "id": "SD023",
+        "model": "local",
+        "draft": [
+          "direct_relationship",
+          [
+            "SUBSIDIARY_OF"
+          ],
+          1
+        ],
+        "refined": [
+          "multi_hop",
+          [
+            "FOUNDED",
+            "SUBSIDIARY_OF"
+          ],
+          2
+        ],
+        "plan": {
+          "state": "ready",
+          "template": "typed_path",
+          "depth": 2,
+          "reason": null,
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing"
+            ],
+            [
+              "FOUNDED",
+              "incoming"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "SD023",
+        "model": "remote",
+        "draft": [
+          "multi_hop",
+          [
+            "FOUNDED",
+            "SUBSIDIARY_OF"
+          ],
+          2
+        ],
+        "refined": [
+          "multi_hop",
+          [
+            "FOUNDED",
+            "SUBSIDIARY_OF"
+          ],
+          2
+        ],
+        "plan": {
+          "state": "ready",
+          "template": "typed_path",
+          "depth": 2,
+          "reason": null,
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing"
+            ],
+            [
+              "FOUNDED",
+              "incoming"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "SD030",
+        "model": "local",
+        "draft": [
+          "path_search",
+          [
+            "SUBSIDIARY_OF"
+          ],
+          2
+        ],
+        "refined": [
+          "multi_hop",
+          [
+            "SUBSIDIARY_OF"
+          ],
+          2
+        ],
+        "plan": {
+          "state": "ready",
+          "template": "typed_path",
+          "depth": 2,
+          "reason": null,
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing"
+            ],
+            [
+              "SUBSIDIARY_OF",
+              "outgoing"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "SD030",
+        "model": "remote",
+        "draft": [
+          "multi_hop",
+          [
+            "SUBSIDIARY_OF"
+          ],
+          2
+        ],
+        "refined": [
+          "multi_hop",
+          [
+            "SUBSIDIARY_OF"
+          ],
+          2
+        ],
+        "plan": {
+          "state": "ready",
+          "template": "typed_path",
+          "depth": 2,
+          "reason": null,
+          "steps": [
+            [
+              "SUBSIDIARY_OF",
+              "outgoing"
+            ],
+            [
+              "SUBSIDIARY_OF",
+              "outgoing"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "prior_cases": {
+    "path": {
+      "question": "Alain Kittler và The Society Management có liên hệ gì với nhau qua tối đa 2 bước?",
+      "intent": "path_search",
+      "status": "clarification_required",
+      "error": null,
+      "template": null,
+      "hops": 0
+    },
+    "path_explicit": {
+      "question": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+      "intent": "path_search",
+      "status": "success",
+      "error": null,
+      "template": "bounded_path",
+      "hops": 2
+    },
+    "average": {
+      "question": "Đường đi trung bình trong thành phần liên thông lớn nhất là bao nhiêu?",
+      "intent": null,
+      "status": "stage_error",
+      "error": {
+        "stage": "understanding",
+        "type": "InterpretationError",
+        "cause": "ValidationError"
+      },
+      "template": null,
+      "hops": null
+    },
+    "Q10": {
+      "question": "Tra cứu doanh nghiệp Lưu Ly QXTR.",
+      "error": {
+        "stage": "understanding",
+        "type": "InterpretationError",
+        "cause": "ValidationError"
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "class": "B",
+      "source": "question_forms.py 6–8 fold, entity_linking.py 14–16 normalize, understanding.py 319–324 interpret",
+      "behavior": "Chuẩn NFC, khoảng trắng và đối sánh bỏ dấu",
+      "risk_and_recommendation": "Hợp nhất từ khác nghĩa. Giữ span gốc, so sánh có dấu trước khi rút gọn tên."
+    },
+    {
+      "id": "R02",
+      "class": "D",
+      "source": "question_forms.py 115–136 references, session.py 104–171 resolve",
+      "behavior": "Mẫu đại từ, số ít/nhiều, ngoại lệ “do”, “Hồ”, đổi mốc và tiếp lời",
+      "risk_and_recommendation": "P8 bỏ sót “đơn vị vừa nêu”. Hỏi lại khi thiếu tiền ngữ, kiểm thử cả tên chứa đại từ."
+    },
+    {
+      "id": "R03",
+      "class": "A",
+      "source": "service.py 38–49 ask, session.py 36–100, orchestrator.py 107–129 run",
+      "behavior": "Giới hạn lịch sử theo phiên, kiểm lại tên và ID sau thay thế, dừng nếu sai ràng buộc",
+      "risk_and_recommendation": "Có thể mất tham chiếu cũ. Giữ cô lập phiên và yêu cầu xác nhận."
+    },
+    {
+      "id": "R04",
+      "class": "D",
+      "source": "understanding.py 19–49 _CUES, relationship_cues, question_forms.py 18–33 PREDICATES",
+      "behavior": "Regex động từ, viết tắt, chức vụ và phủ định tiền tố “phó” chọn quan hệ từ schema",
+      "risk_and_recommendation": "P4 thiếu từ đồng nghĩa hoặc thêm vai trò nằm trong tên. Dùng làm gợi ý, phân biệt ngữ cảnh tên."
+    },
+    {
+      "id": "R05",
+      "class": "F",
+      "source": "understanding.py 332–367 interpret, 413–416",
+      "behavior": "Cùng tín hiệu từ vựng vừa giới hạn prompt và enum, vừa giới hạn số phần tử rồi thay tập đề xuất",
+      "risk_and_recommendation": "P2, P4 cấm câu trả lời hợp nghĩa ngay tại schema. Tách tập được phép theo schema khỏi độ tin cậy của tín hiệu."
+    },
+    {
+      "id": "R06",
+      "class": "A",
+      "source": "understanding.py 94–121 Fields, _Draft, 315–328, 362–367, models.py 135–143 generate_json",
+      "behavior": "Kiểu chặt, nhãn từ schema, giới hạn tên, độ dài, từ chối JSON sai và tham chiếu chưa giải",
+      "risk_and_recommendation": "Dữ liệu lỗi mất trước refinement. Giữ kiểm tra, ghi đường dẫn trường lỗi đã lọc."
+    },
+    {
+      "id": "R07",
+      "class": "D",
+      "source": "understanding.py 37–91 _METRICS, _analytics_request",
+      "behavior": "Lọc tiêu đề trích dẫn, phạm vi mạng, thuật ngữ, lệnh và xung đột với tra quan hệ",
+      "risk_and_recommendation": "P2 không nhận LCC làm phạm vi, đếm thêm components. Tách đại lượng khỏi tập nút."
+    },
+    {
+      "id": "R08",
+      "class": "C",
+      "source": "understanding.py 368–379, question_forms.py 89–112 population, 200 trở đi identity_subject",
+      "behavior": "Đổi về tra thực thể hoặc đếm quần thể, xóa trường không tương thích",
+      "risk_and_recommendation": "Có thể xóa neo hoặc phép toán khác. Chỉ sửa khi khớp toàn yêu cầu và lưu lý do."
+    },
+    {
+      "id": "R09",
+      "class": "C",
+      "source": "understanding.py 393–412, 197–205 _source_span, question_forms.py 78–86 named_span",
+      "behavior": "Loại danh từ chung, chức danh, năm, tên thuật toán, phục hồi chuỗi trong câu",
+      "risk_and_recommendation": "Dễ mất tên trùng vai trò. Giữ xác minh span, kiểm tên có ngoặc kép và tên nhiều từ."
+    },
+    {
+      "id": "R10",
+      "class": "B",
+      "source": "understanding.py 427–428, 434–438",
+      "behavior": "Chuẩn hóa câu hỏi lại rỗng, kiểm số giới hạn có trong câu",
+      "risk_and_recommendation": "Số năm có thể trùng con số yêu cầu. Gắn số với loại giới hạn."
+    },
+    {
+      "id": "R11",
+      "class": "C",
+      "source": "understanding.py 255–305 _refine_relation, 414–415",
+      "behavior": "Đối chiếu vị từ ngoài tên, sửa tra cứu nhầm, phục hồi quan hệ đơn, số bước và phép toán",
+      "risk_and_recommendation": "Lợi ích SD023 và SD030 ở P9. Giữ sửa có điều kiện, không suy ra ý định chỉ từ số từ khóa."
+    },
+    {
+      "id": "R12",
+      "class": "F",
+      "source": "question_forms.py 70–75 requested_label, understanding.py 280–290, 419–426",
+      "behavior": "Đầu câu, danh từ nghi vấn và loại đích duy nhất có thứ tự ưu tiên khác nhau",
+      "risk_and_recommendation": "P3 bỏ lọt nhãn rộng SD011. Dùng một chính sách nhãn đích có kiểm tra vai trò, bảo toàn nhãn cụ thể hợp lệ."
+    },
+    {
+      "id": "R13",
+      "class": "D",
+      "source": "question_forms.py 39–42 management_question, 139–147, understanding.py 259–262",
+      "behavior": "Nhận “quản lý”, trực thuộc, sở hữu và yêu cầu phân biệt vai trò",
+      "risk_and_recommendation": "SD045–046 dừng đúng. Kiểm biến thể mơ hồ, tránh tự chọn CEO hay công ty mẹ."
+    },
+    {
+      "id": "R14",
+      "class": "D",
+      "source": "question_forms.py 66–67 wants_count, understanding.py 277–305, 391–392, 462–468",
+      "behavior": "Nhận “mấy”, “bao nhiêu”, liệt kê, xếp hạng, đuôi “không/chưa” và kiểm hai neo",
+      "risk_and_recommendation": "Phủ định, so sánh hoặc nhiều phép tính có thể bị hiểu thành tồn tại. Xác nhận phép toán và đối tượng riêng."
+    },
+    {
+      "id": "R15",
+      "class": "F",
+      "source": "understanding.py 380–392, 416–418, 429–438, 470–473, 52–64 _degree_definition",
+      "behavior": "Ghi lại intent, chiều xếp hạng, metric và nghĩa bậc. Làm rõ bậc mơ hồ",
+      "risk_and_recommendation": "P2 ghi đè metric đúng. Giữ nghĩa bậc tường minh, chỉ chuẩn hóa một lần theo khả năng trả lời."
+    },
+    {
+      "id": "R16",
+      "class": "D",
+      "source": "understanding.py 208–239 _temporal, question_forms.py 231–241 unresolved_time",
+      "behavior": "Ẩn tên, ưu tiên khoảng/năm, “đang”, “từng”, loại phần thời gian còn dư",
+      "risk_and_recommendation": "P7 chỉ có một phạm vi toàn câu. Giữ từ chối tháng và khoảng đảo, làm rõ hai thời điểm."
+    },
+    {
+      "id": "R17",
+      "class": "A",
+      "source": "understanding.py 127–173 Interpretation, 469–493 _Scope, temporal_from_source 242–252",
+      "behavior": "Kiểm tương thích ý định, phép toán, metric và thời gian. Phân loại phụ chỉ cho phép từ chối",
+      "risk_and_recommendation": "Q10 thiếu thông tin lỗi. Giữ điều kiện, phân biệt lỗi draft, lỗi miền và thiếu dữ kiện."
+    },
+    {
+      "id": "R18",
+      "class": "D",
+      "source": "question_forms.py 150–191, 271–277, understanding.py 443–461",
+      "behavior": "Mẫu tìm chung, khám phá, đếm đường, độ sâu có thể ghi lại intent và xóa câu hỏi lại",
+      "risk_and_recommendation": "Nguy cơ xóa ràng buộc khác. Kiểm mọi phần còn dư trước khi chọn mẫu."
+    },
+    {
+      "id": "R19",
+      "class": "C",
+      "source": "entity_linking.py 41–86 qualify_mentions, query_planning.py 111–113",
+      "behavior": "Mở rộng tên model đã chọn đến span bao lớn nhất duy nhất trong danh mục",
+      "risk_and_recommendation": "Không khôi phục tên bị bỏ hẳn. Giữ nguồn và kiểm tên lồng, không ép khi nhiều cách."
+    },
+    {
+      "id": "R20",
+      "class": "A",
+      "source": "entity_linking.py 88–113 link, query_planning.py 139–157",
+      "behavior": "Lọc nhãn, tên, alias, chuẩn hóa, ngưỡng gần đúng và khoảng cách ứng viên, chặn thiếu hoặc nhập nhằng",
+      "risk_and_recommendation": "Tên ngắn, gần nhau dễ sai. Giữ quyền từ chối, theo dõi phương pháp khớp."
+    },
+    {
+      "id": "R21",
+      "class": "D",
+      "source": "query_planning.py 39–75 _count_unit, _count_target, 124–137, 198–205",
+      "behavior": "Tách đếm người, tổ chức, cạnh, đường, vai trò và hai đầu phân biệt",
+      "risk_and_recommendation": "Đổi đơn vị gây sai dù số tình cờ trùng. Kiểm đơn vị, hướng và khử trùng bằng oracle riêng."
+    },
+    {
+      "id": "R22",
+      "class": "D",
+      "source": "query_planning.py 78–95 _verb_direction, 220–244",
+      "behavior": "Chiều theo vị trí neo, thể bị động, mẹ/con, ngoại lệ liên danh đối xứng",
+      "risk_and_recommendation": "P6 không bắt thể bị động có từ chen. Giữ kiểm schema và hỏi lại khi có nhiều hướng."
+    },
+    {
+      "id": "R23",
+      "class": "D",
+      "source": "question_forms.py 45–63 company_chain, query_planning.py 210–237",
+      "behavior": "Đọc sở hữu từ trong ra ngoài, phục hồi số lần lặp và hướng, có thể ghép vị từ của tác nhân",
+      "risk_and_recommendation": "P5 đổi “công ty” thành “doanh nghiệp” mất một bước trong helper. Kiểm chuỗi đầy đủ và bảo toàn thứ tự."
+    },
+    {
+      "id": "R24",
+      "class": "F",
+      "source": "understanding.py 304–305, 413, query_planning.py 121, 210–255",
+      "behavior": "Danh sách được biến thành tập rồi planner dựng lại thứ tự bằng hoán vị và mẫu chuỗi",
+      "risk_and_recommendation": "P9 bước lặp không có trong hints. Giữ kiểm duy nhất, cân nhắc biểu diễn bước có thứ tự nếu mở rộng."
+    },
+    {
+      "id": "R25",
+      "class": "F",
+      "source": "question_forms.py 258–268 connection_question, understanding.py 454–457, query_planning.py 178–197",
+      "behavior": "Xóa cụm độ sâu rồi khớp toàn câu, kiểm lại intent đường bằng từ “đường” hoặc mẫu kết nối",
+      "risk_and_recommendation": "P1 còn “qua”, dừng sai. Dùng chung phân tích ràng buộc và phần dư, giữ chặn lọc không hỗ trợ."
+    },
+    {
+      "id": "R26",
+      "class": "A",
+      "source": "query_planning.py 139–177, 179–193, 206–257 plan_linked",
+      "behavior": "Kiểm schema, ID, thời gian lại từ nguồn, giới hạn, đầu mút, lệnh ngoài phạm vi, đường duy nhất",
+      "risk_and_recommendation": "Có thể từ chối câu đúng nhưng chưa biểu diễn được. Giữ nguyên các chốt an toàn, nêu lý do."
+    },
+    {
+      "id": "R27",
+      "class": "A",
+      "source": "cypher.py 148–322 compile, database.py 29–31 _read",
+      "behavior": "Kiểm lại mẫu, bindings, số bước, chiều, tham số, phép đếm. Chỉ phát truy vấn cho mẫu hỗ trợ",
+      "risk_and_recommendation": "Tốn kiểm tra lặp có chủ đích. Không giao văn bản Cypher cho model quyết định."
+    },
+    {
+      "id": "R28",
+      "class": "A",
+      "source": "cypher.py 109–140 _temporal, 327 trở đi execute_detailed và _collect, temporal_evidence.py 48–89 evaluate",
+      "behavior": "Lọc theo trạng thái thời gian, tách đường chưa chắc và so chứng cứ",
+      "risk_and_recommendation": "Thiếu thời gian không chứng minh hiện tại. Giữ SD040 và kiểm mâu thuẫn."
+    },
+    {
+      "id": "R29",
+      "class": "A",
+      "source": "cypher.py 179–183, orchestrator.py 86–92, analytics.py 68–128 answer_analytics, _global",
+      "behavior": "Hoãn analytics ở compiler. Chỉ dùng thống kê snapshot khi bật, thỏa phạm vi, một metric và định nghĩa hỗ trợ",
+      "risk_and_recommendation": "Không dùng số toàn mạng trả câu lọc riêng. Giữ rào này khi sửa R07, R15."
+    },
+    {
+      "id": "R30",
+      "class": "A",
+      "source": "evidence.py 39–151 _record, _read_edge, 191–204 _quarantine_shared_ids, 221–299 bundle",
+      "behavior": "So ID, nguồn, binding, cách ly chứng cứ trùng sai cạnh",
+      "risk_and_recommendation": "Có thể thiếu dẫn nguồn dù có cạnh. Giữ tách dữ liệu không đáng tin và công bố giới hạn."
+    },
+    {
+      "id": "R31",
+      "class": "B",
+      "source": "evidence.py 154–183 _rank, 207–218 _edge_order và select, context_budget.py 60–88 _share_path_ids",
+      "behavior": "Xếp và chia sẻ tham chiếu để giảm trùng",
+      "risk_and_recommendation": "Trích đoạn đại diện có thể thiếu ngữ cảnh khác. Kiểm cả nguồn mâu thuẫn, không suy diễn đồng thuận."
+    },
+    {
+      "id": "R32",
+      "class": "A",
+      "source": "context_budget.py 156–222 project và options, 240–269 understanding_prompt, 271–400 mandatory_overflow, prepare, _pack",
+      "behavior": "Dành ngân sách đầu ra, ưu tiên phần bắt buộc, đường và nguồn, rút lịch sử",
+      "risk_and_recommendation": "Mất đường hoặc tiền ngữ khi đầy. Giữ chẩn đoán và báo thiếu, không cắt rời citation."
+    },
+    {
+      "id": "R33",
+      "class": "A",
+      "source": "models.py 85–102, 191–262, 343–389, answers.py 131–178 _realize",
+      "behavior": "Kiểm model, kết thúc, usage và ngân sách tùy giao thức",
+      "risk_and_recommendation": "Dữ liệu không đầy đủ phải dừng hoặc về mẫu an toàn. Không nới kiểm tra vì đổi provider."
+    },
+    {
+      "id": "R34",
+      "class": "A",
+      "source": "answers.py 71–114 _time_note và readings, 181–259 _packed_path và _path_slots, 293–307 _confirmed",
+      "behavior": "Ràng buộc chủ thể, quan hệ, hướng, thời gian và marker quá trình tạo claim, xác nhận tồn tại khi có căn cứ",
+      "risk_and_recommendation": "Có thể còn vấn đề đồng nhất thực thể dù marker hợp lệ. Giữ kiểm cạnh và nguồn."
+    },
+    {
+      "id": "R35",
+      "class": "D",
+      "source": "answers.py 96–114, 131–178, 336–394 _answer",
+      "behavior": "Từ điển diễn đạt và enum từng bước, một nhóm đủ ngữ cảnh hoặc một thực thể cho model",
+      "risk_and_recommendation": "Hạn chế diễn giải liên đường. Chỉ mở rộng cách trình bày nếu giữ được kiểm chứng từng claim."
+    },
+    {
+      "id": "R36",
+      "class": "B",
+      "source": "answers.py 257–259, 270–292, 395–434",
+      "behavior": "Minh họa tối đa hai nhóm bounded_path, gộp câu trực tiếp, tiền tố đường giống nhau, bỏ trùng",
+      "risk_and_recommendation": "Có thể ít ví dụ hơn kết quả. Giữ số liệu bao phủ và kiểm đuôi đường không bị ghép nhầm."
+    },
+    {
+      "id": "R37",
+      "class": "A",
+      "source": "answers.py 308–355, 435–497",
+      "behavior": "Mẫu đếm và trạng thái, cảnh báo mua lại, mâu thuẫn thời gian, giới hạn dòng, attribution, thiếu chứng cứ",
+      "risk_and_recommendation": "Không biến “chưa biết” thành phủ định. Bảo toàn cảnh báo trong API và bản sao văn bản."
+    },
+    {
+      "id": "R38",
+      "class": "A",
+      "source": "graph_view.py 6–33 project, contracts.py 201–217, 265–288, ../api.py 132–149 chat",
+      "behavior": "Chiếu kết quả cho UI và đóng gói hợp đồng phản hồi",
+      "risk_and_recommendation": "Đồ thị trả về có thể rộng hơn phần được minh họa. Phân biệt bằng chứng dẫn và tập truy xuất."
+    },
+    {
+      "id": "R39",
+      "class": "F",
+      "source": "scripts/semantic_scoring.py 53–79 observe, 99–115 semantic_checks, 135–185 audit_prose (từ gốc repo)",
+      "behavior": "Đo nhãn tường minh trước nhãn bước cuối, dùng trường bậc thiếu, chuyển câu văn cần xét duyệt",
+      "risk_and_recommendation": "SD011, SD036, SD010/037/039. Tách lỗi đo và lỗi hệ thống. Giữ nguyên điểm, xem xét quy trình đánh giá riêng."
+    }
+  ],
+  "rule_classes": {
+    "B": 4,
+    "D": 11,
+    "A": 14,
+    "F": 6,
+    "C": 4
+  },
+  "class_E": "Không đủ bằng chứng quy tắc riêng cho benchmark.",
+  "findings": [
+    {
+      "status": "observed",
+      "evidence": "benchmark.local_remote_transitions, paired_differences, P9",
+      "result": "Lợi thế draft bị thu hẹp sau chuẩn hóa và lập kế hoạch. Mọi cặp có cùng kế hoạch theo bản ghi và cùng retrieval."
+    },
+    {
+      "status": "reproduced_offline",
+      "evidence": "P1, R25",
+      "result": "Phần dư qua làm dừng path_search đã đủ hai đầu và giới hạn."
+    },
+    {
+      "status": "reproduced_offline",
+      "evidence": "P2, R05/R07/R15/R29",
+      "result": "Cấm metric hoặc thêm components từ cụm chỉ phạm vi. Draft thật của average chưa biết."
+    },
+    {
+      "status": "observed",
+      "evidence": "P3, SD011, R12/R39",
+      "result": "Nhãn rộng tồn tại từ draft Luna, không được thu hẹp. Cùng kế hoạch và sự kiện."
+    },
+    {
+      "status": "inferred",
+      "evidence": "P4–P8, R22–R25, R35",
+      "result": "Có giới hạn diễn đạt và tổ hợp. Chưa đo độ phổ biến hoặc hiệu quả nới ràng buộc."
+    },
+    {
+      "status": "unknown",
+      "evidence": "ag98_final_quality.cases[Q10]",
+      "result": "Thiếu draft và trường lỗi. Không quy lỗi cho linker."
+    }
+  ],
+  "recommendation": {
+    "approach": "A",
+    "critical": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "optional": [
+      "O1",
+      "O2",
+      "O3",
+      "O4"
+    ],
+    "approval_required": true
+  }
+}

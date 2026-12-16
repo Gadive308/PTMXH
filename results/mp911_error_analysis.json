@@ -1,0 +1,1444 @@
+{
+  "paired_groups": {
+    "local_pass_remote_fail": [
+      "SD011"
+    ],
+    "remote_pass_local_fail": [],
+    "both_fail": [],
+    "both_pass": [
+      "SD002",
+      "SD003",
+      "SD004",
+      "SD005",
+      "SD006",
+      "SD007",
+      "SD008",
+      "SD009",
+      "SD012",
+      "SD013",
+      "SD014",
+      "SD015",
+      "SD016",
+      "SD017",
+      "SD018",
+      "SD019",
+      "SD020",
+      "SD021",
+      "SD022",
+      "SD023",
+      "SD024",
+      "SD025",
+      "SD026",
+      "SD027",
+      "SD028",
+      "SD029",
+      "SD030",
+      "SD031",
+      "SD032",
+      "SD033",
+      "SD034",
+      "SD035",
+      "SD038",
+      "SD040",
+      "SD041",
+      "SD043",
+      "SD044",
+      "SD045",
+      "SD046",
+      "SD047",
+      "SD048"
+    ],
+    "reference_mismatch": [
+      "SD001",
+      "SD042"
+    ],
+    "both_unobserved": [
+      "SD010",
+      "SD036",
+      "SD037",
+      "SD039"
+    ],
+    "mixed_undecidable": []
+  },
+  "review_method": "Frozen scorer plus independent read checks and qualitative review of all text differences. No generator used as judge. No overrides.",
+  "case_diagnostics": [
+    {
+      "id": "SD001",
+      "paired_class": "reference_mismatch",
+      "end_to_end": {
+        "local": "unobserved",
+        "remote": "unobserved"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "unobserved",
+          "raw_misses": null,
+          "remaining": null
+        },
+        "remote": {
+          "category": "unobserved",
+          "raw_misses": null,
+          "remaining": null
+        }
+      },
+      "component": "snapshot_mismatch",
+      "finding": "Đối chứng khóa một cạnh FOUNDED, snapshot hiện tại có hai. checked_reference dừng trước model."
+    },
+    {
+      "id": "SD002",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD003",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD004",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities",
+            "aggregation"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD005",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD006",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "relation_types"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD007",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD008",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "temporal"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD009",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD010",
+      "paired_class": "both_unobserved",
+      "end_to_end": {
+        "local": "unobserved",
+        "remote": "unobserved"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "evaluator_prose_review",
+      "finding": "Cảnh báo chưa đủ căn cứ kết luận phạm vi mua lại là toàn doanh nghiệp hay bộ phận không có trong các câu được duyệt. Hai bản cùng nêu RWE IT Slovakia năm 2014. Không suy ra lỗi sự kiện.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD011",
+      "paired_class": "local_pass_remote_fail",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "fail"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "unresolved",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": [
+            "target"
+          ]
+        }
+      },
+      "component": "model_draft + semantic_refinement",
+      "finding": "Luna chọn VNBusinessEntity cho VinES và đích. Tín hiệu “doanh nghiệp tiếp nhận nào” không nhận được nhãn từ requested_label. Qwen trả Organization. Phát lại hai draft qua QU vẫn giữ khác biệt. Cả hai thực thi MERGED_INTO đi ra Organization, trả VinFast năm 2023 và cùng nguồn. Scorer kiểm cả target_label nên ordered_plan, semantic_exact và end_to_end của Luna fail.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng lặp “vào” trong một câu, không thay đổi ngày hay hướng sáp nhập."
+    },
+    {
+      "id": "SD012",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD013",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD014",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities",
+            "temporal"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD015",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD016",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD017",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": false,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Luna đưa tên công ty mẹ lên trước, trả lời trực tiếp “đơn vị nào”. Qwen diễn đạt từ phía công ty con, vẫn rõ nghĩa."
+    },
+    {
+      "id": "SD018",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD019",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD020",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD021",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD022",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD023",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "relation_types",
+            "hops"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": false,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Luna mở đầu bằng Bách Hóa Xanh rồi sang công ty mẹ, thuận theo đường đi. Qwen mở đầu bằng công ty mẹ, nối tự nhiên vào danh sách sáng lập. Hai cách đều rõ."
+    },
+    {
+      "id": "SD024",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "entities",
+            "hops"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD025",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "hops",
+            "aggregation",
+            "temporal"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "temporal"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": false,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Câu của Luna mở đầu bằng Chu Thị Thanh Hà, dễ đọc hơn cấu trúc “FPT Software có … giữ chức”. Cảnh báo lịch sử và nguồn giống nhau."
+    },
+    {
+      "id": "SD026",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "hops"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD027",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "relation_types",
+            "hops"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD028",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "entities",
+            "relation_types",
+            "hops"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": false,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Qwen lặp TMA Solutions ở đầu câu thứ hai để nối hai bước. Luna đặt công ty mẹ lên trước. Qwen dễ lần theo chuỗi hơn, Luna nhấn mạnh kết quả."
+    },
+    {
+      "id": "SD029",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "relation_types",
+            "hops"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD030",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "temporal"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD031",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "hops"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Hai bản dùng cụm kỹ thuật “thực thể ở đầu nguồn” thay cho tên vai trò trong câu hỏi. Số đếm đúng, diễn đạt kém tự nhiên."
+    },
+    {
+      "id": "SD032",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cả hai dùng “1 công ty mẹ khác nhau”, thừa từ ở số ít."
+    },
+    {
+      "id": "SD033",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD034",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Hai bản dùng cụm kỹ thuật “thực thể ở đầu nguồn” thay cho tên vai trò trong câu hỏi. Số đếm đúng, diễn đạt kém tự nhiên."
+    },
+    {
+      "id": "SD035",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "analytics_routing",
+      "finding": "Đúng ý định PageRank và đúng defer_analytics theo fixture. Không trả top 5 vì tính năng trả lời snapshot tắt ở cả hai bản.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD036",
+      "paired_class": "both_unobserved",
+      "end_to_end": {
+        "local": "unobserved",
+        "remote": "unobserved"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "evaluator_observation + analytics_routing",
+      "finding": "Cả hai lưu degree_definition ở understanding, adapter observe thiếu trường này. Cả hai xếp giảm dần 10 nút, scope mặc định của null là VNBusinessEntity. Theo cấu hình, analytics dừng trước truy xuất. Không có bảng xếp hạng để đánh giá.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD037",
+      "paired_class": "both_unobserved",
+      "end_to_end": {
+        "local": "unobserved",
+        "remote": "unobserved"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "evaluator_prose_review",
+      "finding": "Cả hai trả đúng năm 2019 và cùng nguồn. Cụm “Năm 2019” không trùng “năm 2019” trong tập câu được duyệt. Giữ unobserved.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD038",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD039",
+      "paired_class": "both_unobserved",
+      "end_to_end": {
+        "local": "unobserved",
+        "remote": "unobserved"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "evaluator_prose_review",
+      "finding": "Cả hai trả đúng năm 2011 và cùng nguồn. Cụm “Năm 2011” không trùng “năm 2011” trong tập câu được duyệt. Giữ unobserved.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD040",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "temporal"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD041",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD042",
+      "paired_class": "reference_mismatch",
+      "end_to_end": {
+        "local": "unobserved",
+        "remote": "unobserved"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "unobserved",
+          "raw_misses": null,
+          "remaining": null
+        },
+        "remote": {
+          "category": "unobserved",
+          "raw_misses": null,
+          "remaining": null
+        }
+      },
+      "component": "snapshot_mismatch",
+      "finding": "Cùng đối chứng Emotiv như SD001. Dừng trước cả lượt tiền cảnh nên không có phép đo hội thoại."
+    },
+    {
+      "id": "SD043",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD044",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD045",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD046",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "repaired",
+          "raw_misses": [
+            "intent",
+            "hops",
+            "target"
+          ],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD047",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    },
+    {
+      "id": "SD048",
+      "paired_class": "both_pass",
+      "end_to_end": {
+        "local": "pass",
+        "remote": "pass"
+      },
+      "draft_diagnosis": {
+        "local": {
+          "category": "repaired",
+          "raw_misses": [
+            "entities"
+          ],
+          "remaining": []
+        },
+        "remote": {
+          "category": "retained",
+          "raw_misses": [],
+          "remaining": []
+        }
+      },
+      "component": "no_scored_error",
+      "finding": "Cùng phán quyết đạt, đối chiếu các trường và bằng chứng trong mp911_comparison.json.",
+      "text_equal": true,
+      "claim_signature_equal": true,
+      "warnings_equal": true,
+      "readability": "Cùng văn bản, không quan sát khác biệt về diễn đạt."
+    }
+  ],
+  "outside_benchmark": [
+    {
+      "source": "9.10/path",
+      "category": "question_forms + query_planning",
+      "observed": "Câu “có liên hệ gì với nhau qua tối đa 2 bước” có intent path_search nhưng dừng missing_constraints. Câu “Tìm đường đi ...” nhận bounded_path và 2 cạnh.",
+      "offline": "depth_in=2 cho cả hai. connection_question=False cho cả hai, nhưng câu thứ hai có từ “đường” nên vượt điều kiện kiểm tra của planner. Biểu thức loại “tối đa 2 bước” để lại “qua” ở câu thứ nhất.",
+      "limitation": "Không quy lỗi cho reasoning từ hai câu. 8 ca multi_hop development không tái tạo cặp câu tìm đường này."
+    },
+    {
+      "source": "9.10/average",
+      "category": "analytics_routing + JSON_contract + semantic_validation",
+      "observed": "Lượt trước có InterpretationError/ValidationError dù finish_reason=stop. Không lưu raw draft 9.10.",
+      "offline": "Thiếu từ chỉ phạm vi nên _analytics_request trả ([],None). Schema sinh maxItems=0 cho analytics. Probe network_metrics với average_path_length bị too_long, với [] bị Missing network metric. Thêm “của đồ thị” trong probe nhận cả average_path_length và components.",
+      "limitation": "Hai probe giả lập chỉ chứng minh xung đột cho intent này. Không suy đoán chuỗi model trả về. Đối chứng Neo4j 9.10 là 4,7039956822 trên 1.562 nút."
+    },
+    {
+      "source": "9.8/Q10",
+      "category": "QU_validation_unresolved",
+      "observed": "Tra cứu doanh nghiệp Lưu Ly QXTR. ag98_final_quality.json ghi stage_error ở understanding do ValidationError. answer_quality_v2.json cũ ghi entity_not_found với Luna 32768.",
+      "offline": "Neo4j không có tên hoặc bí danh trùng chính xác. Một draft entity_info hợp lệ với tên này được QU chấp nhận.",
+      "limitation": "Không có raw draft lỗi để phân biệt model, schema và refinement. Khác cấu hình và không nằm trong 48 câu. Q10 khác SD010."
+    }
+  ],
+  "emotiv": {
+    "locked_edges": 1,
+    "live_edges": 2,
+    "additional_edge": "edge:c0f4b53170c2bde2499d16f1"
+  },
+  "priority": [
+    "evaluator observability and reference versioning",
+    "target label refinement and wording guards",
+    "analytics scope and schema compatibility",
+    "deterministic rendering and user-facing wording"
+  ]
+}
