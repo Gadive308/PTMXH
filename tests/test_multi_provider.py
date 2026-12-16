@@ -34,6 +34,32 @@ def test_factory(alias):
     assert isinstance(create_model(remote(model_provider=alias)), OpenAICompatibleModel)
 
 
+@pytest.mark.parametrize("change", [
+    None, {}, {"context": 131071}, {"input": 130431}, {"output": 4095}, {"input": True},
+])
+def test_live_limit_profile(network, change):
+    entry = {"id": "local-model", "parameter_count": 4_000_000_000}
+    if change is not None:
+        entry["limit"] = {"context": 131072, "input": 130432, "output": 4096} | change
+    network[0].return_value = response({"data": [entry]})
+    cfg = remote(model_context_length=131072, openai_capability_profile=profile(require_model_limits=True))
+    model = create_model(cfg)
+    assert model.health_check() is (change == {})
+    if change != {}:
+        assert model.failure_reason == "unsupported_context"
+        with pytest.raises(ValueError):
+            model.generate_json("Hi", Number)
+        network[1].assert_not_called()
+
+
+def test_rate_limited_generation_is_not_replayed(network):
+    network[1].return_value.status_code = 429
+    model = create_model(remote())
+    with pytest.raises(ValueError, match="provider_http_error"):
+        model.generate_json("Hi", Number)
+    assert network[1].call_count == 1
+
+
 @pytest.mark.parametrize("count,enforce,threshold,allowed,academic", [
     (4, True, 3, False, True), (9_000_000_000, True, 9_000_000_000, True, True),
     (35_000_000_000, True, 40_000_000_000, True, False), (35_000_000_000, True, 9_000_000_000, False, False),
@@ -263,6 +289,7 @@ def test_launcher_modes(network, local, monkeypatch, tmp_path):
     page.parent.mkdir(parents=True)
     page.touch()
     monkeypatch.setattr(launcher, "ROOT", tmp_path)
+    monkeypatch.setattr(launcher, "URL", "http://127.0.0.1:18010")
     monkeypatch.setenv("MODEL_API_KEY", "test-only")
     monkeypatch.setattr(Settings, "load", lambda: cfg)
     monkeypatch.setattr(launcher, "check_database", Mock())
@@ -273,6 +300,8 @@ def test_launcher_modes(network, local, monkeypatch, tmp_path):
     monkeypatch.setattr(launcher, "get", Mock(return_value={"version": "mock", "models": [{"name": cfg.model_name}]}))
     started = {}
     def launch(name, args, env, state, records):
+        if name == "web":
+            assert args[-2:] == ["--port", "18010"]
         started[name] = env.copy()
         state[name] = {}
         return state[name]

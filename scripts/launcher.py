@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 from urllib.request import urlopen
+from urllib.parse import urlsplit
 import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -192,9 +193,10 @@ def services(mode, state, started):
     env = {**local_environment(), "PYTHONPATH": str(ROOT / "src"), "PYTHONUTF8": "1"}
     if not (ROOT / "frontend/dist/index.html").is_file():
         raise RuntimeError("Missing production frontend. Run Setup.ps1.")
-    if mode == "run" and listening(8000):
+    web_port = urlsplit(URL).port
+    if mode == "run" and listening(web_port):
         if "web" not in state or not owned(state["web"]) or get(URL + "/_launcher").get("instance") != state["web"]["instance"]:
-            raise RuntimeError("Port 8000 is in use by another process. See README.")
+            raise RuntimeError(f"Port {web_port} is in use by another process. See README.")
     password = settings.neo4j_password.get_secret_value()
     auth = (settings.neo4j_user, password) if password else None
     with GraphDatabase.driver(BOLT, auth=auth, connection_timeout=3, connection_acquisition_timeout=5) as driver:
@@ -223,13 +225,13 @@ def services(mode, state, started):
         if settings.model_name not in {m.get("name") for m in get(OLLAMA + "/api/tags")["models"]}:
             raise RuntimeError("Missing configured local model.")
     if mode == "run":
-        if not listening(8000):
+        if not listening(web_port):
             if settings.remote:
                 from vnbizgraph.chatbot.config import API_KEYS
                 env.update({k: os.environ[k] for k in os.environ if k.upper() in API_KEYS})
             env["VNBIZGRAPH_INSTANCE"] = secrets.token_hex(16)
             launch("web", [sys.executable, "-m", "uvicorn", "vnbizgraph.web:app", "--host",
-                           "127.0.0.1", "--port", "8000"], env, state, started)
+                           "127.0.0.1", "--port", str(web_port)], env, state, started)
         record = state["web"]
         def ready():
             if get(URL + "/_launcher").get("instance") != record["instance"]:

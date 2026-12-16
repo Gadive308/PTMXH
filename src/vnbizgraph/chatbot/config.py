@@ -54,6 +54,7 @@ class EndpointProfile(BaseModel):
     advertised_context: int = Field(gt=0)
     verified_context: int = Field(gt=0)
     max_output: int = Field(gt=0)
+    require_model_limits: bool = False
     total_parameters: int | None = Field(default=None, gt=0)
     trust_total_metadata: bool = False
     auth: Literal["bearer", "none"] = "bearer"

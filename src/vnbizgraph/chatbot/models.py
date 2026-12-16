@@ -318,6 +318,20 @@ class OpenAICompatibleModel(ModelAdapter):
         entries = [m for m in models if isinstance(m, dict) and m.get("id") == self.settings.model_name]
         if len(entries) != 1:
             raise ValueError("Configured model is not uniquely available")
+        if self.profile.require_model_limits:
+            limits = entries[0].get("limit")
+            stages = ("understanding", "answer", "auxiliary")
+            required = {
+                "context": self.settings.model_context_length,
+                "input": max(self.settings.budget(stage)[2] for stage in stages),
+                "output": self.profile.max_output,
+            }
+            if not isinstance(limits, dict) or any(
+                type(limits.get(key)) is not int or limits[key] < minimum
+                for key, minimum in required.items()
+            ):
+                self.failure_reason = "unsupported_context"
+                raise ValueError("Endpoint limits missing or below profile requirements")
         for name in ("context_length", "max_context_length"):
             if name in entries[0]:
                 limit = entries[0][name]
