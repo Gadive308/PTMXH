@@ -1,0 +1,267 @@
+{
+  "milestone": "9.15",
+  "date_local": "2026-12-17",
+  "overall": "CONDITIONAL PASS",
+  "verdicts": {
+    "chatbot": "CONDITIONAL PASS",
+    "question_understanding": "CONDITIONAL PASS",
+    "answer_generation": "CONDITIONAL PASS",
+    "multi_hop": "PASS",
+    "graph_explorer": "PASS",
+    "network_analytics": "PASS",
+    "entity_profile": "CONDITIONAL PASS",
+    "frontend": "PASS",
+    "backend": "PASS",
+    "launcher": "PASS",
+    "academic_model_local": "PASS",
+    "independent_generalization": "PENDING"
+  },
+  "integration": {
+    "branch": "integration/v2",
+    "baseline": "c2f57c7e3cb6ac55a396d5b6fb7cffcf3f53e614",
+    "baseline_tag": "backend-v2-answer-generation-final",
+    "source": "origin/feature/frontend",
+    "author": "Trần Tùng",
+    "merge_base": "d1265e0924cd381de787a49902448ef96ec6f67d",
+    "cherry_pick_no_commit": [
+      "f0030391e17d39b9bd8966732f329214653f9f71",
+      "b2dac176c076b93222166b15077c79c15e9cff7b"
+    ],
+    "conflicts": {
+      "requirements.txt": "Keep rapidfuzz 3.14.6 from integration lock and installed venv. python-dotenv already 1.2.4."
+    },
+    "unchanged_chat_contract": true,
+    "unchanged_legacy_paths": 8,
+    "unchanged_legacy_schemas": 36,
+    "current_paths": 10,
+    "current_schemas": 51
+  },
+  "tests": {
+    "focused_profile_api": {
+      "passed": 21,
+      "total": 21
+    },
+    "backend": {
+      "passed": 788,
+      "total": 788,
+      "prior_retained": 784,
+      "new": 4,
+      "skipped": 0,
+      "seconds": 476.54,
+      "multi_provider_suite_included": 72,
+      "warning": "StarletteDeprecationWarning about httpx TestClient"
+    },
+    "historical": {
+      "passed": 29,
+      "total": 29,
+      "snapshot_hashes_verified": 5
+    },
+    "frontend": {
+      "tests": 28,
+      "passed": 28,
+      "files": 6,
+      "typecheck": "PASS",
+      "build": "PASS",
+      "modules": 3307
+    },
+    "pip_check": "PASS",
+    "python_lock_differences": 0,
+    "npm_ls_depth_0": "PASS"
+  },
+  "runtime": {
+    "os": "Windows",
+    "python": "3.14.5",
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "neo4j": "5.26.33",
+    "ollama": "0.40.22",
+    "local_model": "qwen3:4b-instruct",
+    "parameters": 4022468096,
+    "limit": 9000000000,
+    "enforced": true,
+    "local_context": 16384,
+    "remote_context_limit": 131072,
+    "external_model_calls": 0,
+    "remote_scope": "mock only, previous live evidence preserved",
+    "clean_install_tested": false,
+    "web_cycle": [
+      "closed",
+      "ready",
+      "stopped",
+      "ready",
+      "reused",
+      "stopped"
+    ],
+    "existing_neo4j_preserved": true,
+    "existing_ollama_preserved": true,
+    "post_restart_profile": "HSBC",
+    "browser_recovery": "Tim Evans"
+  },
+  "benchmark": {
+    "mode": "reused_9.14",
+    "reruns": 0,
+    "trace": "ag914_trace.json",
+    "unchanged_source_hashes": 27,
+    "tracked_files": 28,
+    "api_original_prefix_sha256": "654aaff4bb95466687bd8c6a1b26ea5d5d5fcd167f6f2b4f0bcc164b57705ef7",
+    "api_change": "two additive GET routes and portrait imports after former end of file",
+    "model_digest_matches": true,
+    "development_cases": 48,
+    "observed": 46,
+    "semantic": 45,
+    "retrieval": 46,
+    "end_to_end": 42,
+    "linking": [
+      43,
+      43
+    ],
+    "direction": [
+      40,
+      40
+    ],
+    "ordered_multi_hop": [
+      8,
+      8
+    ],
+    "temporal": [
+      41,
+      41
+    ],
+    "citations": [
+      60,
+      60
+    ],
+    "invalid_plans_executed": 0,
+    "baseline_median_s": 3.313,
+    "baseline_p95_s": 6.195,
+    "reference_mismatch": [
+      "SD001",
+      "SD042"
+    ],
+    "other_unobserved_e2e": [
+      "SD010",
+      "SD036",
+      "SD037",
+      "SD039"
+    ]
+  },
+  "smoke": {
+    "file": "integration_915_chat.json",
+    "http_200": 12,
+    "answers_with_graph_citations_equal": 12,
+    "verified_citations": [
+      7,
+      7
+    ],
+    "ranking": "deferred_analytics",
+    "ambiguous_alias": "ambiguous_entity",
+    "insufficient_current": "insufficient_temporal_evidence",
+    "followup": "VinES",
+    "count": 3,
+    "unsupported": "unsupported_operation",
+    "reset_only_probe_sessions": true
+  },
+  "snapshot": {
+    "id": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+    "people": 834,
+    "organizations": 1806,
+    "nodes": 2640,
+    "edges": 2731,
+    "relationship_types": 20,
+    "dated_edges": 12,
+    "top_types": {
+      "LISTED_ON": 778,
+      "SUBSIDIARY_OF": 526,
+      "CHAIRPERSON_OF": 330
+    },
+    "directed_simple": 2531,
+    "undirected_simple": 2482,
+    "components": 229,
+    "communities": 260,
+    "largest_component": 1562,
+    "lcc_mean": 4.70399568220575,
+    "max_core": 3,
+    "analytics_and_graph_hashes_equal_before_after_browser": true,
+    "independent_precision": null
+  },
+  "profiles": {
+    "file": "integration_915_entity_profile.json",
+    "samples": 5,
+    "checks_per_sample": 12,
+    "all_checks_passed": true,
+    "rendered_relationships_checked": 325,
+    "paths_verified": 40,
+    "one_hop_edge_limit_verified": true,
+    "overview": {
+      "entity": "HSBC",
+      "status": "success",
+      "words": 172,
+      "cached_on_repeat": true,
+      "verified_attributes": [
+        "rank 126",
+        "in 1",
+        "out 4",
+        "core 1",
+        "community 148",
+        "community size 74"
+      ],
+      "limitation": "No claim-level validation. DIVESTED 2005 edge includes a passage describing a 2017 sale. Branch founding dates may be attributed to parent."
+    }
+  },
+  "browser": {
+    "method": "in-app browser on launcher production build",
+    "viewport": [
+      1280,
+      720
+    ],
+    "observed": [
+      "no search match",
+      "unaccented search",
+      "loading",
+      "resize via keyboard 520 to 496",
+      "filter FOUNDED 15 to 7",
+      "drag node",
+      "double-click edge",
+      "WinMart revision 75510663",
+      "HSBC timeline 2005/2005/2017",
+      "community to VinFast",
+      "evidence revision 75688852",
+      "HSBC (Việt Nam) empty timeline",
+      "offline profile and search errors",
+      "health recheck and recovery",
+      "analytics charts and rank table",
+      "chat copy and inspect revision 69470960"
+    ],
+    "screenshots": [
+      "integration_915_profile.jpg",
+      "integration_915_analytics.jpg",
+      "integration_915_multihop.jpg"
+    ],
+    "external_links_opened": false
+  },
+  "holdout": {
+    "status": "PENDING",
+    "expected": 32,
+    "executed": 0,
+    "manifest": "semantic_v2_manifest.json",
+    "reason": "specification_only_private_author_pending",
+    "independent_lock_supplied": false
+  },
+  "issues": {
+    "P0": [],
+    "P1": [
+      "Default chat ranking deferred to analytics capabilities",
+      "Profile prose lacks claim validation and snapshot dates need source review"
+    ],
+    "P2": [
+      "Crowded labels",
+      "Profile error can keep loading title",
+      "Emotiv reference mismatches and incomplete judgments on development",
+      "Starlette TestClient warning"
+    ],
+    "P3": [
+      "Optional usability review on additional viewports"
+    ]
+  },
+  "release_blockers": []
+}

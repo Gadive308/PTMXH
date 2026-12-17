@@ -60,9 +60,13 @@ Neo4j and Ollama must be available for full chatbot functionality.
 
 | GET | /api/graph/evidence | Relationship evidence |
 
+| GET | /api/graph/portrait | Entity profile (identity, metrics, relationships, multi-hop, community, timeline, data quality) |
+
+| GET | /api/graph/portrait/overview | SLM-generated overview from profile evidence |
 
 
-All eight successful response schemas are defined in OpenAPI.
+
+All ten successful response schemas are defined in OpenAPI.
 
 
 
@@ -312,7 +316,10 @@ Frontend development must not modify the knowledge graph snapshot, chatbot core 
 
 
 
-\## 10. Verification status
+\## 10. Verification status before Entity Profile
+
+For the ten endpoints in 9.15, see [integration acceptance](MILESTONE_9_15_FINAL_ACCEPTANCE.md).
+The counts below describe the earlier eight-endpoint contract.
 
 
 

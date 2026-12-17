@@ -1,0 +1,390 @@
+{
+  "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+  "health": {
+    "status": "ready",
+    "neo4j": true,
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct",
+    "model_available": true,
+    "enforce_parameter_limit": true,
+    "max_model_parameters": 9000000000,
+    "parameter_count": 4022468096,
+    "parameter_count_verified": true,
+    "parameter_policy_passed": true,
+    "academic_compliant": true,
+    "configured_context_length": 16384,
+    "advertised_context": null,
+    "verified_endpoint_context": null,
+    "effective_context_length": 16384,
+    "capabilities_verified": true,
+    "failure_reason": null,
+    "ollama_model_available": true,
+    "display_model": "qwen3:4b-instruct",
+    "model_size_verified": true,
+    "api_version": "1.0.0"
+  },
+  "analytics_equal": true,
+  "openapi_equal": true,
+  "cases": [
+    {
+      "id": "wp:en:39701244",
+      "name": "Phạm Nhật Vượng",
+      "kind": "Person",
+      "identity_status": "article_resolved",
+      "pages": 2,
+      "metrics": {
+        "degree": 15,
+        "in_degree": 0,
+        "out_degree": 15,
+        "pagerank": 0.00017705940535072147,
+        "pagerank_rank": 2422,
+        "pagerank_percentile": 0.0,
+        "degree_percentile": 98.22,
+        "same_type_pagerank_percentile": 0.0,
+        "community_pagerank_percentile": 0.0,
+        "community": 148,
+        "core_number": 3,
+        "local_core_number": 3,
+        "cross_community": 0,
+        "neighborhood_diversity": 4
+      },
+      "community_size": 74,
+      "groups": 4,
+      "total": 15,
+      "displayed": 15,
+      "hops": [
+        10,
+        30,
+        360
+      ],
+      "sample_paths": 8,
+      "timeline": 0,
+      "data_quality": {
+        "relationship_count": 15,
+        "relationships_with_evidence": 15,
+        "relationships_without_evidence": 0,
+        "relationships_with_event_year": 0,
+        "by_review_status": {
+          "accepted_rule_unreviewed": 15
+        },
+        "missing_identity_fields": [],
+        "limitations": [
+          "multihop_sampled",
+          "extended_centrality_not_computed",
+          "review_status_rule_based"
+        ]
+      },
+      "evidence_checked": "edge:1ad1530ebe04dc2170458640",
+      "checks": {
+        "identity": true,
+        "snapshot": true,
+        "groups": true,
+        "relationships": true,
+        "truncation": true,
+        "metrics": true,
+        "community": true,
+        "quality": true,
+        "timeline": true,
+        "hops": true,
+        "paths": true,
+        "evidence": true
+      }
+    },
+    {
+      "id": "wp:vi:79580",
+      "name": "Sở Giao dịch Chứng khoán Hà Nội",
+      "kind": "Organization",
+      "identity_status": "article_resolved",
+      "pages": 1,
+      "metrics": {
+        "degree": 430,
+        "in_degree": 430,
+        "out_degree": 0,
+        "pagerank": 0.06829229921623635,
+        "pagerank_rank": 1,
+        "pagerank_percentile": 99.96,
+        "degree_percentile": 99.96,
+        "same_type_pagerank_percentile": 99.94,
+        "community_pagerank_percentile": 99.75,
+        "community": 254,
+        "core_number": 2,
+        "local_core_number": 1,
+        "cross_community": 27,
+        "neighborhood_diversity": 3
+      },
+      "community_size": 405,
+      "groups": 3,
+      "total": 430,
+      "displayed": 200,
+      "hops": [
+        430,
+        46,
+        498
+      ],
+      "sample_paths": 8,
+      "timeline": 0,
+      "data_quality": {
+        "relationship_count": 430,
+        "relationships_with_evidence": 430,
+        "relationships_without_evidence": 0,
+        "relationships_with_event_year": 0,
+        "by_review_status": {
+          "accepted_rule_unreviewed": 430
+        },
+        "missing_identity_fields": [
+          "merged_ids"
+        ],
+        "limitations": [
+          "relationship_list_truncated",
+          "multihop_sampled",
+          "extended_centrality_not_computed",
+          "review_status_rule_based"
+        ]
+      },
+      "evidence_checked": "edge:003801af1b1b25474e1ede04",
+      "checks": {
+        "identity": true,
+        "snapshot": true,
+        "groups": true,
+        "relationships": true,
+        "truncation": true,
+        "metrics": true,
+        "community": true,
+        "quality": true,
+        "timeline": true,
+        "hops": true,
+        "paths": true,
+        "evidence": true
+      }
+    },
+    {
+      "id": "wp:en:375019",
+      "name": "Vietnam Airlines",
+      "kind": "Organization",
+      "identity_status": "article_resolved",
+      "pages": 2,
+      "metrics": {
+        "degree": 104,
+        "in_degree": 68,
+        "out_degree": 36,
+        "pagerank": 0.01734812158400758,
+        "pagerank_rank": 3,
+        "pagerank_percentile": 99.89,
+        "degree_percentile": 99.89,
+        "same_type_pagerank_percentile": 99.83,
+        "community_pagerank_percentile": 98.99,
+        "community": 124,
+        "core_number": 2,
+        "local_core_number": 2,
+        "cross_community": 0,
+        "neighborhood_diversity": 6
+      },
+      "community_size": 99,
+      "groups": 9,
+      "total": 104,
+      "displayed": 104,
+      "hops": [
+        78,
+        10,
+        768
+      ],
+      "sample_paths": 8,
+      "timeline": 0,
+      "data_quality": {
+        "relationship_count": 104,
+        "relationships_with_evidence": 104,
+        "relationships_without_evidence": 0,
+        "relationships_with_event_year": 0,
+        "by_review_status": {
+          "accepted_rule_unreviewed": 104
+        },
+        "missing_identity_fields": [
+          "merged_ids"
+        ],
+        "limitations": [
+          "multihop_sampled",
+          "extended_centrality_not_computed",
+          "review_status_rule_based"
+        ]
+      },
+      "evidence_checked": "edge:00482a97c83d16a5f234d22a",
+      "checks": {
+        "identity": true,
+        "snapshot": true,
+        "groups": true,
+        "relationships": true,
+        "truncation": true,
+        "metrics": true,
+        "community": true,
+        "quality": true,
+        "timeline": true,
+        "hops": true,
+        "paths": true,
+        "evidence": true
+      }
+    },
+    {
+      "id": "mention:b3db4bec8ac16264932c1a96",
+      "name": "Tran Kinh Doanh",
+      "kind": "Person",
+      "identity_status": "context_qualified",
+      "pages": 0,
+      "metrics": {
+        "degree": 1,
+        "in_degree": 1,
+        "out_degree": 0,
+        "pagerank": 0.0011129793460642667,
+        "pagerank_rank": 103,
+        "pagerank_percentile": 96.1,
+        "degree_percentile": 0.0,
+        "same_type_pagerank_percentile": 99.76,
+        "community_pagerank_percentile": 85.42,
+        "community": 92,
+        "core_number": 1,
+        "local_core_number": 1,
+        "cross_community": 0,
+        "neighborhood_diversity": 1
+      },
+      "community_size": 48,
+      "groups": 1,
+      "total": 1,
+      "displayed": 1,
+      "hops": [
+        1,
+        11,
+        356
+      ],
+      "sample_paths": 8,
+      "timeline": 1,
+      "data_quality": {
+        "relationship_count": 1,
+        "relationships_with_evidence": 1,
+        "relationships_without_evidence": 0,
+        "relationships_with_event_year": 1,
+        "by_review_status": {
+          "accepted_rule_unreviewed": 1
+        },
+        "missing_identity_fields": [
+          "merged_ids"
+        ],
+        "limitations": [
+          "multihop_sampled",
+          "extended_centrality_not_computed",
+          "review_status_rule_based"
+        ]
+      },
+      "evidence_checked": "edge:a433623d71c6b658617d0333",
+      "checks": {
+        "identity": true,
+        "snapshot": true,
+        "groups": true,
+        "relationships": true,
+        "truncation": true,
+        "metrics": true,
+        "community": true,
+        "quality": true,
+        "timeline": true,
+        "hops": true,
+        "paths": true,
+        "evidence": true
+      }
+    },
+    {
+      "id": "wp:en:322572",
+      "name": "HSBC",
+      "kind": "Organization",
+      "identity_status": "article_resolved",
+      "pages": 2,
+      "metrics": {
+        "degree": 5,
+        "in_degree": 1,
+        "out_degree": 4,
+        "pagerank": 0.000914222181799962,
+        "pagerank_rank": 126,
+        "pagerank_percentile": 95.23,
+        "degree_percentile": 87.2,
+        "same_type_pagerank_percentile": 93.13,
+        "community_pagerank_percentile": 85.14,
+        "community": 148,
+        "core_number": 1,
+        "local_core_number": 1,
+        "cross_community": 0,
+        "neighborhood_diversity": 4
+      },
+      "community_size": 74,
+      "groups": 4,
+      "total": 5,
+      "displayed": 5,
+      "hops": [
+        2,
+        12,
+        6
+      ],
+      "sample_paths": 8,
+      "timeline": 3,
+      "data_quality": {
+        "relationship_count": 5,
+        "relationships_with_evidence": 5,
+        "relationships_without_evidence": 0,
+        "relationships_with_event_year": 3,
+        "by_review_status": {
+          "accepted_rule_unreviewed": 5
+        },
+        "missing_identity_fields": [
+          "merged_ids"
+        ],
+        "limitations": [
+          "multihop_sampled",
+          "extended_centrality_not_computed",
+          "review_status_rule_based"
+        ]
+      },
+      "evidence_checked": "edge:1036a9e59dd4a57ee89c9685",
+      "checks": {
+        "identity": true,
+        "snapshot": true,
+        "groups": true,
+        "relationships": true,
+        "truncation": true,
+        "metrics": true,
+        "community": true,
+        "quality": true,
+        "timeline": true,
+        "hops": true,
+        "paths": true,
+        "evidence": true
+      }
+    }
+  ],
+  "errors_checked": {
+    "unknown": 404,
+    "invalid_hops": 422,
+    "invalid_limit": 422
+  },
+  "limited_one_hop": true,
+  "before": {
+    "nodes": {
+      "count": 2640,
+      "sha256": "bea851e109aac61e3af3784546a1a4c2beecebabb2e3041b6927ccb0ca5e0101"
+    },
+    "edges": {
+      "count": 2731,
+      "sha256": "a4b19101bc4227f7937a341358ccf6325be608fd8e2e36d5a2d47c0d070b4599"
+    },
+    "network_analysis.json": "3a9604870367390f26ffcf669a40634d5f903df766c80f82d3093bf10e468f90",
+    "node_metrics.json": "eb7ffa5e2234978569db6e99d770005e65177157f3c0bd2ef471c50e722e36c5"
+  },
+  "after": {
+    "nodes": {
+      "count": 2640,
+      "sha256": "bea851e109aac61e3af3784546a1a4c2beecebabb2e3041b6927ccb0ca5e0101"
+    },
+    "edges": {
+      "count": 2731,
+      "sha256": "a4b19101bc4227f7937a341358ccf6325be608fd8e2e36d5a2d47c0d070b4599"
+    },
+    "network_analysis.json": "3a9604870367390f26ffcf669a40634d5f903df766c80f82d3093bf10e468f90",
+    "node_metrics.json": "eb7ffa5e2234978569db6e99d770005e65177157f3c0bd2ef471c50e722e36c5"
+  },
+  "unchanged": true
+}

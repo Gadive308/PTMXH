@@ -17,7 +17,7 @@ export function ExplorerSidebar({ onNavigate }: { onNavigate?: () => void } = {}
       searching={explorer.searching}
       error={explorer.searchError}
       onSelect={(id) => {
-        void explorer.openEntity(id)
+        void explorer.openEntity(id).then(() => explorer.selectNode(id))
         onNavigate?.()
       }}
     />

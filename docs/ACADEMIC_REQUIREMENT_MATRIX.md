@@ -1,0 +1,32 @@
+# Đối chiếu yêu cầu kỹ thuật · 9.15
+
+Căn cứ [yêu cầu đã ghi nhận](REQUIREMENTS.md), [phương pháp](METHODS.md) và [nghiệm thu 9.15](MILESTONE_9_15_FINAL_ACCEPTANCE.md). Phạm vi là đồ thị doanh nhân, doanh nghiệp và tổ chức Việt Nam, ứng dụng hỏi đáp GraphRAG. Đây là bảng truy vết triển khai, không quy đổi điểm. Đường dẫn mã Python trong bảng tính từ `src/vnbizgraph/`. “Đạt” giới hạn ở phép kiểm tra đã ghi.
+
+## Yêu cầu của bài tập
+
+| Mục | Triển khai và bằng chứng | Cách kiểm tra | Kết luận | Giới hạn |
+|---|---|---|---|---|
+| A1 · Thu thập và chọn văn bản | Wikipedia tiếng Việt và tiếng Anh, lọc phạm vi, lưu revision và xuất nguồn qua `collect.py`, `entities.py`, `storage.py` | Kiểm hash dữ liệu đã đóng băng, kiểm ID nguồn và URL bản sửa đổi trong Explorer và [đối chiếu 9.14](../results/ag914_grounding.json) | Đạt | Không thu thập lại, độ phủ phụ thuộc bài và phiên bản đã có |
+| A2 · Nhận diện thực thể | `entities.py`, `mentions.py`, `structured_mentions.py`, `text_nlp.py` dùng liên kết, alias, ngữ cảnh và luật xác định kiểu | Rà phương pháp, đọc số theo nhãn từ Neo4j, đối chiếu hồ sơ với ID thật | Có điều kiện | Mô hình dựa trên luật. Không có bằng chứng về NER huấn luyện hay F1 độc lập. Không coi entity linking của chatbot là độ chính xác NER |
+| A3 · Trích xuất quan hệ | `extract.py`, `text_nlp.py`, `tables.py`, `events.py`, `listings.py` nhận dạng quan hệ theo mẫu, hai đầu và nguồn | Truy vấn loại cạnh, kiểm nhóm và chiều trên năm hồ sơ, kiểm timeline và nguồn | Có điều kiện | Luật trích xuất có thể bỏ sót hoặc gán sai. Chỉ 12 cạnh có trường event_year trên snapshot hiện tại |
+| A4 · Phương pháp đánh giá chất lượng | `evaluate.py`, `audit.py`, [METHODS](METHODS.md), [precision](../results/precision.json) | Rà tách phát triển, lấy mẫu seed 20261110, bổ sung nhóm hiếm riêng, kiểm hai đầu, loại, chiều, thuộc tính và khoảng Wilson | Đạt về phương pháp | Kết quả lưu có 0 nhãn người, precision null. Kiểm nhất quán dữ liệu không xác nhận đúng ngoài đời |
+| B1 · Mạng thế giới nhỏ và đường đi | `analysis.py`, `network_metrics.py`, [network_analysis](../results/network_analysis.json) | So API, biểu đồ với artifact. LCC 1.562 nút, trung bình 4,704 bước, đường kính 13. Mười mẫu đối chiếu hoán đổi cạnh bảo toàn bậc, trung bình 3,613 bước, γ 2,6404, λ 1,3021, σ 2,0278 | Đạt | Phân tích small-world chỉ trên LCC của phép chiếu vô hướng đơn, 59,2% số nút. Trung bình 4,6835 của các cặp có đường là đại lượng khác |
+| B2 · Xếp hạng | PageRank chạy trên 2.531 cạnh có hướng đơn. `network_metrics.py`, [node_metrics](../results/node_metrics.json) | So hạng, PageRank với bảng Analytics và hồ sơ. Sở Giao dịch Chứng khoán Hà Nội hạng 1, khoảng 0,0682923 | Đạt | Quan hệ đa nghĩa. Xếp hạng không đo quyền lực kinh tế. Phân biệt cạnh song song với số láng giềng |
+| B3 · Cộng đồng và lõi | Louvain, core toàn cục và cục bộ trong `network_metrics.py` và trang Analytics | So projection 2.482 cạnh, 260 cộng đồng, modularity 0,9128, core tối đa 3. Đối chiếu thành viên trung tâm, kích thước và liên kết ngoài của năm hồ sơ | Đạt | 229 thành phần liên thông khác với 260 cộng đồng. Không diễn giải cộng đồng thành nhóm sở hữu |
+| C1 · SLM tối đa 9B tham số tổng | `chatbot/config.py`, `chatbot/models.py`, `api.py`, [health đã đo](../results/integration_915_entity_profile.json) | Đọc metadata và health trên Ollama. qwen3:4b-instruct có 4.022.468.096 tham số, giới hạn 9.000.000.000 đang bật, context 16.384 | Đạt với model local | Khả năng dùng remote 131.072 token không xác nhận tổng tham số của model remote |
+| C2 · Knowledge Graph và GraphRAG | `database.py`, `chatbot/cypher.py`, `chatbot/evidence.py`, `chatbot/orchestrator.py` và `chatbot/answers.py` | Đối chiếu hash snapshot, truy xuất qua Neo4j, liên kết claim với cạnh và revision. [Kiểm chứng Neo4j](../results/neo4j_verification.json) và kiểm tra chỉ đọc 9.15 | Đạt | Snapshot tổng hợp nhiều thời điểm. Không chạy import lại |
+| C3 · Chatbot nhiều bước và trực quan hóa | `chatbot/service.py`, `chatbot/graph_view.py`, `frontend/src/features/chat/`, `frontend/src/components/GraphCanvas.tsx` | Kiểm API, trình duyệt, thứ tự hai bước, nguồn và phản hồi khi thiếu dữ kiện. 9.14 giữ 8/8 kế hoạch nhiều bước và 42/48 đầu cuối trên development | Có điều kiện | Hai đối chứng Emotiv lệch và bốn ca thiếu phán quyết. Holdout độc lập chưa bàn giao |
+| C3 · Phân tích, kết quả định lượng và khả năng sử dụng | `frontend/src/features/analytics/`, Explorer và bảng hồ sơ. Ví dụ HSBC có năm quan hệ với hai láng giềng, ba bản ghi năm | Trình duyệt thật, kiểm biểu đồ và bộ lọc, kiểm nguồn, so API và artifact bằng [script](../scripts/verify_integration_915.py) | Có điều kiện | Có thể chồng nhãn. Chưa có khảo sát người dùng hoặc thẩm định độc lập về thẩm mỹ. Hai bản ghi mua cổ phần và thoái vốn cùng năm cần xem nguồn trước khi diễn giải |
+
+## Bằng chứng hỗ trợ và phần kỹ thuật bổ sung
+
+| Hạng mục | Bằng chứng | Kiểm tra | Kết luận | Giới hạn |
+|---|---|---|---|---|
+| Chuẩn hóa, làm giàu | `identity.py`, `entities.py`, nguồn, alias và identity_status | Tìm không dấu, so ID neo, cả trường hợp không có trang riêng | Có điều kiện | Node từ nhắc tên có thể thiếu bài gốc, chưa kiểm định hợp nhất độc lập |
+| Graph Explorer và Entity Profile | `portrait.py`, `frontend/src/features/explorer/` | [Hồ sơ](../results/integration_915_entity_profile.json), thử điều hướng và mở chứng cứ | Có điều kiện | Giới hạn số cạnh và đường. Tổng quan SLM không qua validator từng claim của chatbot |
+| Tái lập trên Windows | `requirements.lock.txt`, `frontend/package-lock.json`, `scripts/launcher.py`, XML và bundle cục bộ | Rà dependency, build, dùng lại dịch vụ và khởi động lại web | Đạt trên máy nghiệm thu | Chưa thử cài mới trên máy sạch |
+| Nhiều provider và kiểm tra hồi quy | `tests/test_multi_provider.py`, [9.11](MILESTONE_9_11_MODEL_COMPARISON.md) | Local và mô phỏng trong suite. Giữ nguyên số liệu live trước đây | Đạt trong phạm vi | Không gọi API model ngoài trong 9.15 |
+
+## Mục tiêu dữ liệu cũ, theo dõi riêng
+
+Snapshot `e9f449833b83…` có **2.640 nút** (834 người và 1.806 tổ chức), **2.731 cạnh**, **20 loại quan hệ**. Đạt mốc 2.000 nút và 10 loại. Thiếu 2.269 cạnh so với 5.000. Precision độc lập trên 90% **chưa xác minh**. Các số 2.662/2.754 trong `results/metrics.json` thuộc kết quả trước hiệu chỉnh, không dùng làm số liệu cho bản đang chạy. Không tính Social Listening, bài trình bày hay báo cáo học thuật vào nghiệm thu.

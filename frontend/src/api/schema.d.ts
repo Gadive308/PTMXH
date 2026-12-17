@@ -140,6 +140,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/graph/portrait": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Graph Portrait */
+        get: operations["graph_portrait_api_graph_portrait_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/graph/portrait/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Graph Portrait Overview */
+        get: operations["graph_portrait_overview_api_graph_portrait_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -696,6 +730,30 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** NodePortraitResponse */
+        NodePortraitResponse: {
+            /** Schema Version */
+            schema_version: number;
+            /** Snapshot */
+            snapshot: string;
+            /** Generated At */
+            generated_at: string;
+            identity: components["schemas"]["PortraitIdentity"];
+            metrics: components["schemas"]["PortraitMetrics"];
+            community: components["schemas"]["PortraitCommunity"];
+            /** Relationships */
+            relationships: components["schemas"]["PortraitRelationship"][];
+            /** Relationship Groups */
+            relationship_groups: components["schemas"]["PortraitGroup"][];
+            /** Relationship Total */
+            relationship_total: number;
+            /** Relationships Truncated */
+            relationships_truncated: boolean;
+            multihop: components["schemas"]["PortraitMultihop"];
+            /** Timeline */
+            timeline: components["schemas"]["PortraitTimelineEvent"][];
+            data_quality: components["schemas"]["PortraitDataQuality"];
+        };
         /** NodeRecord */
         NodeRecord: {
             /** Id */
@@ -744,6 +802,221 @@ export interface components {
             nodes: string[];
             /** Relationships */
             relationships: string[];
+        };
+        /** PortraitCommunity */
+        PortraitCommunity: {
+            /** Id */
+            id: number | null;
+            /** Size */
+            size: number | null;
+            /** Internal Edges */
+            internal_edges: number | null;
+            /** Max Local Core */
+            max_local_core: number | null;
+            /** Central Nodes */
+            central_nodes: components["schemas"]["PortraitEntity"][];
+            /** Cross Community Connections */
+            cross_community_connections: number;
+        };
+        /** PortraitDataQuality */
+        PortraitDataQuality: {
+            /** Relationship Count */
+            relationship_count: number;
+            /** Relationships With Evidence */
+            relationships_with_evidence: number;
+            /** Relationships Without Evidence */
+            relationships_without_evidence: number;
+            /** Relationships With Event Year */
+            relationships_with_event_year: number;
+            /** By Review Status */
+            by_review_status: {
+                [key: string]: number;
+            };
+            /** Missing Identity Fields */
+            missing_identity_fields: string[];
+            /** Limitations */
+            limitations: string[];
+        };
+        /** PortraitEntity */
+        PortraitEntity: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Labels */
+            labels: string[];
+        };
+        /** PortraitGroup */
+        PortraitGroup: {
+            /** Type */
+            type: string;
+            /** Direction */
+            direction: string;
+            /** Count */
+            count: number;
+        };
+        /** PortraitHop */
+        PortraitHop: {
+            /** Hop */
+            hop: number;
+            /** Distinct Nodes */
+            distinct_nodes: number;
+        };
+        /** PortraitIdentity */
+        PortraitIdentity: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Labels */
+            labels: string[];
+            /** Entity Type */
+            entity_type: string;
+            /** Aliases */
+            aliases: string[];
+            /** Pages */
+            pages: components["schemas"]["PortraitPage"][];
+            /** Identity Status */
+            identity_status: string | null;
+            /** Identity Method */
+            identity_method: string | null;
+            /** In Vietnam Scope */
+            in_vietnam_scope: boolean | null;
+            /** Merged Ids */
+            merged_ids: string[];
+            /** Snapshot */
+            snapshot: string | null;
+        };
+        /** PortraitMetrics */
+        PortraitMetrics: {
+            /** Degree */
+            degree: number;
+            /** In Degree */
+            in_degree: number;
+            /** Out Degree */
+            out_degree: number;
+            /** Pagerank */
+            pagerank: number | null;
+            /** Pagerank Rank */
+            pagerank_rank: number | null;
+            /** Pagerank Percentile */
+            pagerank_percentile: number | null;
+            /** Degree Percentile */
+            degree_percentile: number | null;
+            /** Same Type Pagerank Percentile */
+            same_type_pagerank_percentile: number | null;
+            /** Community Pagerank Percentile */
+            community_pagerank_percentile: number | null;
+            /** Community */
+            community: number | null;
+            /** Core Number */
+            core_number: number | null;
+            /** Local Core Number */
+            local_core_number: number | null;
+            /** Cross Community */
+            cross_community: number;
+            /** Neighborhood Diversity */
+            neighborhood_diversity: number;
+        };
+        /** PortraitMultihop */
+        PortraitMultihop: {
+            /** Hop Distribution */
+            hop_distribution: components["schemas"]["PortraitHop"][];
+            /** Paths */
+            paths: components["schemas"]["PortraitPath"][];
+        };
+        /** PortraitOverviewResponse */
+        PortraitOverviewResponse: {
+            /** Schema Version */
+            schema_version: number;
+            /** Entity Id */
+            entity_id: string;
+            /** Status */
+            status: string;
+            /** Overview */
+            overview: string;
+            /** Model */
+            model: string;
+            /** Generated At */
+            generated_at: string;
+            /** Cached */
+            cached: boolean;
+            /** Limitations */
+            limitations: string[];
+        };
+        /** PortraitPage */
+        PortraitPage: {
+            /** Language */
+            language: string;
+            /** Page Id */
+            page_id?: number | null;
+            /** Title */
+            title?: string | null;
+            /** Url */
+            url?: string | null;
+            /** Revision Id */
+            revision_id?: number | null;
+            /** Revision Url */
+            revision_url?: string | null;
+        };
+        /** PortraitPath */
+        PortraitPath: {
+            /** Hop */
+            hop: number;
+            target: components["schemas"]["PortraitEntity"];
+            /** Intermediates */
+            intermediates: components["schemas"]["PortraitEntity"][];
+            /** Edges */
+            edges: components["schemas"]["PortraitPathEdge"][];
+        };
+        /** PortraitPathEdge */
+        PortraitPathEdge: {
+            /** Id */
+            id: string;
+            /** Type */
+            type: string;
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+        };
+        /** PortraitRelationship */
+        PortraitRelationship: {
+            /** Id */
+            id: string;
+            /** Type */
+            type: string;
+            /** Direction */
+            direction: string;
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+            neighbor: components["schemas"]["PortraitEntity"];
+            /** Event Year */
+            event_year: string | null;
+            /** Temporal Status */
+            temporal_status: string[];
+            /** Review Status */
+            review_status: string | null;
+            /** Evidence Count */
+            evidence_count: number;
+        };
+        /** PortraitTimelineEvent */
+        PortraitTimelineEvent: {
+            /** Relationship Id */
+            relationship_id: string;
+            /** Event Year */
+            event_year: string;
+            /** Type */
+            type: string;
+            /** Direction */
+            direction: string;
+            neighbor: components["schemas"]["PortraitEntity"];
+            /** Review Status */
+            review_status: string | null;
+            /** Temporal Status */
+            temporal_status: string[];
         };
         /** Provenance */
         Provenance: {
@@ -1139,6 +1412,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GraphEvidenceResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    graph_portrait_api_graph_portrait_get: {
+        parameters: {
+            query: {
+                entity_id: string;
+                relationship_limit?: number;
+                hops?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NodePortraitResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    graph_portrait_overview_api_graph_portrait_overview_get: {
+        parameters: {
+            query: {
+                entity_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortraitOverviewResponse"];
                 };
             };
             /** @description Validation Error */

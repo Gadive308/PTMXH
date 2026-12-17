@@ -1,0 +1,217 @@
+[
+  {
+    "case": "incoming",
+    "question": "Ai giữ chức CFO tại FPT Shop?",
+    "resolved": "Ai giữ chức CFO tại FPT Shop?",
+    "text": "Phạm Hoàng Duy Nam giữ chức giám đốc tài chính của FPT Shop (tại thời điểm nguồn ghi nhận) [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+    "status": "success",
+    "method": "deterministic",
+    "citations": [
+      {
+        "marker": 1,
+        "edge": "edge:f45aa1911f64797698b0045a",
+        "evidence": "ev:edb45fe9615d2e7e90adc1f5",
+        "verified": true
+      }
+    ],
+    "same_citations": true,
+    "paths": 1,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "identity",
+    "question": "Cho biết thông tin về VinES.",
+    "resolved": "Cho biết thông tin về VinES.",
+    "text": "VinES là một tổ chức trong đồ thị. Tên khác được ghi nhận gồm Công ty Cổ phần giải pháp năng lượng VinES (MST: 0109727530).",
+    "status": "success",
+    "method": "deterministic",
+    "citations": [],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "followup",
+    "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+    "resolved": "VinES đã sáp nhập vào doanh nghiệp nào?",
+    "text": "VinES sáp nhập vào VinFast năm 2023 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+    "status": "success",
+    "method": "deterministic",
+    "citations": [
+      {
+        "marker": 1,
+        "edge": "edge:0fc9add8f5f72bf5352df765",
+        "evidence": "ev:0a70a1998df72077f4eec066",
+        "verified": true
+      }
+    ],
+    "same_citations": true,
+    "paths": 1,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "outgoing_year",
+    "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+    "resolved": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+    "text": "VinES sáp nhập vào VinFast năm 2023 [1].\nPhạm vi thời gian được hỏi: năm 2023.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+    "status": "success",
+    "method": "deterministic",
+    "citations": [
+      {
+        "marker": 1,
+        "edge": "edge:0fc9add8f5f72bf5352df765",
+        "evidence": "ev:0a70a1998df72077f4eec066",
+        "verified": true
+      }
+    ],
+    "same_citations": true,
+    "paths": 1,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "multi",
+    "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+    "resolved": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+    "text": "Công ty mẹ của Công ty Điện Lực Củ Chi là Tổng công ty Điện lực Thành phố Hồ Chí Minh [1]. Công ty mẹ của Tổng công ty Điện lực Thành phố Hồ Chí Minh là Tập đoàn Điện lực Việt Nam [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+    "status": "success",
+    "method": "deterministic",
+    "citations": [
+      {
+        "marker": 1,
+        "edge": "edge:7abd7d04382c0c02a89339aa",
+        "evidence": "ev:350ea15baafd0da0644b08c8",
+        "verified": true
+      },
+      {
+        "marker": 2,
+        "edge": "edge:eebd24a02f0cb28d23ddeea7",
+        "evidence": "ev:23eea445ecb279f56d353346",
+        "verified": true
+      }
+    ],
+    "same_citations": true,
+    "paths": 1,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "count",
+    "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+    "resolved": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+    "text": "Đồ thị ghi nhận 3 người khác nhau là thành viên hội đồng quản trị của Tập đoàn Novaland.",
+    "status": "success",
+    "method": "deterministic",
+    "citations": [],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 0,
+    "count": 3,
+    "unit": "source"
+  },
+  {
+    "case": "current",
+    "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+    "resolved": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+    "text": "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [2].",
+    "status": "insufficient_temporal_evidence",
+    "method": "deterministic",
+    "citations": [
+      {
+        "marker": 1,
+        "edge": "edge:6225cc1f5ddb86a903050dcb",
+        "evidence": "ev:062cb2c93921ad9405db2d78",
+        "verified": true
+      },
+      {
+        "marker": 2,
+        "edge": "edge:53e4ea790460ed9dd278df4e",
+        "evidence": "ev:647500f7726b21731c2a8bbd",
+        "verified": true
+      }
+    ],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 2,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "ranking",
+    "question": "Xếp 5 tổ chức trong đồ thị theo PageRank giảm dần.",
+    "resolved": "Xếp 5 tổ chức trong đồ thị theo PageRank giảm dần.",
+    "text": "Chức năng phân tích mạng được yêu cầu hiện chưa khả dụng.",
+    "status": "deferred_analytics",
+    "method": "deterministic",
+    "citations": [],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "alias",
+    "question": "Cho biết thông tin về Hãng hàng không Quốc gia Việt Nam.",
+    "resolved": "Cho biết thông tin về Hãng hàng không Quốc gia Việt Nam.",
+    "text": "Có nhiều thực thể trùng tên. Bạn muốn hỏi về thực thể nào? Các tên phù hợp gồm Vietnam Airlines, Tổng công ty Hàng không Việt Nam.",
+    "status": "ambiguous_entity",
+    "method": "deterministic",
+    "citations": [],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "unclear",
+    "question": "Ai quản lý VinFast?",
+    "resolved": "Ai quản lý VinFast?",
+    "text": "Bạn muốn hỏi về CEO hay chủ tịch HĐQT?",
+    "status": "missing_constraints",
+    "method": "deterministic",
+    "citations": [],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "unsupported",
+    "question": "Hãy viết một bài thơ về mùa thu.",
+    "resolved": "Hãy viết một bài thơ về mùa thu.",
+    "text": "Câu hỏi nằm ngoài các thao tác tra cứu mà hệ thống hỗ trợ.",
+    "status": "unsupported_operation",
+    "method": "deterministic",
+    "citations": [],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  },
+  {
+    "case": "missing",
+    "question": "Ai là CEO của doanh nghiệp QZX Semantic Test 987654?",
+    "resolved": "Ai là CEO của doanh nghiệp QZX Semantic Test 987654?",
+    "text": "Chưa tìm thấy thực thể phù hợp trong đồ thị. Bạn có thể cung cấp tên đầy đủ hoặc tên khác không?",
+    "status": "entity_not_found",
+    "method": "deterministic",
+    "citations": [],
+    "same_citations": true,
+    "paths": 0,
+    "uncertain": 0,
+    "count": null,
+    "unit": null
+  }
+]

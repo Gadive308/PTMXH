@@ -833,3 +833,9 @@ Một lượt development Qwen 4B 16K giữ 45/48 ngữ nghĩa, 46/48 truy xuấ
 **CONDITIONAL PASS.** Dịch vụ dựng trực tiếp câu đơn và đường có kiểu từ chứng cứ, giữ lựa chọn cách diễn đạt bằng model cho đường mở đủ điều kiện. Đã kiểm tra chiều, thời gian, nguồn, gộp bước chung và giới hạn hiển thị. Backend live 784/784 gồm đủ 765 ca cũ, evaluator lịch sử 29/29, frontend 28/28, typecheck và build đạt.
 
 Một lượt development Qwen 4B 16K giữ 45/48 ngữ nghĩa, 46/48 truy xuất, 42/48 đầu cuối, 60/60 trích dẫn, không chạy kế hoạch sai. Trung vị 7,703 → 3,313 giây, P95 13,554 → 6,195 giây, tổng số gọi model 87 → 49. Hai đối chứng Emotiv vẫn lệch. Chưa đo holdout, chưa chấm mù ngôn ngữ. Dừng ở [nghiệm thu 9.14](MILESTONE_9_14_ACCEPTANCE.md) cùng [hiệu năng](../results/ag914_performance.json), [chứng cứ](../results/ag914_grounding.json) và [chất lượng](../results/ag914_quality_comparison.json). Bước tiếp theo là tích hợp Entity Profile hiện có của đồng đội rồi nghiệm thu hệ thống. Chưa tiến hành tích hợp.
+
+## 17/12/2026 · Milestone 9.15 · Entity Profile và nghiệm thu hệ thống
+
+**CONDITIONAL PASS.** Tích hợp chọn lọc f003039 và b2dac17 của Trần Tùng trên nền c2f57c7. Giữ lock rapidfuzz 3.14.6 và toàn bộ hợp đồng chat. Backend 788/788, lịch sử 29/29, frontend 28/28, typecheck và build đạt. Năm hồ sơ khớp Neo4j và analytics, 40 đường minh họa đúng, 7/7 nguồn qua API chat. Đã thử trình duyệt và dừng, khởi động lại web riêng. Hash dữ liệu không đổi.
+
+Dùng lại development 9.14 theo đối chiếu mã và runtime. Holdout 32 câu **PENDING**. Xếp hạng trong chat mặc định chưa bật và cần kiểm tra nguồn khi đọc tổng quan AI. Xem [nghiệm thu](MILESTONE_9_15_FINAL_ACCEPTANCE.md), [ma trận yêu cầu](ACADEMIC_REQUIREMENT_MATRIX.md) và [kết quả](../results/integration_915_system.json). Dừng ở mốc tích hợp cục bộ, chưa phát hành.

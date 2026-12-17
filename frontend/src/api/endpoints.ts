@@ -8,6 +8,8 @@ import type {
   HealthResponse,
   NeighborsResponse,
   NodeAnalyticsResponse,
+  NodePortraitResponse,
+  PortraitOverviewResponse,
   ResetResponse,
   SessionRequest,
 } from './types'
@@ -74,4 +76,29 @@ export function getEvidence(
 ): Promise<GraphEvidenceResponse> {
   const params = new URLSearchParams({ relationship_id: relationshipId, limit: String(limit) })
   return request<GraphEvidenceResponse>(`/api/graph/evidence?${params}`, { signal })
+}
+
+export function getPortrait(
+  entityId: string,
+  opts: { relationshipLimit?: number; hops?: number } = {},
+  signal?: AbortSignal,
+): Promise<NodePortraitResponse> {
+  const params = new URLSearchParams({ entity_id: entityId })
+  if (opts.relationshipLimit) params.set('relationship_limit', String(opts.relationshipLimit))
+  if (opts.hops) params.set('hops', String(opts.hops))
+  return request<NodePortraitResponse>(`/api/graph/portrait?${params}`, {
+    timeoutMs: 30000,
+    signal,
+  })
+}
+
+export function getPortraitOverview(
+  entityId: string,
+  signal?: AbortSignal,
+): Promise<PortraitOverviewResponse> {
+  const params = new URLSearchParams({ entity_id: entityId })
+  return request<PortraitOverviewResponse>(`/api/graph/portrait/overview?${params}`, {
+    timeoutMs: 180000,
+    signal,
+  })
 }

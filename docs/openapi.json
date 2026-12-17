@@ -322,6 +322,112 @@
           }
         }
       }
+    },
+    "/api/graph/portrait": {
+      "get": {
+        "summary": "Graph Portrait",
+        "operationId": "graph_portrait_api_graph_portrait_get",
+        "parameters": [
+          {
+            "name": "entity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "title": "Entity Id"
+            }
+          },
+          {
+            "name": "relationship_limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 200,
+              "title": "Relationship Limit"
+            }
+          },
+          {
+            "name": "hops",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 4,
+              "minimum": 1,
+              "default": 3,
+              "title": "Hops"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodePortraitResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/graph/portrait/overview": {
+      "get": {
+        "summary": "Graph Portrait Overview",
+        "operationId": "graph_portrait_overview_api_graph_portrait_overview_get",
+        "parameters": [
+          {
+            "name": "entity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "title": "Entity Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortraitOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1857,6 +1963,83 @@
         ],
         "title": "NodeMetric"
       },
+      "NodePortraitResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version"
+          },
+          "snapshot": {
+            "type": "string",
+            "title": "Snapshot"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "identity": {
+            "$ref": "#/components/schemas/PortraitIdentity"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/PortraitMetrics"
+          },
+          "community": {
+            "$ref": "#/components/schemas/PortraitCommunity"
+          },
+          "relationships": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitRelationship"
+            },
+            "type": "array",
+            "title": "Relationships"
+          },
+          "relationship_groups": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitGroup"
+            },
+            "type": "array",
+            "title": "Relationship Groups"
+          },
+          "relationship_total": {
+            "type": "integer",
+            "title": "Relationship Total"
+          },
+          "relationships_truncated": {
+            "type": "boolean",
+            "title": "Relationships Truncated"
+          },
+          "multihop": {
+            "$ref": "#/components/schemas/PortraitMultihop"
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitTimelineEvent"
+            },
+            "type": "array",
+            "title": "Timeline"
+          },
+          "data_quality": {
+            "$ref": "#/components/schemas/PortraitDataQuality"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_version",
+          "snapshot",
+          "generated_at",
+          "identity",
+          "metrics",
+          "community",
+          "relationships",
+          "relationship_groups",
+          "relationship_total",
+          "relationships_truncated",
+          "multihop",
+          "timeline",
+          "data_quality"
+        ],
+        "title": "NodePortraitResponse"
+      },
       "NodeRecord": {
         "properties": {
           "id": {
@@ -1998,6 +2181,768 @@
           "relationships"
         ],
         "title": "PathIds"
+      },
+      "PortraitCommunity": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "internal_edges": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Internal Edges"
+          },
+          "max_local_core": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Local Core"
+          },
+          "central_nodes": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitEntity"
+            },
+            "type": "array",
+            "title": "Central Nodes"
+          },
+          "cross_community_connections": {
+            "type": "integer",
+            "title": "Cross Community Connections"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "size",
+          "internal_edges",
+          "max_local_core",
+          "central_nodes",
+          "cross_community_connections"
+        ],
+        "title": "PortraitCommunity"
+      },
+      "PortraitDataQuality": {
+        "properties": {
+          "relationship_count": {
+            "type": "integer",
+            "title": "Relationship Count"
+          },
+          "relationships_with_evidence": {
+            "type": "integer",
+            "title": "Relationships With Evidence"
+          },
+          "relationships_without_evidence": {
+            "type": "integer",
+            "title": "Relationships Without Evidence"
+          },
+          "relationships_with_event_year": {
+            "type": "integer",
+            "title": "Relationships With Event Year"
+          },
+          "by_review_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Review Status"
+          },
+          "missing_identity_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Identity Fields"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relationship_count",
+          "relationships_with_evidence",
+          "relationships_without_evidence",
+          "relationships_with_event_year",
+          "by_review_status",
+          "missing_identity_fields",
+          "limitations"
+        ],
+        "title": "PortraitDataQuality"
+      },
+      "PortraitEntity": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "labels"
+        ],
+        "title": "PortraitEntity"
+      },
+      "PortraitGroup": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Direction"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "direction",
+          "count"
+        ],
+        "title": "PortraitGroup"
+      },
+      "PortraitHop": {
+        "properties": {
+          "hop": {
+            "type": "integer",
+            "title": "Hop"
+          },
+          "distinct_nodes": {
+            "type": "integer",
+            "title": "Distinct Nodes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hop",
+          "distinct_nodes"
+        ],
+        "title": "PortraitHop"
+      },
+      "PortraitIdentity": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "entity_type": {
+            "type": "string",
+            "title": "Entity Type"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitPage"
+            },
+            "type": "array",
+            "title": "Pages"
+          },
+          "identity_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identity Status"
+          },
+          "identity_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identity Method"
+          },
+          "in_vietnam_scope": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Vietnam Scope"
+          },
+          "merged_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Merged Ids"
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "labels",
+          "entity_type",
+          "aliases",
+          "pages",
+          "identity_status",
+          "identity_method",
+          "in_vietnam_scope",
+          "merged_ids",
+          "snapshot"
+        ],
+        "title": "PortraitIdentity"
+      },
+      "PortraitMetrics": {
+        "properties": {
+          "degree": {
+            "type": "integer",
+            "title": "Degree"
+          },
+          "in_degree": {
+            "type": "integer",
+            "title": "In Degree"
+          },
+          "out_degree": {
+            "type": "integer",
+            "title": "Out Degree"
+          },
+          "pagerank": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagerank"
+          },
+          "pagerank_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagerank Rank"
+          },
+          "pagerank_percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagerank Percentile"
+          },
+          "degree_percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degree Percentile"
+          },
+          "same_type_pagerank_percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Same Type Pagerank Percentile"
+          },
+          "community_pagerank_percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Community Pagerank Percentile"
+          },
+          "community": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Community"
+          },
+          "core_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Core Number"
+          },
+          "local_core_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Core Number"
+          },
+          "cross_community": {
+            "type": "integer",
+            "title": "Cross Community"
+          },
+          "neighborhood_diversity": {
+            "type": "integer",
+            "title": "Neighborhood Diversity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "degree",
+          "in_degree",
+          "out_degree",
+          "pagerank",
+          "pagerank_rank",
+          "pagerank_percentile",
+          "degree_percentile",
+          "same_type_pagerank_percentile",
+          "community_pagerank_percentile",
+          "community",
+          "core_number",
+          "local_core_number",
+          "cross_community",
+          "neighborhood_diversity"
+        ],
+        "title": "PortraitMetrics"
+      },
+      "PortraitMultihop": {
+        "properties": {
+          "hop_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitHop"
+            },
+            "type": "array",
+            "title": "Hop Distribution"
+          },
+          "paths": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitPath"
+            },
+            "type": "array",
+            "title": "Paths"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hop_distribution",
+          "paths"
+        ],
+        "title": "PortraitMultihop"
+      },
+      "PortraitOverviewResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version"
+          },
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "overview": {
+            "type": "string",
+            "title": "Overview"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "cached": {
+            "type": "boolean",
+            "title": "Cached"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_version",
+          "entity_id",
+          "status",
+          "overview",
+          "model",
+          "generated_at",
+          "cached",
+          "limitations"
+        ],
+        "title": "PortraitOverviewResponse"
+      },
+      "PortraitPage": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "revision_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Id"
+          },
+          "revision_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "language"
+        ],
+        "title": "PortraitPage"
+      },
+      "PortraitPath": {
+        "properties": {
+          "hop": {
+            "type": "integer",
+            "title": "Hop"
+          },
+          "target": {
+            "$ref": "#/components/schemas/PortraitEntity"
+          },
+          "intermediates": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitEntity"
+            },
+            "type": "array",
+            "title": "Intermediates"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/PortraitPathEdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hop",
+          "target",
+          "intermediates",
+          "edges"
+        ],
+        "title": "PortraitPath"
+      },
+      "PortraitPathEdge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "source",
+          "target"
+        ],
+        "title": "PortraitPathEdge"
+      },
+      "PortraitRelationship": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Direction"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "neighbor": {
+            "$ref": "#/components/schemas/PortraitEntity"
+          },
+          "event_year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Year"
+          },
+          "temporal_status": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Temporal Status"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Status"
+          },
+          "evidence_count": {
+            "type": "integer",
+            "title": "Evidence Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "direction",
+          "source",
+          "target",
+          "neighbor",
+          "event_year",
+          "temporal_status",
+          "review_status",
+          "evidence_count"
+        ],
+        "title": "PortraitRelationship"
+      },
+      "PortraitTimelineEvent": {
+        "properties": {
+          "relationship_id": {
+            "type": "string",
+            "title": "Relationship Id"
+          },
+          "event_year": {
+            "type": "string",
+            "title": "Event Year"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Direction"
+          },
+          "neighbor": {
+            "$ref": "#/components/schemas/PortraitEntity"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Status"
+          },
+          "temporal_status": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Temporal Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relationship_id",
+          "event_year",
+          "type",
+          "direction",
+          "neighbor",
+          "review_status",
+          "temporal_status"
+        ],
+        "title": "PortraitTimelineEvent"
       },
       "Provenance": {
         "properties": {
