@@ -59,10 +59,20 @@ def _ranking(request, summary, rows, metric):
     selected = rows[:request.limit]
     order = "giảm dần" if descending else "tăng dần"
     label = {"pagerank": "PageRank có hướng", "degree": "số láng giềng phân biệt", "k_core": "k-core"}[metric]
-    lines = [f"Top {len(selected)} nút theo {label} ({order})"]
+    population = {"Person": "cá nhân", "Organization": "tổ chức"}.get(request.expected_label, "nút")
+    lines = [f"Top {len(selected)} {population} theo {label} ({order})"]
     for index, node in enumerate(selected, 1):
         value = _num(node[key], 8) if metric == "pagerank" else str(node[key])
         lines.append(f"{index}. {node['name']} — {value}")
+    lines.append({
+        "pagerank": "PageRank đo mức độ trung tâm dựa trên các liên kết trỏ đến mỗi nút và điểm của các "
+                    "nút trỏ đến nó. Điểm này không xác nhận quyền lực, tài sản hay ảnh hưởng kinh doanh.",
+        "degree": "Mỗi láng giềng chỉ được tính một lần, bất kể chiều và số quan hệ giữa hai nút. "
+                  "Chỉ số này khác tổng bậc vào và bậc ra.",
+        "k_core": "Chỉ số k là mức lõi cao nhất mà nút thuộc về. Mỗi nút trong lõi có ít nhất k láng giềng trong lõi.",
+    }[metric])
+    if request.expected_label in ("Person", "Organization"):
+        lines.append("Điểm được tính trên toàn mạng trước khi lọc loại thực thể.")
     return _text_answer(summary, "\n".join(lines), [n["id"] for n in selected])
 
 
@@ -99,14 +109,16 @@ def _global(intent, summary, nodes, metric):
         top = sorted(communities, key=lambda c: c["size"], reverse=True)[:3]
         sizes = ", ".join(f"#{c['community']} ({c['size']} nút)" for c in top)
         text = (f"Mạng có {len(communities)} cộng đồng Louvain (modularity {_num(sm['modularity'])}). "
-                f"Các cộng đồng lớn nhất gồm {sizes}.")
+                f"Các cộng đồng lớn nhất gồm {sizes}. Đây là các nhóm nút được xác định theo cấu trúc "
+                "liên kết trên mạng vô hướng.")
     elif intent == "network_core" and metric == "k_core":
         names = {n["id"]: n["name"] for n in nodes if n["core_number"] == sm["max_core"]}
         core_ids = sm["max_core_nodes"]
         if not names or set(core_ids) != set(names) or len(core_ids) != len(names):
             return _deferred()
         text = (f"Lõi k-core cao nhất có bậc {sm['max_core']} gồm {len(core_ids)} nút. "
-                + ", ".join(names[i] for i in core_ids) + ".")
+                + ", ".join(names[i] for i in core_ids) + ". "
+                + f"Mỗi nút có ít nhất {sm['max_core']} láng giềng trong lõi này.")
         return _text_answer(summary, text, core_ids)
     elif intent != "network_metrics":
         return _deferred()
@@ -118,18 +130,22 @@ def _global(intent, summary, nodes, metric):
                 f"Hệ số phân cụm {_num(sw['observed_clustering'])} so với {_num(sw['random_mean_clustering'])} "
                 f"(gamma {_num(sw['gamma'], 2)}). Độ dài đường đi trung bình "
                 f"{_num(sw['observed_average_path_length'])} so với {_num(sw['random_mean_path_length'])} "
-                f"(sigma {_num(sw['sigma'], 2)}).")
+                f"(sigma {_num(sw['sigma'], 2)}). Cần xem cả mức phân cụm và độ dài đường đi khi so sánh.")
     elif metric == "average_path_length":
         text = (f"Trong thành phần liên thông lớn nhất ({sm['largest_component_size']} nút), "
-                f"đường đi ngắn nhất trung bình dài {_num(sm['average_shortest_path_lcc'])} bước.")
+                f"đường đi ngắn nhất trung bình dài {_num(sm['average_shortest_path_lcc'])} bước. "
+                "Mỗi bước nối hai nút kề nhau, không xét chiều. Giá trị trung bình chỉ tính các cặp nút trong thành phần này.")
     elif metric == "diameter":
         text = (f"Đường kính của thành phần liên thông lớn nhất ({sm['largest_component_size']} nút) "
-                f"là {_num(sm['diameter_lcc'])} bước.")
+                f"là {_num(sm['diameter_lcc'])} bước. Đây là khoảng cách ngắn nhất giữa hai nút xa nhau "
+                "nhất trong thành phần này, không xét chiều.")
     elif metric == "clustering":
-        text = f"Hệ số phân cụm trung bình của mạng vô hướng đơn là {_num(sm['average_clustering'])}."
+        text = (f"Hệ số phân cụm trung bình của mạng vô hướng đơn là {_num(sm['average_clustering'])}. "
+                "Chỉ số này mô tả mức độ kết nối giữa các láng giềng của mỗi nút.")
     elif metric == "components":
         text = (f"Mạng vô hướng có {sm['components']} thành phần liên thông. "
-                f"Thành phần lớn nhất có {sm['largest_component_size']} nút.")
+                f"Thành phần lớn nhất có {sm['largest_component_size']} nút. "
+                "Hai nút thuộc hai thành phần khác nhau không có đường đi nối chúng trong đồ thị này.")
     else:
         return _deferred()
     return _text_answer(summary, text)

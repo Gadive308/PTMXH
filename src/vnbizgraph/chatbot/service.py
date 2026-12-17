@@ -43,7 +43,8 @@ class ChatbotService:
             history = self.memory.recent(session_id, limit=self.memory.max_turns)
             resolved = self.resolver.resolve(question, history[-2:])
             memory = related_history(history, resolved, self.core.schema.relationship_types) if resolved.bindings else ()
-            result = self.core.answer(resolved.text, resolution=resolved, token_budget=token_budget, memory=memory)
+            result = self.core.answer(resolved.text, resolution=resolved, token_budget=token_budget,
+                                      memory=memory, prefer_deterministic=True)
             response = ChatResponse(question, resolved.text, result.answer, self.serializer.project(result))
             self.memory.append(session_id, capture_turn(result))
             return response

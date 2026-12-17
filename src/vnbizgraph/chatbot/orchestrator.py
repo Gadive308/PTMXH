@@ -81,7 +81,9 @@ class GraphRAGOrchestrator:
         self.context_manager = BoundedContextManager(settings, tokenizer=tokenizer)
 
     def answer(self, question: str, *, token_budget: int | None = None, reserved_output_tokens: int | None = None,
-               memory: str | tuple[str, ...] = "", resolution: ResolvedQuestion | None = None) -> GraphRAGResult:
+               memory: str | tuple[str, ...] = "", resolution: ResolvedQuestion | None = None,
+               prefer_deterministic: bool = False) -> GraphRAGResult:
+        """Direct callers retain constrained model realization. Chat uses the adaptive policy."""
         result = self.run(question, token_budget=token_budget, reserved_output_tokens=reserved_output_tokens,
                           memory=memory, system_instructions=INSTRUCTIONS, resolution=resolution)
         if (self.settings.snapshot_analytics_answers and result.status == "deferred_analytics"
@@ -90,7 +92,10 @@ class GraphRAGOrchestrator:
             from .analytics import answer_analytics
             result.answer = answer_analytics(result.plan.request)
         else:
-            result.answer = HybridAnswerGenerator(self.understanding.model).generate(result)
+            result.answer = HybridAnswerGenerator(self.understanding.model, prefer_deterministic=prefer_deterministic).generate(result)
+        if result.answer.method == "fallback":
+            semantic_trace.record("answer_fallback", reason=result.answer.validation,
+                                  calls=result.answer.answer_model_calls)
         return result
 
     def run(self, question: str, *, token_budget: int | None = None, reserved_output_tokens: int | None = None,

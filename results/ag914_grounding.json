@@ -1,0 +1,1465 @@
+{
+  "version": "9.14",
+  "population": 48,
+  "observed": 46,
+  "exceptions": [
+    {
+      "id": "SD001",
+      "error": "Reference mismatch: SD001",
+      "locked_paths": 1,
+      "live_paths": 2
+    },
+    {
+      "id": "SD042",
+      "error": "Reference mismatch: SD042",
+      "locked_paths": 1,
+      "live_paths": 2
+    }
+  ],
+  "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "source_verified": true,
+  "baseline": {
+    "context": 16384,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 41,
+      "incorrect_or_incomplete": 4,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "end_to_end": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 33,
+        "fail": 10,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5456
+        }
+      },
+      "answer": {
+        "calls": 38,
+        "input_tokens": {
+          "observed": 38,
+          "total": 38562
+        },
+        "output_tokens": {
+          "observed": 38,
+          "total": 1664
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 358.96925589983584,
+      "median": 7.702566799998749
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    }
+  },
+  "candidate": {
+    "context": 16384,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 41,
+      "incorrect_or_incomplete": 4,
+      "expected_unsupported": 1
+    },
+    "fields": {
+      "intent": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "relations": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "ordered_plan": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "direction": {
+        "unobserved": 2,
+        "pass": 40,
+        "not_applicable": 6
+      },
+      "entity_linking": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "aggregation": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "ranking": {
+        "unobserved": 3,
+        "not_applicable": 44,
+        "pass": 1
+      },
+      "temporal": {
+        "unobserved": 2,
+        "pass": 41,
+        "not_applicable": 5
+      },
+      "retrieval_exact": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "grounded_answer": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "clarification": {
+        "unobserved": 2,
+        "not_applicable": 44,
+        "pass": 2
+      },
+      "invalid_plan": {
+        "unobserved": 2,
+        "pass": 46
+      },
+      "unsupported_claims": {
+        "unobserved": 5,
+        "pass": 43
+      },
+      "end_to_end": {
+        "unobserved": 6,
+        "pass": 42
+      },
+      "exact": {
+        "unobserved": 3,
+        "pass": 45
+      },
+      "mentions": {
+        "unobserved": 2,
+        "pass": 43,
+        "not_applicable": 3
+      },
+      "raw_mentions": {
+        "unobserved": 2,
+        "pass": 33,
+        "fail": 10,
+        "not_applicable": 3
+      }
+    },
+    "tokens": {
+      "understanding": {
+        "calls": 49,
+        "input_tokens": {
+          "observed": 49,
+          "total": 23319
+        },
+        "output_tokens": {
+          "observed": 49,
+          "total": 5366
+        }
+      },
+      "answer": {
+        "calls": 0,
+        "input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "output_tokens": {
+          "observed": 0,
+          "total": null
+        }
+      }
+    },
+    "latency_seconds": {
+      "observed": 46,
+      "missing": 2,
+      "total": 162.9207854999995,
+      "median": 3.3127247999998417
+    },
+    "coverage": {
+      "json_objects": 49,
+      "draft_requests": 49,
+      "validated_final": 46,
+      "extra_http_requests": 0
+    }
+  },
+  "comparable": {
+    "intent": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "relations": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ordered_plan": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "direction": {
+      "n": 40,
+      "before": 40,
+      "after": 40,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "entity_linking": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "aggregation": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "ranking": {
+      "n": 1,
+      "before": 1,
+      "after": 1,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "temporal": {
+      "n": 41,
+      "before": 41,
+      "after": 41,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "retrieval_exact": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "grounded_answer": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "clarification": {
+      "n": 2,
+      "before": 2,
+      "after": 2,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "invalid_plan": {
+      "n": 46,
+      "before": 46,
+      "after": 46,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "unsupported_claims": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "end_to_end": {
+      "n": 42,
+      "before": 42,
+      "after": 42,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "exact": {
+      "n": 45,
+      "before": 45,
+      "after": 45,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "mentions": {
+      "n": 43,
+      "before": 43,
+      "after": 43,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    },
+    "raw_mentions": {
+      "n": 43,
+      "before": 33,
+      "after": 33,
+      "lost": [],
+      "gained": [],
+      "no_longer_observed": []
+    }
+  },
+  "multi_hop": {
+    "pass": 8
+  },
+  "backend": {
+    "tests": 784,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0,
+    "missing_prior": 0,
+    "new": 19
+  },
+  "historical": {
+    "tests": 29,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0
+  },
+  "totals": {
+    "claims": 64,
+    "citations": 60,
+    "verified": 60,
+    "warnings": 42,
+    "paths": 52,
+    "rendered": 52,
+    "uncertain": 2,
+    "unsupported_flags": 0,
+    "text_changed": 18,
+    "counts": 4
+  },
+  "discrepancies": {},
+  "cases": [
+    {
+      "id": "SD002",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD003",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD004",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD005",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD006",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD007",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD008",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD009",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD010",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [
+        "independent prose review: Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận."
+      ],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD011",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD012",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD013",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD014",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD015",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD016",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD017",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD018",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD019",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD020",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD021",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD022",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD023",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD024",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD025",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD026",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD027",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD028",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD029",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD030",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD031",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true,
+        "numeric": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD032",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true,
+        "numeric": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD033",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true,
+        "numeric": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD034",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true,
+        "numeric": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD035",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "deferred_analytics",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD036",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "deferred_analytics",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD037",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [
+        "independent prose review: Phạm vi thời gian được hỏi: Năm 2019."
+      ],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD038",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD039",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [
+        "independent prose review: Phạm vi thời gian được hỏi: Năm 2011."
+      ],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD040",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "insufficient_temporal_evidence",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD041",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD043",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD044",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD045",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "missing_constraints",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD046",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "missing_constraints",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD047",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "unsupported_operation",
+      "method": "deterministic",
+      "validation": "deterministic"
+    },
+    {
+      "id": "SD048",
+      "checks": {
+        "unique": true,
+        "warnings_once": true,
+        "claims_visible": true,
+        "bound": true,
+        "source_direction_marker_year": true,
+        "same_facts": true,
+        "same_sources": true,
+        "same_coverage": true,
+        "same_warnings": true,
+        "same_paths": true,
+        "same_observed": true,
+        "same_decision": true,
+        "no_unsupported_flag": true
+      },
+      "review": [],
+      "status": "entity_not_found",
+      "method": "deterministic",
+      "validation": "deterministic"
+    }
+  ]
+}

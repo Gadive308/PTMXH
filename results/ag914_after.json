@@ -1,0 +1,618 @@
+{
+  "before": [
+    {
+      "name": "qwen3:4b-instruct",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "context_length": 16384,
+      "size": 5417384015,
+      "size_vram": 4295250410
+    }
+  ],
+  "after": [
+    {
+      "name": "qwen3:4b-instruct",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "context_length": 16384,
+      "size": 5417384015,
+      "size_vram": 4295250410
+    }
+  ],
+  "rows": [
+    {
+      "key": "single",
+      "question": "Giám đốc tài chính của FPT Shop là ai?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Phạm Hoàng Duy Nam giữ chức giám đốc tài chính của FPT Shop (tại thời điểm nguồn ghi nhận) [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 2868.0914000142366,
+          "input": 468,
+          "output": 89,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 2849.3086,
+          "load_ms": 10.9448,
+          "prompt_eval_ms": 372.454,
+          "eval_ms": 2460.457
+        }
+      ],
+      "ms": {
+        "context_json": 0.17209997167810798,
+        "evidence": 3.936400025850162,
+        "total": 3364.314300008118,
+        "understanding": 2931.5051999874413,
+        "linking": 0.9135000000242144,
+        "planning": 0.44910001452080905,
+        "compilation": 0.1858999894466251,
+        "retrieval": 2.531800011638552,
+        "context": 423.68000000715256,
+        "answer": 0.4850999976042658,
+        "render_validate": 0.4850999976042658,
+        "trace_plan_off": 0.0001719998545013368,
+        "trace_plan_on": 0.013663999852724373
+      },
+      "signature": "2917cd5cdc364362960c167ac8f7d752d374e1c9546154d40ff7efc9aefcf385",
+      "paths": [
+        0
+      ],
+      "markers": [
+        "ev:edb45fe9615d2e7e90adc1f5"
+      ]
+    },
+    {
+      "key": "list",
+      "question": "Những ai sáng lập Elite Model Management?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "John Casablancas sáng lập Elite Model Management [1]. Alain Kittler sáng lập Elite Model Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 3205.2836999937426,
+          "input": 496,
+          "output": 92,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 3200.2529,
+          "load_ms": 6.6142,
+          "prompt_eval_ms": 547.71,
+          "eval_ms": 2638.837
+        }
+      ],
+      "ms": {
+        "context_json": 0.36440000985749066,
+        "evidence": 4.35890001244843,
+        "total": 3323.9013999991585,
+        "understanding": 3252.991099987412,
+        "linking": 1.554100017528981,
+        "planning": 1.4700000174343586,
+        "compilation": 0.20490001770667732,
+        "retrieval": 3.3853999921120703,
+        "context": 59.13539999164641,
+        "answer": 0.42240001494064927,
+        "render_validate": 0.42240001494064927,
+        "trace_plan_off": 0.00013800017768517137,
+        "trace_plan_on": 0.027908999763894826
+      },
+      "signature": "9b9d65f5e03cd15f4ed003e5719c3db60642459966bf8adbfe40e275764ff92b",
+      "paths": [
+        0,
+        1
+      ],
+      "markers": [
+        "ev:0d68539e271e8478b7f7ec61",
+        "ev:349c019e8fb9f0ec08711efc"
+      ]
+    },
+    {
+      "key": "chain",
+      "question": "Ai sáng lập công ty mẹ của Bách Hóa Xanh?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1].\n  Tran Le Quan sáng lập Tập đoàn Thế Giới Di Động [2].\n  Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\n  Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\n  Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\n  Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 3119.7401999961585,
+          "input": 507,
+          "output": 98,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 3114.886,
+          "load_ms": 6.7603,
+          "prompt_eval_ms": 319.546,
+          "eval_ms": 2781.478
+        }
+      ],
+      "ms": {
+        "context_json": 0.8112000359687954,
+        "evidence": 5.507800000486895,
+        "total": 3304.0474000154063,
+        "understanding": 3161.002400011057,
+        "linking": 1.5857999969739467,
+        "planning": 3.2008999842219055,
+        "compilation": 0.25419998564757407,
+        "retrieval": 4.6107000089250505,
+        "context": 126.5539999876637,
+        "answer": 0.9788000024855137,
+        "render_validate": 0.9788000024855137,
+        "trace_plan_off": 0.00021000014385208488,
+        "trace_plan_on": 0.040049999952316284
+      },
+      "signature": "dceea19d5ed2b2cfc48163a04d18899d4e3c90d2457f510b0ec0ed66b4f1a14b",
+      "paths": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "markers": [
+        "ev:4e7204d356b79a15ea4946e5",
+        "ev:104cc2a5dcf1103e25c5d037",
+        "ev:77903e7a7409cd7fe853a7bc",
+        "ev:c0f157575a5b65becc08aa89",
+        "ev:31f6ba65c219fa445ee06d2e",
+        "ev:2bfcd820006cb78448b0ce83"
+      ]
+    },
+    {
+      "key": "path",
+      "question": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "text": "Đường đi qua Elite Model Management.\nAlain Kittler sáng lập Elite Model Management [1]. Elite Model Management là công ty mẹ của The Society Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 3634.0614999935497,
+          "input": 446,
+          "output": 129,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 3629.4865,
+          "load_ms": 7.0711,
+          "prompt_eval_ms": 219.275,
+          "eval_ms": 3396.004
+        },
+        {
+          "stage": "ag",
+          "http_ms": 1462.6585000078194,
+          "input": 1055,
+          "output": 48,
+          "choices": [
+            2,
+            3
+          ],
+          "total_ms": 1439.5652,
+          "load_ms": 8.2882,
+          "prompt_eval_ms": 25.935,
+          "eval_ms": 1339.346
+        }
+      ],
+      "ms": {
+        "context_json": 0.2300999767612666,
+        "evidence": 2.3390999995172024,
+        "ag_adapter": 1462.910300004296,
+        "total": 5308.200300001772,
+        "understanding": 3663.0558999895584,
+        "linking": 1.1906999861821532,
+        "planning": 0.301199994282797,
+        "compilation": 0.1176999940071255,
+        "retrieval": 5.841800011694431,
+        "context": 171.76319999271072,
+        "answer": 1463.1882999965455,
+        "render_validate": 0.27799999224953353,
+        "trace_plan_off": 8.000002708286047e-05,
+        "trace_plan_on": 0.009959000162780285
+      },
+      "signature": "edc6a75478c6c8bcc9c918318a6c7f1eb9354a06dc19ce073100c2428babdbe3",
+      "paths": [
+        0
+      ],
+      "markers": [
+        "ev:349c019e8fb9f0ec08711efc",
+        "ev:5534970e3f4d0a48d505ed34"
+      ]
+    },
+    {
+      "key": "count",
+      "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Đồ thị ghi nhận 3 người khác nhau là thành viên hội đồng quản trị của Tập đoàn Novaland.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 3713.249899999937,
+          "input": 475,
+          "output": 123,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 3708.8629,
+          "load_ms": 15.3617,
+          "prompt_eval_ms": 302.116,
+          "eval_ms": 3333.043
+        }
+      ],
+      "ms": {
+        "context_json": 0.05589995998889208,
+        "evidence": 0.03920000744983554,
+        "total": 3965.0707000109833,
+        "understanding": 3841.598500002874,
+        "linking": 0.6991999980527908,
+        "planning": 0.5877999938093126,
+        "compilation": 0.16229998436756432,
+        "retrieval": 2.5473000132478774,
+        "context": 119.24599998746999,
+        "answer": 0.034900003811344504,
+        "render_validate": 0.034900003811344504,
+        "trace_plan_off": 7.700000423938036e-05,
+        "trace_plan_on": 0.010710000060498714
+      },
+      "signature": "c1e117d2defd63678ea5d138f49fdcd1a5c9ce5caea424ea93a6a4db1e18e7f1",
+      "paths": [],
+      "markers": []
+    },
+    {
+      "key": "count",
+      "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Đồ thị ghi nhận 3 người khác nhau là thành viên hội đồng quản trị của Tập đoàn Novaland.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 3308.976700005587,
+          "input": 475,
+          "output": 125,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 3295.4506,
+          "load_ms": 5.9101,
+          "prompt_eval_ms": 36.467,
+          "eval_ms": 3248.073
+        }
+      ],
+      "ms": {
+        "context_json": 0.05450003664009273,
+        "evidence": 0.03969998215325177,
+        "total": 3794.253900006879,
+        "understanding": 3391.496399999596,
+        "linking": 0.8630000229459256,
+        "planning": 0.16880000475794077,
+        "compilation": 0.11739999172277749,
+        "retrieval": 224.6080000186339,
+        "context": 176.77039999398403,
+        "answer": 0.035200006095692515,
+        "render_validate": 0.035200006095692515,
+        "trace_plan_off": 7.199996616691351e-05,
+        "trace_plan_on": 0.012197000032756478
+      },
+      "signature": "c1e117d2defd63678ea5d138f49fdcd1a5c9ce5caea424ea93a6a4db1e18e7f1",
+      "paths": [],
+      "markers": []
+    },
+    {
+      "key": "path",
+      "question": "Tìm đường đi giữa Alain Kittler và The Society Management trong tối đa 2 bước?",
+      "status": "success",
+      "method": "model",
+      "validation": "validated",
+      "text": "Đường đi qua Elite Model Management.\nAlain Kittler sáng lập Elite Model Management [1]. Elite Model Management là công ty mẹ của The Society Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 3468.7702000082936,
+          "input": 446,
+          "output": 129,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 3450.1333,
+          "load_ms": 8.5561,
+          "prompt_eval_ms": 240.338,
+          "eval_ms": 3190.554
+        },
+        {
+          "stage": "ag",
+          "http_ms": 1385.3980999847408,
+          "input": 1055,
+          "output": 48,
+          "choices": [
+            2,
+            3
+          ],
+          "total_ms": 1370.4088,
+          "load_ms": 12.9926,
+          "prompt_eval_ms": 26.744,
+          "eval_ms": 1274.45
+        }
+      ],
+      "ms": {
+        "context_json": 0.18079997971653938,
+        "evidence": 4.654500022297725,
+        "ag_adapter": 1385.6076000083704,
+        "total": 5037.2148000169545,
+        "understanding": 3532.7194999845233,
+        "linking": 1.2069999938830733,
+        "planning": 0.22419999004341662,
+        "compilation": 0.19550000433810055,
+        "retrieval": 4.0521999762859195,
+        "context": 107.99249997944571,
+        "answer": 1385.8709000051022,
+        "render_validate": 0.2632999967318028,
+        "trace_plan_off": 7.800001185387373e-05,
+        "trace_plan_on": 0.01035499997669831
+      },
+      "signature": "edc6a75478c6c8bcc9c918318a6c7f1eb9354a06dc19ce073100c2428babdbe3",
+      "paths": [
+        0
+      ],
+      "markers": [
+        "ev:349c019e8fb9f0ec08711efc",
+        "ev:5534970e3f4d0a48d505ed34"
+      ]
+    },
+    {
+      "key": "chain",
+      "question": "Ai sáng lập công ty mẹ của Bách Hóa Xanh?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1].\n  Tran Le Quan sáng lập Tập đoàn Thế Giới Di Động [2].\n  Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\n  Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\n  Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\n  Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 3504.5249999966472,
+          "input": 507,
+          "output": 115,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 3486.6046,
+          "load_ms": 14.0364,
+          "prompt_eval_ms": 511.858,
+          "eval_ms": 2899.563
+        }
+      ],
+      "ms": {
+        "context_json": 0.5780999490525573,
+        "evidence": 3.1519000185653567,
+        "total": 3718.3826999971643,
+        "understanding": 3602.0750000025146,
+        "linking": 0.8953999786172062,
+        "planning": 0.21170001127757132,
+        "compilation": 0.13729999773204327,
+        "retrieval": 4.626299982191995,
+        "context": 106.47299999254756,
+        "answer": 0.6134000141173601,
+        "render_validate": 0.6134000141173601,
+        "trace_plan_off": 0.00013300013961270452,
+        "trace_plan_on": 0.01714400015771389
+      },
+      "signature": "dceea19d5ed2b2cfc48163a04d18899d4e3c90d2457f510b0ec0ed66b4f1a14b",
+      "paths": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "markers": [
+        "ev:4e7204d356b79a15ea4946e5",
+        "ev:104cc2a5dcf1103e25c5d037",
+        "ev:77903e7a7409cd7fe853a7bc",
+        "ev:c0f157575a5b65becc08aa89",
+        "ev:31f6ba65c219fa445ee06d2e",
+        "ev:2bfcd820006cb78448b0ce83"
+      ]
+    },
+    {
+      "key": "list",
+      "question": "Những ai sáng lập Elite Model Management?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "John Casablancas sáng lập Elite Model Management [1]. Alain Kittler sáng lập Elite Model Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 2908.5791000106838,
+          "input": 496,
+          "output": 92,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 2878.9224,
+          "load_ms": 5.5217,
+          "prompt_eval_ms": 305.194,
+          "eval_ms": 2562.558
+        }
+      ],
+      "ms": {
+        "context_json": 0.17310006660409272,
+        "evidence": 2.579899999545887,
+        "total": 3125.049099995522,
+        "understanding": 2941.4972999948077,
+        "linking": 0.6793999928049743,
+        "planning": 0.18020000425167382,
+        "compilation": 0.11460002860985696,
+        "retrieval": 2.449799998430535,
+        "context": 177.1524999930989,
+        "answer": 0.221800000872463,
+        "render_validate": 0.221800000872463,
+        "trace_plan_off": 0.00010099989594891667,
+        "trace_plan_on": 0.012835999950766563
+      },
+      "signature": "9b9d65f5e03cd15f4ed003e5719c3db60642459966bf8adbfe40e275764ff92b",
+      "paths": [
+        0,
+        1
+      ],
+      "markers": [
+        "ev:0d68539e271e8478b7f7ec61",
+        "ev:349c019e8fb9f0ec08711efc"
+      ]
+    },
+    {
+      "key": "single",
+      "question": "Giám đốc tài chính của FPT Shop là ai?",
+      "status": "success",
+      "method": "deterministic",
+      "validation": "deterministic",
+      "text": "Phạm Hoàng Duy Nam giữ chức giám đốc tài chính của FPT Shop (tại thời điểm nguồn ghi nhận) [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+      "calls": [
+        {
+          "stage": "qu",
+          "http_ms": 2724.138599995058,
+          "input": 468,
+          "output": 89,
+          "choices": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_ms": 2708.3418,
+          "load_ms": 6.7152,
+          "prompt_eval_ms": 301.784,
+          "eval_ms": 2388.633
+        }
+      ],
+      "ms": {
+        "context_json": 0.13269999180920422,
+        "evidence": 3.339199989568442,
+        "total": 2914.1961999994237,
+        "understanding": 2802.8268000052776,
+        "linking": 0.6763999990653247,
+        "planning": 0.14509999891743064,
+        "compilation": 0.09439999121241271,
+        "retrieval": 2.893700002459809,
+        "context": 103.92199998022988,
+        "answer": 0.1346999779343605,
+        "render_validate": 0.1346999779343605,
+        "trace_plan_off": 8.300004992634058e-05,
+        "trace_plan_on": 0.010648000170476735
+      },
+      "signature": "2917cd5cdc364362960c167ac8f7d752d374e1c9546154d40ff7efc9aefcf385",
+      "paths": [
+        0
+      ],
+      "markers": [
+        "ev:edb45fe9615d2e7e90adc1f5"
+      ]
+    }
+  ]
+}

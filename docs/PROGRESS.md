@@ -827,3 +827,9 @@ Không chạy lại benchmark, gọi model hay thay đổi pipeline, đối ch�
 **CONDITIONAL PASS.** Đã sửa nhận diện đường có giới hạn, phân biệt metric với phạm vi liên thông, suy nhãn đích theo vai trò và thêm truy vết tùy chọn. Hồi quy chẩn đoán 13 → 49/49. Backend 765/765 gồm đủ 691 ca cũ, lịch sử 29/29. Hai câu lỗi 9.10 đạt trên Qwen local. Phát lại 46 draft mỗi bên giữ Qwen 45 và đưa Luna 44 → 45 exact, không gọi remote.
 
 Một lượt development Qwen 4B 16K giữ 45/48 ngữ nghĩa, 46/48 truy xuất, 42/48 đầu cuối, 60/60 trích dẫn và không có kế hoạch sai đã chạy. Hai đối chứng Emotiv vẫn lệch. Trung vị tăng 5,487 → 7,703 giây, tập trung ở AG. Chưa đo holdout. Dừng ở [nghiệm thu 9.13](MILESTONE_9_13_ACCEPTANCE.md) cùng [so sánh](../results/remediation_913_comparison.json) và [chẩn đoán](../results/remediation_913_diagnostics.json).
+
+## 17/12/2026 · Milestone 9.14 · Chất lượng và hiệu năng sinh câu trả lời
+
+**CONDITIONAL PASS.** Dịch vụ dựng trực tiếp câu đơn và đường có kiểu từ chứng cứ, giữ lựa chọn cách diễn đạt bằng model cho đường mở đủ điều kiện. Đã kiểm tra chiều, thời gian, nguồn, gộp bước chung và giới hạn hiển thị. Backend live 784/784 gồm đủ 765 ca cũ, evaluator lịch sử 29/29, frontend 28/28, typecheck và build đạt.
+
+Một lượt development Qwen 4B 16K giữ 45/48 ngữ nghĩa, 46/48 truy xuất, 42/48 đầu cuối, 60/60 trích dẫn, không chạy kế hoạch sai. Trung vị 7,703 → 3,313 giây, P95 13,554 → 6,195 giây, tổng số gọi model 87 → 49. Hai đối chứng Emotiv vẫn lệch. Chưa đo holdout, chưa chấm mù ngôn ngữ. Dừng ở [nghiệm thu 9.14](MILESTONE_9_14_ACCEPTANCE.md) cùng [hiệu năng](../results/ag914_performance.json), [chứng cứ](../results/ag914_grounding.json) và [chất lượng](../results/ag914_quality_comparison.json). Bước tiếp theo là tích hợp Entity Profile hiện có của đồng đội rồi nghiệm thu hệ thống. Chưa tiến hành tích hợp.
