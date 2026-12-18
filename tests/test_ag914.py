@@ -23,13 +23,13 @@ def render(result, model=None):
     return HybridAnswerGenerator(model, prefer_deterministic=True).generate(result)
 
 
-def test_direct_and_typed_are_complete_without_model():
+def test_direct_and_typed_are_complete_when_model_fails():
     for template in ("neighbors", "typed_path"):
         result = parallel_result(template, ["An", "Bình", "Chi"], ["2012", "2013", "2014"])
         model = Mock()
         a = render(result, model)
-        model.answer_chat.assert_not_called()
-        assert a.status == "success" and a.method == "deterministic"
+        model.answer_chat.assert_called_once()
+        assert a.status == "success" and a.method == "fallback"
         assert len(a.citations) == len(a.claims) == (3 if template == "neighbors" else 4)
         assert a.coverage.answered_paths == (0, 1, 2)
         assert all(a.text.count(c.text) == 1 for c in a.claims)

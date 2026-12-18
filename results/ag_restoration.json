@@ -1,0 +1,1511 @@
+{
+  "baseline": "ca0fae7d61fb3d8e42663c8342bb4247b2ce9710",
+  "model": "qwen3:4b-instruct",
+  "context": 16384,
+  "rows": [
+    {
+      "case": "overview",
+      "question": "VinFast là tổ chức nào?",
+      "resolved": "VinFast là tổ chức nào?",
+      "intent": "entity_info",
+      "hints": [],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:58580928",
+          "VinFast"
+        ]
+      ],
+      "plan": "entity_by_id",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [],
+      "max_hops": 0,
+      "status": "success",
+      "nodes": {
+        "wp:en:58580928": "VinFast"
+      },
+      "paths": [],
+      "edges": [],
+      "aggregate": null,
+      "selected": [],
+      "packed": [],
+      "before": {
+        "text": "VinFast là một tổ chức trong đồ thị. Tên khác được ghi nhận gồm Công ty cổ phần sản xuất và kinh doanh VinFast, Công ty trách nhiệm hữu hạn Sản xuất và Kinh doanh VinFast và VinFast Auto Ltd.",
+        "status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.677,
+        "markers": {}
+      },
+      "after": {
+        "text": "VinFast là một tổ chức. Tên khác được ghi nhận gồm Công ty cổ phần sản xuất và kinh doanh VinFast, Công ty trách nhiệm hữu hạn Sản xuất và Kinh doanh VinFast và VinFast Auto Ltd.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 3219.579,
+        "markers": {}
+      }
+    },
+    {
+      "case": "followup",
+      "question": "Công ty mẹ của công ty đó là gì?",
+      "resolved": "Công ty mẹ của VinFast là gì?",
+      "intent": "direct_relationship",
+      "hints": [
+        "SUBSIDIARY_OF"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:58580928",
+          "VinFast"
+        ]
+      ],
+      "plan": "neighbors",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [
+        [
+          "outgoing",
+          "SUBSIDIARY_OF"
+        ]
+      ],
+      "max_hops": 1,
+      "status": "success",
+      "nodes": {
+        "wp:en:58580928": "VinFast",
+        "wp:en:57374624": "Tập đoàn Vingroup"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:e198ccc907932c1339491cb2",
+          "source_id": "wp:en:58580928",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "SUBSIDIARY_OF",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:001a4d37d4e1f50798109880",
+          "edge": "edge:e198ccc907932c1339491cb2",
+          "title": "Vingroup",
+          "excerpt": "Section: Subsidiaries\n* [[VinFast]]: automobile and motorbike manufacturing, planning to release first model in 2018"
+        },
+        {
+          "id": "ev:0370f70fe0faa9f95f660aa5",
+          "edge": "edge:e198ccc907932c1339491cb2",
+          "title": "VinFast",
+          "excerpt": "[[Vingroup]]"
+        },
+        {
+          "id": "ev:0a126a6570f8d2c64069d978",
+          "edge": "edge:e198ccc907932c1339491cb2",
+          "title": "VinFast",
+          "excerpt": "[[Tập đoàn Vingroup]]"
+        }
+      ],
+      "packed": [
+        "ev:001a4d37d4e1f50798109880",
+        "ev:0370f70fe0faa9f95f660aa5",
+        "ev:0a126a6570f8d2c64069d978"
+      ],
+      "before": {
+        "text": "Công ty mẹ của VinFast là Tập đoàn Vingroup [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.443,
+        "markers": {
+          "1": [
+            "edge:e198ccc907932c1339491cb2",
+            "ev:001a4d37d4e1f50798109880",
+            "https://en.wikipedia.org/w/index.php?oldid=874427615"
+          ]
+        }
+      },
+      "after": {
+        "text": "VinFast là công ty con của Tập đoàn Vingroup [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 994.723,
+        "markers": {
+          "1": [
+            "edge:e198ccc907932c1339491cb2",
+            "ev:001a4d37d4e1f50798109880",
+            "https://en.wikipedia.org/w/index.php?oldid=874427615"
+          ]
+        }
+      }
+    },
+    {
+      "case": "direct",
+      "question": "Ai sáng lập Elite Model Management?",
+      "resolved": "Ai sáng lập Elite Model Management?",
+      "intent": "direct_relationship",
+      "hints": [
+        "FOUNDED"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:2692786",
+          "Elite Model Management"
+        ]
+      ],
+      "plan": "neighbors",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [
+        [
+          "incoming",
+          "FOUNDED"
+        ]
+      ],
+      "max_hops": 1,
+      "status": "success",
+      "nodes": {
+        "wp:en:2692786": "Elite Model Management",
+        "wp:en:36620183": "John Casablancas",
+        "mention:4037936ceeb7c5dbb7be65bf": "Alain Kittler"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "wp:en:2692786",
+            "wp:en:36620183"
+          ],
+          "relationship_ids": [
+            "edge:384875a71ca36227054fe0ce"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:2692786",
+            "mention:4037936ceeb7c5dbb7be65bf"
+          ],
+          "relationship_ids": [
+            "edge:acd3822a6f43417bc7ed1f25"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:384875a71ca36227054fe0ce",
+          "source_id": "wp:en:36620183",
+          "target_id": "wp:en:2692786",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:acd3822a6f43417bc7ed1f25",
+          "source_id": "mention:4037936ceeb7c5dbb7be65bf",
+          "target_id": "wp:en:2692786",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:0d68539e271e8478b7f7ec61",
+          "edge": "edge:384875a71ca36227054fe0ce",
+          "title": "Elite Model Management",
+          "excerpt": "[[John Casablancas]]\nfoundation = {{start date and age|1972|df=yes}}"
+        },
+        {
+          "id": "ev:349c019e8fb9f0ec08711efc",
+          "edge": "edge:acd3822a6f43417bc7ed1f25",
+          "title": "Elite Model Management",
+          "excerpt": "Alain Kittler\nfoundation = 1972"
+        }
+      ],
+      "packed": [
+        "ev:0d68539e271e8478b7f7ec61",
+        "ev:349c019e8fb9f0ec08711efc"
+      ],
+      "before": {
+        "text": "John Casablancas sáng lập Elite Model Management [1]. Alain Kittler sáng lập Elite Model Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.329,
+        "markers": {
+          "1": [
+            "edge:384875a71ca36227054fe0ce",
+            "ev:0d68539e271e8478b7f7ec61",
+            "https://en.wikipedia.org/w/index.php?oldid=996664557"
+          ],
+          "2": [
+            "edge:acd3822a6f43417bc7ed1f25",
+            "ev:349c019e8fb9f0ec08711efc",
+            "https://en.wikipedia.org/w/index.php?oldid=871279485"
+          ]
+        }
+      },
+      "after": {
+        "text": "Elite Model Management do John Casablancas [1] và Alain Kittler [2] sáng lập.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 1198.941,
+        "markers": {
+          "1": [
+            "edge:384875a71ca36227054fe0ce",
+            "ev:0d68539e271e8478b7f7ec61",
+            "https://en.wikipedia.org/w/index.php?oldid=996664557"
+          ],
+          "2": [
+            "edge:acd3822a6f43417bc7ed1f25",
+            "ev:349c019e8fb9f0ec08711efc",
+            "https://en.wikipedia.org/w/index.php?oldid=871279485"
+          ]
+        }
+      }
+    },
+    {
+      "case": "common",
+      "question": "Ai là nhà sáng lập chung của VinSmart và WinMart?",
+      "resolved": "Ai là nhà sáng lập chung của VinSmart và WinMart?",
+      "intent": "multi_hop",
+      "hints": [
+        "FOUNDED"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:63242985",
+          "VinSmart"
+        ],
+        [
+          "wp:vi:14315981",
+          "WinMart"
+        ]
+      ],
+      "plan": "shared_neighbor",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [],
+      "max_hops": 2,
+      "status": "success",
+      "nodes": {
+        "wp:en:63242985": "VinSmart",
+        "wp:en:39701244": "Phạm Nhật Vượng",
+        "wp:vi:14315981": "WinMart"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "wp:en:63242985",
+            "wp:en:39701244",
+            "wp:vi:14315981"
+          ],
+          "relationship_ids": [
+            "edge:df944d8f7ee177beebba7e65",
+            "edge:35b204c3eb4be99371156e8d"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:df944d8f7ee177beebba7e65",
+          "source_id": "wp:en:39701244",
+          "target_id": "wp:en:63242985",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:35b204c3eb4be99371156e8d",
+          "source_id": "wp:en:39701244",
+          "target_id": "wp:vi:14315981",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:79779e21723d321809cce6b6",
+          "edge": "edge:df944d8f7ee177beebba7e65",
+          "title": "VinSmart",
+          "excerpt": "[[Phạm Nhật Vượng]]\nthành lập = {{Ngày bắt đầu và tuổi/sandbox|2018|06|12|df=yes}}<!-- Năm, nơi thành lập -->"
+        },
+        {
+          "id": "ev:3d5e39ebb40a20b1d356f844",
+          "edge": "edge:35b204c3eb4be99371156e8d",
+          "title": "WinMart",
+          "excerpt": "[[Phạm Nhật Vượng]]\nfoundation = {{Ngày bắt đầu và tuổi/sandbox|2014|11|20}}"
+        }
+      ],
+      "packed": [
+        "ev:79779e21723d321809cce6b6",
+        "ev:3d5e39ebb40a20b1d356f844"
+      ],
+      "before": {
+        "text": "Phạm Nhật Vượng sáng lập VinSmart [1]. Phạm Nhật Vượng sáng lập WinMart [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 1361.965,
+        "markers": {
+          "1": [
+            "edge:df944d8f7ee177beebba7e65",
+            "ev:79779e21723d321809cce6b6",
+            "https://vi.wikipedia.org/w/index.php?oldid=74508469"
+          ],
+          "2": [
+            "edge:35b204c3eb4be99371156e8d",
+            "ev:3d5e39ebb40a20b1d356f844",
+            "https://vi.wikipedia.org/w/index.php?oldid=75510663"
+          ]
+        }
+      },
+      "after": {
+        "text": "Phạm Nhật Vượng sáng lập VinSmart [1] và WinMart [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 996.996,
+        "markers": {
+          "1": [
+            "edge:df944d8f7ee177beebba7e65",
+            "ev:79779e21723d321809cce6b6",
+            "https://vi.wikipedia.org/w/index.php?oldid=74508469"
+          ],
+          "2": [
+            "edge:35b204c3eb4be99371156e8d",
+            "ev:3d5e39ebb40a20b1d356f844",
+            "https://vi.wikipedia.org/w/index.php?oldid=75510663"
+          ]
+        }
+      }
+    },
+    {
+      "case": "roles",
+      "question": "Đỗ Việt Hùng và Trương Gia Bình cùng giữ chức vụ tại tổ chức nào?",
+      "resolved": "Đỗ Việt Hùng và Trương Gia Bình cùng giữ chức vụ tại tổ chức nào?",
+      "intent": "multi_hop",
+      "hints": [],
+      "time": "unspecified",
+      "entities": [
+        [
+          "mention:03dccd81a234ee6f36e9368c",
+          "Đỗ Việt Hùng"
+        ],
+        [
+          "wp:en:15287318",
+          "Trương Gia Bình"
+        ]
+      ],
+      "plan": "shared_neighbor",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [],
+      "max_hops": 2,
+      "status": "success",
+      "nodes": {
+        "mention:03dccd81a234ee6f36e9368c": "Đỗ Việt Hùng",
+        "wp:en:48594413": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+        "wp:en:15287318": "Trương Gia Bình"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "mention:03dccd81a234ee6f36e9368c",
+            "wp:en:48594413",
+            "wp:en:15287318"
+          ],
+          "relationship_ids": [
+            "edge:8fcf77a283575c0937e0ee91",
+            "edge:378cf09c462c74b6fc3178fe"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:8fcf77a283575c0937e0ee91",
+          "source_id": "mention:03dccd81a234ee6f36e9368c",
+          "target_id": "wp:en:48594413",
+          "relationship_type": "BOARD_MEMBER_OF",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:378cf09c462c74b6fc3178fe",
+          "source_id": "wp:en:15287318",
+          "target_id": "wp:en:48594413",
+          "relationship_type": "BOARD_MEMBER_OF",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:3e52aa02f4169c605e4e7f7b",
+          "edge": "edge:8fcf77a283575c0937e0ee91",
+          "title": "Ngân hàng thương mại cổ phần Ngoại thương Việt Nam",
+          "excerpt": "Section: Ban lãnh đạo / Hội đồng quản trị\n* Thành viên:\n** Đỗ Việt Hùng"
+        },
+        {
+          "id": "ev:d6bb12a56baee85834969a0b",
+          "edge": "edge:378cf09c462c74b6fc3178fe",
+          "title": "Trương Gia Bình",
+          "excerpt": "* 2018 - 04/2023: Thành viên HĐQT Ngân hàng Thương mại Cổ phần Ngoại thương Việt Nam (Vietcombank) "
+        }
+      ],
+      "packed": [
+        "ev:3e52aa02f4169c605e4e7f7b",
+        "ev:d6bb12a56baee85834969a0b"
+      ],
+      "before": {
+        "text": "Đỗ Việt Hùng là thành viên hội đồng quản trị của Ngân hàng thương mại cổ phần Ngoại thương Việt Nam (tại thời điểm nguồn ghi nhận) [1]. Đồ thị gợi ý Trương Gia Bình cho quan hệ BOARD_MEMBER_OF với Ngân hàng thương mại cổ phần Ngoại thương Việt Nam (tại thời điểm nguồn ghi nhận) [2].\nĐoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "insufficient_evidence",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.919,
+        "markers": {
+          "1": [
+            "edge:8fcf77a283575c0937e0ee91",
+            "ev:3e52aa02f4169c605e4e7f7b",
+            "https://vi.wikipedia.org/w/index.php?oldid=74588033"
+          ],
+          "2": [
+            "edge:378cf09c462c74b6fc3178fe",
+            "ev:d6bb12a56baee85834969a0b",
+            "https://vi.wikipedia.org/w/index.php?oldid=72014970"
+          ]
+        }
+      },
+      "after": {
+        "text": "Đỗ Việt Hùng là thành viên hội đồng quản trị của Ngân hàng thương mại cổ phần Ngoại thương Việt Nam (tại thời điểm nguồn ghi nhận) [1]. Đồ thị gợi ý Trương Gia Bình cho vai trò thành viên hội đồng quản trị tại Ngân hàng thương mại cổ phần Ngoại thương Việt Nam (tại thời điểm nguồn ghi nhận) [2].\nĐoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "insufficient_evidence",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 5509.444,
+        "markers": {
+          "1": [
+            "edge:8fcf77a283575c0937e0ee91",
+            "ev:3e52aa02f4169c605e4e7f7b",
+            "https://vi.wikipedia.org/w/index.php?oldid=74588033"
+          ],
+          "2": [
+            "edge:378cf09c462c74b6fc3178fe",
+            "ev:d6bb12a56baee85834969a0b",
+            "https://vi.wikipedia.org/w/index.php?oldid=72014970"
+          ]
+        }
+      }
+    },
+    {
+      "case": "path",
+      "question": "Alain Kittler và The Society Management có liên hệ gì với nhau qua tối đa 2 bước?",
+      "resolved": "Alain Kittler và The Society Management có liên hệ gì với nhau qua tối đa 2 bước?",
+      "intent": "path_search",
+      "hints": [],
+      "time": "unspecified",
+      "entities": [
+        [
+          "mention:4037936ceeb7c5dbb7be65bf",
+          "Alain Kittler"
+        ],
+        [
+          "wp:en:39091762",
+          "The Society Management"
+        ]
+      ],
+      "plan": "bounded_path",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [],
+      "max_hops": 2,
+      "status": "success",
+      "nodes": {
+        "mention:4037936ceeb7c5dbb7be65bf": "Alain Kittler",
+        "wp:en:2692786": "Elite Model Management",
+        "wp:en:39091762": "The Society Management"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "mention:4037936ceeb7c5dbb7be65bf",
+            "wp:en:2692786",
+            "wp:en:39091762"
+          ],
+          "relationship_ids": [
+            "edge:acd3822a6f43417bc7ed1f25",
+            "edge:afd47683b2fec7af73d04ada"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:acd3822a6f43417bc7ed1f25",
+          "source_id": "mention:4037936ceeb7c5dbb7be65bf",
+          "target_id": "wp:en:2692786",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:afd47683b2fec7af73d04ada",
+          "source_id": "wp:en:39091762",
+          "target_id": "wp:en:2692786",
+          "relationship_type": "SUBSIDIARY_OF",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:349c019e8fb9f0ec08711efc",
+          "edge": "edge:acd3822a6f43417bc7ed1f25",
+          "title": "Elite Model Management",
+          "excerpt": "Alain Kittler\nfoundation = 1972"
+        },
+        {
+          "id": "ev:5534970e3f4d0a48d505ed34",
+          "edge": "edge:afd47683b2fec7af73d04ada",
+          "title": "The Society Management",
+          "excerpt": "[[Elite Model Management|Elite World Group]]"
+        }
+      ],
+      "packed": [
+        "ev:349c019e8fb9f0ec08711efc",
+        "ev:5534970e3f4d0a48d505ed34"
+      ],
+      "before": {
+        "text": "Đường đi qua Elite Model Management.\nAlain Kittler sáng lập Elite Model Management [1]. Elite Model Management là công ty mẹ của The Society Management [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 4037.097,
+        "markers": {
+          "1": [
+            "edge:acd3822a6f43417bc7ed1f25",
+            "ev:349c019e8fb9f0ec08711efc",
+            "https://en.wikipedia.org/w/index.php?oldid=871279485"
+          ],
+          "2": [
+            "edge:afd47683b2fec7af73d04ada",
+            "ev:5534970e3f4d0a48d505ed34",
+            "https://en.wikipedia.org/w/index.php?oldid=1383366703"
+          ]
+        }
+      },
+      "after": {
+        "text": "Alain Kittler sáng lập Elite Model Management [1], công ty mẹ của The Society Management [2].\nTên công ty mẹ theo đích liên kết [2] khác tên hiển thị trong nguồn. Cần đối chiếu thêm.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 4576.455,
+        "markers": {
+          "1": [
+            "edge:acd3822a6f43417bc7ed1f25",
+            "ev:349c019e8fb9f0ec08711efc",
+            "https://en.wikipedia.org/w/index.php?oldid=871279485"
+          ],
+          "2": [
+            "edge:afd47683b2fec7af73d04ada",
+            "ev:5534970e3f4d0a48d505ed34",
+            "https://en.wikipedia.org/w/index.php?oldid=1383366703"
+          ]
+        }
+      }
+    },
+    {
+      "case": "typed",
+      "question": "Ai sáng lập công ty mẹ của VinFast?",
+      "resolved": "Ai sáng lập công ty mẹ của VinFast?",
+      "intent": "multi_hop",
+      "hints": [
+        "FOUNDED",
+        "SUBSIDIARY_OF"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:58580928",
+          "VinFast"
+        ]
+      ],
+      "plan": "typed_path",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [
+        [
+          "outgoing",
+          "SUBSIDIARY_OF"
+        ],
+        [
+          "incoming",
+          "FOUNDED"
+        ]
+      ],
+      "max_hops": 2,
+      "status": "success",
+      "nodes": {
+        "wp:en:58580928": "VinFast",
+        "wp:en:57374624": "Tập đoàn Vingroup",
+        "wp:en:39701244": "Phạm Nhật Vượng",
+        "mention:6c11476ecfdc5fb83c03a9e6": "Trần Minh Sơn",
+        "wp:en:69025193": "Lê Viết Lam",
+        "mention:0b12cd05f61bff9c1cbda144": "Phạm Thúy Hằng",
+        "wp:vi:20030697": "Phạm Thu Hương",
+        "mention:6d83ccb85b272277318fd2a4": "Nguyễn Thủy Hà",
+        "mention:58ccc601d8d68f14dfb96397": "Nguyễn Hương Lan"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624",
+            "wp:en:39701244"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2",
+            "edge:c5728f9e9edce3bded3c1159"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624",
+            "mention:6c11476ecfdc5fb83c03a9e6"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2",
+            "edge:cad3046dc3d720e00b3bb87b"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624",
+            "wp:en:69025193"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2",
+            "edge:87755e58335f0d1b40c55b64"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624",
+            "mention:0b12cd05f61bff9c1cbda144"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2",
+            "edge:7e05099a9f586bf4d365908e"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624",
+            "wp:vi:20030697"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2",
+            "edge:313cdc4f2714c0ffcf3b5948"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624",
+            "mention:6d83ccb85b272277318fd2a4"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2",
+            "edge:653a886e9ae73b638a512362"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:58580928",
+            "wp:en:57374624",
+            "mention:58ccc601d8d68f14dfb96397"
+          ],
+          "relationship_ids": [
+            "edge:e198ccc907932c1339491cb2",
+            "edge:2cc1774e791b2bc93a480fe7"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:e198ccc907932c1339491cb2",
+          "source_id": "wp:en:58580928",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "SUBSIDIARY_OF",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:2cc1774e791b2bc93a480fe7",
+          "source_id": "mention:58ccc601d8d68f14dfb96397",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:313cdc4f2714c0ffcf3b5948",
+          "source_id": "wp:vi:20030697",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:653a886e9ae73b638a512362",
+          "source_id": "mention:6d83ccb85b272277318fd2a4",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:7e05099a9f586bf4d365908e",
+          "source_id": "mention:0b12cd05f61bff9c1cbda144",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:87755e58335f0d1b40c55b64",
+          "source_id": "wp:en:69025193",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:c5728f9e9edce3bded3c1159",
+          "source_id": "wp:en:39701244",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:cad3046dc3d720e00b3bb87b",
+          "source_id": "mention:6c11476ecfdc5fb83c03a9e6",
+          "target_id": "wp:en:57374624",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:001a4d37d4e1f50798109880",
+          "edge": "edge:e198ccc907932c1339491cb2",
+          "title": "Vingroup",
+          "excerpt": "Section: Subsidiaries\n* [[VinFast]]: automobile and motorbike manufacturing, planning to release first model in 2018"
+        },
+        {
+          "id": "ev:02bda0aa6bfca18d54968070",
+          "edge": "edge:2cc1774e791b2bc93a480fe7",
+          "title": "Tập đoàn Vingroup",
+          "excerpt": " Nguyễn Hương Lan\nthành lập = {{Ngày bắt đầu và tuổi|1993|08|08|df=yes|p=yes|br=yes}}"
+        },
+        {
+          "id": "ev:14940b74a789407c2dffb6d7",
+          "edge": "edge:313cdc4f2714c0ffcf3b5948",
+          "title": "Tập đoàn Vingroup",
+          "excerpt": " Phạm Thu Hương\nthành lập = {{Ngày bắt đầu và tuổi|1993|08|08|df=yes|p=yes|br=yes}}"
+        },
+        {
+          "id": "ev:629dc37c2cf66815dfd83d01",
+          "edge": "edge:653a886e9ae73b638a512362",
+          "title": "Tập đoàn Vingroup",
+          "excerpt": " Nguyễn Thủy Hà.\nthành lập = {{Ngày bắt đầu và tuổi|1993|08|08|df=yes|p=yes|br=yes}} tại [[Ucraina]] với tên Technocom"
+        },
+        {
+          "id": "ev:0a8cd4f3c595d19f3d31e9b4",
+          "edge": "edge:7e05099a9f586bf4d365908e",
+          "title": "Tập đoàn Vingroup",
+          "excerpt": " [[Phạm Thúy Hằng]]\nthành lập = {{Ngày bắt đầu và tuổi|1993|08|08|df=yes|p=yes|br=yes}}"
+        },
+        {
+          "id": "ev:25e78468669efacaa99b270a",
+          "edge": "edge:87755e58335f0d1b40c55b64",
+          "title": "Tập đoàn Vingroup",
+          "excerpt": " [[Lê Viết Lam]]\nthành lập = {{Ngày bắt đầu và tuổi|1993|08|08|df=yes|p=yes|br=yes}}"
+        },
+        {
+          "id": "ev:aac9de22ae0cf0b06d746638",
+          "edge": "edge:c5728f9e9edce3bded3c1159",
+          "title": "Tập đoàn Vingroup",
+          "excerpt": "[[Phạm Nhật Vượng]]\nthành lập = {{Ngày bắt đầu và tuổi|1993|08|08|df=yes|p=yes|br=yes}}"
+        },
+        {
+          "id": "ev:94be93b5541907363317b4e8",
+          "edge": "edge:cad3046dc3d720e00b3bb87b",
+          "title": "Tập đoàn Vingroup",
+          "excerpt": " Trần Minh Sơn\nthành lập = {{Ngày bắt đầu và tuổi|1993|08|08|df=yes|p=yes|br=yes}}"
+        },
+        {
+          "id": "ev:0370f70fe0faa9f95f660aa5",
+          "edge": "edge:e198ccc907932c1339491cb2",
+          "title": "VinFast",
+          "excerpt": "[[Vingroup]]"
+        },
+        {
+          "id": "ev:d26495d0303df7dfc3641d97",
+          "edge": "edge:c5728f9e9edce3bded3c1159",
+          "title": "VinFast",
+          "excerpt": "'''VinFast''' is a [[Limited liability company|LLC]] [[private company|private]] [[Automotive industry|automotive]] startup manufacturer headquartered in [[Vietnam]] which opened in 2017, a member of the conglomerate organization [[Vingroup"
+        },
+        {
+          "id": "ev:0a126a6570f8d2c64069d978",
+          "edge": "edge:e198ccc907932c1339491cb2",
+          "title": "VinFast",
+          "excerpt": "[[Tập đoàn Vingroup]]"
+        },
+        {
+          "id": "ev:08389717a8b42d3a3eee9e51",
+          "edge": "edge:c5728f9e9edce3bded3c1159",
+          "title": "Vingroup",
+          "excerpt": "founder = [[Phạm Nhật Vượng]]\nfoundation = {{start date and age|1993|8|8}} in [[Ukraine]]<br>as Technocom"
+        }
+      ],
+      "packed": [
+        "ev:001a4d37d4e1f50798109880",
+        "ev:02bda0aa6bfca18d54968070",
+        "ev:14940b74a789407c2dffb6d7",
+        "ev:629dc37c2cf66815dfd83d01",
+        "ev:0a8cd4f3c595d19f3d31e9b4",
+        "ev:25e78468669efacaa99b270a",
+        "ev:aac9de22ae0cf0b06d746638",
+        "ev:94be93b5541907363317b4e8",
+        "ev:0370f70fe0faa9f95f660aa5",
+        "ev:d26495d0303df7dfc3641d97",
+        "ev:0a126a6570f8d2c64069d978",
+        "ev:08389717a8b42d3a3eee9e51"
+      ],
+      "before": {
+        "text": "Công ty mẹ của VinFast là Tập đoàn Vingroup [1].\n  Phạm Nhật Vượng sáng lập Tập đoàn Vingroup [2].\n  Trần Minh Sơn sáng lập Tập đoàn Vingroup [3].\n  Lê Viết Lam sáng lập Tập đoàn Vingroup [4].\n  Phạm Thúy Hằng sáng lập Tập đoàn Vingroup [5].\n  Phạm Thu Hương sáng lập Tập đoàn Vingroup [6].\n  Nguyễn Thủy Hà sáng lập Tập đoàn Vingroup [7].\n  Nguyễn Hương Lan sáng lập Tập đoàn Vingroup [8].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 2.191,
+        "markers": {
+          "1": [
+            "edge:e198ccc907932c1339491cb2",
+            "ev:001a4d37d4e1f50798109880",
+            "https://en.wikipedia.org/w/index.php?oldid=874427615"
+          ],
+          "2": [
+            "edge:c5728f9e9edce3bded3c1159",
+            "ev:aac9de22ae0cf0b06d746638",
+            "https://vi.wikipedia.org/w/index.php?oldid=74500235"
+          ],
+          "3": [
+            "edge:cad3046dc3d720e00b3bb87b",
+            "ev:94be93b5541907363317b4e8",
+            "https://vi.wikipedia.org/w/index.php?oldid=46404453"
+          ],
+          "4": [
+            "edge:87755e58335f0d1b40c55b64",
+            "ev:25e78468669efacaa99b270a",
+            "https://vi.wikipedia.org/w/index.php?oldid=74500235"
+          ],
+          "5": [
+            "edge:7e05099a9f586bf4d365908e",
+            "ev:0a8cd4f3c595d19f3d31e9b4",
+            "https://vi.wikipedia.org/w/index.php?oldid=46404453"
+          ],
+          "6": [
+            "edge:313cdc4f2714c0ffcf3b5948",
+            "ev:14940b74a789407c2dffb6d7",
+            "https://vi.wikipedia.org/w/index.php?oldid=46404453"
+          ],
+          "7": [
+            "edge:653a886e9ae73b638a512362",
+            "ev:629dc37c2cf66815dfd83d01",
+            "https://vi.wikipedia.org/w/index.php?oldid=75657661"
+          ],
+          "8": [
+            "edge:2cc1774e791b2bc93a480fe7",
+            "ev:02bda0aa6bfca18d54968070",
+            "https://vi.wikipedia.org/w/index.php?oldid=64168190"
+          ]
+        }
+      },
+      "after": {
+        "text": "Công ty mẹ của VinFast là Tập đoàn Vingroup [1]. Tập đoàn Vingroup do Phạm Nhật Vượng [2], Trần Minh Sơn [3], Lê Viết Lam [4], Phạm Thúy Hằng [5], Phạm Thu Hương [6], Nguyễn Thủy Hà [7] và Nguyễn Hương Lan [8] sáng lập.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 4080.804,
+        "markers": {
+          "1": [
+            "edge:e198ccc907932c1339491cb2",
+            "ev:001a4d37d4e1f50798109880",
+            "https://en.wikipedia.org/w/index.php?oldid=874427615"
+          ],
+          "2": [
+            "edge:c5728f9e9edce3bded3c1159",
+            "ev:aac9de22ae0cf0b06d746638",
+            "https://vi.wikipedia.org/w/index.php?oldid=74500235"
+          ],
+          "3": [
+            "edge:cad3046dc3d720e00b3bb87b",
+            "ev:94be93b5541907363317b4e8",
+            "https://vi.wikipedia.org/w/index.php?oldid=46404453"
+          ],
+          "4": [
+            "edge:87755e58335f0d1b40c55b64",
+            "ev:25e78468669efacaa99b270a",
+            "https://vi.wikipedia.org/w/index.php?oldid=74500235"
+          ],
+          "5": [
+            "edge:7e05099a9f586bf4d365908e",
+            "ev:0a8cd4f3c595d19f3d31e9b4",
+            "https://vi.wikipedia.org/w/index.php?oldid=46404453"
+          ],
+          "6": [
+            "edge:313cdc4f2714c0ffcf3b5948",
+            "ev:14940b74a789407c2dffb6d7",
+            "https://vi.wikipedia.org/w/index.php?oldid=46404453"
+          ],
+          "7": [
+            "edge:653a886e9ae73b638a512362",
+            "ev:629dc37c2cf66815dfd83d01",
+            "https://vi.wikipedia.org/w/index.php?oldid=75657661"
+          ],
+          "8": [
+            "edge:2cc1774e791b2bc93a480fe7",
+            "ev:02bda0aa6bfca18d54968070",
+            "https://vi.wikipedia.org/w/index.php?oldid=64168190"
+          ]
+        }
+      }
+    },
+    {
+      "case": "temporal",
+      "question": "Ai đang là tổng giám đốc của TNI King Coffee?",
+      "resolved": "Ai đang là tổng giám đốc của TNI King Coffee?",
+      "intent": "direct_relationship",
+      "hints": [
+        "CEO_OF"
+      ],
+      "time": "current",
+      "entities": [
+        [
+          "mention:77e5bb7609d631c996e2d7b8",
+          "TNI King Coffee"
+        ]
+      ],
+      "plan": "neighbors",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [
+        [
+          "incoming",
+          "CEO_OF"
+        ]
+      ],
+      "max_hops": 1,
+      "status": "insufficient_temporal_evidence",
+      "nodes": {
+        "mention:77e5bb7609d631c996e2d7b8": "TNI King Coffee",
+        "wp:en:67630733": "Lê Hoàng Diệp Thảo"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "mention:77e5bb7609d631c996e2d7b8",
+            "wp:en:67630733"
+          ],
+          "relationship_ids": [
+            "edge:e7d80b5dcf45f36c5822a032"
+          ],
+          "graph_uncertain": true,
+          "structurally_complete": true,
+          "temporal": "uncertain",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:e7d80b5dcf45f36c5822a032",
+          "source_id": "wp:en:67630733",
+          "target_id": "mention:77e5bb7609d631c996e2d7b8",
+          "relationship_type": "CEO_OF",
+          "review_status": "source_reviewed_phase82",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:02da98541425a74b2cf30abc",
+          "edge": "edge:e7d80b5dcf45f36c5822a032",
+          "title": "Le Hoang Diep Thao",
+          "excerpt": "She is currently chairwoman and CEO of TNI King Coffee, headquartered in Singapore."
+        }
+      ],
+      "packed": [
+        "ev:02da98541425a74b2cf30abc"
+      ],
+      "before": {
+        "text": "Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị gợi ý Lê Hoàng Diệp Thảo cho chức tổng giám đốc tại TNI King Coffee (tại thời điểm nguồn ghi nhận) [1].",
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.265,
+        "markers": {
+          "1": [
+            "edge:e7d80b5dcf45f36c5822a032",
+            "ev:02da98541425a74b2cf30abc",
+            "https://en.wikipedia.org/w/index.php?oldid=1241502467"
+          ]
+        }
+      },
+      "after": {
+        "text": "Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.\nChứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị gợi ý Lê Hoàng Diệp Thảo cho vai trò tổng giám đốc tại TNI King Coffee (tại thời điểm nguồn ghi nhận) [1].",
+        "status": "insufficient_temporal_evidence",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.198,
+        "markers": {
+          "1": [
+            "edge:e7d80b5dcf45f36c5822a032",
+            "ev:02da98541425a74b2cf30abc",
+            "https://en.wikipedia.org/w/index.php?oldid=1241502467"
+          ]
+        }
+      }
+    },
+    {
+      "case": "count",
+      "question": "VinFast có bao nhiêu công ty mẹ?",
+      "resolved": "VinFast có bao nhiêu công ty mẹ?",
+      "intent": "aggregation",
+      "hints": [
+        "SUBSIDIARY_OF"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:58580928",
+          "VinFast"
+        ]
+      ],
+      "plan": null,
+      "state": "clarification",
+      "reason": "Có nhiều chiều hoặc chuỗi quan hệ phù hợp. Cần làm rõ hướng truy vấn.",
+      "unit": null,
+      "reference_count": 1,
+      "steps": [],
+      "max_hops": 0,
+      "status": "clarification_required",
+      "nodes": {},
+      "paths": [],
+      "edges": [],
+      "aggregate": null,
+      "selected": [],
+      "packed": [],
+      "before": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.018,
+        "markers": {}
+      },
+      "after": {
+        "text": "Bạn có thể nêu rõ thực thể, quan hệ hoặc phạm vi cần tra cứu không?",
+        "status": "missing_constraints",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.009,
+        "markers": {}
+      }
+    },
+    {
+      "case": "count_alt",
+      "question": "Có bao nhiêu công ty mẹ của VinFast?",
+      "resolved": "Có bao nhiêu công ty mẹ của VinFast?",
+      "intent": "aggregation",
+      "hints": [
+        "SUBSIDIARY_OF"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:58580928",
+          "VinFast"
+        ]
+      ],
+      "plan": "aggregate",
+      "state": "ready",
+      "reason": null,
+      "unit": "target",
+      "reference_count": 1,
+      "steps": [
+        [
+          "outgoing",
+          "SUBSIDIARY_OF"
+        ]
+      ],
+      "max_hops": 1,
+      "status": "success",
+      "nodes": {},
+      "paths": [],
+      "edges": [],
+      "aggregate": {
+        "count": 1
+      },
+      "selected": [],
+      "packed": [],
+      "before": {
+        "text": "Đồ thị ghi nhận 1 công ty mẹ của VinFast.",
+        "status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.053,
+        "markers": {}
+      },
+      "after": {
+        "text": "Đồ thị ghi nhận 1 công ty mẹ của VinFast.",
+        "status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.025,
+        "markers": {}
+      }
+    },
+    {
+      "case": "empty",
+      "question": "Alain Kittler có sáng lập VinFast không?",
+      "resolved": "Alain Kittler có sáng lập VinFast không?",
+      "intent": "direct_relationship",
+      "hints": [
+        "FOUNDED"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "mention:4037936ceeb7c5dbb7be65bf",
+          "Alain Kittler"
+        ],
+        [
+          "wp:en:58580928",
+          "VinFast"
+        ]
+      ],
+      "plan": "neighbors",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [
+        [
+          "outgoing",
+          "FOUNDED"
+        ]
+      ],
+      "max_hops": 1,
+      "status": "empty",
+      "nodes": {},
+      "paths": [],
+      "edges": [],
+      "aggregate": null,
+      "selected": [],
+      "packed": [],
+      "before": {
+        "text": "Đồ thị chưa có kết quả phù hợp. Dữ liệu hiện có chưa đủ để kết luận về thực tế.",
+        "status": "empty",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.018,
+        "markers": {}
+      },
+      "after": {
+        "text": "Đồ thị chưa có kết quả phù hợp. Dữ liệu hiện có chưa đủ để kết luận về thực tế.",
+        "status": "empty",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.007,
+        "markers": {}
+      }
+    },
+    {
+      "case": "source",
+      "question": "Ai sáng lập Emotiv?",
+      "resolved": "Ai sáng lập Emotiv?",
+      "intent": "direct_relationship",
+      "hints": [
+        "FOUNDED"
+      ],
+      "time": "unspecified",
+      "entities": [
+        [
+          "wp:en:50965028",
+          "Emotiv"
+        ]
+      ],
+      "plan": "neighbors",
+      "state": "ready",
+      "reason": null,
+      "unit": null,
+      "reference_count": null,
+      "steps": [
+        [
+          "incoming",
+          "FOUNDED"
+        ]
+      ],
+      "max_hops": 1,
+      "status": "success",
+      "nodes": {
+        "wp:en:50965028": "Emotiv",
+        "mention:7cac939a4a4a1c822311634e": "Geoff Mackellar",
+        "wp:en:6985428": "Lê Thị Thái Tần"
+      },
+      "paths": [
+        {
+          "node_ids": [
+            "wp:en:50965028",
+            "mention:7cac939a4a4a1c822311634e"
+          ],
+          "relationship_ids": [
+            "edge:c0f4b53170c2bde2499d16f1"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        },
+        {
+          "node_ids": [
+            "wp:en:50965028",
+            "wp:en:6985428"
+          ],
+          "relationship_ids": [
+            "edge:fec94aa6e4d7a12a14c4a52a"
+          ],
+          "graph_uncertain": false,
+          "structurally_complete": true,
+          "temporal": "supported",
+          "presentation_complete": true
+        }
+      ],
+      "edges": [
+        {
+          "relationship_id": "edge:c0f4b53170c2bde2499d16f1",
+          "source_id": "mention:7cac939a4a4a1c822311634e",
+          "target_id": "wp:en:50965028",
+          "relationship_type": "FOUNDED",
+          "review_status": "source_reviewed_phase82",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        },
+        {
+          "relationship_id": "edge:fec94aa6e4d7a12a14c4a52a",
+          "source_id": "wp:en:6985428",
+          "target_id": "wp:en:50965028",
+          "relationship_type": "FOUNDED",
+          "review_status": "accepted_rule_unreviewed",
+          "unresolved_ids": [],
+          "unlisted_reference_count": 0
+        }
+      ],
+      "aggregate": null,
+      "selected": [
+        {
+          "id": "ev:c63056792f0474aaaa08e319",
+          "edge": "edge:c0f4b53170c2bde2499d16f1",
+          "title": "Emotiv",
+          "excerpt": "founder = Tan Le (CEO), Geoff Mackellar (CTO)\nfounded = 2011 in Australia"
+        },
+        {
+          "id": "ev:9a96d979fa704c442fd28f7a",
+          "edge": "edge:fec94aa6e4d7a12a14c4a52a",
+          "title": "Emotiv",
+          "excerpt": "founder = Tan Le (CEO), Geoff Mackellar (CTO)\nfounded = 2011 in Australia"
+        }
+      ],
+      "packed": [
+        "ev:c63056792f0474aaaa08e319",
+        "ev:9a96d979fa704c442fd28f7a"
+      ],
+      "before": {
+        "text": "Geoff Mackellar sáng lập Emotiv [1]. Lê Thị Thái Tần sáng lập Emotiv [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "deterministic",
+        "validation": "deterministic",
+        "calls": 0,
+        "ms": 0.718,
+        "markers": {
+          "1": [
+            "edge:c0f4b53170c2bde2499d16f1",
+            "ev:c63056792f0474aaaa08e319",
+            "https://en.wikipedia.org/w/index.php?oldid=1359502921"
+          ],
+          "2": [
+            "edge:fec94aa6e4d7a12a14c4a52a",
+            "ev:9a96d979fa704c442fd28f7a",
+            "https://en.wikipedia.org/w/index.php?oldid=1359502921"
+          ]
+        }
+      },
+      "after": {
+        "text": "Emotiv do Geoff Mackellar [1] và Lê Thị Thái Tần [2] sáng lập.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "status": "success",
+        "method": "model",
+        "validation": "validated",
+        "calls": 1,
+        "ms": 5043.1,
+        "markers": {
+          "1": [
+            "edge:c0f4b53170c2bde2499d16f1",
+            "ev:c63056792f0474aaaa08e319",
+            "https://en.wikipedia.org/w/index.php?oldid=1359502921"
+          ],
+          "2": [
+            "edge:fec94aa6e4d7a12a14c4a52a",
+            "ev:9a96d979fa704c442fd28f7a",
+            "https://en.wikipedia.org/w/index.php?oldid=1359502921"
+          ]
+        }
+      }
+    }
+  ]
+}
