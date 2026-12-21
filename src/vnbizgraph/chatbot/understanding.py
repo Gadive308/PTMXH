@@ -14,7 +14,8 @@ from .schema import SchemaManager
 Intent = Literal["entity_info", "direct_relationship", "multi_hop", "path_search", "aggregation",
                  "ranking", "network_metrics", "community", "network_core", "ambiguous", "out_of_scope"]
 Metric = Literal["pagerank", "degree", "clustering", "average_path_length", "components",
-                 "small_world", "community", "k_core", "centrality", "diameter"]
+                 "small_world", "community", "k_core", "centrality", "diameter", "modularity",
+                 "subsidiary_count"]
 
 # Language cues select relevant entries from the active schema, never graph facts.
 _CUES = {
@@ -35,12 +36,13 @@ _CUES = {
 }
 
 _METRICS = {"pagerank": r"page\s*rank", "degree": r"degree|tong bac|(?:lang gieng|hang xom) (?:khac nhau|phan biet)|nhieu ket noi|bac (?:cua (?:nut|dinh)|nut|dinh|vao|ra|trung binh|ket noi|cao nhat|thap nhat)|(?:nut|dinh) co bac",
-            "clustering": r"gom cum|phan cum|clustering",
+            "clustering": r"gom cum|phan cum|he so (?:phan )?cum|do phan cum|clustering",
             "average_path_length": r"(?:do dai (?:cua )?)?(?:duong di|khoang cach)(?: ngan nhat)? trung binh|"
                                    r"(?:do dai )?trung binh (?:cua )?(?:duong di(?: ngan nhat)?|khoang cach)|average (?:shortest )?path length",
             "diameter": r"duong kinh|diameter",
             "components": r"thanh phan lien thong", "small_world": r"the gioi nho|small[- ]world",
             "community": r"cong dong|community|louvain", "k_core": r"loi (?:cua )?mang|k[- ]core",
+            "modularity": r"modularity|do (?:phan )?cum modularity|he so modularity",
             "centrality": r"trung tam|centrality|closeness|betweenness"}
 _LCC = r"\b(?:thanh phan (?:lien thong )?lon nhat|largest connected component|lcc)\b"
 _COMPONENT_METRICS = {"average_path_length", "diameter", "small_world"}
@@ -56,7 +58,7 @@ _fold = forms.fold
 
 def relationship_cues(folded, relationship_types):
     return {t for t in relationship_types
-            if re.search(r"\b(?:" + _CUES.get(t, re.escape(_fold(t))) + r")\b", folded)}
+            if re.search(r"\b(?:" + _CUES.get(t, re.escape(_fold(t))) + r"|" + re.escape(_fold(t)) + r")\b", folded)}
 
 
 def _degree_definition(wording):
@@ -71,6 +73,8 @@ def _degree_definition(wording):
         return "in_degree + out_degree"
     if incoming != outgoing:
         return "in_degree" if incoming else "out_degree"
+    if re.search(r"\bbac (?:cao nhat|lon nhat|thap nhat|nho nhat)\b", wording):
+        return "distinct_neighbors"
     return None
 
 
@@ -78,13 +82,19 @@ def _analytics_request(wording, hints):
     # Quoted names/titles are data. A technical noun inside an office or founder
     # question is not an instruction to compute that metric.
     wording = re.sub(r'"[^"]*"|“[^”]*”|«[^»]*»', " ", wording)
-    # Remove a component modifier only for the measurement it qualifies.
+    if ("SUBSIDIARY_OF" in hints and re.search(r"\b(?:cong t[yi]|doanh nghiep|to chuc) nao\b", wording)
+            and re.search(r"\bnhieu\b.*\bnhat\b", wording)
+            and re.search(r"\b(?:cong t[yi]|doanh nghiep) con\b", wording)):
+        return ["subsidiary_count"], "ranking"
+    # Remove component and community modifiers only for the measurement they qualify.
     subject = re.sub(_LCC, " ", wording)
+    subject = re.sub(r"\b(?:trong )?(?:cong dong|community) (?:lon nhat|to nhat|nhieu nut nhat)\b", " ", subject)
     metrics = [m for m, cue in _METRICS.items() if re.search(r"\b(?:" + cue + r")\b", subject)]
     if not metrics and re.search(_LCC, wording):
         metrics = ["components"]
-    scope = re.search(r"\b(?:mang|do thi|nut|dinh|network|graph|thanh phan lien thong)\b|" + _LCC, wording)
-    technical = re.search(r"\b(?:page\s*rank|k[- ]core|louvain|small[- ]world)\b", wording)
+    scope = re.search(r"\b(?:mang|do thi|nut|dinh|node|network|graph|thanh phan lien thong)\b|" + _LCC, wording)
+    technical = re.search(r"\b(?:page\s*rank|k[- ]core|louvain|small[- ]world|modularity|community|"
+                          r"cong dong|clustering|he so (?:phan )?cum)\b", wording)
     ranking = re.search(r"\b(?:xep hang|top|cao nhat|thap nhat|giam dan|tang dan)\b", wording)
     instruction = re.search(r"\b(?:tinh|do luong|tim|phan tich|phat hien|xac dinh|phan ra|diem|chi so|"
                             r"(?:nam trong|thuoc) loi|la bao nhieu)\b", wording)
@@ -92,7 +102,7 @@ def _analytics_request(wording, hints):
         return [], None
     if not _COMPONENT_METRICS.intersection(metrics) and re.search(r"\b(?:tim duong|duong (?:di|noi) (?:tu|giua))\b", wording):
         return [], None
-    if not metrics or not (scope or (technical or "degree" in metrics) and (instruction or ranking)
+    if not metrics or not (scope or technical or ranking
                            or "average_path_length" in metrics and instruction):
         return metrics if not technical else [], None
     if ranking:
@@ -127,11 +137,17 @@ def _analytics_constraints(values, wording, metrics):
                           r"hay|tinh|cho (?:toi )?biet|do dai|bang|gi|nay)\b", " ", residual)
         subset = subset or re.search(r"\w", residual)
     membership = re.search(r"\b(?:thuoc (?:ve )?cong dong|thanh vien (?:cua )?cong dong)\b", wording)
+    if (len(metrics) == 1 and metrics[0] in ("pagerank", "degree")
+            and re.search(r"\b(?:trong )?(?:cong dong|community) (?:lon nhat|to nhat|nhieu nut nhat)\b", wording)
+            and not subset):
+        values["analytics_scope"] = "largest_community"
     if subset or membership or (directed and undirected) or (whole and component):
         values["analytics_scope"] = "unsupported"
+    lcc_size = (metrics == ["components"] and component
+                and not re.search(r"\b(?:bao nhieu|so luong|tong so|dem) thanh phan lien thong\b", wording))
     if (values.get("analytics_scope") == "unsupported" or
             (whole and _COMPONENT_METRICS.intersection(metrics)) or
-            (component and not _COMPONENT_METRICS.intersection(metrics))):
+            (component and not _COMPONENT_METRICS.intersection(metrics) and not lcc_size)):
         values["clarification"] = "Vui lòng xác nhận phạm vi đồ thị và chỉ số cần tính."
     if len(metrics) == 1 and values["intent"] != "ranking" and not values.get("analytics_scope"):
         # Record the only available population. Component answers always name it explicitly.
@@ -174,7 +190,7 @@ class ContextReference(Fields):
 
 
 class Interpretation(_Draft):
-    analytics_scope: Literal["whole_graph", "largest_connected_component", "unsupported"] | None = None
+    analytics_scope: Literal["whole_graph", "largest_connected_component", "largest_community", "unsupported"] | None = None
     projection: Literal["directed", "undirected"] | None = None
     degree_definition: Literal["in_degree + out_degree", "distinct_neighbors", "in_degree", "out_degree"] | None = None
     asks_existence: bool = False
@@ -433,29 +449,29 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                                   mentions=[], relationship_hints=roles, hops=1 if roles else None,
                                   clarification=None)
             if analytic_intent:
-                values.update(intent=analytic_intent, hops=None, clarification=None)
+                values.update(intent=analytic_intent, hops=None, clarification=None,
+                              relationship_hints=[], aggregation="none", analytics=metrics)
                 if analytic_intent != "ranking":
                     values["ranking"] = "none"
                 if analytic_intent == "ranking" and values["ranking"] == "none":
-                    if re.search(r"\b(?:top|cao nhat|giam dan)\b", folded):
+                    if metrics == ["subsidiary_count"] or re.search(
+                            r"\b(?:top|cao nhat|giam dan|nhieu nhat|lon nhat)\b", folded):
                         values["ranking"] = "descending"
-                    elif re.search(r"\b(?:thap nhat|tang dan)\b", folded):
+                    elif re.search(r"\b(?:thap nhat|tang dan|it nhat|nho nhat)\b", folded):
                         values["ranking"] = "ascending"
                     else:
                         values.update(intent="ambiguous", clarification="Bạn muốn xếp hạng tăng dần hay giảm dần?")
-                values["aggregation"] = "count" if re.search(
-                    r"\b(?:bao nhieu (?:nut|dinh)|dem|so luong|tong so)\b", folded) else "none"
-                if metrics in (["components"], ["community"]) and re.search(
-                        r"\b(?:dem|so luong|tong so|bao nhieu) (?:thanh phan lien thong|cong dong)\b", folded):
-                    values["aggregation"] = "none"
             if values["intent"] == "out_of_scope":
                 semantic_trace.record("validation", outcome="out_of_scope")
                 return _outside()
             # These intents return a path, a metric, or a clarification rather than an entity.
-            if values["intent"] in ("path_search", "network_metrics", "ambiguous", "out_of_scope"):
+            if values["intent"] in ("path_search", "network_metrics", "ambiguous", "out_of_scope",
+                                    "community", "network_core"):
                 values["expected_label"] = None
             generic = {"ai", "nhung ai", "nguoi nao", "ong ay", "ba ay", "nguoi do", "nguoi nay", "ho", "cong ty", "cong ti", "cong ty do", "cong ti do",
-                       "doanh nghiep", "to chuc", "pagerank", "hdqt", "hoi dong quan tri", "k-core"}
+                       "doanh nghiep", "to chuc", "pagerank", "hdqt", "hoi dong quan tri", "k-core",
+                       "doanh nhan", "nguoi", "node", "nut", "dinh", "community", "cong dong", "modularity",
+                       "small-world", "the gioi nho", "thanh phan lien thong", "he so cum", "clustering"}
             role_or_date = r"(?:" + "|".join(_CUES.values()) + r")(?: hdqt| hoi dong (?:quan tri|thanh vien))?|(?:nam )?\d{4}"
             generic.update(("ngan hang", "tap doan", "don vi", "hang", "ca nhan", "so giao dich", "doi tac"))
             quoted = {_fold(x) for x in re.findall(r'["“«]([^"”»]+)["”»]', question)}
@@ -463,7 +479,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                 descriptor = r"(?:(?:toan bo|toan) )?(?:mang|do thi)(?: (?:luoi|quan he|doanh nghiep|doanh nhan|nay))*"
                 generic.update(_fold(m["text"]) for m in values["mentions"] if
                                re.fullmatch(descriptor, _fold(m["text"])) or re.fullmatch(_LCC, _fold(m["text"])) or any(
-                                   re.fullmatch(_METRICS[metric], _fold(m["text"])) for metric in metrics))
+                                   metric in _METRICS and re.fullmatch(_METRICS[metric], _fold(m["text"])) for metric in metrics))
             values["mentions"] = [m for m in values["mentions"] if (_fold(m["text"]) not in generic or _fold(m["text"]) in quoted)
                                   and not re.fullmatch(role_or_date, _fold(m["text"]))]
             for mention in values["mentions"]:
@@ -485,9 +501,12 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
                         target = "Person" if group[1] in ("nguoi", "ca nhan", "doanh nhan") else "Organization"
                     if "moi loai" in surface and values["expected_label"] in ("Person", "Organization"):
                         target = "VNBusinessEntity"
+                    if metrics == ["subsidiary_count"]:
+                        target = "Organization"
                 if target and self.schema.has_label(target):
                     values["expected_label"] = target
-                if re.search(r"\bcong dong nao\b", surface):
+                if values["intent"] in ("community", "network_core") or re.search(
+                        r"\b(?:cong dong|community) nao\b", surface):
                     values["expected_label"] = None
             if values["clarification"] and _fold(values["clarification"]) in ("none", "null", "khong", "khong co"):
                 values["clarification"] = None

@@ -1,0 +1,849 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-12-20T04:44:55.686456+00:00",
+  "run_id": "20261220_112112",
+  "run_directory": "results/final_evaluation/20261220_112112",
+  "status": "complete_deliverables_with_pending_human_and_graph_precision",
+  "overall_pass_claim": null,
+  "overall_pass_note_vi": "Không tuyên bố PASS toàn diện: còn unobserved/fail ở benchmark, human/MOS pending và Precision đồ thị pending kèm 9 cạnh mẫu không tìm thấy trong snapshot hiện tại.",
+  "official_benchmark": {
+    "executed_runs": 1,
+    "mode": "once",
+    "cases_total": 48,
+    "cases_attempted": 48,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 36,
+      "incorrect_or_incomplete": 10
+    },
+    "evaluation_error_case_ids": [
+      "SD001",
+      "SD042"
+    ],
+    "unobserved": {
+      "semantic_exact_case_ids": [
+        "SD001",
+        "SD036",
+        "SD042"
+      ],
+      "retrieval_exact_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "end_to_end_case_ids": [
+        "SD001",
+        "SD036",
+        "SD042"
+      ]
+    },
+    "findings": {
+      "semantic_exact": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 93.75,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      },
+      "retrieval_exact": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed",
+        "numerator_definition": "số ca check 'retrieval_exact' = pass",
+        "denominator_definition": "số ca quan sát được (pass + fail) của check 'retrieval_exact', không gồm N/A và unobserved",
+        "check_counts": {
+          "pass": 46,
+          "unobserved": 2
+        },
+        "failure_count": 0,
+        "failure_percent_of_observed": 0.0
+      },
+      "grounded_answer": {
+        "numerator": 36,
+        "denominator": 45,
+        "value": 0.8,
+        "percent": 80.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 75.0,
+        "status": "observed",
+        "numerator_definition": "số ca check 'grounded_answer' = pass",
+        "denominator_definition": "số ca quan sát được (pass + fail) của check 'grounded_answer', không gồm N/A và unobserved",
+        "check_counts": {
+          "pass": 36,
+          "fail": 9,
+          "unobserved": 3
+        },
+        "failure_count": 9,
+        "failure_percent_of_observed": 20.0
+      },
+      "unsupported_claims_pass": {
+        "numerator": 37,
+        "denominator": 45,
+        "value": 0.822222,
+        "percent": 82.22,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 77.08,
+        "status": "observed",
+        "numerator_definition": "số ca check 'unsupported_claims' = pass",
+        "denominator_definition": "số ca quan sát được (pass + fail) của check 'unsupported_claims', không gồm N/A và unobserved",
+        "check_counts": {
+          "pass": 37,
+          "fail": 8,
+          "unobserved": 3
+        },
+        "failure_count": 8,
+        "failure_percent_of_observed": 17.78
+      },
+      "end_to_end": {
+        "numerator": 36,
+        "denominator": 45,
+        "value": 0.8,
+        "percent": 80.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 75.0,
+        "status": "observed",
+        "numerator_definition": "số ca check 'end_to_end' = pass",
+        "denominator_definition": "số ca quan sát được (pass + fail) của check 'end_to_end', không gồm N/A và unobserved",
+        "check_counts": {
+          "pass": 36,
+          "fail": 9,
+          "unobserved": 3
+        },
+        "failure_count": 9,
+        "failure_percent_of_observed": 20.0
+      },
+      "latency_seconds": {
+        "numerator": null,
+        "denominator": null,
+        "value": null,
+        "percent": null,
+        "ratio_applicable": false,
+        "ratio_note_vi": "Thống kê phân phối (sum/mean/median/P95/min/max), không phải tỷ lệ; tử số/mẫu số/% không áp dụng (N/A); số quan sát ở observed, số thiếu ở unobserved.",
+        "unit": "seconds",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "status": "observed",
+        "sum": 187.751203,
+        "mean": 4.081548,
+        "median": 3.256459,
+        "p95": 7.478537,
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values",
+        "min": 1.554375,
+        "max": 10.206169,
+        "stdev_sample": 1.862802,
+        "values_count": 46
+      },
+      "model_calls": {
+        "numerator": null,
+        "denominator": null,
+        "value": null,
+        "percent": null,
+        "ratio_applicable": false,
+        "ratio_note_vi": "Thống kê phân phối (sum/mean/median/P95/min/max), không phải tỷ lệ; tử số/mẫu số/% không áp dụng (N/A); số quan sát ở observed, số thiếu ở unobserved.",
+        "unit": "model_calls",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "status": "observed",
+        "sum": 87.0,
+        "mean": 1.891304,
+        "median": 2.0,
+        "p95": 4.0,
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values",
+        "min": 1.0,
+        "max": 4.0,
+        "stdev_sample": 0.706423,
+        "values_count": 46
+      },
+      "input_tokens": {
+        "numerator": null,
+        "denominator": null,
+        "value": null,
+        "percent": null,
+        "ratio_applicable": false,
+        "ratio_note_vi": "Thống kê phân phối (sum/mean/median/P95/min/max), không phải tỷ lệ; tử số/mẫu số/% không áp dụng (N/A); số quan sát ở observed, số thiếu ở unobserved.",
+        "unit": "tokens",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "status": "observed",
+        "sum": 62033.0,
+        "mean": 1348.543478,
+        "median": 1226.0,
+        "p95": 3403.0,
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values",
+        "min": 432.0,
+        "max": 4144.0,
+        "stdev_sample": 787.133864,
+        "values_count": 46
+      },
+      "output_tokens": {
+        "numerator": null,
+        "denominator": null,
+        "value": null,
+        "percent": null,
+        "ratio_applicable": false,
+        "ratio_note_vi": "Thống kê phân phối (sum/mean/median/P95/min/max), không phải tỷ lệ; tử số/mẫu số/% không áp dụng (N/A); số quan sát ở observed, số thiếu ở unobserved.",
+        "unit": "tokens",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "status": "observed",
+        "sum": 7290.0,
+        "mean": 158.478261,
+        "median": 145.5,
+        "p95": 277.0,
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values",
+        "min": 66.0,
+        "max": 305.0,
+        "stdev_sample": 51.9182,
+        "values_count": 46
+      }
+    }
+  },
+  "environment_and_integrity": {
+    "environment_file": "environment.json",
+    "fixture_input_integrity_file": "input_integrity.json",
+    "original_fixture_sha256_LF": "b7d5d478e52c5c581823783589a7fb67757d00862a9ac0a97bac61b63ddd759c",
+    "fixture_copy_sha256_CRLF_matching_manifest": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+    "fixture_hash_note_vi": "File gốc trong checkout ở LF hash khác manifest CRLF; bản copy CRLF trong inputs/ khớp digest manifest; không sửa file gốc.",
+    "snapshot_digest": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+    "source_data_files_checked_unchanged": 49,
+    "source_data_files_unchanged": true,
+    "source_data_mismatches": [],
+    "working_tree_revision": "11fdbf74fb3844b08a25ae3d8934a75f5eefdc25",
+    "working_tree_dirty": true,
+    "openpyxl_local_vendor": "3.1.5"
+  },
+  "human_review": {
+    "status": "pending",
+    "observed": 0,
+    "numerator": null,
+    "denominator": null,
+    "percent": null,
+    "not_applicable": 0,
+    "unobserved": 48,
+    "unit": "human_semantic_rating/MOS",
+    "workbook_sheet": "Chatbot_Final_Evaluation.xlsx / Human_Review",
+    "note_vi": "Không có nhãn người/MOS trong run; cột đánh giá để trống; không tạo điểm thay thế."
+  },
+  "graph_precision": {
+    "status": "pending",
+    "observed": 0,
+    "numerator": null,
+    "denominator": null,
+    "percent": null,
+    "not_applicable": 0,
+    "unobserved": 472,
+    "unit": "edges",
+    "sample_rows": 472,
+    "overall_sample": 450,
+    "rare_supplement": 22,
+    "labeled_rows": 0,
+    "manifest_generated_at": "2026-11-11T15:15:43.185907+00:00",
+    "manifest_independent_precision": null,
+    "manifest_status": "chưa xác nhận Precision độc lập",
+    "sample_edges_found_in_current_processed_edges": 463,
+    "sample_edges_missing_from_current_processed_edges": 9,
+    "sample_missing_edge_ids": [
+      "edge:280f9cd24e885e2142faf05c",
+      "edge:9fbffe28e05ca94639b90939",
+      "edge:b659dd35c6308839b6ef3558",
+      "edge:e1ba96618ccb0b9b068fe722",
+      "edge:5d490d07d9e9842419235ba9",
+      "edge:92b3bda2be16d7ddcc7419b2",
+      "edge:4e3d2535419213c3ebf96216",
+      "edge:5fc699d9f5b4976da46f630b",
+      "edge:1424714ac0ac1fc652ddd95c"
+    ],
+    "sample_missing_by_group": {
+      "overall": 5,
+      "rare_supplement": 4
+    },
+    "manifest_has_snapshot_digest": false,
+    "snapshot_validation_note_vi": "Manifest mẫu không ghi snapshot digest; 463/472 edge_id còn trong snapshot hiện tại, 9/472 không tìm thấy (5 overall, 4 rare). Không xác nhận mẫu khớp hoàn toàn snapshot hiện tại; Precision/Wilson CI vẫn pending/null.",
+    "workbook": "Graph_Precision_Review.xlsx"
+  },
+  "backend_regression": {
+    "xml_file": "backend_regression.xml",
+    "xml_sha256": "672d42faa67a8097b1c617d90b2bc46d215d8daec8ded3c8ed1145cd8dabec01",
+    "run_timing": "one run after benchmark, no concurrent execution, no re-run of failed tests",
+    "env": "CHATBOT_LIVE_TESTS=1",
+    "command_note": ".venv\\Scripts\\python.exe -m pytest -q tests --ignore=tests/test_semantic_evaluation.py --tb=short -ra --basetemp=<run>/pytest_tmp --junitxml=<run>/backend_regression.xml",
+    "totals": {
+      "tests": 795,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "time_seconds": 226.604,
+      "timestamp": "2026-12-20T11:29:25.762341+07:00",
+      "passed": 790,
+      "pass_percent": 99.37
+    },
+    "failed_tests": [
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[06A]",
+        "tag": "failure",
+        "message": "AssertionError: (['undisclosed omission'], 'validated', 'Minh họa 2 đường đi cùng qua Tập đoàn Thế Giới Di Động.\n  Bách Hóa Xanh là côn... Giới Di Động [1]. Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [3].')\nassert not ['undisclosed omission']"
+      },
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[N10]",
+        "tag": "failure",
+        "message": "AssertionError: (['present-day validity overstated'], 'deterministic', 'Đồ thị gợi ý Lê Hoàng Diệp Thảo cho vai trò tổng giám đốc tại TNI King Coffee (tại thời điểm nguồn ghi nhận) [1].')\nassert not ['present-day validity overstated']"
+      },
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[U08]",
+        "tag": "failure",
+        "message": "AssertionError: (['present-day validity overstated'], 'deterministic', 'Đồ thị ghi nhận một khả năng: Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [1].')\nassert not ['present-day validity overstated']"
+      },
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[U11]",
+        "tag": "failure",
+        "message": "AssertionError: (['undisclosed omission'], 'validated', 'Minh họa 2 đường đi cùng qua Tập đoàn Thế Giới Di Động.\n  Bách Hóa Xanh là côn... Giới Di Động [1]. Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [3].')\nassert not ['undisclosed omission']"
+      },
+      {
+        "classname": "tests.test_chatbot_understanding_live",
+        "name": "test_live_network_requests[C\\xf4ng ty n\\xe0o thu\\u1ed9c l\\xf5i k-core c\\u1ee7a m\\u1ea1ng?-network_core-k_core]",
+        "tag": "failure",
+        "message": "AssertionError: assert None == 'Organization'\n +  where None = Interpretation(intent='network_core', mentions=[], expected_label=None, relationship_hints=[], hops=None, temporal=Tem...ction=None, degree_definition=None, asks_existence=False, shared=None, discover_neighbors=False, context_references=[]).expected_label"
+      }
+    ],
+    "excluded_file_note": "tests/test_semantic_evaluation.py excluded per documented backend command because checkout fixture LF digest differs from manifest byte hash; fixture and tests were not modified."
+  },
+  "artifacts": [
+    {
+      "id": 1,
+      "filename": "FINAL_EVALUATION_REPORT.md",
+      "description": "Báo cáo đánh giá cuối cùng tiếng Việt",
+      "required": true,
+      "exists": true,
+      "status": "complete",
+      "bytes": 16038,
+      "sha256": "d302bfeed407ea66d1753d52bd04e918bbac4939bee869afdcc2a8f1c273e1fa"
+    },
+    {
+      "id": 2,
+      "filename": "REPORT_READY_METRICS.md",
+      "description": "Chỉ số sẵn sàng cho báo cáo, mục 6.1–6.8",
+      "required": true,
+      "exists": true,
+      "status": "complete",
+      "bytes": 36741,
+      "sha256": "5520968db34e0715a300895d8d28428f6a6674edc9ace2c08715ae67121b960e"
+    },
+    {
+      "id": 3,
+      "filename": "environment.json",
+      "description": "Môi trường, phần cứng, mô hình, Neo4j, snapshot, git, hash",
+      "required": true,
+      "exists": true,
+      "status": "complete",
+      "bytes": 17217,
+      "sha256": "4252ef577e5ae258d8c1c8158bd6cf03f701fc7a7937fc5f9ac9d58b93954e5e"
+    },
+    {
+      "id": 4,
+      "filename": "benchmark_results.json",
+      "description": "Kết quả đầy đủ 48 ca của một lượt live chính thức",
+      "required": true,
+      "exists": true,
+      "status": "complete_with_unobserved_2_eval_errors",
+      "bytes": 616362,
+      "sha256": "65910019842e8150136f940ce86f8fd930cf3d72fa47e70b9e30777743f298a6",
+      "record_count": 48
+    },
+    {
+      "id": 5,
+      "filename": "benchmark_trace.json",
+      "description": "Trace chi tiết 48 ca",
+      "required": true,
+      "exists": true,
+      "status": "complete_with_unobserved_2_eval_errors",
+      "bytes": 525369,
+      "sha256": "2bf236d4444902eb4e81d52d5d3c979772bb0c3c00c12f23325b58e9f0ffa765",
+      "record_count": 48
+    },
+    {
+      "id": 6,
+      "filename": "qu_metrics.json",
+      "description": "Chỉ số hiểu câu hỏi QU",
+      "required": true,
+      "exists": true,
+      "status": "complete_with_unobserved_3_cases",
+      "bytes": 508746,
+      "sha256": "c829e17f1d7a76fb62968b5d9165bea8cd5e4fb1246552c13b73b79fad609ba0"
+    },
+    {
+      "id": 7,
+      "filename": "retrieval_metrics.json",
+      "description": "Chỉ số truy xuất đồ thị",
+      "required": true,
+      "exists": true,
+      "status": "complete_with_unobserved_2_cases",
+      "bytes": 36686,
+      "sha256": "886784f28cf98030fff013e16276e33e5aa71950172c5bd0b10ca6db26460578"
+    },
+    {
+      "id": 8,
+      "filename": "ag_metrics.json",
+      "description": "Chỉ số sinh câu trả lời, grounding, citation, human pending",
+      "required": true,
+      "exists": true,
+      "status": "complete_with_9_fail_3_unobserved; human_review_pending",
+      "bytes": 233980,
+      "sha256": "b0628aec84683202bd17064c9e5ae372d3be2132a435dde6a5d11d8877015c97"
+    },
+    {
+      "id": 9,
+      "filename": "performance_metrics.json",
+      "description": "Chỉ số hiệu năng, latency, calls, token",
+      "required": true,
+      "exists": true,
+      "status": "complete_with_2_unobserved_cases",
+      "bytes": 75553,
+      "sha256": "6c8722cbb2286802d09f965fe956be3e7aebf9c1d1ba01fe8a601373c2808884"
+    },
+    {
+      "id": 10,
+      "filename": "historical_comparison.json",
+      "description": "So sánh lịch sử và 20 ví dụ trước/sau tiếng Việt",
+      "required": true,
+      "exists": true,
+      "status": "complete_historical_artifact_not_rerun",
+      "bytes": 190167,
+      "sha256": "a2063d4d3d84d045280e7279c2f98cebe85aa6de62adde4ceee59866ed787f88"
+    },
+    {
+      "id": 11,
+      "filename": "error_analysis.json",
+      "description": "Phân tích lỗi benchmark và backend regression",
+      "required": true,
+      "exists": true,
+      "status": "complete_with_12_non_full_success; backend_5_failed",
+      "bytes": 36352,
+      "sha256": "391d537fc463c216fcacda49ffa2bfa420be39bff849f0cd6c571cb2bba4247d"
+    },
+    {
+      "id": 12,
+      "filename": "Chatbot_Final_Evaluation.xlsx",
+      "description": "Workbook đánh giá chatbot 9 sheet",
+      "required": true,
+      "exists": true,
+      "status": "complete; human review columns blank/pending",
+      "bytes": 78948,
+      "sha256": "dea31ab65886544551198c17e5fa885809e1b03a2bc7a9af42edb6283cd3fa51",
+      "sheets": [
+        "Summary",
+        "Questions",
+        "QU_Details",
+        "Retrieval",
+        "AG_Comparison",
+        "Citations",
+        "Performance",
+        "Error_Analysis",
+        "Human_Review"
+      ]
+    },
+    {
+      "id": 13,
+      "filename": "Graph_Precision_Review.xlsx",
+      "description": "Workbook kiểm duyệt Precision đồ thị",
+      "required": true,
+      "exists": true,
+      "status": "template_pending_0_of_472_labeled; snapshot_warning_9_missing",
+      "bytes": 310792,
+      "sha256": "e27dabc9fafde92eac37149409191afc3f8904195c4df1e6ef34e0d550d28fee",
+      "sheets": [
+        "Instructions",
+        "Main_Sample",
+        "Rare_Relations",
+        "Evidence_Details",
+        "Summary"
+      ],
+      "sample_rows": 472,
+      "labeled_rows": 0
+    },
+    {
+      "id": 14,
+      "filename": "backend_regression.xml",
+      "description": "JUnit backend regression một lượt sau benchmark",
+      "required": true,
+      "exists": true,
+      "status": "complete_one_run_790_passed_5_failed",
+      "bytes": 112788,
+      "sha256": "672d42faa67a8097b1c617d90b2bc46d215d8daec8ded3c8ed1145cd8dabec01",
+      "tests": {
+        "tests": 795,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0,
+        "time_seconds": 226.604,
+        "timestamp": "2026-12-20T11:29:25.762341+07:00",
+        "passed": 790,
+        "pass_percent": 99.37
+      }
+    },
+    {
+      "id": 15,
+      "filename": "evaluation_manifest.json",
+      "description": "Manifest kiểm tra và hash artifact (file này)",
+      "required": true,
+      "exists": true,
+      "status": "self_manifest_hash_not_embedded",
+      "bytes": null,
+      "sha256": null,
+      "sha256_note": "Không nhúng hash tự thân để tránh tự tham chiếu; checksum có thể tính lại bằng Get-FileHash hoặc sha256_file."
+    }
+  ],
+  "supporting_files": [
+    {
+      "file": "input_integrity.json",
+      "bytes": 1584,
+      "sha256": "4a953bf2bd5d2bb7583e4b90e4d07671d79012383d7c67ea0cb89d578b813dbf"
+    },
+    {
+      "file": "working_tree_changes.patch",
+      "bytes": 46567,
+      "sha256": "dc5d1eddcdc6923de11200545ef50622f3ae5b18a5e4eddf3fd38eb8de312988"
+    },
+    {
+      "file": "benchmark_progress.log",
+      "bytes": 6458,
+      "sha256": "b587fc059a05afcc30c56c290f21d6e8844139ee467800df0371d17e0a19b517"
+    },
+    {
+      "file": "backend_regression_stdout.log",
+      "bytes": 6207,
+      "sha256": "dca76af38042a966003bdb2f08d2e50e7dce1bd31ed91c2e11ae7965f815ef5b"
+    },
+    {
+      "file": "benchmark_stdout.log",
+      "bytes": 6458,
+      "sha256": "b587fc059a05afcc30c56c290f21d6e8844139ee467800df0371d17e0a19b517"
+    },
+    {
+      "file": "inputs/semantic_development.json",
+      "bytes": 81270,
+      "sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696"
+    },
+    {
+      "file": "inputs/semantic_manifest.json",
+      "bytes": 4727,
+      "sha256": "0ddab01f24cc6df8167d9d8230f43cc29f3c0526a7ee90cf75c80f713c2261bb"
+    },
+    {
+      "file": "tools/prep_inputs.py",
+      "bytes": 2755,
+      "sha256": "92d5e6582e4ad5c44e58cc03cf765729838b4a757ae8add9a097833bf7ab6e38"
+    },
+    {
+      "file": "tools/phase_a_environment.py",
+      "bytes": 14974,
+      "sha256": "ecf125393de4b1cf6e2c56db93163e78f6e41209d2dee846e99379b794188f3b"
+    },
+    {
+      "file": "tools/run_official_benchmark.py",
+      "bytes": 13971,
+      "sha256": "b51451ddde64e0c99d3bacd6aa9ab1da6d11329b54a7129d76460b60213b3946"
+    },
+    {
+      "file": "tools/analyze_metrics.py",
+      "bytes": 102686,
+      "sha256": "0d64a04b14adad9b70c3c50908f1086fcfa1dcf5d02e8867821259d00aa38d86"
+    },
+    {
+      "file": "tools/build_workbooks.py",
+      "bytes": 69473,
+      "sha256": "6d8b390861484ec2b49d9e35d92378654e852f66db9abbfb6d525f48a4757959"
+    },
+    {
+      "file": "tools/finalize_manifest.py",
+      "bytes": 26809,
+      "sha256": "e614d5a520f35c89f8bac830a033937adcd1889a034cde261a2df415e963029c"
+    }
+  ],
+  "verification": {
+    "passed_checks": 46,
+    "failed_checks": 0,
+    "total_checks": 46,
+    "checks": [
+      {
+        "check": "benchmark_rows_48",
+        "pass": true,
+        "detail": "48"
+      },
+      {
+        "check": "benchmark_mode_once",
+        "pass": true,
+        "detail": "once"
+      },
+      {
+        "check": "trace_rows_48",
+        "pass": true,
+        "detail": "48"
+      },
+      {
+        "check": "fixture_sha_matches_manifest",
+        "pass": true,
+        "detail": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696 vs 2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696"
+      },
+      {
+        "check": "fixture_crlf_copy_matches",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "original_fixture_hash_preserved",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "outcome_counts",
+        "pass": true,
+        "detail": "{'evaluation_error': 2, 'success': 36, 'incorrect_or_incomplete': 10}"
+      },
+      {
+        "check": "eval_error_ids",
+        "pass": true,
+        "detail": "['SD001', 'SD042']"
+      },
+      {
+        "check": "human_metrics_pending",
+        "pass": true,
+        "detail": "pending"
+      },
+      {
+        "check": "qu_human_pending_row",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "historical_examples_ge_8",
+        "pass": true,
+        "detail": "20"
+      },
+      {
+        "check": "historical_examples_categories",
+        "pass": true,
+        "detail": "['aggregation', 'boundary', 'direct', 'direction', 'multi_hop', 'semantic', 'session', 'temporal']"
+      },
+      {
+        "check": "historical_same_fixture",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "source_data_files_unchanged_since_environment_snapshot",
+        "pass": true,
+        "detail": "{'checked': 49, 'mismatches': []}"
+      },
+      {
+        "check": "snapshot_hashes_current_equal_used",
+        "pass": true,
+        "detail": "{'data/processed/schema.json': '12479152033adbb239b186a0cfcf9877b68ab225df27cb4724f4d2fc5d8017d0', 'data/processed/nodes.jsonl': '0d0f6d1b9ef800981754753d79c067ccb20b9ab77cf328356a9fc7004717929f', 'data/processed/edges.jsonl': '414eb8a099e3397d2f25a7ef8db81df76e724e35efab6816b195905a53a0ea23', 'data/processed/evidence.jsonl': 'c3a45c5ad05d3be7e7bbdafd95a098ff31d4fd98920278f41452937abe8f78e9', 'results/chatbot_schema.json': '515651277d764c611c28272610f5fde4ce00ca1021d18ee6743bc252502530a4'}"
+      },
+      {
+        "check": "backend_xml_795_tests",
+        "pass": true,
+        "detail": "{'tests': 795, 'failures': 5, 'errors': 0, 'skipped': 0, 'time_seconds': 226.604, 'timestamp': '2026-12-20T11:29:25.762341+07:00', 'passed': 790, 'pass_percent': 99.37}"
+      },
+      {
+        "check": "error_analysis_backend_matches_xml",
+        "pass": true,
+        "detail": "{'tests': 795, 'failures': 5, 'errors': 0, 'skipped': 0, 'time_seconds': 226.604, 'timestamp': '2026-12-20T11:29:25.762341+07:00', 'passed': 790, 'pass_percent': 99.37, 'unit': 'test_cases', 'observed': 795, 'not_applicable': 0, 'unobserved': 0}"
+      },
+      {
+        "check": "chatbot_workbook_sheets_exact",
+        "pass": true,
+        "detail": "['Summary', 'Questions', 'QU_Details', 'Retrieval', 'AG_Comparison', 'Citations', 'Performance', 'Error_Analysis', 'Human_Review']"
+      },
+      {
+        "check": "chatbot_questions_48_rows",
+        "pass": true,
+        "detail": "51"
+      },
+      {
+        "check": "chatbot_qu_details_48_rows",
+        "pass": true,
+        "detail": "51"
+      },
+      {
+        "check": "chatbot_retrieval_48_rows",
+        "pass": true,
+        "detail": "51"
+      },
+      {
+        "check": "chatbot_ag_comparison_48_rows",
+        "pass": true,
+        "detail": "51"
+      },
+      {
+        "check": "chatbot_error_details_12_rows",
+        "pass": true,
+        "detail": "42"
+      },
+      {
+        "check": "human_review_ratings_blank",
+        "pass": true,
+        "detail": "{'header_row': 9, 'ratings_cols': [8, 9, 10]}"
+      },
+      {
+        "check": "human_review_has_dropdowns",
+        "pass": true,
+        "detail": "1"
+      },
+      {
+        "check": "chatbot_summary_pending_language",
+        "pass": true,
+        "detail": "pending/MOS mentions present"
+      },
+      {
+        "check": "chatbot_summary_no_complete_pass_claim",
+        "pass": true,
+        "detail": "non-comprehensive note present"
+      },
+      {
+        "check": "graph_workbook_required_sheets",
+        "pass": true,
+        "detail": "['Instructions', 'Main_Sample', 'Rare_Relations', 'Evidence_Details', 'Summary']"
+      },
+      {
+        "check": "graph_main_450_rows",
+        "pass": true,
+        "detail": "453"
+      },
+      {
+        "check": "graph_rare_22_rows",
+        "pass": true,
+        "detail": "25"
+      },
+      {
+        "check": "graph_all_labels_blank",
+        "pass": true,
+        "detail": "{'issues': [], 'count': 0}"
+      },
+      {
+        "check": "graph_main_two_dropdowns",
+        "pass": true,
+        "detail": "2"
+      },
+      {
+        "check": "graph_rare_two_dropdowns",
+        "pass": true,
+        "detail": "2"
+      },
+      {
+        "check": "graph_summary_formulas_present",
+        "pass": true,
+        "detail": "30"
+      },
+      {
+        "check": "graph_summary_wilson_formula",
+        "pass": true,
+        "detail": "30"
+      },
+      {
+        "check": "graph_summary_pending_static",
+        "pass": true,
+        "detail": "pending appears in Summary"
+      },
+      {
+        "check": "graph_snapshot_missing_9",
+        "pass": true,
+        "detail": "9"
+      },
+      {
+        "check": "graph_csv_zero_labels",
+        "pass": true,
+        "detail": "{'rows': 472, 'labeled': 0}"
+      },
+      {
+        "check": "graph_manifest_independent_precision_null",
+        "pass": true,
+        "detail": "None"
+      },
+      {
+        "check": "report_ready_sections_6_1_to_6_8",
+        "pass": true,
+        "detail": "['6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.7', '6.8']"
+      },
+      {
+        "check": "report_ready_pending_language",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "final_report_no_comprehensive_pass",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "final_report_15_artifacts",
+        "pass": true,
+        "detail": "all required filenames referenced"
+      },
+      {
+        "check": "all_15_artifacts_exist",
+        "pass": true,
+        "detail": "15"
+      },
+      {
+        "check": "supporting_files_present",
+        "pass": true,
+        "detail": "13"
+      },
+      {
+        "check": "all_verification_checks_pass",
+        "pass": true,
+        "detail": "45/45"
+      }
+    ]
+  },
+  "deliverable_count": 15,
+  "manifest_self_note": "Artifact evaluation_manifest.json là artifact 15; sha256 của chính nó không nhúng trong file (null) để tránh tự tham chiếu; 14 artifact còn lại có SHA-256 đầy đủ ở trên.",
+  "limitations_vi": [
+    "Chỉ một lượt benchmark (once), không stability/repeat; 2 ca evaluation_error (SD001, SD042) unobserved.",
+    "AG có 9 ca fail end-to-end trên 45 ca quan sát; 4/8 ca multi-hop fail ở grounded/unsupported.",
+    "Chưa có nhãn người/MOS: 0/48.",
+    "Precision đồ thị pending: 0/472 cạnh có nhãn; 9/472 edge_id không tìm thấy trong snapshot hiện tại; manifest mẫu không ghi snapshot digest.",
+    "Backend regression: 790/795 pass, 5 fail, 0 error/skip; không sửa/re-run test fail; loại test_semantic_evaluation.py theo lệnh hiện hành do fixture LF/CRLF.",
+    "Working tree dirty (pre-existing); evaluator dùng bản copy fixture CRLF trong run folder, không sửa file gốc.",
+    "Không tuyên bố PASS toàn diện."
+  ]
+}

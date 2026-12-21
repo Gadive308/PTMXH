@@ -1,0 +1,2 @@
+MODEL_PROVIDER=ollama
+OPENAI_API_KEY=file-value

@@ -1,27 +1,53 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { useExplorerState } from '@/app/ExplorerContext'
 import { EvidencePanel } from '@/components/EvidencePanel'
 import { ExplorerGraph } from './ExplorerGraph'
 import { NodePortraitPanel } from './NodePortraitPanel'
 
+const MIN_PORTRAIT_WIDTH = 280
+const MAX_PORTRAIT_WIDTH = 860
+
 export function ExplorerPage() {
   const explorer = useExplorerState()
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [containerWidth, setContainerWidth] = useState(0)
+  // The entity panel takes about 35% of the workspace; the graph gets the remaining 65%.
+  const [portraitRatio, setPortraitRatio] = useState(0.35)
+
+  useEffect(() => {
+    const element = containerRef.current
+    if (!element) return
+    const update = (width: number) => setContainerWidth(width)
+    update(element.getBoundingClientRect().width)
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? element.getBoundingClientRect().width
+      if (width > 0) update(width)
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
   const selectedNode = useMemo(
     () => explorer.elements.nodes.find((node) => node.data.id === explorer.selectedNodeId) ?? null,
     [explorer.elements, explorer.selectedNodeId],
   )
-  const [portraitWidth, setPortraitWidth] = useState(520)
+
+  const totalWidth = containerWidth > 0 ? containerWidth : typeof window === 'undefined' ? 1200 : window.innerWidth
+  const portraitMax = Math.min(Math.max(totalWidth * 0.75, MIN_PORTRAIT_WIDTH), MAX_PORTRAIT_WIDTH)
+  const portraitWidth = Math.round(
+    Math.min(Math.max(totalWidth * portraitRatio, MIN_PORTRAIT_WIDTH), portraitMax),
+  )
+  const portraitWidthFor = (width: number) =>
+    Math.min(Math.max(width, MIN_PORTRAIT_WIDTH), portraitMax)
 
   const startPortraitResize = (event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault()
     const startX = event.clientX
     const startWidth = portraitWidth
-    const maxWidth = Math.min(window.innerWidth * 0.75, 860)
     const move = (moveEvent: PointerEvent) => {
       const next = startWidth + startX - moveEvent.clientX
-      setPortraitWidth(Math.round(Math.min(Math.max(next, 340), maxWidth)))
+      setPortraitRatio(portraitWidthFor(next) / totalWidth)
     }
     const stop = () => {
       window.removeEventListener('pointermove', move)
@@ -32,11 +58,11 @@ export function ExplorerPage() {
   }
 
   const resizePortraitBy = (delta: number) => {
-    setPortraitWidth((width) => Math.min(Math.max(width + delta, 340), 860))
+    setPortraitRatio(portraitWidthFor(portraitWidth + delta) / totalWidth)
   }
 
   return (
-    <div className="relative flex h-full">
+    <div ref={containerRef} className="relative flex h-full">
       <div className="flex min-w-0 flex-1 flex-col">
         <ExplorerGraph
           elements={explorer.elements}
@@ -65,8 +91,8 @@ export function ExplorerPage() {
             role="separator"
             aria-orientation="vertical"
             aria-label="Kéo để chỉnh độ rộng chân dung"
-            aria-valuemin={340}
-            aria-valuemax={860}
+            aria-valuemin={MIN_PORTRAIT_WIDTH}
+            aria-valuemax={MAX_PORTRAIT_WIDTH}
             aria-valuenow={portraitWidth}
             tabIndex={0}
             title="Kéo hoặc dùng phím ← → để chỉnh độ rộng"

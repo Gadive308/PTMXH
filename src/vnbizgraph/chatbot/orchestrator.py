@@ -88,9 +88,9 @@ class GraphRAGOrchestrator:
                           memory=memory, system_instructions=INSTRUCTIONS, resolution=resolution)
         if (self.settings.snapshot_analytics_answers and result.status == "deferred_analytics"
                 and result.plan and result.plan.state == "ready" and result.plan.template == "analytics"
-                and not result.plan.entity_ids and result.context.diagnostics.outcome != "insufficient_context_budget"):
+                and result.context.diagnostics.outcome != "insufficient_context_budget"):
             from .analytics import answer_analytics
-            result.answer = answer_analytics(result.plan.request)
+            result.answer = answer_analytics(result.plan.request, graph=self.graph)
         else:
             result.answer = HybridAnswerGenerator(self.understanding.model, prefer_deterministic=prefer_deterministic).generate(result)
         if result.answer.method == "fallback":

@@ -93,17 +93,17 @@ def test_incomplete_and_uncertain():
     r.plan.limit = 2
     a = render(r)
     assert a.status == "resource_limit" and len(a.citations) == 2 and a.coverage.row_limit
-    assert a.limitations and all(w in a.text for w in a.limitations)
+    assert a.limitations == () and "Giới hạn" not in a.text and "Truy xuất" not in a.text
     r.plan.limit = 100
     r.evidence = replace(r.evidence, references=r.evidence.references[:1])
     a = render(r)
-    assert a.status == "insufficient_evidence" and a.coverage.answered_paths == (0,) and a.limitations
+    assert a.status == "insufficient_evidence" and a.coverage.answered_paths == (0,) and a.limitations == ()
     r = relation_result(2, uncertain=True)
     r.plan.template = "bounded_path"
     r.evidence = replace(r.evidence, issues=(NS(kind="temporal_conflict", relationship_id="R0"),))
     a = render(r)
-    assert a.status == "insufficient_temporal_evidence" and "mâu thuẫn" in a.text
-    assert "hiện nay" in a.text and "Đường đi qua" not in a.text and not a.answer_model_calls
+    assert a.status == "insufficient_temporal_evidence"
+    assert "mâu thuẫn" not in a.text and "hiện nay" not in a.text and "Đường đi qua" not in a.text and not a.answer_model_calls
 
 
 def test_ambiguous_service_never_chooses_entity(core):
@@ -131,19 +131,21 @@ def test_count_is_grounded_in_distinct_unit_and_anchor(role, phrase):
 def test_metric_scope_meaning_and_no_proxy():
     rank = req("ranking", ["pagerank"], "descending", 2, "Person")
     a = answer_analytics(rank)
-    assert "2 cá nhân" in a.text and "toàn mạng" in a.text and "không xác nhận" in a.text
+    assert "2 cá nhân" in a.text and "PageRank" in a.text
+    assert "không xác nhận" not in a.text and "toàn mạng" not in a.text
     degree = req("ranking", ["degree"], "descending", 2)
     a = answer_analytics(degree.model_copy(update={"degree_definition":"distinct_neighbors"}))
-    assert "một lần" in a.text and "tổng bậc" in a.text
+    assert "láng giềng phân biệt" in a.text
     assert answer_analytics(degree.model_copy(update={"degree_definition":"out_degree"})).status == "deferred_analytics"
     a = answer_analytics(req("network_metrics", ["average_path_length"]))
-    assert "thành phần liên thông lớn nhất" in a.text and "không xét chiều" in a.text
+    assert "thành phần liên thông lớn nhất" in a.text and "bước" in a.text
+    assert "không xét chiều" not in a.text
 
 
 def test_bounded_shared_prefix_is_cited_once_and_omission_visible():
     r = parallel_result("bounded_path", ["An", "Bình", "Chi"], [None] * 3)
     a = render(r)
     assert a.status == "resource_limit" and a.coverage.answered_paths == (0, 1)
-    assert a.text.count("[1]") == 1 and "minh họa 2 đường" in a.text
+    assert a.text.count("[1]") == 1 and "Minh họa 2 đường" in a.text
     assert a.cited_evidence_ids == ("E0", "E2", "E3")
     assert all("  " + c.text in a.text for c in a.claims[1:])

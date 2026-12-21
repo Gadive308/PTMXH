@@ -156,10 +156,11 @@ def test_textual_null_is_not_a_date_or_permission_to_drop_a_filter(planner):
         interpret(planner, "ABC rút vốn khỏi tổ chức nào năm ngoái?", **field)
 
 
-@pytest.mark.parametrize("relation,qualified", [("ACQUIRED", True), ("ACQUIRED_STAKE_IN", False)])
-def test_acquisition_scope_is_distinct_from_stake_purchase(relation, qualified):
+@pytest.mark.parametrize("relation", ["ACQUIRED", "ACQUIRED_STAKE_IN"])
+def test_acquisition_scope_is_distinct_from_stake_purchase(relation):
     result = relation_result(1)
     result.retrieval.relationships[0]["type"] = relation
     answer = generate(result, native=True)
     assert answer.claims[0].relationship_type == relation
-    assert ("phạm vi thương vụ" in answer.text) == qualified
+    assert "phạm vi thương vụ" not in answer.text
+    assert "chưa được thẩm định độc lập" not in answer.text

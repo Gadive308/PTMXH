@@ -72,7 +72,7 @@ def test_parent_link_label_is_not_treated_as_a_verified_identity():
     r = relation_result(1, text="[[Công ty 0|Tên khác]]")
     r.retrieval.relationships[0]["type"] = "SUBSIDIARY_OF"
     a = render(r, choose())
-    assert "đích liên kết [1] khác tên hiển thị" in a.text
+    assert "đích liên kết" not in a.text and "đối chiếu thêm" not in a.text
     assert "Tên khác" not in a.text and len(a.citations) == 1
 
 

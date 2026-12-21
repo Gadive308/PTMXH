@@ -1,0 +1,317 @@
+{
+  "collected_at_utc": "2026-12-20T04:23:11.980490+00:00",
+  "hostname": "DESKTOP-B6QI5AT",
+  "os": {
+    "os_caption": "Microsoft Windows 11 Home Single Language",
+    "os_version": "10.0.26200",
+    "os_build": "26200",
+    "cpu_name": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "cpu_cores": 8,
+    "cpu_logical": 16,
+    "total_physical_memory_raw": 33413771264,
+    "gpus": [
+      {
+        "Name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "AdapterRAM": 4293918720,
+        "DriverVersion": "32.0.16.1714"
+      },
+      {
+        "Name": "AMD Radeon(TM) 860M Graphics",
+        "AdapterRAM": 536870912,
+        "DriverVersion": "32.0.13046.13002"
+      }
+    ]
+  },
+  "memory": {
+    "total_physical_gb": 31.12,
+    "available_physical_gb": 17.09,
+    "memory_load_percent": 45
+  },
+  "gpu_nvidia_smi": "NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 0 MiB, 617.14, 0 %, 34",
+  "gpu_nvidia_smi_error": null,
+  "python": {
+    "executable": "C:\\Users\\Tran Quang Tung\\UET\\PTMXH\\.venv\\Scripts\\python.exe",
+    "version": "3.14.10",
+    "implementation": "CPython",
+    "packages": {
+      "python": "3.14.10",
+      "networkx": "3.7",
+      "neo4j_driver": "6.4.1",
+      "fastapi": "0.165.0",
+      "pydantic": "2.14.4",
+      "uvicorn": "0.54.0",
+      "requests": "2.34.2"
+    }
+  },
+  "process": {
+    "pid": 22416,
+    "cwd": "C:\\Users\\Tran Quang Tung\\UET\\PTMXH"
+  },
+  "ollama": {
+    "version": {
+      "version": "0.40.24"
+    },
+    "models": [
+      {
+        "name": "qwen3:4b-instruct",
+        "model": "qwen3:4b-instruct",
+        "modified_at": "2026-12-10T00:33:02.391864+07:00",
+        "size": 2497293803,
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "tools",
+          "thinking",
+          "completion"
+        ]
+      }
+    ],
+    "loaded_models_at_collection": {
+      "models": []
+    },
+    "show_model": {
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "general.parameter_count": 4022468096,
+      "general.basename": "Qwen3",
+      "general.size_label": "4B",
+      "qwen3.context_length": 262144,
+      "qwen3.block_count": 36,
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ],
+      "runtime_parameters": "repeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8",
+      "model_metadata_digest": "c495fdd98638ac589c84271ed023e3b97f750672a4c6993488571aec208c8976"
+    }
+  },
+  "settings": {
+    "model_provider": "ollama",
+    "model_name": "qwen3:4b-instruct",
+    "model_display_name": null,
+    "model_context_length": 16384,
+    "model_temperature": 0.1,
+    "model_timeout_seconds": 120.0,
+    "model_max_retries": 1,
+    "enforce_parameter_limit": true,
+    "max_model_parameters": 9000000000,
+    "max_hops": 4,
+    "max_query_results": 100,
+    "answer_output_reserve": 512,
+    "understanding_output_reserve": 1024,
+    "auxiliary_output_reserve": 1024,
+    "context_safety_margin": 128,
+    "memory_budget_tokens": 6144,
+    "session_history_turns": 16,
+    "snapshot_analytics_answers": true,
+    "remote": false,
+    "remote_credentials_present": false,
+    "neo4j_uri": "bolt://127.0.0.1:17687",
+    "neo4j_database": "neo4j"
+  },
+  "model_policy": {
+    "parameter_count": 4022468096,
+    "parameter_count_verified": true,
+    "max_model_parameters": 9000000000,
+    "academic_compliant": true,
+    "remote_fallback_used": false,
+    "model_configuration_source": "working-tree .env (local Ollama; no credentials) + Settings.load()"
+  },
+  "neo4j": {
+    "components": [
+      {
+        "name": "Neo4j Kernel",
+        "versions": [
+          "5.26.33"
+        ],
+        "edition": "community"
+      }
+    ],
+    "labels": [
+      "VNBusinessEntity",
+      "Person",
+      "Organization"
+    ],
+    "relationship_types_count": 20,
+    "node_count": 2640,
+    "edge_count": 2731,
+    "snapshot_values": [
+      {
+        "snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3"
+      }
+    ],
+    "server": [
+      {
+        "vm_name": {
+          "description": "VmName",
+          "value": "OpenJDK 64-Bit Server VM"
+        },
+        "vm_vendor": {
+          "description": "VmVendor",
+          "value": "Eclipse Adoptium"
+        },
+        "vm_version": {
+          "description": "VmVersion",
+          "value": "21.0.9+10-LTS"
+        },
+        "uptime_ms": {
+          "description": "Uptime",
+          "value": 158420
+        }
+      }
+    ]
+  },
+  "dataset": {
+    "processed_counts": {
+      "nodes": 2640,
+      "edges": 2731,
+      "evidence": 12530
+    },
+    "node_types": {
+      "Organization": 1806,
+      "Person": 834
+    },
+    "relationship_types": 20,
+    "computed_snapshot_digest": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+    "network_analysis_snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+    "neo4j_verification_snapshot": "e9f449833b83ec83148811f1703c2ec4f0799719d5c87b1099e8f2bd1b38eeb3",
+    "snapshot_consistent": true,
+    "network_analysis_counts": {
+      "nodes": 2640,
+      "edges": 2731
+    },
+    "network_analysis_generated_at": "2026-12-09T12:42:54.442560+00:00",
+    "neo4j_verification_checked_at": "2026-12-09T12:42:36.096890+00:00"
+  },
+  "git": {
+    "status_short_branch": "## main...origin/main\n M .env.example\n M Setup.ps1\n M frontend/src/components/GraphCanvas.tsx\n M frontend/src/features/explorer/ExplorerPage.tsx\n D results/figures/relation_distribution.png\n M src/vnbizgraph/chatbot/analytics.py\n M src/vnbizgraph/chatbot/answers.py\n M src/vnbizgraph/chatbot/config.py\n M src/vnbizgraph/chatbot/orchestrator.py\n M src/vnbizgraph/chatbot/understanding.py\n M tests/test_ag914.py\n M tests/test_ag_restoration.py\n M tests/test_chatbot_answers.py\n M tests/test_chatbot_semantic_refinement.py\n?? results/figures/bizgraph_graphrag_pipeline.png\n?? results/figures/bizgraph_pipeline.png\n?? results/figures/bizgraph_system_architecture.png\n?? results/figures/bizgraph_usecase.png\n?? results/figures/fig_6_1_quality_comparison.pdf\n?? results/figures/fig_6_2_latency_comparison.pdf\n?? results/figures/fig_6_3_resource_reduction.pdf\n?? results/figures/graphrag_pipeline.pdf\n?? results/figures/latency_comparison.png\n?? results/figures/pipeline.pdf\n?? results/figures/pipeline.png\n?? results/figures/pipeline_horizontal.pdf\n?? results/figures/system_architecture.pdf\n?? results/figures/usecase.pdf\n?? results/final_evaluation/\n?? results/report_paper/\n?? results/report_paper_compact/\n?? results/report_paper_compact_overleaf.zip",
+    "head": "11fdbf74fb3844b08a25ae3d8934a75f5eefdc25",
+    "head_subject": "Restore constrained Vietnamese answer synthesis across cited graph facts",
+    "head_date": "2026-12-18T10:16:31+07:00",
+    "branch": "main",
+    "describe_dirty": "v2-integration-accepted-1-g11fdbf7-dirty",
+    "diff_stat": ".env.example                                    |   1 +\n Setup.ps1                                       |   2 +-\n frontend/src/components/GraphCanvas.tsx         |  23 +++--\n frontend/src/features/explorer/ExplorerPage.tsx |  42 ++++++--\n results/figures/relation_distribution.png       | Bin 81420 -> 0 bytes\n src/vnbizgraph/chatbot/analytics.py             | 125 +++++++++++++++++-------\n src/vnbizgraph/chatbot/answers.py               |  51 +---------\n src/vnbizgraph/chatbot/config.py                |   2 +-\n src/vnbizgraph/chatbot/orchestrator.py          |   4 +-\n src/vnbizgraph/chatbot/understanding.py         |  61 ++++++++----\n tests/test_ag914.py                             |  18 ++--\n tests/test_ag_restoration.py                    |   2 +-\n tests/test_chatbot_answers.py                   |  30 +++---\n tests/test_chatbot_semantic_refinement.py       |   7 +-\n 14 files changed, 220 insertions(+), 148 deletions(-)",
+    "diff_numstat": "1\t0\t.env.example\n1\t1\tSetup.ps1\n17\t6\tfrontend/src/components/GraphCanvas.tsx\n34\t8\tfrontend/src/features/explorer/ExplorerPage.tsx\n-\t-\tresults/figures/relation_distribution.png\n90\t35\tsrc/vnbizgraph/chatbot/analytics.py\n2\t49\tsrc/vnbizgraph/chatbot/answers.py\n1\t1\tsrc/vnbizgraph/chatbot/config.py\n2\t2\tsrc/vnbizgraph/chatbot/orchestrator.py\n40\t21\tsrc/vnbizgraph/chatbot/understanding.py\n10\t8\ttests/test_ag914.py\n1\t1\ttests/test_ag_restoration.py\n17\t13\ttests/test_chatbot_answers.py\n4\t3\ttests/test_chatbot_semantic_refinement.py",
+    "status_porcelain_lines": [
+      "M .env.example",
+      " M Setup.ps1",
+      " M frontend/src/components/GraphCanvas.tsx",
+      " M frontend/src/features/explorer/ExplorerPage.tsx",
+      " D results/figures/relation_distribution.png",
+      " M src/vnbizgraph/chatbot/analytics.py",
+      " M src/vnbizgraph/chatbot/answers.py",
+      " M src/vnbizgraph/chatbot/config.py",
+      " M src/vnbizgraph/chatbot/orchestrator.py",
+      " M src/vnbizgraph/chatbot/understanding.py",
+      " M tests/test_ag914.py",
+      " M tests/test_ag_restoration.py",
+      " M tests/test_chatbot_answers.py",
+      " M tests/test_chatbot_semantic_refinement.py",
+      "?? results/figures/bizgraph_graphrag_pipeline.png",
+      "?? results/figures/bizgraph_pipeline.png",
+      "?? results/figures/bizgraph_system_architecture.png",
+      "?? results/figures/bizgraph_usecase.png",
+      "?? results/figures/fig_6_1_quality_comparison.pdf",
+      "?? results/figures/fig_6_2_latency_comparison.pdf",
+      "?? results/figures/fig_6_3_resource_reduction.pdf",
+      "?? results/figures/graphrag_pipeline.pdf",
+      "?? results/figures/latency_comparison.png",
+      "?? results/figures/pipeline.pdf",
+      "?? results/figures/pipeline.png",
+      "?? results/figures/pipeline_horizontal.pdf",
+      "?? results/figures/system_architecture.pdf",
+      "?? results/figures/usecase.pdf",
+      "?? results/final_evaluation/",
+      "?? results/report_paper/",
+      "?? results/report_paper_compact/",
+      "?? results/report_paper_compact_overleaf.zip"
+    ]
+  },
+  "file_sha256": {
+    "production": {
+      "src/vnbizgraph/chatbot/answers.py": "b641e058c8ba48a1fba7994a7761656dc49b00ac24126a76100aacd48c8b0f00",
+      "src/vnbizgraph/chatbot/service.py": "65a6b8ee22ecf2bc7221aaa778c7434a6870658f17e7e3f6f927c769c1da2dcc",
+      "src/vnbizgraph/chatbot/orchestrator.py": "cd5b65dc24875642e9f85562c3edffa3be046aee301e1b3788e56a398a039e52",
+      "src/vnbizgraph/chatbot/understanding.py": "4fcf66f97ab6de45e6394fa427444ac075f7f37bff3b9187d5ae708e11e95f5d",
+      "src/vnbizgraph/chatbot/analytics.py": "3a9079cd0c9b64de77f074e9e6163c6616d63d37a098c03a829eedcdd2e4d329",
+      "src/vnbizgraph/chatbot/config.py": "8cef5f5fcd6d8de118e53cc719b30efdfdcc552c5ca8d29ab79cc00fe0c5eb19",
+      "src/vnbizgraph/chatbot/query_planning.py": "8406670b18eeec3daf02688033de13238faa6caa2c4bb4fb226e5f740a0d71f2",
+      "src/vnbizgraph/chatbot/entity_linking.py": "749da96bc22d054ff591beb3c97819fe07e5fb1e1bce5ffaafe999aa0fce676a",
+      "src/vnbizgraph/chatbot/evidence.py": "7a2e78771fb7587288755a49d793156aeef63b1e0d01d9273b93c1c147d8d2f9",
+      "src/vnbizgraph/chatbot/context_budget.py": "d0eb174e7d5871a9f1e9d07f4f44ac414121c131efcdfde84fc49faefbabb5f4",
+      "src/vnbizgraph/chatbot/cypher.py": "4303d182d6007e5a609cef6d476dd59d8f8d97c201477412402ebabf17d20b59",
+      "src/vnbizgraph/chatbot/graph_view.py": "f85af462583b635ec40d9b443de987271e067c71a98835394a380c79f6659147",
+      "src/vnbizgraph/chatbot/database.py": "60c0126fc2060c880c5c07eac47edb40c3730d36869c907e6e415e50fc77cfdd",
+      "src/vnbizgraph/chatbot/models.py": "949a2ce2b75edeb806371fe681af5ed0cb29b46168def3ae4e3311569dbb2936",
+      "src/vnbizgraph/chatbot/schema.py": "6d239ba17c87cf8566f2c74dbb966e7ae3552107f66a22aca6e3f71b32deb5bd",
+      "src/vnbizgraph/chatbot/session.py": "d118dfd9da4f3fdcdd806a6343c3c41d79917e651769484880c459c8d6c983fd",
+      "src/vnbizgraph/chatbot/contracts.py": "2e41f8ff33d5dacc4db9806d42f81606a413f471be4367fbef03a5371d498d11",
+      "src/vnbizgraph/chatbot/temporal_evidence.py": "262cbb2184e982347700d71bd19d5c2e1de20c1591b3f808c5270b8b2b21360d",
+      "src/vnbizgraph/chatbot/question_forms.py": "f24ce739dad8c7d0e260e6044537acf3c922e7a7d51d2154df788316023a46af",
+      "src/vnbizgraph/chatbot/semantic_trace.py": "8e773c6bf2b61b2432667ebffbce48232f371abfd2ca6fd965b5ae82187e74ff",
+      "src/vnbizgraph/chatbot/runner_tokens.py": "25ff7c4c9a6efb892cca1c043a02997b6ce936e8fcba5dff0185f1feb6092247",
+      "src/vnbizgraph/chatbot/inspect_core.py": "085bbbbb5435536fc520bb6c8a620366383e411c753f45ef5f0848c8c2fd0e90",
+      "src/vnbizgraph/api.py": "9af9fcaec885332665aef5fa471e8acfb2102563d886cf376982dba9a38522f7",
+      "src/vnbizgraph/api_models.py": "b8567e1a7fca6c674ddb6b868557d0753a5ccbe68df8469345cc26a3834578bc",
+      "src/vnbizgraph/web.py": "e22f566397415514d1c0b98d96482046c135b41d09230130ad0d1ef1c3f78ea9",
+      "src/vnbizgraph/portrait.py": "8f694f94fd31e1cbea9105bc94d538f41fb316977119281e11adf9308fb48198",
+      "src/vnbizgraph/analysis.py": "a7218160b41ab1ee91f0cc4943df57f944d7fa3182cf63e719e644c9fd798022",
+      "src/vnbizgraph/network_metrics.py": "324322f8e8d3a26f66d3768e386011610ceea302712cf4417d4995e0db291fa3"
+    },
+    "evaluation": {
+      "scripts/evaluate_semantic_understanding.py": "d06f295ab79272d82a863ed83752919bdabb86b4b4fa903b05fdcd3323c403e6",
+      "scripts/semantic_scoring.py": "4e720e35ca12641dd9765739715f0a9d1775c74e552f7592f0bb301d5199e884",
+      "scripts/semantic_reference.py": "f8c4e07a077abf6af8c770272cdb2125b234884a68bf6a84982a399fc97a69c9",
+      "scripts/audit_chatbot_core.py": "17a0ae8a9255f83d25ec415bf30fc099a43208a91296c8c8a416481bde34b8c1",
+      "scripts/verify_ag914.py": "5fca75fd7ae439d21a44ec7a9dcbbb2432cfb782170163d4776439be97521c07",
+      "scripts/verify_remediation_913.py": "2ed3163a510b2c271f058e352b7545751534eb46516eb1a8e8cefe6288ffa716",
+      "scripts/evaluate_answer_quality.py": "775516a8580fda3aae5306e06c0a280834b206af938a75faf95e44522bcb3a35",
+      "tests/fixtures/semantic_development.json": "b7d5d478e52c5c581823783589a7fb67757d00862a9ac0a97bac61b63ddd759c",
+      "tests/fixtures/semantic_manifest.json": "f9594989e79b0b361a3420225ff26534a1d3ee5618fb4ee0b236b886e9a8bee3",
+      "results/semantic_v2_manifest.json": "5db81e43cdbdfd090f75c6a3bea233b53cddf4c947cdff827150ce2c86378537"
+    },
+    "analytics_and_schema": {
+      "results/network_analysis.json": "3347a5226cc7ec5793890afc536e3389ef3ff8aae493780e7db91469b6cdd040",
+      "results/node_metrics.json": "29b8648bb648a7e81ca5fb196270f28cc02681171cadc7ee2fba326843dee751",
+      "results/neo4j_verification.json": "730b0974e0bd39361d1cc863a5e51291bae4b811776b2450013d990393d7b982",
+      "results/chatbot_schema.json": "515651277d764c611c28272610f5fde4ce00ca1021d18ee6743bc252502530a4",
+      "results/ag914_development.json": "5663c714f8eec5565446f0a5c683ecd9980d3e315853ea3c3b3394f7089a44b5",
+      "results/ag914_grounding.json": "de4fbadd3b90d69b7f00fcbd69deb8f76418c5084a4391eb4ca9ff554c0322a9",
+      "results/ag914_performance.json": "14e1999732147543157e7ee0dbefd94f3bf9f66feb3ea8b0987dc56a25a98bb1",
+      "results/ag914_quality_comparison.json": "b99a9f1246196ec98947a860ce2d36b2cd44ce3f25592fb16f313f816a8f5523",
+      "results/milestone_9_10.json": "9334e1edf5ab81160c2fb911c14097a985c672f1df4ee1c48ffddf3ce72c4d5d",
+      "data/evaluation/review_sample.csv": "04f16e8fc29a3df166eff3545f62c0aab6fe5954e46cb66d6d755cf182cb23b6",
+      "data/evaluation/sample_manifest.json": "e4881851b0547c5453cbf25c9a0f5902830db144609fd1d3e0882101a3f2d428"
+    }
+  },
+  "notes": [
+    "Environment evaluated from current working tree; no checkout/reset/stash was performed.",
+    "No remote model/API was called. Model digest and counts come from local Ollama /api/tags and /api/show.",
+    "Working tree contains pre-existing changes relative to HEAD; raw patch saved as working_tree_changes.patch."
+  ],
+  "run_id": "20261220_112112",
+  "evaluation_scope": "48-ca semantic development split; one official live once-mode benchmark on current working tree",
+  "local_openpyxl_version": "3.1.5 (installed into run-folder vendor/ only)"
+}

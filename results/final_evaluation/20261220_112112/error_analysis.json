@@ -1,0 +1,931 @@
+{
+  "generated_at_utc": "2026-12-20T04:40:22.932296+00:00",
+  "run_id": "20261220_112112",
+  "source_file": "benchmark_results.json",
+  "population": {
+    "total_cases": 48,
+    "outcomes": {
+      "evaluation_error": 2,
+      "success": 36,
+      "incorrect_or_incomplete": 10
+    }
+  },
+  "non_full_success": {
+    "numerator": 12,
+    "denominator": 48,
+    "value": 0.25,
+    "percent": 25.0,
+    "unit": "cases",
+    "observed": 48,
+    "not_applicable": 0,
+    "unobserved": 0,
+    "total_items": 48,
+    "percent_of_total": 25.0,
+    "status": "observed",
+    "numerator_definition": "số ca không đạt end-to-end pass (gồm fail, unobserved, evaluation_error)",
+    "denominator_definition": "tổng số 48 ca của fixture development"
+  },
+  "non_full_success_cases": 12,
+  "full_success_cases": 36,
+  "evaluation_error_case_ids": [
+    "SD001",
+    "SD042"
+  ],
+  "unobserved_end_to_end_case_ids": [
+    "SD001",
+    "SD036",
+    "SD042"
+  ],
+  "check_failure_summary": {
+    "intent": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 46,
+      "observed": 46,
+      "not_applicable": 0,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "relations": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 41,
+      "observed": 41,
+      "not_applicable": 5,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "ordered_plan": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 40,
+      "observed": 40,
+      "not_applicable": 6,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "direction": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 40,
+      "observed": 40,
+      "not_applicable": 6,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "entity_linking": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 43,
+      "observed": 43,
+      "not_applicable": 3,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "aggregation": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 43,
+      "observed": 43,
+      "not_applicable": 3,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "ranking": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD036",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 1,
+      "observed": 1,
+      "not_applicable": 44,
+      "unobserved": 3,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "temporal": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 41,
+      "observed": 41,
+      "not_applicable": 5,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "retrieval_exact": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 46,
+      "observed": 46,
+      "not_applicable": 0,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "grounded_answer": {
+      "fail_case_ids": [
+        "SD004",
+        "SD010",
+        "SD018",
+        "SD023",
+        "SD025",
+        "SD028",
+        "SD030",
+        "SD035",
+        "SD040"
+      ],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD036",
+        "SD042"
+      ],
+      "numerator_fail": 9,
+      "denominator_observed": 45,
+      "observed": 45,
+      "not_applicable": 0,
+      "unobserved": 3,
+      "total_items": 48,
+      "percent_fail": 20.0
+    },
+    "clarification": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 2,
+      "observed": 2,
+      "not_applicable": 44,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "invalid_plan": {
+      "fail_case_ids": [],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD042"
+      ],
+      "numerator_fail": 0,
+      "denominator_observed": 46,
+      "observed": 46,
+      "not_applicable": 0,
+      "unobserved": 2,
+      "total_items": 48,
+      "percent_fail": 0.0
+    },
+    "unsupported_claims": {
+      "fail_case_ids": [
+        "SD004",
+        "SD018",
+        "SD023",
+        "SD025",
+        "SD028",
+        "SD030",
+        "SD035",
+        "SD040"
+      ],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD036",
+        "SD042"
+      ],
+      "numerator_fail": 8,
+      "denominator_observed": 45,
+      "observed": 45,
+      "not_applicable": 0,
+      "unobserved": 3,
+      "total_items": 48,
+      "percent_fail": 17.78
+    },
+    "end_to_end": {
+      "fail_case_ids": [
+        "SD004",
+        "SD010",
+        "SD018",
+        "SD023",
+        "SD025",
+        "SD028",
+        "SD030",
+        "SD035",
+        "SD040"
+      ],
+      "unobserved_case_ids": [
+        "SD001",
+        "SD036",
+        "SD042"
+      ],
+      "numerator_fail": 9,
+      "denominator_observed": 45,
+      "observed": 45,
+      "not_applicable": 0,
+      "unobserved": 3,
+      "total_items": 48,
+      "percent_fail": 20.0
+    }
+  },
+  "failure_signal_occurrences": {
+    "Reference mismatch: SD001": 1,
+    "incorrect directed claim or citation": 48,
+    "missing evidence scope qualification": 1,
+    "factual claims on a non-factual outcome": 1,
+    "present-day validity overstated": 2,
+    "Reference mismatch: SD042": 1
+  },
+  "failure_list_occurrences": {
+    "incorrect directed claim or citation": 24,
+    "missing evidence scope qualification": 1,
+    "present-day validity overstated": 1
+  },
+  "unsupported_list_occurrences": {
+    "incorrect directed claim or citation": 24,
+    "factual claims on a non-factual outcome": 1,
+    "present-day validity overstated": 1
+  },
+  "error_field_occurrences": {
+    "Reference mismatch: SD001": 1,
+    "Reference mismatch: SD042": 1
+  },
+  "failure_signal_note_vi": "failure_signal_occurrences cộng số phần tử của cả failures và unsupported (cùng một thông điệp xuất hiện ở cả hai trường nên có thể bị đếm hai lần trên một số ca); dùng failure_list_occurrences / unsupported_list_occurrences và failure_signal_case_counts để tránh nhầm lẫn.",
+  "failure_signal_case_counts": {
+    "Reference mismatch: SD001": 1,
+    "incorrect directed claim or citation": 6,
+    "missing evidence scope qualification": 1,
+    "factual claims on a non-factual outcome": 1,
+    "present-day validity overstated": 1,
+    "Reference mismatch: SD042": 1
+  },
+  "failure_signal_cases": {
+    "Reference mismatch: SD001": [
+      "SD001"
+    ],
+    "incorrect directed claim or citation": [
+      "SD004",
+      "SD018",
+      "SD023",
+      "SD025",
+      "SD028",
+      "SD030"
+    ],
+    "missing evidence scope qualification": [
+      "SD010"
+    ],
+    "factual claims on a non-factual outcome": [
+      "SD035"
+    ],
+    "present-day validity overstated": [
+      "SD040"
+    ],
+    "Reference mismatch: SD042": [
+      "SD042"
+    ]
+  },
+  "classification_counts": {
+    "evaluation_error": 2,
+    "grounded_answer_or_claim_failure": 9,
+    "check_unobserved": 1
+  },
+  "by_category_non_success": {
+    "direct": 2,
+    "semantic": 1,
+    "direction": 1,
+    "multi_hop": 4,
+    "aggregation": 2,
+    "temporal": 1,
+    "session": 1
+  },
+  "details": [
+    {
+      "id": "SD001",
+      "category": "direct",
+      "action": "retrieve",
+      "question": "Theo đồ thị, những cá nhân nào được ghi nhận là nhà sáng lập Emotiv?",
+      "outcome": "evaluation_error",
+      "classification": "evaluation_error",
+      "answer_status": null,
+      "answer_method": null,
+      "failed_checks": [],
+      "unobserved_checks": [
+        "intent",
+        "relations",
+        "ordered_plan",
+        "direction",
+        "entity_linking",
+        "aggregation",
+        "ranking",
+        "temporal",
+        "retrieval_exact",
+        "grounded_answer",
+        "clarification",
+        "invalid_plan",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "failures_recorded": [],
+      "unsupported_recorded": [],
+      "review_recorded": [],
+      "error": "Reference mismatch: SD001",
+      "answer_text": null,
+      "semantic_exact": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "percent": null,
+        "unit": "cases",
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 1,
+        "total_items": 1,
+        "percent_of_total": 0.0,
+        "status": "not_applicable",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD004",
+      "category": "direct",
+      "action": "retrieve",
+      "question": "Liệt kê thành viên HĐQT của Tập đoàn Novaland.",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "model",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "unsupported_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "review_recorded": [
+        "independent prose review: Tại Tập đoàn Novaland, Hoàng Thu Châu là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [1], Nguyễn Ngọc Huyên là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [2] và Nguyễn Đức Dũng là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [3]."
+      ],
+      "error": null,
+      "answer_text": "Tại Tập đoàn Novaland, Hoàng Thu Châu là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [1], Nguyễn Ngọc Huyên là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [2] và Nguyễn Đức Dũng là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [3].",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD010",
+      "category": "semantic",
+      "action": "retrieve",
+      "question": "Theo cạnh mua lại trong đồ thị, FPT Software được ghi nhận đã thâu tóm đơn vị nào?",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "model",
+      "failed_checks": [
+        "grounded_answer",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "missing evidence scope qualification"
+      ],
+      "unsupported_recorded": [],
+      "review_recorded": [],
+      "error": null,
+      "answer_text": "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1].",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD018",
+      "category": "direction",
+      "action": "retrieve",
+      "question": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "model",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "unsupported_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "review_recorded": [
+        "independent prose review: Các công ty con của Tổng công ty Công nghiệp Tàu thủy gồm Công ty Đóng tàu Phà Rừng [1], Công ty cổ phần Đóng tàu Sông Cấm [2], Công ty Đóng tàu Cam Ranh [3], Công ty Công nghiệp tàu thủy Sài Gòn [4], Công ty Đóng tàu Bạch Đằng [5], Công ty Đóng tàu Hạ Long [6] và Công ty Đóng tàu Thịnh Long [7]."
+      ],
+      "error": null,
+      "answer_text": "Các công ty con của Tổng công ty Công nghiệp Tàu thủy gồm Công ty Đóng tàu Phà Rừng [1], Công ty cổ phần Đóng tàu Sông Cấm [2], Công ty Đóng tàu Cam Ranh [3], Công ty Công nghiệp tàu thủy Sài Gòn [4], Công ty Đóng tàu Bạch Đằng [5], Công ty Đóng tàu Hạ Long [6] và Công ty Đóng tàu Thịnh Long [7].",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD023",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "model",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "unsupported_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "review_recorded": [
+        "independent prose review: Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1]. Tập đoàn Thế Giới Di Động do Nguyễn Đức Tài [2], Tran Huy Thanh Tung [3], Dinh Anh Huan [4], Tran Le Quan [5] và Dieu Chinh Hai Trieu [6] sáng lập."
+      ],
+      "error": null,
+      "answer_text": "Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1]. Tập đoàn Thế Giới Di Động do Nguyễn Đức Tài [2], Tran Huy Thanh Tung [3], Dinh Anh Huan [4], Tran Le Quan [5] và Dieu Chinh Hai Trieu [6] sáng lập.",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD025",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question": "Những cá nhân nào được đồ thị ghi nhận giữ chức chủ tịch HĐQT tại công ty mẹ của Cardinal Peak, kể cả ghi nhận lịch sử?",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "model",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "unsupported_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "review_recorded": [
+        "independent prose review: Công ty mẹ của Cardinal Peak là FPT Software [1]. Tại FPT Software, Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch (ghi nhận lịch sử) [2], Hoàng Nam Tiến giữ chức chủ tịch (ghi nhận lịch sử) [3] và Chu Thị Thanh Hà giữ chức chủ tịch (tại thời điểm nguồn ghi nhận) [4]."
+      ],
+      "error": null,
+      "answer_text": "Công ty mẹ của Cardinal Peak là FPT Software [1]. Tại FPT Software, Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch (ghi nhận lịch sử) [2], Hoàng Nam Tiến giữ chức chủ tịch (ghi nhận lịch sử) [3] và Chu Thị Thanh Hà giữ chức chủ tịch (tại thời điểm nguồn ghi nhận) [4].",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD028",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question": "Công ty mẹ của doanh nghiệp do Nguyễn Hữu Lệ sáng lập là tổ chức nào?",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "model",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "unsupported_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "review_recorded": [
+        "independent prose review: Nguyễn Hữu Lệ sáng lập TMA Solutions [1], công ty con của Tập đoàn Công nghệ TMA [2]."
+      ],
+      "error": null,
+      "answer_text": "Nguyễn Hữu Lệ sáng lập TMA Solutions [1], công ty con của Tập đoàn Công nghệ TMA [2].",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD030",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "model",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "unsupported_recorded": [
+        "incorrect directed claim or citation",
+        "incorrect directed claim or citation"
+      ],
+      "review_recorded": [
+        "independent prose review: Công ty Điện Lực Củ Chi là công ty con của Tổng công ty Điện lực Thành phố Hồ Chí Minh [1], công ty con của Tập đoàn Điện lực Việt Nam [2]."
+      ],
+      "error": null,
+      "answer_text": "Công ty Điện Lực Củ Chi là công ty con của Tổng công ty Điện lực Thành phố Hồ Chí Minh [1], công ty con của Tập đoàn Điện lực Việt Nam [2].",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD035",
+      "category": "aggregation",
+      "action": "defer_analytics",
+      "question": "Xếp 5 tổ chức trong đồ thị theo PageRank giảm dần.",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "success",
+      "answer_method": "deterministic",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [],
+      "unsupported_recorded": [
+        "factual claims on a non-factual outcome"
+      ],
+      "review_recorded": [],
+      "error": null,
+      "answer_text": "Top 5 tổ chức theo PageRank có hướng (giảm dần)\n1. Sở Giao dịch Chứng khoán Hà Nội — 0,0682923\n2. Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh — 0,06586939\n3. Vietnam Airlines — 0,01734812\n4. Công ty cổ phần Tập đoàn Trường Hải — 0,0164712\n5. Công ty Trách nhiệm hữu hạn THACO AUTO — 0,01051133",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD036",
+      "category": "aggregation",
+      "action": "defer_analytics",
+      "question": "Xếp 10 nút thuộc mọi loại thực thể theo tổng bậc (bậc vào cộng bậc ra) giảm dần.",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "check_unobserved",
+      "answer_status": "deferred_analytics",
+      "answer_method": "deterministic",
+      "failed_checks": [],
+      "unobserved_checks": [
+        "ranking",
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "failures_recorded": [],
+      "unsupported_recorded": [],
+      "review_recorded": [
+        "independent prose review: Chưa có số liệu đã xác minh cho chỉ số và phạm vi này."
+      ],
+      "error": null,
+      "answer_text": "Chưa có số liệu đã xác minh cho chỉ số và phạm vi này.",
+      "semantic_exact": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "percent": null,
+        "unit": "cases",
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 1,
+        "total_items": 1,
+        "percent_of_total": 0.0,
+        "status": "not_applicable",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD040",
+      "category": "temporal",
+      "action": "verify_temporal_evidence",
+      "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+      "outcome": "incorrect_or_incomplete",
+      "classification": "grounded_answer_or_claim_failure",
+      "answer_status": "insufficient_temporal_evidence",
+      "answer_method": "deterministic",
+      "failed_checks": [
+        "grounded_answer",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "unobserved_checks": [],
+      "failures_recorded": [
+        "present-day validity overstated"
+      ],
+      "unsupported_recorded": [
+        "present-day validity overstated"
+      ],
+      "review_recorded": [],
+      "error": null,
+      "answer_text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [2].",
+      "semantic_exact": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 0,
+        "unobserved": 0,
+        "total_items": 1,
+        "percent_of_total": 100.0,
+        "status": "observed",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    },
+    {
+      "id": "SD042",
+      "category": "session",
+      "action": "retrieve",
+      "question": "Ai đã sáng lập tổ chức đó?",
+      "outcome": "evaluation_error",
+      "classification": "evaluation_error",
+      "answer_status": null,
+      "answer_method": null,
+      "failed_checks": [],
+      "unobserved_checks": [
+        "intent",
+        "relations",
+        "ordered_plan",
+        "direction",
+        "entity_linking",
+        "aggregation",
+        "ranking",
+        "temporal",
+        "retrieval_exact",
+        "grounded_answer",
+        "clarification",
+        "invalid_plan",
+        "unsupported_claims",
+        "end_to_end"
+      ],
+      "failures_recorded": [],
+      "unsupported_recorded": [],
+      "review_recorded": [],
+      "error": "Reference mismatch: SD042",
+      "answer_text": null,
+      "semantic_exact": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "percent": null,
+        "unit": "cases",
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 1,
+        "total_items": 1,
+        "percent_of_total": 0.0,
+        "status": "not_applicable",
+        "numerator_definition": "số ca tất cả check ngữ nghĩa QU (intent, relations, ordered_plan, direction, entity_linking, aggregation, ranking, temporal, invalid_plan, clarification) đều pass hoặc N/A",
+        "denominator_definition": "số ca có đủ các check QU để kết luận (pass hoặc fail), không gồm unobserved"
+      }
+    }
+  ],
+  "note_vi": "Phân loại lỗi chỉ tổng hợp từ các trường thực tế của evaluator (outcome, checks, failures, unsupported, review, error); không suy đoán nguyên nhân ngoài dữ liệu.",
+  "backend_regression": {
+    "source_file": "backend_regression.xml",
+    "command_note_vi": "Chạy một lượt sau benchmark, CHATBOT_LIVE_TESTS=1, không sửa test, không chạy lại test fail; loại tests/test_semantic_evaluation.py theo lệnh backend regression hiện hành do fixture digest CRLF chưa khớp manifest byte gốc.",
+    "totals": {
+      "tests": 795,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "time_seconds": 226.604,
+      "timestamp": "2026-12-20T11:29:25.762341+07:00",
+      "passed": 790,
+      "pass_percent": 99.37,
+      "unit": "test_cases",
+      "observed": 795,
+      "not_applicable": 0,
+      "unobserved": 0
+    },
+    "failed_tests": [
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[06A]",
+        "tag": "failure",
+        "message": "AssertionError: (['undisclosed omission'], 'validated', 'Minh họa 2 đường đi cùng qua Tập đoàn Thế Giới Di Động.\n  Bách Hóa Xanh là côn... Giới Di Động [1]. Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [3].')\nassert not ['undisclosed omission']"
+      },
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[N10]",
+        "tag": "failure",
+        "message": "AssertionError: (['present-day validity overstated'], 'deterministic', 'Đồ thị gợi ý Lê Hoàng Diệp Thảo cho vai trò tổng giám đốc tại TNI King Coffee (tại thời điểm nguồn ghi nhận) [1].')\nassert not ['present-day validity overstated']"
+      },
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[U08]",
+        "tag": "failure",
+        "message": "AssertionError: (['present-day validity overstated'], 'deterministic', 'Đồ thị ghi nhận một khả năng: Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [1].')\nassert not ['present-day validity overstated']"
+      },
+      {
+        "classname": "tests.test_chatbot_answers_live",
+        "name": "test_answer_against_independent_reference[U11]",
+        "tag": "failure",
+        "message": "AssertionError: (['undisclosed omission'], 'validated', 'Minh họa 2 đường đi cùng qua Tập đoàn Thế Giới Di Động.\n  Bách Hóa Xanh là côn... Giới Di Động [1]. Nguyễn Đức Tài giữ chức chủ tịch của Tập đoàn Thế Giới Di Động (tại thời điểm nguồn ghi nhận) [3].')\nassert not ['undisclosed omission']"
+      },
+      {
+        "classname": "tests.test_chatbot_understanding_live",
+        "name": "test_live_network_requests[C\\xf4ng ty n\\xe0o thu\\u1ed9c l\\xf5i k-core c\\u1ee7a m\\u1ea1ng?-network_core-k_core]",
+        "tag": "failure",
+        "message": "AssertionError: assert None == 'Organization'\n +  where None = Interpretation(intent='network_core', mentions=[], expected_label=None, relationship_hints=[], hops=None, temporal=Tem...ction=None, degree_definition=None, asks_existence=False, shared=None, discover_neighbors=False, context_references=[]).expected_label"
+      }
+    ],
+    "failed_test_count": 5,
+    "note_vi": "Kết quả regression backend là bằng chứng kiểm thử độc lập với benchmark 48 ca; test fail không được sửa/che giấu."
+  }
+}

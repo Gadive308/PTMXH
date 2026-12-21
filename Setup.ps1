@@ -20,7 +20,7 @@ Invoke-Checked $exe @('-m', 'pip', 'check')
 if (-not (Get-Command node -ErrorAction SilentlyContinue) -or -not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
     throw 'Install Node.js 24 LTS with npm, then reopen PowerShell.'
 }
-Invoke-Checked 'node' @('-e', 'const [m,n]=process.versions.node.split(String.fromCharCode(46)).map(Number); process.exit(m===24 && n>=15 ? 0 : 1)')
+Invoke-Checked 'node' @('-e', 'const [m,n]=process.versions.node.split(String.fromCharCode(46)).map(Number); process.exit(m>24 || (m===24 && n>=15) ? 0 : 1)')
 Invoke-Checked 'npm.cmd' @('--version')
 Push-Location -LiteralPath (Join-Path $PSScriptRoot 'frontend')
 try {

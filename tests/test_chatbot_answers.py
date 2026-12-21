@@ -58,7 +58,8 @@ def test_conflicting_bindings_report_evidence_failure_for_undated_question():
     answer = generate(result)
     assert answer.status == "insufficient_evidence"
     assert not answer.claims and not answer.coverage.uncertain_paths
-    assert "mã chứng cứ" in answer.text and "thời gian" not in answer.text
+    assert "mã chứng cứ" not in answer.text and "thời gian" not in answer.text
+    assert answer.qualifications == () and answer.limitations == ()
 
 
 def wrong_content(reply, body, case):
@@ -124,14 +125,14 @@ def test_current_candidate_retains_uncertainty_and_conflict():
     r.evidence = replace(r.evidence, issues=(SimpleNamespace(kind="temporal_conflict", relationship_id="R0"),))
     a = generate(r)
     assert a.status == "insufficient_temporal_evidence" and not a.answer_model_calls
-    assert a.claims[0].temporal == "uncertain" and "hiện nay" in a.text and "mâu thuẫn" in a.text
+    assert a.claims[0].temporal == "uncertain" and "hiện nay" not in a.text and "mâu thuẫn" not in a.text
 
 
 def test_partial_packing_still_preserves_supported_list():
     r = relation_result(text="bằng chứng dài " * 200)
     a = generate(r, token_budget=4096)
     assert not a.coverage.packed_paths and a.coverage.answered_paths == (0,)
-    assert len(a.citations) == 2 and a.limitations and not a.answer_model_calls
+    assert len(a.citations) == 2 and not a.limitations and not a.answer_model_calls
     assert generate(r).coverage.packed_paths == (0,)
 
 
@@ -165,7 +166,8 @@ def test_snapshot_date_and_shared_hops_are_preserved():
     assert len(a.claims) == len(a.citations) == 1
     assert a.coverage.answered_paths == (0, 1)
     assert a.claims[0].recorded_time == ("current_as_reported",)
-    assert "Hiệu lực hiện nay chưa được xác nhận" in a.text
+    assert "Hiệu lực hiện nay chưa được xác nhận" not in a.text
+    assert a.qualifications == () and a.limitations == ()
 
 
 def test_exact_runtime_undercount_is_rejected_even_with_room():
@@ -184,7 +186,7 @@ def test_pronoun_only_role_source_is_a_graph_candidate(uncertain):
     assert a.status == ("insufficient_temporal_evidence" if uncertain else "insufficient_evidence")
     assert a.claims[0].attribution == "unresolved_subject"
     assert a.coverage.unresolved_subject_paths == (0,)
-    assert "Đồ thị gợi ý" in a.text and "chưa xác định rõ danh tính" in a.text
+    assert "Đồ thị gợi ý" in a.text and "chưa xác định rõ danh tính" not in a.text
     assert a.citations[0].reference.evidence_id == "E0"
 
 
@@ -200,13 +202,14 @@ def test_summary_line_and_relation_phrasing():
     assert readings(edge, nodes, 1, False) == ("A từ nhiệm khỏi B [1].",)
 
 
-def test_answer_text_includes_qualifications_and_limitations():
+def test_answer_text_excludes_qualifications_and_limitations():
     result = relation_result(text="bằng chứng dài " * 200)
     result.evidence = replace(result.evidence, limitations=("edge_lookup_limit",))
     answer = generate(result)
-    for text in (*answer.qualifications, *answer.limitations):
-        assert answer.text.count(text) == 1
-    assert answer.qualifications or answer.limitations
+    assert answer.qualifications == () and answer.limitations == ()
+    assert "Chưa thể đưa toàn bộ chứng cứ" not in answer.text
+    assert "Truy xuất" not in answer.text
+    assert all(c.text in answer.text for c in answer.claims)
 
 
 def test_readings_include_known_event_year():
@@ -324,7 +327,7 @@ def test_shared_steps_in_each_explanation_and_dense_citations(template):
     a = generate(r)
     expected = (1, 2) if template == "bounded_path" else (1, 2, 3)
     assert a.coverage.answered_paths == expected and a.coverage.retrieved_paths == 4
-    assert a.coverage.row_limit and all(w in a.text for w in a.limitations)
+    assert a.coverage.row_limit and a.limitations == () and "Truy xuất" not in a.text
     assert "E2" not in a.cited_evidence_ids
     if template == "typed_path":
         assert a.text.count("[1]") == 1 and a.text.startswith(a.claims[0].text + "\n")
@@ -337,7 +340,7 @@ def test_shared_steps_in_each_explanation_and_dense_citations(template):
         assert (c.relationship_id, c.evidence_id) == (cite.reference.relationship_id, cite.reference.evidence_id)
     if template == "bounded_path":
         assert "Minh họa 2 đường đi cùng qua Công ty 1" in a.text
-        assert "Truy xuất 4 đường" in a.text and "minh họa 2 đường" in a.text
+        assert "Truy xuất 4 đường" not in a.text and "minh họa 2 đường" not in a.text
 
 def test_parallel_prefix_must_match_by_id_and_evidence():
     r = parallel_result("typed_path", ["A", "B"], [None, None])
@@ -357,13 +360,14 @@ def test_parallel_prefix_must_match_by_id_and_evidence():
 
 def test_temporal_warning_precedes_candidates_and_fallback_keeps_year():
     a = generate(relation_result(1, uncertain=True))
-    assert a.text.startswith(a.qualifications[0]) and "hiện nay" in a.qualifications[0]
+    assert a.qualifications == () and a.limitations == ()
+    assert "hiện nay" not in a.text and all(c.text in a.text for c in a.claims)
     r = relation_result(1)
     r.understanding.temporal = r.understanding.temporal.model_copy(update={"mode": "as_of", "phrase": "năm 2014"})
     r.retrieval.relationships[0]["event_year"] = "2014"
     a = generate(r, lambda reply, body: wrong_content(reply, body, "number"))
     assert a.method == "fallback" and "2014" in a.claims[0].text and "2038" not in a.text
-    assert all(a.text.count(w) == 1 for w in a.qualifications)
+    assert a.qualifications == () and a.limitations == ()
 
 
 def test_identity_scope_and_alias_punctuation():

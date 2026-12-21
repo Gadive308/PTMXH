@@ -1,0 +1,5179 @@
+{
+  "generated_at_utc": "2026-12-20T04:40:22.943778+00:00",
+  "run_id": "20261220_112112",
+  "sources": {
+    "current": {
+      "file": "benchmark_results.json",
+      "started_utc": "2026-12-20T04:24:05.996427+00:00",
+      "finished_utc": "2026-12-20T04:27:16.389727+00:00",
+      "revision": "11fdbf74fb3844b08a25ae3d8934a75f5eefdc25",
+      "working_tree_dirty": true,
+      "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696"
+    },
+    "historical": {
+      "file": "results/ag914_development.json",
+      "started_utc": "2026-12-17T07:37:19.782351+00:00",
+      "revision": "fa5b86d3f32ae371a95a6d85a2591492a050248c",
+      "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+      "sha256": "5663c714f8eec5565446f0a5c683ecd9980d3e315853ea3c3b3394f7089a44b5"
+    },
+    "historical_grounding": {
+      "file": "results/ag914_grounding.json",
+      "sha256": "de4fbadd3b90d69b7f00fcbd69deb8f76418c5084a4391eb4ca9ff554c0322a9"
+    },
+    "historical_performance": {
+      "file": "results/ag914_performance.json",
+      "sha256": "14e1999732147543157e7ee0dbefd94f3bf9f66feb3ea8b0987dc56a25a98bb1"
+    }
+  },
+  "comparability": {
+    "same_fixture_48_cases": true,
+    "same_fixture_sha256": true,
+    "fixture_sha256": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+    "note_vi": "So sánh cùng bộ 48 ca development và cùng fixture digest. Đây là so sánh artifact lịch sử đã lưu với working tree hiện tại (dirty), không chạy lại baseline; cấu hình/mã nguồn có thể khác nên chênh lệch không quy kết nhân quả đơn lẻ."
+  },
+  "outcome_comparison": {
+    "current": {
+      "evaluation_error": 2,
+      "success": 36,
+      "incorrect_or_incomplete": 10
+    },
+    "historical": {
+      "evaluation_error": 2,
+      "success": 41,
+      "incorrect_or_incomplete": 4,
+      "expected_unsupported": 1
+    }
+  },
+  "metric_comparison": {
+    "semantic_exact": {
+      "current": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 93.75,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 93.75,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "intent": {
+      "current": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "relations": {
+      "current": {
+        "numerator": 41,
+        "denominator": 41,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 41,
+        "not_applicable": 5,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 85.42,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 41,
+        "denominator": 41,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 41,
+        "not_applicable": 5,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 85.42,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "ordered_plan": {
+      "current": {
+        "numerator": 40,
+        "denominator": 40,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 40,
+        "not_applicable": 6,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 83.33,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 40,
+        "denominator": 40,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 40,
+        "not_applicable": 6,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 83.33,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "direction": {
+      "current": {
+        "numerator": 40,
+        "denominator": 40,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 40,
+        "not_applicable": 6,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 83.33,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 40,
+        "denominator": 40,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 40,
+        "not_applicable": 6,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 83.33,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "entity_linking": {
+      "current": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 3,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 3,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "aggregation": {
+      "current": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 3,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 3,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "ranking": {
+      "current": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 44,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 2.08,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 1,
+        "not_applicable": 44,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 2.08,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "temporal": {
+      "current": {
+        "numerator": 41,
+        "denominator": 41,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 41,
+        "not_applicable": 5,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 85.42,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 41,
+        "denominator": 41,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 41,
+        "not_applicable": 5,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 85.42,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "retrieval_exact": {
+      "current": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "grounded_answer": {
+      "current": {
+        "numerator": 36,
+        "denominator": 45,
+        "value": 0.8,
+        "percent": 80.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 75.0,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 0,
+        "unobserved": 5,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": -7,
+        "denominator": 2,
+        "percent_observed_pp": -20.0,
+        "percent_of_total_pp": -14.58,
+        "observed": 2,
+        "unobserved": -2
+      }
+    },
+    "clarification": {
+      "current": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 2,
+        "not_applicable": 44,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 4.17,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 2,
+        "not_applicable": 44,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 4.17,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "invalid_plan_pass": {
+      "current": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "unsupported_claims_pass": {
+      "current": {
+        "numerator": 37,
+        "denominator": 45,
+        "value": 0.822222,
+        "percent": 82.22,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 77.08,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 0,
+        "unobserved": 5,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": -6,
+        "denominator": 2,
+        "percent_observed_pp": -17.78,
+        "percent_of_total_pp": -12.5,
+        "observed": 2,
+        "unobserved": -2
+      }
+    },
+    "end_to_end": {
+      "current": {
+        "numerator": 36,
+        "denominator": 45,
+        "value": 0.8,
+        "percent": 80.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 75.0,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 42,
+        "denominator": 42,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 42,
+        "not_applicable": 0,
+        "unobserved": 6,
+        "total_items": 48,
+        "percent_of_total": 87.5,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": -6,
+        "denominator": 3,
+        "percent_observed_pp": -20.0,
+        "percent_of_total_pp": -12.5,
+        "observed": 3,
+        "unobserved": -3
+      }
+    }
+  },
+  "relation_stage_comparison": {
+    "raw": {
+      "precision": {
+        "current": {
+          "numerator": 38,
+          "denominator": 38,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 79.17,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 38,
+          "denominator": 38,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 79.17,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "recall": {
+        "current": {
+          "numerator": 38,
+          "denominator": 48,
+          "value": 0.791667,
+          "percent": 79.17,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 79.17,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 38,
+          "denominator": 48,
+          "value": 0.791667,
+          "percent": 79.17,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 79.17,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "f1": {
+        "current": {
+          "numerator": 76,
+          "denominator": 86,
+          "value": 0.883721,
+          "percent": 88.37,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 158.33,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 76,
+          "denominator": 86,
+          "value": 0.883721,
+          "percent": 88.37,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 158.33,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "exact_accuracy_relation_bearing_cases": {
+        "current": {
+          "numerator": 33,
+          "denominator": 41,
+          "value": 0.804878,
+          "percent": 80.49,
+          "unit": "cases",
+          "observed": 41,
+          "not_applicable": 5,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 68.75,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 34,
+          "denominator": 41,
+          "value": 0.829268,
+          "percent": 82.93,
+          "unit": "cases",
+          "observed": 41,
+          "not_applicable": 5,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 70.83,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": -1,
+          "denominator": 0,
+          "percent_observed_pp": -2.44,
+          "percent_of_total_pp": -2.08,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "counts": {
+        "current": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 10,
+          "observed_cases": 46
+        },
+        "historical": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 10,
+          "observed_cases": 46
+        }
+      }
+    },
+    "validated": {
+      "precision": {
+        "current": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "recall": {
+        "current": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "f1": {
+        "current": {
+          "numerator": 96,
+          "denominator": 96,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 200.0,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 96,
+          "denominator": 96,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 200.0,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "exact_accuracy_relation_bearing_cases": {
+        "current": {
+          "numerator": 41,
+          "denominator": 41,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "cases",
+          "observed": 41,
+          "not_applicable": 5,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 85.42,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 41,
+          "denominator": 41,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "cases",
+          "observed": 41,
+          "not_applicable": 5,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 85.42,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "counts": {
+        "current": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 0,
+          "observed_cases": 46
+        },
+        "historical": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 0,
+          "observed_cases": 46
+        }
+      }
+    },
+    "planned": {
+      "precision": {
+        "current": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0,
+          "percent": 100.0,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "recall": {
+        "current": {
+          "numerator": 48,
+          "denominator": 49,
+          "value": 0.979592,
+          "percent": 97.96,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 48,
+          "denominator": 49,
+          "value": 0.979592,
+          "percent": 97.96,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 100.0,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "f1": {
+        "current": {
+          "numerator": 96,
+          "denominator": 97,
+          "value": 0.989691,
+          "percent": 98.97,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 200.0,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 96,
+          "denominator": 97,
+          "value": 0.989691,
+          "percent": 98.97,
+          "unit": "relation_mentions",
+          "observed": 46,
+          "not_applicable": 0,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 200.0,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "exact_accuracy_relation_bearing_cases": {
+        "current": {
+          "numerator": 40,
+          "denominator": 41,
+          "value": 0.97561,
+          "percent": 97.56,
+          "unit": "cases",
+          "observed": 41,
+          "not_applicable": 5,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 83.33,
+          "status": "observed"
+        },
+        "historical": {
+          "numerator": 40,
+          "denominator": 41,
+          "value": 0.97561,
+          "percent": 97.56,
+          "unit": "cases",
+          "observed": 41,
+          "not_applicable": 5,
+          "unobserved": 2,
+          "total_items": 48,
+          "percent_of_total": 83.33,
+          "status": "observed"
+        },
+        "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+        "delta": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent_observed_pp": 0.0,
+          "percent_of_total_pp": 0.0,
+          "observed": 0,
+          "unobserved": 0
+        }
+      },
+      "counts": {
+        "current": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 1,
+          "observed_cases": 46
+        },
+        "historical": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 1,
+          "observed_cases": 46
+        }
+      }
+    }
+  },
+  "retrieval_comparison": {
+    "retrieval_exact": {
+      "current": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "retrieval_status_match": {
+      "current": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "path_set_exact": {
+      "current": {
+        "numerator": 42,
+        "denominator": 42,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 42,
+        "not_applicable": 4,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 87.5,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 42,
+        "denominator": 42,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 42,
+        "not_applicable": 4,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 87.5,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "path_micro_precision": {
+      "current": {
+        "numerator": 52,
+        "denominator": 52,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "paths",
+        "observed": 42,
+        "not_applicable": 4,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 108.33,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 52,
+        "denominator": 52,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "paths",
+        "observed": 42,
+        "not_applicable": 4,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 108.33,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "path_micro_recall": {
+      "current": {
+        "numerator": 52,
+        "denominator": 52,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "paths",
+        "observed": 42,
+        "not_applicable": 4,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 108.33,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 52,
+        "denominator": 52,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "paths",
+        "observed": 42,
+        "not_applicable": 4,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 108.33,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    }
+  },
+  "ag_comparison": {
+    "grounded_answer": {
+      "current": {
+        "numerator": 36,
+        "denominator": 45,
+        "value": 0.8,
+        "percent": 80.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 75.0,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 0,
+        "unobserved": 5,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": -7,
+        "denominator": 2,
+        "percent_observed_pp": -20.0,
+        "percent_of_total_pp": -14.58,
+        "observed": 2,
+        "unobserved": -2
+      }
+    },
+    "unsupported_claims_pass": {
+      "current": {
+        "numerator": 37,
+        "denominator": 45,
+        "value": 0.822222,
+        "percent": 82.22,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 77.08,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 43,
+        "denominator": 43,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 43,
+        "not_applicable": 0,
+        "unobserved": 5,
+        "total_items": 48,
+        "percent_of_total": 89.58,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": -6,
+        "denominator": 2,
+        "percent_observed_pp": -17.78,
+        "percent_of_total_pp": -12.5,
+        "observed": 2,
+        "unobserved": -2
+      }
+    },
+    "invalid_plan_pass": {
+      "current": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 46,
+        "denominator": 46,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "percent_of_total": 95.83,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent_observed_pp": 0.0,
+        "percent_of_total_pp": 0.0,
+        "observed": 0,
+        "unobserved": 0
+      }
+    },
+    "end_to_end": {
+      "current": {
+        "numerator": 36,
+        "denominator": 45,
+        "value": 0.8,
+        "percent": 80.0,
+        "unit": "cases",
+        "observed": 45,
+        "not_applicable": 0,
+        "unobserved": 3,
+        "total_items": 48,
+        "percent_of_total": 75.0,
+        "status": "observed"
+      },
+      "historical": {
+        "numerator": 42,
+        "denominator": 42,
+        "value": 1.0,
+        "percent": 100.0,
+        "unit": "cases",
+        "observed": 42,
+        "not_applicable": 0,
+        "unobserved": 6,
+        "total_items": 48,
+        "percent_of_total": 87.5,
+        "status": "observed"
+      },
+      "source": "current=benchmark_results.json; historical=results/ag914_development.json",
+      "delta": {
+        "numerator": -6,
+        "denominator": 3,
+        "percent_observed_pp": -20.0,
+        "percent_of_total_pp": -12.5,
+        "observed": 3,
+        "unobserved": -3
+      }
+    },
+    "grounding_totals": {
+      "current": {
+        "answers_observed": 46,
+        "claims_total": 65,
+        "evidence_claims": 60,
+        "graph_claims": 5,
+        "citations_total": 60,
+        "citations_verified_structural": 60,
+        "coverage_totals": {
+          "retrieved_paths": 52,
+          "supported_paths": 50,
+          "packed_paths_count": 52,
+          "answered_paths_count": 52,
+          "uncertain_paths_count": 2
+        }
+      },
+      "historical": {
+        "answers_observed": 46,
+        "claims_total": 64,
+        "evidence_claims": 60,
+        "graph_claims": 4,
+        "citations_total": 60,
+        "citations_verified_structural": 60,
+        "coverage_totals": {
+          "retrieved_paths": 52,
+          "supported_paths": 50,
+          "packed_paths_count": 52,
+          "answered_paths_count": 52,
+          "uncertain_paths_count": 2
+        }
+      }
+    },
+    "historical_archived_grounding_totals": {
+      "source": "results/ag914_grounding.json",
+      "totals": {
+        "claims": 64,
+        "citations": 60,
+        "verified": 60,
+        "warnings": 42,
+        "paths": 52,
+        "rendered": 52,
+        "uncertain": 2,
+        "unsupported_flags": 0,
+        "text_changed": 18,
+        "counts": 4
+      }
+    }
+  },
+  "performance_comparison": {
+    "latency_seconds": {
+      "current": {
+        "sum": 187.751203,
+        "mean": 4.081548,
+        "median": 3.256459,
+        "p95": 7.478537,
+        "min": 1.554375,
+        "max": 10.206169,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "seconds",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "historical": {
+        "sum": 162.920785,
+        "mean": 3.541756,
+        "median": 3.312725,
+        "p95": 6.194996,
+        "min": 2.029572,
+        "max": 6.420198,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "seconds",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "delta": {
+        "sum": 24.830418,
+        "mean": 0.539792,
+        "median": -0.056266,
+        "p95": 1.283541,
+        "min": -0.475197,
+        "max": 3.785971,
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 0
+      },
+      "note_vi": "So sánh phân phối (không phải tỷ lệ); tử số/mẫu số/% không áp dụng, xem observed/N/A/unobserved và các thống kê sum/mean/median/P95/min/max."
+    },
+    "model_calls": {
+      "current": {
+        "sum": 87.0,
+        "mean": 1.891304,
+        "median": 2.0,
+        "p95": 4.0,
+        "min": 1.0,
+        "max": 4.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "model_calls",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "historical": {
+        "sum": 49.0,
+        "mean": 1.065217,
+        "median": 1.0,
+        "p95": 2.0,
+        "min": 1.0,
+        "max": 2.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "model_calls",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "delta": {
+        "sum": 38.0,
+        "mean": 0.826087,
+        "median": 1.0,
+        "p95": 2.0,
+        "min": 0.0,
+        "max": 2.0,
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 0
+      },
+      "note_vi": "So sánh phân phối (không phải tỷ lệ); tử số/mẫu số/% không áp dụng, xem observed/N/A/unobserved và các thống kê sum/mean/median/P95/min/max."
+    },
+    "input_tokens": {
+      "current": {
+        "sum": 62033.0,
+        "mean": 1348.543478,
+        "median": 1226.0,
+        "p95": 3403.0,
+        "min": 432.0,
+        "max": 4144.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "tokens",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "historical": {
+        "sum": 23319.0,
+        "mean": 506.934783,
+        "median": 475.5,
+        "p95": 899.0,
+        "min": 432.0,
+        "max": 932.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "tokens",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "delta": {
+        "sum": 38714.0,
+        "mean": 841.608695,
+        "median": 750.5,
+        "p95": 2504.0,
+        "min": 0.0,
+        "max": 3212.0,
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 0
+      },
+      "note_vi": "So sánh phân phối (không phải tỷ lệ); tử số/mẫu số/% không áp dụng, xem observed/N/A/unobserved và các thống kê sum/mean/median/P95/min/max."
+    },
+    "output_tokens": {
+      "current": {
+        "sum": 7290.0,
+        "mean": 158.478261,
+        "median": 145.5,
+        "p95": 277.0,
+        "min": 66.0,
+        "max": 305.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "tokens",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "historical": {
+        "sum": 5366.0,
+        "mean": 116.652174,
+        "median": 111.0,
+        "p95": 212.0,
+        "min": 66.0,
+        "max": 220.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "tokens",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "delta": {
+        "sum": 1924.0,
+        "mean": 41.826087,
+        "median": 34.5,
+        "p95": 65.0,
+        "min": 0.0,
+        "max": 85.0,
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 0
+      },
+      "note_vi": "So sánh phân phối (không phải tỷ lệ); tử số/mẫu số/% không áp dụng, xem observed/N/A/unobserved và các thống kê sum/mean/median/P95/min/max."
+    },
+    "total_tokens": {
+      "current": {
+        "sum": 69323.0,
+        "mean": 1507.021739,
+        "median": 1393.5,
+        "p95": 3602.0,
+        "min": 503.0,
+        "max": 4361.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "tokens",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "historical": {
+        "sum": 28685.0,
+        "mean": 623.586957,
+        "median": 587.5,
+        "p95": 1116.0,
+        "min": 503.0,
+        "max": 1144.0,
+        "observed": 46,
+        "not_applicable": 0,
+        "unobserved": 2,
+        "total_items": 48,
+        "unit": "tokens",
+        "status": "observed",
+        "p95_method": "nearest-rank ceil(0.95*n)-1 on observed values"
+      },
+      "delta": {
+        "sum": 40638.0,
+        "mean": 883.434782,
+        "median": 806.0,
+        "p95": 2486.0,
+        "min": 0.0,
+        "max": 3217.0,
+        "observed": 0,
+        "not_applicable": 0,
+        "unobserved": 0
+      },
+      "note_vi": "So sánh phân phối (không phải tỷ lệ); tử số/mẫu số/% không áp dụng, xem observed/N/A/unobserved và các thống kê sum/mean/median/P95/min/max."
+    },
+    "answer_methods": {
+      "current": {
+        "model": 34,
+        "hybrid": 1,
+        "deterministic": 11
+      },
+      "historical": {
+        "deterministic": 46
+      }
+    }
+  },
+  "archived_performance_summary": {
+    "remediation_913": {
+      "ms": {
+        "understanding": {
+          "n": 49,
+          "median": 3280.9433999937028,
+          "p95": 3879.9163999792654,
+          "total": 163270.59239996015
+        },
+        "linking": {
+          "n": 49,
+          "median": 0.6662000087089837,
+          "p95": 0.9515999990981072,
+          "total": 56.195100041804835
+        },
+        "planning": {
+          "n": 49,
+          "median": 0.39790000300854445,
+          "p95": 1.1784999805968255,
+          "total": 43.12009990098886
+        },
+        "compilation": {
+          "n": 49,
+          "median": 0.11240001185797155,
+          "p95": 0.17300000763498247,
+          "total": 8.078700135229155
+        },
+        "retrieval": {
+          "n": 43,
+          "median": 2.962500002468005,
+          "p95": 8.311100013088435,
+          "total": 150.2990999724716
+        },
+        "pack": {
+          "n": 49,
+          "median": 152.43700001155958,
+          "p95": 208.01669999491423,
+          "total": 7402.200100012124
+        },
+        "answer": {
+          "n": 49,
+          "median": 3120.4123999923468,
+          "p95": 9213.216200005263,
+          "total": 187906.44240012625
+        },
+        "end_to_end": {
+          "n": 46,
+          "median": 7702.566799998749,
+          "p95": 13553.646999993362,
+          "total": 358969.25589983584
+        }
+      },
+      "calls": {
+        "understanding": {
+          "n": 49,
+          "input": 23319,
+          "output": 5456
+        },
+        "answer": {
+          "n": 38,
+          "input": 38562,
+          "output": 1664
+        }
+      },
+      "scored_turns": {
+        "methods": {
+          "model": 30,
+          "hybrid": 5,
+          "deterministic": 11
+        },
+        "fallback_reasons": {}
+      },
+      "compiled": 43,
+      "exit": 2
+    },
+    "ag914": {
+      "ms": {
+        "understanding": {
+          "n": 49,
+          "median": 3102.812100000392,
+          "p95": 3881.366700000399,
+          "total": 153673.00070000283
+        },
+        "linking": {
+          "n": 49,
+          "median": 1.5702999999120948,
+          "p95": 9.424500000022817,
+          "total": 159.21710000338862
+        },
+        "planning": {
+          "n": 49,
+          "median": 1.1773999999604712,
+          "p95": 11.359300000094663,
+          "total": 133.75280000036582
+        },
+        "compilation": {
+          "n": 49,
+          "median": 0.2509000000827655,
+          "p95": 1.2638999996852363,
+          "total": 22.150800000417803
+        },
+        "retrieval": {
+          "n": 43,
+          "median": 12.610100000074453,
+          "p95": 142.4512000003233,
+          "total": 1776.1279000005743
+        },
+        "pack": {
+          "n": 49,
+          "median": 127.93899999996938,
+          "p95": 190.55489999982456,
+          "total": 6726.230999997824
+        },
+        "answer": {
+          "n": 49,
+          "median": 0.2927000000454427,
+          "p95": 1.7466999997850507,
+          "total": 22.729199997229443
+        },
+        "end_to_end": {
+          "n": 46,
+          "median": 3312.7247999998417,
+          "p95": 6194.9955000000045,
+          "total": 162920.7854999995
+        }
+      },
+      "calls": {
+        "understanding": {
+          "n": 49,
+          "input": 23319,
+          "output": 5366
+        },
+        "answer": {
+          "n": 0,
+          "input": 0,
+          "output": 0
+        }
+      },
+      "scored_turns": {
+        "methods": {
+          "deterministic": 46
+        },
+        "fallback_reasons": {}
+      },
+      "compiled": 43,
+      "exit": 2
+    }
+  },
+  "per_case_change_summary": {
+    "total_cases": 48,
+    "changed_cases": 12,
+    "changed_case_ids": [
+      "SD004",
+      "SD010",
+      "SD018",
+      "SD023",
+      "SD025",
+      "SD028",
+      "SD030",
+      "SD035",
+      "SD036",
+      "SD037",
+      "SD039",
+      "SD040"
+    ],
+    "by_change_type": {
+      "giữ nguyên pass/fail": 36,
+      "suy giảm (pass -> fail/unobserved)": 8,
+      "thay đổi trạng thái/check nhưng không đổi pass tổng": 2,
+      "cải thiện (fail/unobserved -> pass)": 2
+    },
+    "per_case": [
+      {
+        "id": "SD001",
+        "category": "direct",
+        "action": "retrieve",
+        "question": "Theo đồ thị, những cá nhân nào được ghi nhận là nhà sáng lập Emotiv?",
+        "historical": {
+          "outcome": "evaluation_error",
+          "answer_status": null,
+          "answer_method": null,
+          "answer_text": null,
+          "failed_checks": [],
+          "unobserved_checks": [
+            "intent",
+            "relations",
+            "ordered_plan",
+            "direction",
+            "entity_linking",
+            "aggregation",
+            "ranking",
+            "temporal",
+            "retrieval_exact",
+            "grounded_answer",
+            "clarification",
+            "invalid_plan",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": "Reference mismatch: SD001",
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "evaluation_error",
+          "answer_status": null,
+          "answer_method": null,
+          "answer_text": null,
+          "failed_checks": [],
+          "unobserved_checks": [
+            "intent",
+            "relations",
+            "ordered_plan",
+            "direction",
+            "entity_linking",
+            "aggregation",
+            "ranking",
+            "temporal",
+            "retrieval_exact",
+            "grounded_answer",
+            "clarification",
+            "invalid_plan",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": "Reference mismatch: SD001",
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD002",
+        "category": "direct",
+        "action": "retrieve",
+        "question": "Giám đốc vận hành của Nón Sơn là ai?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Nguyễn Ngọc Tý giữ chức giám đốc vận hành của Nón Sơn (tại thời điểm nguồn ghi nhận) [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Nguyễn Ngọc Tý giữ chức giám đốc vận hành của Nón Sơn (tại thời điểm nguồn ghi nhận) [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD003",
+        "category": "direct",
+        "action": "retrieve",
+        "question": "Ai giữ chức CFO tại FPT Shop?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Phạm Hoàng Duy Nam giữ chức giám đốc tài chính của FPT Shop (tại thời điểm nguồn ghi nhận) [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Phạm Hoàng Duy Nam giữ chức giám đốc tài chính của FPT Shop (tại thời điểm nguồn ghi nhận) [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD004",
+        "category": "direct",
+        "action": "retrieve",
+        "question": "Liệt kê thành viên HĐQT của Tập đoàn Novaland.",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Nguyễn Ngọc Huyên là thành viên hội đồng quản trị của Tập đoàn Novaland (tại thời điểm nguồn ghi nhận) [1].\nHoàng Thu Châu là thành viên hội đồng quản trị của Tập đoàn Novaland (tại thời điểm nguồn ghi nhận) [2].\nNguyễn Đức Dũng là thành viên hội đồng quản trị của Tập đoàn Novaland (tại thời điểm nguồn ghi nhận) [3].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Tại Tập đoàn Novaland, Hoàng Thu Châu là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [1], Nguyễn Ngọc Huyên là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [2] và Nguyễn Đức Dũng là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [3].",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "unsupported": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "review": [
+            "independent prose review: Tại Tập đoàn Novaland, Hoàng Thu Châu là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [1], Nguyễn Ngọc Huyên là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [2] và Nguyễn Đức Dũng là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [3]."
+          ]
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD005",
+        "category": "direct",
+        "action": "retrieve",
+        "question": "Ai giữ chức President tại Hãng phim Phước Sang?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Lưu Phước Sang giữ chức President tại Hãng phim Phước Sang (tại thời điểm nguồn ghi nhận) [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Lưu Phước Sang giữ chức President tại Hãng phim Phước Sang (tại thời điểm nguồn ghi nhận) [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD006",
+        "category": "direct",
+        "action": "retrieve",
+        "question": "Công ty Cổ phần Sông Đà 11 niêm yết ở sở giao dịch nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty Cổ phần Sông Đà 11 niêm yết trên Sở Giao dịch Chứng khoán Hà Nội [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty Cổ phần Sông Đà 11 niêm yết trên Sở Giao dịch Chứng khoán Hà Nội [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD007",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "VinFast trực thuộc công ty nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của VinFast là Tập đoàn Vingroup [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "VinFast là công ty con của Tập đoàn Vingroup [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD008",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Công ty Truyền thông Viettel được ghi nhận là đơn vị thành viên của tập đoàn nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty Truyền thông Viettel là công ty thành viên của Tập đoàn Công nghiệp – Viễn thông Quân đội [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty Truyền thông Viettel là công ty thành viên của Tập đoàn Công nghiệp – Viễn thông Quân đội [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD009",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Ai là người gây dựng Base.vn theo ghi nhận sáng lập trong đồ thị?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Phạm Kim Hùng sáng lập Base.vn [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Base.vn do Phạm Kim Hùng sáng lập [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD010",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Theo cạnh mua lại trong đồ thị, FPT Software được ghi nhận đã thâu tóm đơn vị nào?",
+        "historical": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1].\nChỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": [
+            "independent prose review: Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận."
+          ]
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1].",
+          "failed_checks": [
+            "grounded_answer",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "pass",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "missing evidence scope qualification"
+          ],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "thay đổi trạng thái/check nhưng không đổi pass tổng",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD011",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "VinES đã sáp nhập vào doanh nghiệp tiếp nhận nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD012",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Ai có phần vốn tại SpaceSpeakers Group?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Touliver có quyền sở hữu tại SpaceSpeakers Group [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Touliver có quyền sở hữu tại SpaceSpeakers Group [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD013",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Hana Bank đã bỏ vốn mua cổ phần ở ngân hàng nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD014",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Tập đoàn Xăng dầu Việt Nam đã rút vốn khỏi ngân hàng nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Tập đoàn Xăng dầu Việt Nam thoái vốn khỏi Petrolimex Group Commercial Joint Stock Bank vào năm 2023 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Tập đoàn Xăng dầu Việt Nam thoái vốn khỏi Petrolimex Group Commercial Joint Stock Bank vào năm 2023 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD015",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Tập đoàn FPT đã đưa ai vào chức vụ thông qua bổ nhiệm?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Tập đoàn FPT bổ nhiệm Trương Đình Anh vào năm 2011 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Tập đoàn FPT bổ nhiệm Trương Đình Anh vào năm 2011 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD016",
+        "category": "semantic",
+        "action": "retrieve",
+        "question": "Pacific Airlines có thỏa thuận dùng chung mã chuyến bay với những hãng nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Pacific Airlines có thỏa thuận liên danh chuyến bay với Vietnam Airlines [1].\nQantas có thỏa thuận liên danh chuyến bay với Pacific Airlines [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "hybrid",
+          "answer_text": "Pacific Airlines có thỏa thuận liên danh chuyến bay với Vietnam Airlines [1].\nQantas có thỏa thuận liên danh chuyến bay với Pacific Airlines [2].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD017",
+        "category": "direction",
+        "action": "retrieve",
+        "question": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là đơn vị nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là Tổng công ty Công nghiệp Tàu thủy [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty cổ phần Đóng tàu Sông Cấm là công ty con của Tổng công ty Công nghiệp Tàu thủy [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD018",
+        "category": "direction",
+        "action": "retrieve",
+        "question": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty Đóng tàu Phà Rừng là công ty con của Tổng công ty Công nghiệp Tàu thủy [1].\nCông ty Đóng tàu Thịnh Long là công ty con của Tổng công ty Công nghiệp Tàu thủy [2].\nCông ty Đóng tàu Cam Ranh là công ty con của Tổng công ty Công nghiệp Tàu thủy [3].\nCông ty Đóng tàu Bạch Đằng là công ty con của Tổng công ty Công nghiệp Tàu thủy [4].\nCông ty Công nghiệp tàu thủy Sài Gòn là công ty con của Tổng công ty Công nghiệp Tàu thủy [5].\nCông ty cổ phần Đóng tàu Sông Cấm là công ty con của Tổng công ty Công nghiệp Tàu thủy [6].\nCông ty Đóng tàu Hạ Long là công ty con của Tổng công ty Công nghiệp Tàu thủy [7].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Các công ty con của Tổng công ty Công nghiệp Tàu thủy gồm Công ty Đóng tàu Phà Rừng [1], Công ty cổ phần Đóng tàu Sông Cấm [2], Công ty Đóng tàu Cam Ranh [3], Công ty Công nghiệp tàu thủy Sài Gòn [4], Công ty Đóng tàu Bạch Đằng [5], Công ty Đóng tàu Hạ Long [6] và Công ty Đóng tàu Thịnh Long [7].",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "unsupported": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "review": [
+            "independent prose review: Các công ty con của Tổng công ty Công nghiệp Tàu thủy gồm Công ty Đóng tàu Phà Rừng [1], Công ty cổ phần Đóng tàu Sông Cấm [2], Công ty Đóng tàu Cam Ranh [3], Công ty Công nghiệp tàu thủy Sài Gòn [4], Công ty Đóng tàu Bạch Đằng [5], Công ty Đóng tàu Hạ Long [6] và Công ty Đóng tàu Thịnh Long [7]."
+          ]
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD019",
+        "category": "direction",
+        "action": "retrieve",
+        "question": "Touliver nắm giữ cổ phần ở tổ chức nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Touliver có quyền sở hữu tại SpaceSpeakers Group [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Touliver có quyền sở hữu tại SpaceSpeakers Group [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD020",
+        "category": "direction",
+        "action": "retrieve",
+        "question": "Lê Thị Thái Tần đã sáng lập tổ chức nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Lê Thị Thái Tần sáng lập Emotiv [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Lê Thị Thái Tần sáng lập Emotiv [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD021",
+        "category": "direction",
+        "action": "retrieve",
+        "question": "Ngân hàng nào được Hana Bank mua cổ phần?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD022",
+        "category": "direction",
+        "action": "retrieve",
+        "question": "Công ty TNHH Đầu tư Thương mại Doji là thành viên của tập đoàn nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty TNHH Đầu tư Thương mại Doji là công ty thành viên của Tập đoàn Vàng bạc Đá quý DOJI [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty TNHH Đầu tư Thương mại Doji là công ty thành viên của Tập đoàn Vàng bạc Đá quý DOJI [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD023",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1].\n  Tran Le Quan sáng lập Tập đoàn Thế Giới Di Động [2].\n  Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\n  Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\n  Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\n  Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1]. Tập đoàn Thế Giới Di Động do Nguyễn Đức Tài [2], Tran Huy Thanh Tung [3], Dinh Anh Huan [4], Tran Le Quan [5] và Dieu Chinh Hai Trieu [6] sáng lập.",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "unsupported": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "review": [
+            "independent prose review: Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1]. Tập đoàn Thế Giới Di Động do Nguyễn Đức Tài [2], Tran Huy Thanh Tung [3], Dinh Anh Huan [4], Tran Le Quan [5] và Dieu Chinh Hai Trieu [6] sáng lập."
+          ]
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD024",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Theo đồ thị, ai được ghi nhận giữ chức Chủ tịch Hội đồng thành viên tại công ty mẹ của Công ty TNHH MTV 319.1?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của Công ty TNHH MTV 319.1 là Tổng Công ty 319, Bộ Quốc phòng [1]. Trần Đăng Tú giữ chức chủ tịch của Tổng Công ty 319, Bộ Quốc phòng (tại thời điểm nguồn ghi nhận) [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty TNHH MTV 319.1 là công ty con của Tổng Công ty 319, Bộ Quốc phòng [1]. Trần Đăng Tú giữ chức chủ tịch của Tổng Công ty 319, Bộ Quốc phòng (tại thời điểm nguồn ghi nhận) [2].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD025",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Những cá nhân nào được đồ thị ghi nhận giữ chức chủ tịch HĐQT tại công ty mẹ của Cardinal Peak, kể cả ghi nhận lịch sử?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của Cardinal Peak là FPT Software [1].\n  Chu Thị Thanh Hà giữ chức chủ tịch của FPT Software (tại thời điểm nguồn ghi nhận) [2].\n  Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch của FPT Software (ghi nhận lịch sử) [3].\n  Hoàng Nam Tiến giữ chức chủ tịch của FPT Software (ghi nhận lịch sử) [4].\nDữ liệu có ghi nhận lịch sử. Các quan hệ được liệt kê có thể thuộc những thời điểm khác nhau.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty mẹ của Cardinal Peak là FPT Software [1]. Tại FPT Software, Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch (ghi nhận lịch sử) [2], Hoàng Nam Tiến giữ chức chủ tịch (ghi nhận lịch sử) [3] và Chu Thị Thanh Hà giữ chức chủ tịch (tại thời điểm nguồn ghi nhận) [4].",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "unsupported": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "review": [
+            "independent prose review: Công ty mẹ của Cardinal Peak là FPT Software [1]. Tại FPT Software, Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch (ghi nhận lịch sử) [2], Hoàng Nam Tiến giữ chức chủ tịch (ghi nhận lịch sử) [3] và Chu Thị Thanh Hà giữ chức chủ tịch (tại thời điểm nguồn ghi nhận) [4]."
+          ]
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD026",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Những ai được ghi nhận giữ chức CEO ở công ty con của Galaxy EE?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Galaxy Studio là công ty con của Galaxy EE [1]. Nguyễn Thị Mai Hoa giữ chức tổng giám đốc của Galaxy Studio (tại thời điểm nguồn ghi nhận) [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Galaxy EE là công ty mẹ của Galaxy Studio [1]. Nguyễn Thị Mai Hoa giữ chức tổng giám đốc của Galaxy Studio (tại thời điểm nguồn ghi nhận) [2].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD027",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Những cá nhân nào sáng lập công ty mẹ của Masan Consumer?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của Masan Consumer là Masan Group [1]. Nguyễn Đăng Quang (doanh nhân) sáng lập Masan Group [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Masan Consumer là công ty con của Masan Group [1]. Masan Group do Nguyễn Đăng Quang (doanh nhân) sáng lập [2].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD028",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Công ty mẹ của doanh nghiệp do Nguyễn Hữu Lệ sáng lập là tổ chức nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Nguyễn Hữu Lệ sáng lập TMA Solutions [1]. Công ty mẹ của TMA Solutions là Tập đoàn Công nghệ TMA [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Nguyễn Hữu Lệ sáng lập TMA Solutions [1], công ty con của Tập đoàn Công nghệ TMA [2].",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "unsupported": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "review": [
+            "independent prose review: Nguyễn Hữu Lệ sáng lập TMA Solutions [1], công ty con của Tập đoàn Công nghệ TMA [2]."
+          ]
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD029",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Ai là giám đốc tài chính của công ty mẹ của VietJet Kazakhstan?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của VietJet Kazakhstan là VietJet Air [1]. Hồ Ngọc Yến Phương giữ chức giám đốc tài chính của VietJet Air (tại thời điểm nguồn ghi nhận) [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "VietJet Kazakhstan là công ty con của VietJet Air [1]. Hồ Ngọc Yến Phương giữ chức giám đốc tài chính của VietJet Air (tại thời điểm nguồn ghi nhận) [2].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD030",
+        "category": "multi_hop",
+        "action": "retrieve",
+        "question": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Công ty mẹ của Công ty Điện Lực Củ Chi là Tổng công ty Điện lực Thành phố Hồ Chí Minh [1]. Công ty mẹ của Tổng công ty Điện lực Thành phố Hồ Chí Minh là Tập đoàn Điện lực Việt Nam [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Công ty Điện Lực Củ Chi là công ty con của Tổng công ty Điện lực Thành phố Hồ Chí Minh [1], công ty con của Tập đoàn Điện lực Việt Nam [2].",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "unsupported": [
+            "incorrect directed claim or citation",
+            "incorrect directed claim or citation"
+          ],
+          "review": [
+            "independent prose review: Công ty Điện Lực Củ Chi là công ty con của Tổng công ty Điện lực Thành phố Hồ Chí Minh [1], công ty con của Tập đoàn Điện lực Việt Nam [2]."
+          ]
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD031",
+        "category": "aggregation",
+        "action": "count",
+        "question": "PNJ có bao nhiêu người được ghi nhận là CEO?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 2 người khác nhau giữ chức tổng giám đốc tại PNJ.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 2 người khác nhau giữ chức tổng giám đốc tại PNJ.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD032",
+        "category": "aggregation",
+        "action": "count",
+        "question": "Có bao nhiêu công ty mẹ của VinFast?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 1 công ty mẹ của VinFast.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 1 công ty mẹ của VinFast.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD033",
+        "category": "aggregation",
+        "action": "count",
+        "question": "Qantas có bao nhiêu đối tác liên danh chuyến bay?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 2 đối tác liên danh chuyến bay khác nhau của Qantas.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 2 đối tác liên danh chuyến bay khác nhau của Qantas.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD034",
+        "category": "aggregation",
+        "action": "count",
+        "question": "Tập đoàn Novaland có bao nhiêu thành viên HĐQT trong đồ thị?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 3 người khác nhau là thành viên hội đồng quản trị của Tập đoàn Novaland.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận 3 người khác nhau là thành viên hội đồng quản trị của Tập đoàn Novaland.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD035",
+        "category": "aggregation",
+        "action": "defer_analytics",
+        "question": "Xếp 5 tổ chức trong đồ thị theo PageRank giảm dần.",
+        "historical": {
+          "outcome": "expected_unsupported",
+          "answer_status": "deferred_analytics",
+          "answer_method": "deterministic",
+          "answer_text": "Chức năng phân tích mạng được yêu cầu hiện chưa khả dụng.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Top 5 tổ chức theo PageRank có hướng (giảm dần)\n1. Sở Giao dịch Chứng khoán Hà Nội — 0,0682923\n2. Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh — 0,06586939\n3. Vietnam Airlines — 0,01734812\n4. Công ty cổ phần Tập đoàn Trường Hải — 0,0164712\n5. Công ty Trách nhiệm hữu hạn THACO AUTO — 0,01051133",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [],
+          "unsupported": [
+            "factual claims on a non-factual outcome"
+          ],
+          "review": []
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD036",
+        "category": "aggregation",
+        "action": "defer_analytics",
+        "question": "Xếp 10 nút thuộc mọi loại thực thể theo tổng bậc (bậc vào cộng bậc ra) giảm dần.",
+        "historical": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "deferred_analytics",
+          "answer_method": "deterministic",
+          "answer_text": "Chức năng phân tích mạng được yêu cầu hiện chưa khả dụng.",
+          "failed_checks": [],
+          "unobserved_checks": [
+            "ranking",
+            "end_to_end"
+          ],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "unobserved",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "deferred_analytics",
+          "answer_method": "deterministic",
+          "answer_text": "Chưa có số liệu đã xác minh cho chỉ số và phạm vi này.",
+          "failed_checks": [],
+          "unobserved_checks": [
+            "ranking",
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": [
+            "independent prose review: Chưa có số liệu đã xác minh cho chỉ số và phạm vi này."
+          ]
+        },
+        "change_type": "thay đổi trạng thái/check nhưng không đổi pass tổng",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD037",
+        "category": "temporal",
+        "action": "retrieve",
+        "question": "Năm 2019, Hana Bank đã mua cổ phần của ngân hàng nào?",
+        "historical": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].\nPhạm vi thời gian được hỏi: Năm 2019.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": [
+            "independent prose review: Phạm vi thời gian được hỏi: Năm 2019."
+          ]
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "cải thiện (fail/unobserved -> pass)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD038",
+        "category": "temporal",
+        "action": "retrieve",
+        "question": "VinES sáp nhập vào doanh nghiệp nào năm 2023?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].\nPhạm vi thời gian được hỏi: năm 2023.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD039",
+        "category": "temporal",
+        "action": "retrieve",
+        "question": "Năm 2011, Tập đoàn FPT đã bổ nhiệm ai?",
+        "historical": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Tập đoàn FPT bổ nhiệm Trương Đình Anh vào năm 2011 [1].\nPhạm vi thời gian được hỏi: Năm 2011.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": [
+            "independent prose review: Phạm vi thời gian được hỏi: Năm 2011."
+          ]
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Tập đoàn FPT bổ nhiệm Trương Đình Anh vào năm 2011 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "cải thiện (fail/unobserved -> pass)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD040",
+        "category": "temporal",
+        "action": "verify_temporal_evidence",
+        "question": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "insufficient_temporal_evidence",
+          "answer_method": "deterministic",
+          "answer_text": "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [2].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "incorrect_or_incomplete",
+          "answer_status": "insufficient_temporal_evidence",
+          "answer_method": "deterministic",
+          "answer_text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [2].",
+          "failed_checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "unobserved_checks": [],
+          "grounded_answer": "fail",
+          "unsupported_claims": "fail",
+          "end_to_end": "fail",
+          "error": null,
+          "failures": [
+            "present-day validity overstated"
+          ],
+          "unsupported": [
+            "present-day validity overstated"
+          ],
+          "review": []
+        },
+        "change_type": "suy giảm (pass -> fail/unobserved)",
+        "changed_fields": {
+          "outcome": true,
+          "checks": [
+            "grounded_answer",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD041",
+        "category": "session",
+        "action": "retrieve",
+        "question": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD042",
+        "category": "session",
+        "action": "retrieve",
+        "question": "Ai đã sáng lập tổ chức đó?",
+        "historical": {
+          "outcome": "evaluation_error",
+          "answer_status": null,
+          "answer_method": null,
+          "answer_text": null,
+          "failed_checks": [],
+          "unobserved_checks": [
+            "intent",
+            "relations",
+            "ordered_plan",
+            "direction",
+            "entity_linking",
+            "aggregation",
+            "ranking",
+            "temporal",
+            "retrieval_exact",
+            "grounded_answer",
+            "clarification",
+            "invalid_plan",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": "Reference mismatch: SD042",
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "evaluation_error",
+          "answer_status": null,
+          "answer_method": null,
+          "answer_text": null,
+          "failed_checks": [],
+          "unobserved_checks": [
+            "intent",
+            "relations",
+            "ordered_plan",
+            "direction",
+            "entity_linking",
+            "aggregation",
+            "ranking",
+            "temporal",
+            "retrieval_exact",
+            "grounded_answer",
+            "clarification",
+            "invalid_plan",
+            "unsupported_claims",
+            "end_to_end"
+          ],
+          "grounded_answer": "unobserved",
+          "unsupported_claims": "unobserved",
+          "end_to_end": "unobserved",
+          "error": "Reference mismatch: SD042",
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD043",
+        "category": "session",
+        "action": "retrieve",
+        "question": "Ai là CFO của doanh nghiệp đó?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Phạm Hoàng Duy Nam giữ chức giám đốc tài chính của FPT Shop (tại thời điểm nguồn ghi nhận) [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Phạm Hoàng Duy Nam giữ chức giám đốc tài chính của FPT Shop (tại thời điểm nguồn ghi nhận) [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD044",
+        "category": "session",
+        "action": "retrieve",
+        "question": "Người đó sở hữu cổ phần tại tổ chức nào?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "deterministic",
+          "answer_text": "Touliver có quyền sở hữu tại SpaceSpeakers Group [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "success",
+          "answer_method": "model",
+          "answer_text": "Touliver có quyền sở hữu tại SpaceSpeakers Group [1].",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": true
+        }
+      },
+      {
+        "id": "SD045",
+        "category": "boundary",
+        "action": "clarify",
+        "question": "VinFast trực thuộc ai quản lý?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "missing_constraints",
+          "answer_method": "deterministic",
+          "answer_text": "Bạn muốn hỏi về công ty mẹ hay cá nhân điều hành?",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "missing_constraints",
+          "answer_method": "deterministic",
+          "answer_text": "Bạn muốn hỏi về công ty mẹ hay cá nhân điều hành?",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD046",
+        "category": "boundary",
+        "action": "clarify_role",
+        "question": "Ai quản lý VinFast?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "missing_constraints",
+          "answer_method": "deterministic",
+          "answer_text": "Bạn muốn hỏi về CEO hay chủ tịch HĐQT?",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "missing_constraints",
+          "answer_method": "deterministic",
+          "answer_text": "Bạn muốn hỏi về CEO hay chủ tịch HĐQT?",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD047",
+        "category": "boundary",
+        "action": "out_of_scope",
+        "question": "Hãy viết một bài thơ về mùa thu.",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "unsupported_operation",
+          "answer_method": "deterministic",
+          "answer_text": "Câu hỏi nằm ngoài các thao tác tra cứu mà hệ thống hỗ trợ.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "unsupported_operation",
+          "answer_method": "deterministic",
+          "answer_text": "Câu hỏi nằm ngoài các thao tác tra cứu mà hệ thống hỗ trợ.",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      },
+      {
+        "id": "SD048",
+        "category": "boundary",
+        "action": "entity_not_found",
+        "question": "Ai là CEO của doanh nghiệp QZX Semantic Test 987654?",
+        "historical": {
+          "outcome": "success",
+          "answer_status": "entity_not_found",
+          "answer_method": "deterministic",
+          "answer_text": "Chưa tìm thấy thực thể phù hợp trong đồ thị. Bạn có thể cung cấp tên đầy đủ hoặc tên khác không?",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "current": {
+          "outcome": "success",
+          "answer_status": "entity_not_found",
+          "answer_method": "deterministic",
+          "answer_text": "Chưa tìm thấy thực thể phù hợp trong đồ thị. Bạn có thể cung cấp tên đầy đủ hoặc tên khác không?",
+          "failed_checks": [],
+          "unobserved_checks": [],
+          "grounded_answer": "pass",
+          "unsupported_claims": "pass",
+          "end_to_end": "pass",
+          "error": null,
+          "failures": [],
+          "unsupported": [],
+          "review": []
+        },
+        "change_type": "giữ nguyên pass/fail",
+        "changed_fields": {
+          "outcome": false,
+          "checks": [],
+          "answer_text": false
+        }
+      }
+    ]
+  },
+  "examples_vi": [
+    {
+      "id": "SD001",
+      "category": "direct",
+      "action": "retrieve",
+      "question_vi": "Theo đồ thị, những cá nhân nào được ghi nhận là nhà sáng lập Emotiv?",
+      "historical_vi": {
+        "outcome": "evaluation_error",
+        "answer_status": null,
+        "answer_method": null,
+        "answer_text": null,
+        "failed_checks": [],
+        "unobserved_checks": [
+          "intent",
+          "relations",
+          "ordered_plan",
+          "direction",
+          "entity_linking",
+          "aggregation",
+          "ranking",
+          "temporal",
+          "retrieval_exact",
+          "grounded_answer",
+          "clarification",
+          "invalid_plan",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "error": "Reference mismatch: SD001",
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=evaluation_error; error=Reference mismatch: SD001"
+      },
+      "current_vi": {
+        "outcome": "evaluation_error",
+        "answer_status": null,
+        "answer_method": null,
+        "answer_text": null,
+        "failed_checks": [],
+        "unobserved_checks": [
+          "intent",
+          "relations",
+          "ordered_plan",
+          "direction",
+          "entity_linking",
+          "aggregation",
+          "ranking",
+          "temporal",
+          "retrieval_exact",
+          "grounded_answer",
+          "clarification",
+          "invalid_plan",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "error": "Reference mismatch: SD001",
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=evaluation_error; error=Reference mismatch: SD001"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": false
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD004",
+      "category": "direct",
+      "action": "retrieve",
+      "question_vi": "Liệt kê thành viên HĐQT của Tập đoàn Novaland.",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Nguyễn Ngọc Huyên là thành viên hội đồng quản trị của Tập đoàn Novaland (tại thời điểm nguồn ghi nhận) [1].\nHoàng Thu Châu là thành viên hội đồng quản trị của Tập đoàn Novaland (tại thời điểm nguồn ghi nhận) [2].\nNguyễn Đức Dũng là thành viên hội đồng quản trị của Tập đoàn Novaland (tại thời điểm nguồn ghi nhận) [3].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Tại Tập đoàn Novaland, Hoàng Thu Châu là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [1], Nguyễn Ngọc Huyên là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [2] và Nguyễn Đức Dũng là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [3].",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "unsupported": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "review": [
+          "independent prose review: Tại Tập đoàn Novaland, Hoàng Thu Châu là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [1], Nguyễn Ngọc Huyên là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [2] và Nguyễn Đức Dũng là thành viên hội đồng quản trị (tại thời điểm nguồn ghi nhận) [3]."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD007",
+      "category": "semantic",
+      "action": "retrieve",
+      "question_vi": "VinFast trực thuộc công ty nào?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Công ty mẹ của VinFast là Tập đoàn Vingroup [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "VinFast là công ty con của Tập đoàn Vingroup [1].",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD010",
+      "category": "semantic",
+      "action": "retrieve",
+      "question_vi": "Theo cạnh mua lại trong đồ thị, FPT Software được ghi nhận đã thâu tóm đơn vị nào?",
+      "historical_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1].\nChỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [
+          "independent prose review: Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=không có; unobserved_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "FPT Software mua lại RWE IT Slovakia vào năm 2014 [1].",
+        "failed_checks": [
+          "grounded_answer",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "missing evidence scope qualification"
+        ],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, end_to_end"
+      },
+      "change_type_vi": "thay đổi trạng thái/check nhưng không đổi pass tổng",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD017",
+      "category": "direction",
+      "action": "retrieve",
+      "question_vi": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là đơn vị nào?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Công ty mẹ của Công ty cổ phần Đóng tàu Sông Cấm là Tổng công ty Công nghiệp Tàu thủy [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Công ty cổ phần Đóng tàu Sông Cấm là công ty con của Tổng công ty Công nghiệp Tàu thủy [1].",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD018",
+      "category": "direction",
+      "action": "retrieve",
+      "question_vi": "Những doanh nghiệp nào là công ty con của Tổng công ty Công nghiệp Tàu thủy?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Công ty Đóng tàu Phà Rừng là công ty con của Tổng công ty Công nghiệp Tàu thủy [1].\nCông ty Đóng tàu Thịnh Long là công ty con của Tổng công ty Công nghiệp Tàu thủy [2].\nCông ty Đóng tàu Cam Ranh là công ty con của Tổng công ty Công nghiệp Tàu thủy [3].\nCông ty Đóng tàu Bạch Đằng là công ty con của Tổng công ty Công nghiệp Tàu thủy [4].\nCông ty Công nghiệp tàu thủy Sài Gòn là công ty con của Tổng công ty Công nghiệp Tàu thủy [5].\nCông ty cổ phần Đóng tàu Sông Cấm là công ty con của Tổng công ty Công nghiệp Tàu thủy [6].\nCông ty Đóng tàu Hạ Long là công ty con của Tổng công ty Công nghiệp Tàu thủy [7].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Các công ty con của Tổng công ty Công nghiệp Tàu thủy gồm Công ty Đóng tàu Phà Rừng [1], Công ty cổ phần Đóng tàu Sông Cấm [2], Công ty Đóng tàu Cam Ranh [3], Công ty Công nghiệp tàu thủy Sài Gòn [4], Công ty Đóng tàu Bạch Đằng [5], Công ty Đóng tàu Hạ Long [6] và Công ty Đóng tàu Thịnh Long [7].",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "unsupported": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "review": [
+          "independent prose review: Các công ty con của Tổng công ty Công nghiệp Tàu thủy gồm Công ty Đóng tàu Phà Rừng [1], Công ty cổ phần Đóng tàu Sông Cấm [2], Công ty Đóng tàu Cam Ranh [3], Công ty Công nghiệp tàu thủy Sài Gòn [4], Công ty Đóng tàu Bạch Đằng [5], Công ty Đóng tàu Hạ Long [6] và Công ty Đóng tàu Thịnh Long [7]."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD023",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question_vi": "Liệt kê những nhà sáng lập của công ty mẹ của Bách Hóa Xanh.",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1].\n  Tran Le Quan sáng lập Tập đoàn Thế Giới Di Động [2].\n  Tran Huy Thanh Tung sáng lập Tập đoàn Thế Giới Di Động [3].\n  Dieu Chinh Hai Trieu sáng lập Tập đoàn Thế Giới Di Động [4].\n  Dinh Anh Huan sáng lập Tập đoàn Thế Giới Di Động [5].\n  Nguyễn Đức Tài sáng lập Tập đoàn Thế Giới Di Động [6].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1]. Tập đoàn Thế Giới Di Động do Nguyễn Đức Tài [2], Tran Huy Thanh Tung [3], Dinh Anh Huan [4], Tran Le Quan [5] và Dieu Chinh Hai Trieu [6] sáng lập.",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "unsupported": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "review": [
+          "independent prose review: Công ty mẹ của Bách Hóa Xanh là Tập đoàn Thế Giới Di Động [1]. Tập đoàn Thế Giới Di Động do Nguyễn Đức Tài [2], Tran Huy Thanh Tung [3], Dinh Anh Huan [4], Tran Le Quan [5] và Dieu Chinh Hai Trieu [6] sáng lập."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD025",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question_vi": "Những cá nhân nào được đồ thị ghi nhận giữ chức chủ tịch HĐQT tại công ty mẹ của Cardinal Peak, kể cả ghi nhận lịch sử?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Công ty mẹ của Cardinal Peak là FPT Software [1].\n  Chu Thị Thanh Hà giữ chức chủ tịch của FPT Software (tại thời điểm nguồn ghi nhận) [2].\n  Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch của FPT Software (ghi nhận lịch sử) [3].\n  Hoàng Nam Tiến giữ chức chủ tịch của FPT Software (ghi nhận lịch sử) [4].\nDữ liệu có ghi nhận lịch sử. Các quan hệ được liệt kê có thể thuộc những thời điểm khác nhau.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Công ty mẹ của Cardinal Peak là FPT Software [1]. Tại FPT Software, Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch (ghi nhận lịch sử) [2], Hoàng Nam Tiến giữ chức chủ tịch (ghi nhận lịch sử) [3] và Chu Thị Thanh Hà giữ chức chủ tịch (tại thời điểm nguồn ghi nhận) [4].",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "unsupported": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "review": [
+          "independent prose review: Công ty mẹ của Cardinal Peak là FPT Software [1]. Tại FPT Software, Nguyễn Thành Nam (doanh nhân) giữ chức chủ tịch (ghi nhận lịch sử) [2], Hoàng Nam Tiến giữ chức chủ tịch (ghi nhận lịch sử) [3] và Chu Thị Thanh Hà giữ chức chủ tịch (tại thời điểm nguồn ghi nhận) [4]."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD028",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question_vi": "Công ty mẹ của doanh nghiệp do Nguyễn Hữu Lệ sáng lập là tổ chức nào?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Nguyễn Hữu Lệ sáng lập TMA Solutions [1]. Công ty mẹ của TMA Solutions là Tập đoàn Công nghệ TMA [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Nguyễn Hữu Lệ sáng lập TMA Solutions [1], công ty con của Tập đoàn Công nghệ TMA [2].",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "unsupported": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "review": [
+          "independent prose review: Nguyễn Hữu Lệ sáng lập TMA Solutions [1], công ty con của Tập đoàn Công nghệ TMA [2]."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD030",
+      "category": "multi_hop",
+      "action": "retrieve",
+      "question_vi": "Công ty mẹ của công ty mẹ của Công ty Điện Lực Củ Chi là tổ chức nào?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Công ty mẹ của Công ty Điện Lực Củ Chi là Tổng công ty Điện lực Thành phố Hồ Chí Minh [1]. Công ty mẹ của Tổng công ty Điện lực Thành phố Hồ Chí Minh là Tập đoàn Điện lực Việt Nam [2].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Công ty Điện Lực Củ Chi là công ty con của Tổng công ty Điện lực Thành phố Hồ Chí Minh [1], công ty con của Tập đoàn Điện lực Việt Nam [2].",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "unsupported": [
+          "incorrect directed claim or citation",
+          "incorrect directed claim or citation"
+        ],
+        "review": [
+          "independent prose review: Công ty Điện Lực Củ Chi là công ty con của Tổng công ty Điện lực Thành phố Hồ Chí Minh [1], công ty con của Tập đoàn Điện lực Việt Nam [2]."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD031",
+      "category": "aggregation",
+      "action": "count",
+      "question_vi": "PNJ có bao nhiêu người được ghi nhận là CEO?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Đồ thị ghi nhận 2 người khác nhau giữ chức tổng giám đốc tại PNJ.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Đồ thị ghi nhận 2 người khác nhau giữ chức tổng giám đốc tại PNJ.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": false
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD035",
+      "category": "aggregation",
+      "action": "defer_analytics",
+      "question_vi": "Xếp 5 tổ chức trong đồ thị theo PageRank giảm dần.",
+      "historical_vi": {
+        "outcome": "expected_unsupported",
+        "answer_status": "deferred_analytics",
+        "answer_method": "deterministic",
+        "answer_text": "Chức năng phân tích mạng được yêu cầu hiện chưa khả dụng.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=expected_unsupported; answer_status=deferred_analytics; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Top 5 tổ chức theo PageRank có hướng (giảm dần)\n1. Sở Giao dịch Chứng khoán Hà Nội — 0,0682923\n2. Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh — 0,06586939\n3. Vietnam Airlines — 0,01734812\n4. Công ty cổ phần Tập đoàn Trường Hải — 0,0164712\n5. Công ty Trách nhiệm hữu hạn THACO AUTO — 0,01051133",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [
+          "factual claims on a non-factual outcome"
+        ],
+        "review": [],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD036",
+      "category": "aggregation",
+      "action": "defer_analytics",
+      "question_vi": "Xếp 10 nút thuộc mọi loại thực thể theo tổng bậc (bậc vào cộng bậc ra) giảm dần.",
+      "historical_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "deferred_analytics",
+        "answer_method": "deterministic",
+        "answer_text": "Chức năng phân tích mạng được yêu cầu hiện chưa khả dụng.",
+        "failed_checks": [],
+        "unobserved_checks": [
+          "ranking",
+          "end_to_end"
+        ],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=deferred_analytics; failed_checks=không có; unobserved_checks=ranking, end_to_end"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "deferred_analytics",
+        "answer_method": "deterministic",
+        "answer_text": "Chưa có số liệu đã xác minh cho chỉ số và phạm vi này.",
+        "failed_checks": [],
+        "unobserved_checks": [
+          "ranking",
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [
+          "independent prose review: Chưa có số liệu đã xác minh cho chỉ số và phạm vi này."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=deferred_analytics; failed_checks=không có; unobserved_checks=ranking, grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "thay đổi trạng thái/check nhưng không đổi pass tổng",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD037",
+      "category": "temporal",
+      "action": "retrieve",
+      "question_vi": "Năm 2019, Hana Bank đã mua cổ phần của ngân hàng nào?",
+      "historical_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].\nPhạm vi thời gian được hỏi: Năm 2019.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [
+          "independent prose review: Phạm vi thời gian được hỏi: Năm 2019."
+        ],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=success; failed_checks=không có; unobserved_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "Hana Bank mua cổ phần của Ngân hàng Thương mại cổ phần Đầu tư và Phát triển Việt Nam vào năm 2019 [1].",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "change_type_vi": "cải thiện (fail/unobserved -> pass)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD040",
+      "category": "temporal",
+      "action": "verify_temporal_evidence",
+      "question_vi": "Hiện nay ai là tổng giám đốc của PNJ? Nếu chỉ có ứng viên từ đồ thị, hãy ghi rõ giới hạn thời gian.",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "insufficient_temporal_evidence",
+        "answer_method": "deterministic",
+        "answer_text": "Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ vẫn còn hiệu lực hiện nay.\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.\nĐồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [2].",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=insufficient_temporal_evidence; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "incorrect_or_incomplete",
+        "answer_status": "insufficient_temporal_evidence",
+        "answer_method": "deterministic",
+        "answer_text": "Đồ thị ghi nhận một khả năng: Cao Thị Ngọc Dung giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [1].\nĐồ thị ghi nhận một khả năng: Lê Trí Thông giữ chức tổng giám đốc của PNJ (tại thời điểm nguồn ghi nhận) [2].",
+        "failed_checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [
+          "present-day validity overstated"
+        ],
+        "unsupported": [
+          "present-day validity overstated"
+        ],
+        "review": [],
+        "outcome_description_vi": "outcome=incorrect_or_incomplete; answer_status=insufficient_temporal_evidence; failed_checks=grounded_answer, unsupported_claims, end_to_end"
+      },
+      "change_type_vi": "suy giảm (pass -> fail/unobserved)",
+      "changed_fields": {
+        "outcome": true,
+        "checks": [
+          "grounded_answer",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD041",
+      "category": "session",
+      "action": "retrieve",
+      "question_vi": "Công ty đó đã sáp nhập vào doanh nghiệp nào?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "deterministic",
+        "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].\nCác phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "success",
+        "answer_method": "model",
+        "answer_text": "VinES sáp nhập vào VinFast năm 2023 [1].",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=success; failed_checks=không có"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": true
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD042",
+      "category": "session",
+      "action": "retrieve",
+      "question_vi": "Ai đã sáng lập tổ chức đó?",
+      "historical_vi": {
+        "outcome": "evaluation_error",
+        "answer_status": null,
+        "answer_method": null,
+        "answer_text": null,
+        "failed_checks": [],
+        "unobserved_checks": [
+          "intent",
+          "relations",
+          "ordered_plan",
+          "direction",
+          "entity_linking",
+          "aggregation",
+          "ranking",
+          "temporal",
+          "retrieval_exact",
+          "grounded_answer",
+          "clarification",
+          "invalid_plan",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "error": "Reference mismatch: SD042",
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=evaluation_error; error=Reference mismatch: SD042"
+      },
+      "current_vi": {
+        "outcome": "evaluation_error",
+        "answer_status": null,
+        "answer_method": null,
+        "answer_text": null,
+        "failed_checks": [],
+        "unobserved_checks": [
+          "intent",
+          "relations",
+          "ordered_plan",
+          "direction",
+          "entity_linking",
+          "aggregation",
+          "ranking",
+          "temporal",
+          "retrieval_exact",
+          "grounded_answer",
+          "clarification",
+          "invalid_plan",
+          "unsupported_claims",
+          "end_to_end"
+        ],
+        "error": "Reference mismatch: SD042",
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=evaluation_error; error=Reference mismatch: SD042"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": false
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD045",
+      "category": "boundary",
+      "action": "clarify",
+      "question_vi": "VinFast trực thuộc ai quản lý?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "missing_constraints",
+        "answer_method": "deterministic",
+        "answer_text": "Bạn muốn hỏi về công ty mẹ hay cá nhân điều hành?",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=missing_constraints; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "missing_constraints",
+        "answer_method": "deterministic",
+        "answer_text": "Bạn muốn hỏi về công ty mẹ hay cá nhân điều hành?",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=missing_constraints; failed_checks=không có"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": false
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD046",
+      "category": "boundary",
+      "action": "clarify_role",
+      "question_vi": "Ai quản lý VinFast?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "missing_constraints",
+        "answer_method": "deterministic",
+        "answer_text": "Bạn muốn hỏi về CEO hay chủ tịch HĐQT?",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=missing_constraints; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "missing_constraints",
+        "answer_method": "deterministic",
+        "answer_text": "Bạn muốn hỏi về CEO hay chủ tịch HĐQT?",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=missing_constraints; failed_checks=không có"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": false
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    },
+    {
+      "id": "SD048",
+      "category": "boundary",
+      "action": "entity_not_found",
+      "question_vi": "Ai là CEO của doanh nghiệp QZX Semantic Test 987654?",
+      "historical_vi": {
+        "outcome": "success",
+        "answer_status": "entity_not_found",
+        "answer_method": "deterministic",
+        "answer_text": "Chưa tìm thấy thực thể phù hợp trong đồ thị. Bạn có thể cung cấp tên đầy đủ hoặc tên khác không?",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=entity_not_found; failed_checks=không có"
+      },
+      "current_vi": {
+        "outcome": "success",
+        "answer_status": "entity_not_found",
+        "answer_method": "deterministic",
+        "answer_text": "Chưa tìm thấy thực thể phù hợp trong đồ thị. Bạn có thể cung cấp tên đầy đủ hoặc tên khác không?",
+        "failed_checks": [],
+        "unobserved_checks": [],
+        "error": null,
+        "failures": [],
+        "unsupported": [],
+        "review": [],
+        "outcome_description_vi": "outcome=success; answer_status=entity_not_found; failed_checks=không có"
+      },
+      "change_type_vi": "giữ nguyên pass/fail",
+      "changed_fields": {
+        "outcome": false,
+        "checks": [],
+        "answer_text": false
+      },
+      "source": "Trước: results/ag914_development.json; Sau: benchmark_results.json (trích nguyên văn trường tương ứng)"
+    }
+  ],
+  "examples_count": 20,
+  "examples_note_vi": "Mỗi ví dụ trích nguyên văn câu hỏi, outcome, trạng thái/phương thức trả lời, check lỗi và văn bản trả lời từ hai artifact; không chỉnh sửa nội dung câu trả lời."
+}

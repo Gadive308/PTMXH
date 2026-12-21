@@ -1,0 +1,1 @@
+{"base_url": "http://localhost:9000/v1", "model_id": "local-model", "verification_reference": "mock", "advertised_context": 131072, "verified_context": 131072, "max_output": 4096, "trust_total_metadata": true, "structured_mode": "json_schema", "output_parameter": "max_tokens", "tokens_per_byte": 1, "framing_tokens": 128}

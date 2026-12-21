@@ -163,7 +163,7 @@ export function GraphCanvas({
   elements,
   layout = 'breadthfirst',
   showEdgeLabels = false,
-  fitPadding = 40,
+  fitPadding = 64,
   defaultZoom,
   manualZoom = false,
   onSelectNode,
@@ -231,11 +231,22 @@ export function GraphCanvas({
             name: 'cose' as const,
             animate: animated,
             animationDuration: 320,
-            nodeOverlap: 32,
-            idealEdgeLength: 300,
-            nodeRepulsion: 60000,
-            gravity: 0.35,
-            padding: 24,
+            // Start from a randomized cloud so force-directed layouts do not
+            // collapse into a tiny clump around a single point.
+            randomize: true,
+            nodeOverlap: 48,
+            idealEdgeLength: 220,
+            nodeRepulsion: 400000,
+            // Weak gravity lets the components use the whole canvas instead of
+            // pulling every node towards the centre.
+            gravity: 0.05,
+            componentSpacing: 160,
+            numIter: 2500,
+            initialTemp: 1200,
+            coolingFactor: 0.985,
+            minTemp: 1,
+            nodeDimensionsIncludeLabels: true,
+            padding: 28,
             fit: false,
           }
         : {

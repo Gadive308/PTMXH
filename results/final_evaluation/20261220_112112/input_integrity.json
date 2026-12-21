@@ -1,0 +1,18 @@
+{
+  "original_fixture_sha256_current_checkout_LF": "b7d5d478e52c5c581823783589a7fb67757d00862a9ac0a97bac61b63ddd759c",
+  "original_fixture_sha256_crlf_copy": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "manifest_fixture_sha256_expected": "2175d51a8a68e9f79b7f95d46f1a2fb44d370759f95a3ac08f81289a2629c696",
+  "fixture_content_hash_matches_expected_after_line_ending_restore": true,
+  "manifest_copy_path": "results/final_evaluation/20261220_112112/inputs/semantic_manifest.json",
+  "fixture_copy_path": "results/final_evaluation/20261220_112112/inputs/semantic_development.json",
+  "manifest_source_sha256": "f9594989e79b0b361a3420225ff26534a1d3ee5618fb4ee0b236b886e9a8bee3",
+  "manifest_copy_sha256": "0ddab01f24cc6df8167d9d8230f43cc29f3c0526a7ee90cf75c80f713c2261bb",
+  "snapshot_hashes_used": {
+    "data/processed/schema.json": "12479152033adbb239b186a0cfcf9877b68ab225df27cb4724f4d2fc5d8017d0",
+    "data/processed/nodes.jsonl": "0d0f6d1b9ef800981754753d79c067ccb20b9ab77cf328356a9fc7004717929f",
+    "data/processed/edges.jsonl": "414eb8a099e3397d2f25a7ef8db81df76e724e35efab6816b195905a53a0ea23",
+    "data/processed/evidence.jsonl": "c3a45c5ad05d3be7e7bbdafd95a098ff31d4fd98920278f41452937abe8f78e9",
+    "results/chatbot_schema.json": "515651277d764c611c28272610f5fde4ce00ca1021d18ee6743bc252502530a4"
+  },
+  "note": "Only line endings of the fixture copy and byte hashes of the current checkout files in the manifest copy were adapted; questions, expected answers, groups, scorer, evaluator and original files were not changed."
+}

@@ -1,0 +1,21 @@
+{
+  "language": "en",
+  "requested_titles": [
+    "Air France{{endash}}KLM",
+    "Missing Company",
+    "Alpha"
+  ],
+  "missing_titles": [
+    "Missing Company"
+  ],
+  "invalid_titles": [
+    {
+      "title": "Air France{{endash}}KLM",
+      "reason": "Invalid title"
+    }
+  ],
+  "retrieved_at": "2026-11-10T00:00:00Z",
+  "state": "complete",
+  "manifest_version": 2,
+  "completed_at": "2026-12-20T04:32:56.903481+00:00"
+}

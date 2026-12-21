@@ -607,51 +607,9 @@ class HybridAnswerGenerator:
             s.claim.attribution == "unresolved_subject" for s in group))
         coverage = AnswerCoverage(len(paths), d.supported_paths, d.retained_paths, tuple(groups), uncertain,
                                   result.at_row_limit, unresolved)
-        limits, qualifications = [], []
-        if any(c.relationship_type == "ACQUIRED" for c in claims):
-            qualifications.append("Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.")
-        # A piped wiki link supports the stored target, but its visible name can differ.
-        parents = {c.evidence_id: c.entity_ids[1] for c in claims if c.relationship_type == "SUBSIDIARY_OF"}
-        for item in result.evidence.selected:
-            if item.evidence_id not in parents:
-                continue
-            target = doc.get("nodes", {}).get(parents[item.evidence_id], {}).get("name")
-            link = re.fullmatch(r"\[\[([^|\]]+)\|([^|\]]+)\]\]", item.excerpt.strip())
-            if link and target and normalize(link[1]) == normalize(target) != normalize(link[2]):
-                marker = citations[item.evidence_id].marker
-                qualifications.append(f"Tên công ty mẹ theo đích liên kết [{marker}] khác tên hiển thị trong nguồn. Cần đối chiếu thêm.")
-        if unresolved:
-            qualifications.append("Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.")
-        if len(displayed) < len(paths) or len(d.retained_paths) < len(paths):
-            limits.append(f"Truy xuất {len(paths)} đường, đủ căn cứ cho {d.supported_paths} đường, "
-                          f"đưa {len(d.retained_paths)} đường vào ngữ cảnh và minh họa {len(displayed)} đường có dẫn nguồn.")
-        if result.evidence.limitations:
-            limits.append("Chưa thể đưa toàn bộ chứng cứ vào câu trả lời.")
-        if any(not p.structurally_complete for p in paths):
-            limits.append("Một số đường đi thiếu chứng cứ hợp lệ nên đã được bỏ qua.")
-        if result.at_row_limit:
-            limits.append("Đã đạt giới hạn số kết quả. Đồ thị có thể còn kết quả khác.")
-        temporal = result.understanding.temporal
-        if uncertain or status == "insufficient_temporal_evidence":
-            qualifications.append("Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ" +
-                                  (" vẫn còn hiệu lực hiện nay." if temporal.mode == "current" else " trong thời gian được hỏi."))
-        if any(i.kind == "temporal_conflict" for i in result.evidence.issues):
-            qualifications.append("Các nguồn có thông tin thời gian mâu thuẫn.")
-        if temporal.mode == "unspecified" and any("current_as_reported" in c.recorded_time for c in claims):
-            qualifications.append("Nguồn mô tả quan hệ tại thời điểm của bản sửa đổi. Hiệu lực hiện nay chưa được xác nhận.")
-        if temporal.mode == "unspecified" and any("historical" in c.recorded_time for c in claims):
-            qualifications.append("Dữ liệu có ghi nhận lịch sử. Các quan hệ được liệt kê có thể thuộc những thời điểm khác nhau.")
-        if temporal.mode == "historical" and claims:
-            qualifications.append("Câu trả lời xét các ghi nhận trong quá khứ.")
-        elif temporal.mode not in ("unspecified", "current") and claims:
-            qualifications.append("Phạm vi thời gian được hỏi: " + (temporal.phrase or "trong quá khứ") + ".")
-        if citations:
-            qualifications.append("Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.")
         if not lines:
             status = "insufficient_evidence" if status == "success" else status
             lines.append(_STATES[status])
-            if binding_conflicts:
-                qualifications.append("Có mã chứng cứ trỏ tới nhiều quan hệ. Các liên kết đó chưa thể dùng để dẫn nguồn.")
         elif status == "success" and groups and not any(i not in uncertain for i in groups):
             status = "insufficient_temporal_evidence"
         elif status == "success" and groups and all(i in unresolved for i in groups):
@@ -664,12 +622,7 @@ class HybridAnswerGenerator:
         if (status == "success" and data.existence == "supported" and getattr(result.understanding, "asks_existence", False)
                 and any(_confirmed(result.plan, paths[i], group) for i, group in groups.items())):
             lines.insert(0, "Có.")
-        if status == "insufficient_temporal_evidence" and claims:
-            # State the temporal limitation before listing candidates, including in copied text.
-            lines = qualifications + lines
-        else:
-            lines.extend(qualifications)
-        return GroundedAnswer("\n".join(lines + limits), tuple(citations), status, method, tuple(claims),
+        return GroundedAnswer("\n".join(lines), tuple(citations), status, method, tuple(claims),
                               tuple(citations.values()), tuple(dict.fromkeys(n for c in claims for n in c.entity_ids)),
                               tuple(dict.fromkeys(c.relationship_id for c in claims if c.relationship_id)),
-                              tuple(qualifications), tuple(limits), coverage, validation, calls, prompt, output)
+                              (), (), coverage, validation, calls, prompt, output)

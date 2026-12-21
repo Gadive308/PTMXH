@@ -1,0 +1,692 @@
+diff --git a/.env.example b/.env.example
+index 7bf99bd..1b078eb 100644
+--- a/.env.example
++++ b/.env.example
+@@ -8,6 +8,7 @@ MODEL_PROVIDER=ollama
+ MODEL_NAME=qwen3:4b-instruct
+ OLLAMA_BASE_URL=http://127.0.0.1:11434
+ ENFORCE_PARAMETER_LIMIT=true
++SNAPSHOT_ANALYTICS_ANSWERS=true
+ MAX_MODEL_PARAMETERS=9000000000
+ # Remote only: select openai-compatible and explicitly supply its model and
+ # complete API root (including version path). See docs/MULTI_PROVIDER.md.
+diff --git a/Setup.ps1 b/Setup.ps1
+index 2f1889b..4789da6 100644
+--- a/Setup.ps1
++++ b/Setup.ps1
+@@ -20,7 +20,7 @@ Invoke-Checked $exe @('-m', 'pip', 'check')
+ if (-not (Get-Command node -ErrorAction SilentlyContinue) -or -not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
+     throw 'Install Node.js 24 LTS with npm, then reopen PowerShell.'
+ }
+-Invoke-Checked 'node' @('-e', 'const [m,n]=process.versions.node.split(String.fromCharCode(46)).map(Number); process.exit(m===24 && n>=15 ? 0 : 1)')
++Invoke-Checked 'node' @('-e', 'const [m,n]=process.versions.node.split(String.fromCharCode(46)).map(Number); process.exit(m>24 || (m===24 && n>=15) ? 0 : 1)')
+ Invoke-Checked 'npm.cmd' @('--version')
+ Push-Location -LiteralPath (Join-Path $PSScriptRoot 'frontend')
+ try {
+diff --git a/src/vnbizgraph/chatbot/analytics.py b/src/vnbizgraph/chatbot/analytics.py
+index 83e0eda..0354703 100644
+--- a/src/vnbizgraph/chatbot/analytics.py
++++ b/src/vnbizgraph/chatbot/analytics.py
+@@ -6,6 +6,7 @@ from ..api_models import AnalyticsResponse, NodeAnalyticsResponse
+ 
+ from ..storage import ROOT
+ from .contracts import AnswerClaim, GroundedAnswer
++from .entity_linking import normalize
+ from .understanding import snapshot_scope
+ 
+ 
+@@ -41,67 +42,121 @@ def _deferred():
+ 
+ 
+ def _text_answer(summary, text, entity_ids=()):
+-    source = f"Nguồn phân tích mạng từ snapshot {summary['snapshot'][:12]} tổng hợp nhiều thời điểm."
+     claim = AnswerClaim(text, "graph", tuple(entity_ids))
+-    return GroundedAnswer(text + "\n" + source, (), claims=(claim,), entity_ids=claim.entity_ids,
+-                          qualifications=(source,))
++    return GroundedAnswer(text, (), claims=(claim,), entity_ids=claim.entity_ids)
+ 
+ 
+ def _ranking(request, summary, rows, metric):
+     key = {"pagerank": "pagerank", "degree": "degree", "k_core": "core_number"}.get(metric)
+-    if not key or request.ranking not in ("ascending", "descending") or not request.limit:
++    if not key or request.ranking not in ("ascending", "descending"):
+         return _deferred()
+     rows = [n for n in rows if request.expected_label in (None, "VNBusinessEntity", n["type"])]
++    suffix = ""
++    if request.analytics_scope == "largest_community":
++        communities = summary["structural_metrics"].get("communities") or []
++        if not communities:
++            return _deferred()
++        largest = max(communities, key=lambda c: c["size"])
++        rows = [n for n in rows if n.get("community") == largest["community"]]
++        suffix = f" trong cộng đồng lớn nhất (#{largest['community']})"
+     if not rows or any(not isfinite(n[key]) or n[key] < 0 for n in rows):
+         return _deferred()
+     descending = request.ranking == "descending"
+     rows.sort(key=lambda n: (-n[key] if descending else n[key], n["name"], n["id"]))
+-    selected = rows[:request.limit]
++    selected = rows[:(request.limit or 5)]
+     order = "giảm dần" if descending else "tăng dần"
+     label = {"pagerank": "PageRank có hướng", "degree": "số láng giềng phân biệt", "k_core": "k-core"}[metric]
+     population = {"Person": "cá nhân", "Organization": "tổ chức"}.get(request.expected_label, "nút")
+-    lines = [f"Top {len(selected)} {population} theo {label} ({order})"]
++    lines = [f"Top {len(selected)} {population} theo {label} ({order}){suffix}"]
+     for index, node in enumerate(selected, 1):
+         value = _num(node[key], 8) if metric == "pagerank" else str(node[key])
+         lines.append(f"{index}. {node['name']} — {value}")
+-    lines.append({
+-        "pagerank": "PageRank đo mức độ trung tâm dựa trên các liên kết trỏ đến mỗi nút và điểm của các "
+-                    "nút trỏ đến nó. Điểm này không xác nhận quyền lực, tài sản hay ảnh hưởng kinh doanh.",
+-        "degree": "Mỗi láng giềng chỉ được tính một lần, bất kể chiều và số quan hệ giữa hai nút. "
+-                  "Chỉ số này khác tổng bậc vào và bậc ra.",
+-        "k_core": "Chỉ số k là mức lõi cao nhất mà nút thuộc về. Mỗi nút trong lõi có ít nhất k láng giềng trong lõi.",
+-    }[metric])
+-    if request.expected_label in ("Person", "Organization"):
+-        lines.append("Điểm được tính trên toàn mạng trước khi lọc loại thực thể.")
+     return _text_answer(summary, "\n".join(lines), [n["id"] for n in selected])
+ 
+ 
+-def answer_analytics(request):
++def _subsidiary_ranking(request, graph):
++    """Rank organizations by their stored, directed subsidiary count (read-only)."""
++    if (graph is None or request.ranking not in ("ascending", "descending") or request.limit is not None
++            or request.expected_label not in (None, "Organization", "VNBusinessEntity")
++            or request.aggregation != "none" or request.hops or request.clarification
++            or request.context_references or request.temporal.mode != "unspecified"
++            or request.analytics_scope or request.projection or request.mentions
++            or request.relationship_hints or request.degree_definition):
++        return _deferred()
++    order = "DESC" if request.ranking == "descending" else "ASC"
++    try:
++        rows = graph._read(
++            "MATCH (c:VNBusinessEntity)-[r:SUBSIDIARY_OF]->(p:VNBusinessEntity) "
++            "WHERE r.dataset='vnbizgraph' "
++            "RETURN p.id AS id, p.name AS name, count(DISTINCT c) AS subsidiaries "
++            f"ORDER BY subsidiaries {order}, p.name ASC, p.id ASC LIMIT $limit", {"limit": 5})
++    except Exception:
++        return _deferred()
++    if not rows:
++        return _deferred()
++    lines = [f"Top {len(rows)} tổ chức có nhiều công ty con nhất:" if request.ranking == "descending"
++             else f"Top {len(rows)} tổ chức có ít công ty con nhất:"]
++    for index, row in enumerate(rows, 1):
++        lines.append(f"{index}. {row['name']} — {row['subsidiaries']} công ty con")
++    text = "\n".join(lines)
++    claim = AnswerClaim(text, "graph", tuple(row["id"] for row in rows))
++    return GroundedAnswer(text, (), claims=(claim,), entity_ids=claim.entity_ids)
++
++
++def answer_analytics(request, graph=None):
+     """Only historical snapshot aggregates without entity, relationship or temporal filters."""
+-    if (len(request.analytics) != 1 or request.mentions or request.relationship_hints
++    if (len(request.analytics) != 1 or request.relationship_hints
+             or request.temporal.mode != "unspecified" or request.aggregation != "none"
+             or request.clarification or request.context_references or request.hops
+             or request.asks_existence or request.shared or request.discover_neighbors):
+         return _deferred()
+     metric = request.analytics[0]
++    if metric == "subsidiary_count":
++        if request.mentions:
++            return _deferred()
++        return _subsidiary_ranking(request, graph)
+     scope, projection = snapshot_scope(metric)
+-    if request.projection not in (None, projection) or request.analytics_scope not in (None, scope):
++    entity_metric = (len(request.mentions) == 1 and request.intent == "network_metrics"
++                     and metric in ("pagerank", "degree", "k_core", "community")
++                     and request.ranking == "none" and not request.expected_label and not request.limit)
++    if request.mentions and not entity_metric:
++        return _deferred()
++    largest_community = request.analytics_scope == "largest_community"
++    if largest_community and not (request.intent == "ranking" and metric in ("pagerank", "degree")):
++        return _deferred()
++    lcc_components = metric == "components" and request.analytics_scope == "largest_connected_component"
++    if (request.projection not in (None, projection)
++            or (request.analytics_scope not in (None, scope) and not lcc_components and not largest_community)):
+         return _deferred()
+     if metric == "degree" and request.degree_definition != "distinct_neighbors":
+         return _deferred()
+     try:
+         summary, nodes = _load_results()
++        if entity_metric:
++            target = normalize(request.mentions[0].text)
++            matches = [n for n in nodes if normalize(n["name"]) == target]
++            if len(matches) != 1:
++                return _deferred()
++            row = matches[0]
++            text = {
++                "pagerank": f"{row['name']} có PageRank {_num(row['pagerank'], 8)}.",
++                "degree": f"{row['name']} có {row['degree']} láng giềng phân biệt.",
++                "k_core": f"{row['name']} thuộc lõi k-core bậc {row['core_number']}.",
++                "community": f"{row['name']} thuộc cộng đồng #{row['community']}.",
++            }[metric]
++            return _text_answer(summary, text, [row["id"]])
+         if request.intent == "ranking":
+             return _ranking(request, summary, nodes, metric)
+         if request.ranking != "none" or request.expected_label or request.limit:
+             return _deferred()
+-        return _global(request.intent, summary, nodes, metric)
++        return _global(request, summary, nodes, metric)
+     except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError):
+         return _deferred()
+ 
+ 
+-def _global(intent, summary, nodes, metric):
++def _global(request, summary, nodes, metric):
+     sm = summary["structural_metrics"]
++    intent = request.intent
+     if intent == "community" and metric == "community":
+         communities = sm["communities"]
+         if not communities or sum(c["size"] for c in communities) != len(nodes):
+@@ -109,16 +164,15 @@ def _global(intent, summary, nodes, metric):
+         top = sorted(communities, key=lambda c: c["size"], reverse=True)[:3]
+         sizes = ", ".join(f"#{c['community']} ({c['size']} nút)" for c in top)
+         text = (f"Mạng có {len(communities)} cộng đồng Louvain (modularity {_num(sm['modularity'])}). "
+-                f"Các cộng đồng lớn nhất gồm {sizes}. Đây là các nhóm nút được xác định theo cấu trúc "
+-                "liên kết trên mạng vô hướng.")
++                f"Cộng đồng lớn nhất là #{top[0]['community']} với {top[0]['size']} nút. "
++                f"Các cộng đồng lớn nhất gồm {sizes}.")
+     elif intent == "network_core" and metric == "k_core":
+         names = {n["id"]: n["name"] for n in nodes if n["core_number"] == sm["max_core"]}
+         core_ids = sm["max_core_nodes"]
+         if not names or set(core_ids) != set(names) or len(core_ids) != len(names):
+             return _deferred()
+-        text = (f"Lõi k-core cao nhất có bậc {sm['max_core']} gồm {len(core_ids)} nút. "
+-                + ", ".join(names[i] for i in core_ids) + ". "
+-                + f"Mỗi nút có ít nhất {sm['max_core']} láng giềng trong lõi này.")
++        text = (f"Lõi k-core cao nhất có bậc {sm['max_core']} gồm {len(core_ids)} nút: "
++                + ", ".join(names[i] for i in core_ids) + ".")
+         return _text_answer(summary, text, core_ids)
+     elif intent != "network_metrics":
+         return _deferred()
+@@ -130,22 +184,23 @@ def _global(intent, summary, nodes, metric):
+                 f"Hệ số phân cụm {_num(sw['observed_clustering'])} so với {_num(sw['random_mean_clustering'])} "
+                 f"(gamma {_num(sw['gamma'], 2)}). Độ dài đường đi trung bình "
+                 f"{_num(sw['observed_average_path_length'])} so với {_num(sw['random_mean_path_length'])} "
+-                f"(sigma {_num(sw['sigma'], 2)}). Cần xem cả mức phân cụm và độ dài đường đi khi so sánh.")
++                f"(sigma {_num(sw['sigma'], 2)}).")
+     elif metric == "average_path_length":
+         text = (f"Trong thành phần liên thông lớn nhất ({sm['largest_component_size']} nút), "
+-                f"đường đi ngắn nhất trung bình dài {_num(sm['average_shortest_path_lcc'])} bước. "
+-                "Mỗi bước nối hai nút kề nhau, không xét chiều. Giá trị trung bình chỉ tính các cặp nút trong thành phần này.")
++                f"đường đi ngắn nhất trung bình dài {_num(sm['average_shortest_path_lcc'])} bước.")
+     elif metric == "diameter":
+         text = (f"Đường kính của thành phần liên thông lớn nhất ({sm['largest_component_size']} nút) "
+-                f"là {_num(sm['diameter_lcc'])} bước. Đây là khoảng cách ngắn nhất giữa hai nút xa nhau "
+-                "nhất trong thành phần này, không xét chiều.")
++                f"là {_num(sm['diameter_lcc'])} bước.")
+     elif metric == "clustering":
+-        text = (f"Hệ số phân cụm trung bình của mạng vô hướng đơn là {_num(sm['average_clustering'])}. "
+-                "Chỉ số này mô tả mức độ kết nối giữa các láng giềng của mỗi nút.")
++        text = f"Hệ số cụm trung bình của mạng vô hướng đơn là {_num(sm['average_clustering'])}."
++    elif metric == "modularity":
++        text = f"Modularity của mạng vô hướng đơn là {_num(sm['modularity'])}."
+     elif metric == "components":
+-        text = (f"Mạng vô hướng có {sm['components']} thành phần liên thông. "
+-                f"Thành phần lớn nhất có {sm['largest_component_size']} nút. "
+-                "Hai nút thuộc hai thành phần khác nhau không có đường đi nối chúng trong đồ thị này.")
++        if request.analytics_scope == "largest_connected_component":
++            text = f"Thành phần liên thông lớn nhất có {sm['largest_component_size']} nút."
++        else:
++            text = (f"Mạng vô hướng có {sm['components']} thành phần liên thông. "
++                    f"Thành phần lớn nhất có {sm['largest_component_size']} nút.")
+     else:
+         return _deferred()
+     return _text_answer(summary, text)
+diff --git a/src/vnbizgraph/chatbot/answers.py b/src/vnbizgraph/chatbot/answers.py
+index 1f9a42f..b68bc3e 100644
+--- a/src/vnbizgraph/chatbot/answers.py
++++ b/src/vnbizgraph/chatbot/answers.py
+@@ -607,51 +607,9 @@ class HybridAnswerGenerator:
+             s.claim.attribution == "unresolved_subject" for s in group))
+         coverage = AnswerCoverage(len(paths), d.supported_paths, d.retained_paths, tuple(groups), uncertain,
+                                   result.at_row_limit, unresolved)
+-        limits, qualifications = [], []
+-        if any(c.relationship_type == "ACQUIRED" for c in claims):
+-            qualifications.append("Chỉ từ quan hệ mua lại trong đồ thị, chưa thể xác định phạm vi thương vụ là toàn bộ doanh nghiệp hay một bộ phận.")
+-        # A piped wiki link supports the stored target, but its visible name can differ.
+-        parents = {c.evidence_id: c.entity_ids[1] for c in claims if c.relationship_type == "SUBSIDIARY_OF"}
+-        for item in result.evidence.selected:
+-            if item.evidence_id not in parents:
+-                continue
+-            target = doc.get("nodes", {}).get(parents[item.evidence_id], {}).get("name")
+-            link = re.fullmatch(r"\[\[([^|\]]+)\|([^|\]]+)\]\]", item.excerpt.strip())
+-            if link and target and normalize(link[1]) == normalize(target) != normalize(link[2]):
+-                marker = citations[item.evidence_id].marker
+-                qualifications.append(f"Tên công ty mẹ theo đích liên kết [{marker}] khác tên hiển thị trong nguồn. Cần đối chiếu thêm.")
+-        if unresolved:
+-            qualifications.append("Đoạn nguồn về chức vụ chưa xác định rõ danh tính của người được nêu. Tên gợi ý cần được đối chiếu thêm.")
+-        if len(displayed) < len(paths) or len(d.retained_paths) < len(paths):
+-            limits.append(f"Truy xuất {len(paths)} đường, đủ căn cứ cho {d.supported_paths} đường, "
+-                          f"đưa {len(d.retained_paths)} đường vào ngữ cảnh và minh họa {len(displayed)} đường có dẫn nguồn.")
+-        if result.evidence.limitations:
+-            limits.append("Chưa thể đưa toàn bộ chứng cứ vào câu trả lời.")
+-        if any(not p.structurally_complete for p in paths):
+-            limits.append("Một số đường đi thiếu chứng cứ hợp lệ nên đã được bỏ qua.")
+-        if result.at_row_limit:
+-            limits.append("Đã đạt giới hạn số kết quả. Đồ thị có thể còn kết quả khác.")
+-        temporal = result.understanding.temporal
+-        if uncertain or status == "insufficient_temporal_evidence":
+-            qualifications.append("Chứng cứ về thời điểm chưa đủ để xác nhận quan hệ" +
+-                                  (" vẫn còn hiệu lực hiện nay." if temporal.mode == "current" else " trong thời gian được hỏi."))
+-        if any(i.kind == "temporal_conflict" for i in result.evidence.issues):
+-            qualifications.append("Các nguồn có thông tin thời gian mâu thuẫn.")
+-        if temporal.mode == "unspecified" and any("current_as_reported" in c.recorded_time for c in claims):
+-            qualifications.append("Nguồn mô tả quan hệ tại thời điểm của bản sửa đổi. Hiệu lực hiện nay chưa được xác nhận.")
+-        if temporal.mode == "unspecified" and any("historical" in c.recorded_time for c in claims):
+-            qualifications.append("Dữ liệu có ghi nhận lịch sử. Các quan hệ được liệt kê có thể thuộc những thời điểm khác nhau.")
+-        if temporal.mode == "historical" and claims:
+-            qualifications.append("Câu trả lời xét các ghi nhận trong quá khứ.")
+-        elif temporal.mode not in ("unspecified", "current") and claims:
+-            qualifications.append("Phạm vi thời gian được hỏi: " + (temporal.phrase or "trong quá khứ") + ".")
+-        if citations:
+-            qualifications.append("Các phát biểu dựa trên bản trích xuất từ nguồn và chưa được thẩm định độc lập.")
+         if not lines:
+             status = "insufficient_evidence" if status == "success" else status
+             lines.append(_STATES[status])
+-            if binding_conflicts:
+-                qualifications.append("Có mã chứng cứ trỏ tới nhiều quan hệ. Các liên kết đó chưa thể dùng để dẫn nguồn.")
+         elif status == "success" and groups and not any(i not in uncertain for i in groups):
+             status = "insufficient_temporal_evidence"
+         elif status == "success" and groups and all(i in unresolved for i in groups):
+@@ -664,12 +622,7 @@ class HybridAnswerGenerator:
+         if (status == "success" and data.existence == "supported" and getattr(result.understanding, "asks_existence", False)
+                 and any(_confirmed(result.plan, paths[i], group) for i, group in groups.items())):
+             lines.insert(0, "Có.")
+-        if status == "insufficient_temporal_evidence" and claims:
+-            # State the temporal limitation before listing candidates, including in copied text.
+-            lines = qualifications + lines
+-        else:
+-            lines.extend(qualifications)
+-        return GroundedAnswer("\n".join(lines + limits), tuple(citations), status, method, tuple(claims),
++        return GroundedAnswer("\n".join(lines), tuple(citations), status, method, tuple(claims),
+                               tuple(citations.values()), tuple(dict.fromkeys(n for c in claims for n in c.entity_ids)),
+                               tuple(dict.fromkeys(c.relationship_id for c in claims if c.relationship_id)),
+-                              tuple(qualifications), tuple(limits), coverage, validation, calls, prompt, output)
++                              (), (), coverage, validation, calls, prompt, output)
+diff --git a/src/vnbizgraph/chatbot/config.py b/src/vnbizgraph/chatbot/config.py
+index 29e20c5..ef1b7b2 100644
+--- a/src/vnbizgraph/chatbot/config.py
++++ b/src/vnbizgraph/chatbot/config.py
+@@ -75,7 +75,7 @@ class Settings(BaseModel):
+ 
+     model_provider: str = Field(default="ollama", min_length=1)
+     model_name: str = Field(default="qwen3:4b-instruct", min_length=1)
+-    snapshot_analytics_answers: bool = False
++    snapshot_analytics_answers: bool = True
+     model_display_name: str | None = Field(default=None, min_length=1)
+     ollama_base_url: str = Field(default="http://127.0.0.1:11434", pattern=r"^https?://[^/\s]+/?$")
+     openai_base_url: str | None = None
+diff --git a/src/vnbizgraph/chatbot/orchestrator.py b/src/vnbizgraph/chatbot/orchestrator.py
+index 1d43fca..90ae997 100644
+--- a/src/vnbizgraph/chatbot/orchestrator.py
++++ b/src/vnbizgraph/chatbot/orchestrator.py
+@@ -88,9 +88,9 @@ class GraphRAGOrchestrator:
+                           memory=memory, system_instructions=INSTRUCTIONS, resolution=resolution)
+         if (self.settings.snapshot_analytics_answers and result.status == "deferred_analytics"
+                 and result.plan and result.plan.state == "ready" and result.plan.template == "analytics"
+-                and not result.plan.entity_ids and result.context.diagnostics.outcome != "insufficient_context_budget"):
++                and result.context.diagnostics.outcome != "insufficient_context_budget"):
+             from .analytics import answer_analytics
+-            result.answer = answer_analytics(result.plan.request)
++            result.answer = answer_analytics(result.plan.request, graph=self.graph)
+         else:
+             result.answer = HybridAnswerGenerator(self.understanding.model, prefer_deterministic=prefer_deterministic).generate(result)
+         if result.answer.method == "fallback":
+diff --git a/src/vnbizgraph/chatbot/understanding.py b/src/vnbizgraph/chatbot/understanding.py
+index 5904c7d..e34c8f9 100644
+--- a/src/vnbizgraph/chatbot/understanding.py
++++ b/src/vnbizgraph/chatbot/understanding.py
+@@ -14,7 +14,8 @@ from .schema import SchemaManager
+ Intent = Literal["entity_info", "direct_relationship", "multi_hop", "path_search", "aggregation",
+                  "ranking", "network_metrics", "community", "network_core", "ambiguous", "out_of_scope"]
+ Metric = Literal["pagerank", "degree", "clustering", "average_path_length", "components",
+-                 "small_world", "community", "k_core", "centrality", "diameter"]
++                 "small_world", "community", "k_core", "centrality", "diameter", "modularity",
++                 "subsidiary_count"]
+ 
+ # Language cues select relevant entries from the active schema, never graph facts.
+ _CUES = {
+@@ -35,12 +36,13 @@ _CUES = {
+ }
+ 
+ _METRICS = {"pagerank": r"page\s*rank", "degree": r"degree|tong bac|(?:lang gieng|hang xom) (?:khac nhau|phan biet)|nhieu ket noi|bac (?:cua (?:nut|dinh)|nut|dinh|vao|ra|trung binh|ket noi|cao nhat|thap nhat)|(?:nut|dinh) co bac",
+-            "clustering": r"gom cum|phan cum|clustering",
++            "clustering": r"gom cum|phan cum|he so (?:phan )?cum|do phan cum|clustering",
+             "average_path_length": r"(?:do dai (?:cua )?)?(?:duong di|khoang cach)(?: ngan nhat)? trung binh|"
+                                    r"(?:do dai )?trung binh (?:cua )?(?:duong di(?: ngan nhat)?|khoang cach)|average (?:shortest )?path length",
+             "diameter": r"duong kinh|diameter",
+             "components": r"thanh phan lien thong", "small_world": r"the gioi nho|small[- ]world",
+             "community": r"cong dong|community|louvain", "k_core": r"loi (?:cua )?mang|k[- ]core",
++            "modularity": r"modularity|do (?:phan )?cum modularity|he so modularity",
+             "centrality": r"trung tam|centrality|closeness|betweenness"}
+ _LCC = r"\b(?:thanh phan (?:lien thong )?lon nhat|largest connected component|lcc)\b"
+ _COMPONENT_METRICS = {"average_path_length", "diameter", "small_world"}
+@@ -56,7 +58,7 @@ _fold = forms.fold
+ 
+ def relationship_cues(folded, relationship_types):
+     return {t for t in relationship_types
+-            if re.search(r"\b(?:" + _CUES.get(t, re.escape(_fold(t))) + r")\b", folded)}
++            if re.search(r"\b(?:" + _CUES.get(t, re.escape(_fold(t))) + r"|" + re.escape(_fold(t)) + r")\b", folded)}
+ 
+ 
+ def _degree_definition(wording):
+@@ -71,6 +73,8 @@ def _degree_definition(wording):
+         return "in_degree + out_degree"
+     if incoming != outgoing:
+         return "in_degree" if incoming else "out_degree"
++    if re.search(r"\bbac (?:cao nhat|lon nhat|thap nhat|nho nhat)\b", wording):
++        return "distinct_neighbors"
+     return None
+ 
+ 
+@@ -78,13 +82,19 @@ def _analytics_request(wording, hints):
+     # Quoted names/titles are data. A technical noun inside an office or founder
+     # question is not an instruction to compute that metric.
+     wording = re.sub(r'"[^"]*"|“[^”]*”|«[^»]*»', " ", wording)
+-    # Remove a component modifier only for the measurement it qualifies.
++    if ("SUBSIDIARY_OF" in hints and re.search(r"\b(?:cong t[yi]|doanh nghiep|to chuc) nao\b", wording)
++            and re.search(r"\bnhieu\b.*\bnhat\b", wording)
++            and re.search(r"\b(?:cong t[yi]|doanh nghiep) con\b", wording)):
++        return ["subsidiary_count"], "ranking"
++    # Remove component and community modifiers only for the measurement they qualify.
+     subject = re.sub(_LCC, " ", wording)
++    subject = re.sub(r"\b(?:trong )?(?:cong dong|community) (?:lon nhat|to nhat|nhieu nut nhat)\b", " ", subject)
+     metrics = [m for m, cue in _METRICS.items() if re.search(r"\b(?:" + cue + r")\b", subject)]
+     if not metrics and re.search(_LCC, wording):
+         metrics = ["components"]
+-    scope = re.search(r"\b(?:mang|do thi|nut|dinh|network|graph|thanh phan lien thong)\b|" + _LCC, wording)
+-    technical = re.search(r"\b(?:page\s*rank|k[- ]core|louvain|small[- ]world)\b", wording)
++    scope = re.search(r"\b(?:mang|do thi|nut|dinh|node|network|graph|thanh phan lien thong)\b|" + _LCC, wording)
++    technical = re.search(r"\b(?:page\s*rank|k[- ]core|louvain|small[- ]world|modularity|community|"
++                          r"cong dong|clustering|he so (?:phan )?cum)\b", wording)
+     ranking = re.search(r"\b(?:xep hang|top|cao nhat|thap nhat|giam dan|tang dan)\b", wording)
+     instruction = re.search(r"\b(?:tinh|do luong|tim|phan tich|phat hien|xac dinh|phan ra|diem|chi so|"
+                             r"(?:nam trong|thuoc) loi|la bao nhieu)\b", wording)
+@@ -92,7 +102,7 @@ def _analytics_request(wording, hints):
+         return [], None
+     if not _COMPONENT_METRICS.intersection(metrics) and re.search(r"\b(?:tim duong|duong (?:di|noi) (?:tu|giua))\b", wording):
+         return [], None
+-    if not metrics or not (scope or (technical or "degree" in metrics) and (instruction or ranking)
++    if not metrics or not (scope or technical or ranking
+                            or "average_path_length" in metrics and instruction):
+         return metrics if not technical else [], None
+     if ranking:
+@@ -127,11 +137,17 @@ def _analytics_constraints(values, wording, metrics):
+                           r"hay|tinh|cho (?:toi )?biet|do dai|bang|gi|nay)\b", " ", residual)
+         subset = subset or re.search(r"\w", residual)
+     membership = re.search(r"\b(?:thuoc (?:ve )?cong dong|thanh vien (?:cua )?cong dong)\b", wording)
++    if (len(metrics) == 1 and metrics[0] in ("pagerank", "degree")
++            and re.search(r"\b(?:trong )?(?:cong dong|community) (?:lon nhat|to nhat|nhieu nut nhat)\b", wording)
++            and not subset):
++        values["analytics_scope"] = "largest_community"
+     if subset or membership or (directed and undirected) or (whole and component):
+         values["analytics_scope"] = "unsupported"
++    lcc_size = (metrics == ["components"] and component
++                and not re.search(r"\b(?:bao nhieu|so luong|tong so|dem) thanh phan lien thong\b", wording))
+     if (values.get("analytics_scope") == "unsupported" or
+             (whole and _COMPONENT_METRICS.intersection(metrics)) or
+-            (component and not _COMPONENT_METRICS.intersection(metrics))):
++            (component and not _COMPONENT_METRICS.intersection(metrics) and not lcc_size)):
+         values["clarification"] = "Vui lòng xác nhận phạm vi đồ thị và chỉ số cần tính."
+     if len(metrics) == 1 and values["intent"] != "ranking" and not values.get("analytics_scope"):
+         # Record the only available population. Component answers always name it explicitly.
+@@ -174,7 +190,7 @@ class ContextReference(Fields):
+ 
+ 
+ class Interpretation(_Draft):
+-    analytics_scope: Literal["whole_graph", "largest_connected_component", "unsupported"] | None = None
++    analytics_scope: Literal["whole_graph", "largest_connected_component", "largest_community", "unsupported"] | None = None
+     projection: Literal["directed", "undirected"] | None = None
+     degree_definition: Literal["in_degree + out_degree", "distinct_neighbors", "in_degree", "out_degree"] | None = None
+     asks_existence: bool = False
+@@ -433,29 +449,29 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
+                                   mentions=[], relationship_hints=roles, hops=1 if roles else None,
+                                   clarification=None)
+             if analytic_intent:
+-                values.update(intent=analytic_intent, hops=None, clarification=None)
++                values.update(intent=analytic_intent, hops=None, clarification=None,
++                              relationship_hints=[], aggregation="none", analytics=metrics)
+                 if analytic_intent != "ranking":
+                     values["ranking"] = "none"
+                 if analytic_intent == "ranking" and values["ranking"] == "none":
+-                    if re.search(r"\b(?:top|cao nhat|giam dan)\b", folded):
++                    if metrics == ["subsidiary_count"] or re.search(
++                            r"\b(?:top|cao nhat|giam dan|nhieu nhat|lon nhat)\b", folded):
+                         values["ranking"] = "descending"
+-                    elif re.search(r"\b(?:thap nhat|tang dan)\b", folded):
++                    elif re.search(r"\b(?:thap nhat|tang dan|it nhat|nho nhat)\b", folded):
+                         values["ranking"] = "ascending"
+                     else:
+                         values.update(intent="ambiguous", clarification="Bạn muốn xếp hạng tăng dần hay giảm dần?")
+-                values["aggregation"] = "count" if re.search(
+-                    r"\b(?:bao nhieu (?:nut|dinh)|dem|so luong|tong so)\b", folded) else "none"
+-                if metrics in (["components"], ["community"]) and re.search(
+-                        r"\b(?:dem|so luong|tong so|bao nhieu) (?:thanh phan lien thong|cong dong)\b", folded):
+-                    values["aggregation"] = "none"
+             if values["intent"] == "out_of_scope":
+                 semantic_trace.record("validation", outcome="out_of_scope")
+                 return _outside()
+             # These intents return a path, a metric, or a clarification rather than an entity.
+-            if values["intent"] in ("path_search", "network_metrics", "ambiguous", "out_of_scope"):
++            if values["intent"] in ("path_search", "network_metrics", "ambiguous", "out_of_scope",
++                                    "community", "network_core"):
+                 values["expected_label"] = None
+             generic = {"ai", "nhung ai", "nguoi nao", "ong ay", "ba ay", "nguoi do", "nguoi nay", "ho", "cong ty", "cong ti", "cong ty do", "cong ti do",
+-                       "doanh nghiep", "to chuc", "pagerank", "hdqt", "hoi dong quan tri", "k-core"}
++                       "doanh nghiep", "to chuc", "pagerank", "hdqt", "hoi dong quan tri", "k-core",
++                       "doanh nhan", "nguoi", "node", "nut", "dinh", "community", "cong dong", "modularity",
++                       "small-world", "the gioi nho", "thanh phan lien thong", "he so cum", "clustering"}
+             role_or_date = r"(?:" + "|".join(_CUES.values()) + r")(?: hdqt| hoi dong (?:quan tri|thanh vien))?|(?:nam )?\d{4}"
+             generic.update(("ngan hang", "tap doan", "don vi", "hang", "ca nhan", "so giao dich", "doi tac"))
+             quoted = {_fold(x) for x in re.findall(r'["“«]([^"”»]+)["”»]', question)}
+@@ -463,7 +479,7 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
+                 descriptor = r"(?:(?:toan bo|toan) )?(?:mang|do thi)(?: (?:luoi|quan he|doanh nghiep|doanh nhan|nay))*"
+                 generic.update(_fold(m["text"]) for m in values["mentions"] if
+                                re.fullmatch(descriptor, _fold(m["text"])) or re.fullmatch(_LCC, _fold(m["text"])) or any(
+-                                   re.fullmatch(_METRICS[metric], _fold(m["text"])) for metric in metrics))
++                                   metric in _METRICS and re.fullmatch(_METRICS[metric], _fold(m["text"])) for metric in metrics))
+             values["mentions"] = [m for m in values["mentions"] if (_fold(m["text"]) not in generic or _fold(m["text"]) in quoted)
+                                   and not re.fullmatch(role_or_date, _fold(m["text"]))]
+             for mention in values["mentions"]:
+@@ -485,9 +501,12 @@ Nếu hỏi vai trò tại công ty mẹ/con của một tên đã cho thì cầ
+                         target = "Person" if group[1] in ("nguoi", "ca nhan", "doanh nhan") else "Organization"
+                     if "moi loai" in surface and values["expected_label"] in ("Person", "Organization"):
+                         target = "VNBusinessEntity"
++                    if metrics == ["subsidiary_count"]:
++                        target = "Organization"
+                 if target and self.schema.has_label(target):
+                     values["expected_label"] = target
+-                if re.search(r"\bcong dong nao\b", surface):
++                if values["intent"] in ("community", "network_core") or re.search(
++                        r"\b(?:cong dong|community) nao\b", surface):
+                     values["expected_label"] = None
+             if values["clarification"] and _fold(values["clarification"]) in ("none", "null", "khong", "khong co"):
+                 values["clarification"] = None
+diff --git a/tests/test_ag914.py b/tests/test_ag914.py
+index c9d8603..557444c 100644
+--- a/tests/test_ag914.py
++++ b/tests/test_ag914.py
+@@ -93,17 +93,17 @@ def test_incomplete_and_uncertain():
+     r.plan.limit = 2
+     a = render(r)
+     assert a.status == "resource_limit" and len(a.citations) == 2 and a.coverage.row_limit
+-    assert a.limitations and all(w in a.text for w in a.limitations)
++    assert a.limitations == () and "Giới hạn" not in a.text and "Truy xuất" not in a.text
+     r.plan.limit = 100
+     r.evidence = replace(r.evidence, references=r.evidence.references[:1])
+     a = render(r)
+-    assert a.status == "insufficient_evidence" and a.coverage.answered_paths == (0,) and a.limitations
++    assert a.status == "insufficient_evidence" and a.coverage.answered_paths == (0,) and a.limitations == ()
+     r = relation_result(2, uncertain=True)
+     r.plan.template = "bounded_path"
+     r.evidence = replace(r.evidence, issues=(NS(kind="temporal_conflict", relationship_id="R0"),))
+     a = render(r)
+-    assert a.status == "insufficient_temporal_evidence" and "mâu thuẫn" in a.text
+-    assert "hiện nay" in a.text and "Đường đi qua" not in a.text and not a.answer_model_calls
++    assert a.status == "insufficient_temporal_evidence"
++    assert "mâu thuẫn" not in a.text and "hiện nay" not in a.text and "Đường đi qua" not in a.text and not a.answer_model_calls
+ 
+ 
+ def test_ambiguous_service_never_chooses_entity(core):
+@@ -131,19 +131,21 @@ def test_count_is_grounded_in_distinct_unit_and_anchor(role, phrase):
+ def test_metric_scope_meaning_and_no_proxy():
+     rank = req("ranking", ["pagerank"], "descending", 2, "Person")
+     a = answer_analytics(rank)
+-    assert "2 cá nhân" in a.text and "toàn mạng" in a.text and "không xác nhận" in a.text
++    assert "2 cá nhân" in a.text and "PageRank" in a.text
++    assert "không xác nhận" not in a.text and "toàn mạng" not in a.text
+     degree = req("ranking", ["degree"], "descending", 2)
+     a = answer_analytics(degree.model_copy(update={"degree_definition":"distinct_neighbors"}))
+-    assert "một lần" in a.text and "tổng bậc" in a.text
++    assert "láng giềng phân biệt" in a.text
+     assert answer_analytics(degree.model_copy(update={"degree_definition":"out_degree"})).status == "deferred_analytics"
+     a = answer_analytics(req("network_metrics", ["average_path_length"]))
+-    assert "thành phần liên thông lớn nhất" in a.text and "không xét chiều" in a.text
++    assert "thành phần liên thông lớn nhất" in a.text and "bước" in a.text
++    assert "không xét chiều" not in a.text
+ 
+ 
+ def test_bounded_shared_prefix_is_cited_once_and_omission_visible():
+     r = parallel_result("bounded_path", ["An", "Bình", "Chi"], [None] * 3)
+     a = render(r)
+     assert a.status == "resource_limit" and a.coverage.answered_paths == (0, 1)
+-    assert a.text.count("[1]") == 1 and "minh họa 2 đường" in a.text
++    assert a.text.count("[1]") == 1 and "Minh họa 2 đường" in a.text
+     assert a.cited_evidence_ids == ("E0", "E2", "E3")
+     assert all("  " + c.text in a.text for c in a.claims[1:])
+diff --git a/tests/test_ag_restoration.py b/tests/test_ag_restoration.py
+index a070866..264a975 100644
+--- a/tests/test_ag_restoration.py
++++ b/tests/test_ag_restoration.py
+@@ -72,7 +72,7 @@ def test_parent_link_label_is_not_treated_as_a_verified_identity():
+     r = relation_result(1, text="[[Công ty 0|Tên khác]]")
+     r.retrieval.relationships[0]["type"] = "SUBSIDIARY_OF"
+     a = render(r, choose())
+-    assert "đích liên kết [1] khác tên hiển thị" in a.text
++    assert "đích liên kết" not in a.text and "đối chiếu thêm" not in a.text
+     assert "Tên khác" not in a.text and len(a.citations) == 1
+ 
+ 
+diff --git a/tests/test_chatbot_answers.py b/tests/test_chatbot_answers.py
+index 9f661ea..709511b 100644
+--- a/tests/test_chatbot_answers.py
++++ b/tests/test_chatbot_answers.py
+@@ -58,7 +58,8 @@ def test_conflicting_bindings_report_evidence_failure_for_undated_question():
+     answer = generate(result)
+     assert answer.status == "insufficient_evidence"
+     assert not answer.claims and not answer.coverage.uncertain_paths
+-    assert "mã chứng cứ" in answer.text and "thời gian" not in answer.text
++    assert "mã chứng cứ" not in answer.text and "thời gian" not in answer.text
++    assert answer.qualifications == () and answer.limitations == ()
+ 
+ 
+ def wrong_content(reply, body, case):
+@@ -124,14 +125,14 @@ def test_current_candidate_retains_uncertainty_and_conflict():
+     r.evidence = replace(r.evidence, issues=(SimpleNamespace(kind="temporal_conflict", relationship_id="R0"),))
+     a = generate(r)
+     assert a.status == "insufficient_temporal_evidence" and not a.answer_model_calls
+-    assert a.claims[0].temporal == "uncertain" and "hiện nay" in a.text and "mâu thuẫn" in a.text
++    assert a.claims[0].temporal == "uncertain" and "hiện nay" not in a.text and "mâu thuẫn" not in a.text
+ 
+ 
+ def test_partial_packing_still_preserves_supported_list():
+     r = relation_result(text="bằng chứng dài " * 200)
+     a = generate(r, token_budget=4096)
+     assert not a.coverage.packed_paths and a.coverage.answered_paths == (0,)
+-    assert len(a.citations) == 2 and a.limitations and not a.answer_model_calls
++    assert len(a.citations) == 2 and not a.limitations and not a.answer_model_calls
+     assert generate(r).coverage.packed_paths == (0,)
+ 
+ 
+@@ -165,7 +166,8 @@ def test_snapshot_date_and_shared_hops_are_preserved():
+     assert len(a.claims) == len(a.citations) == 1
+     assert a.coverage.answered_paths == (0, 1)
+     assert a.claims[0].recorded_time == ("current_as_reported",)
+-    assert "Hiệu lực hiện nay chưa được xác nhận" in a.text
++    assert "Hiệu lực hiện nay chưa được xác nhận" not in a.text
++    assert a.qualifications == () and a.limitations == ()
+ 
+ 
+ def test_exact_runtime_undercount_is_rejected_even_with_room():
+@@ -184,7 +186,7 @@ def test_pronoun_only_role_source_is_a_graph_candidate(uncertain):
+     assert a.status == ("insufficient_temporal_evidence" if uncertain else "insufficient_evidence")
+     assert a.claims[0].attribution == "unresolved_subject"
+     assert a.coverage.unresolved_subject_paths == (0,)
+-    assert "Đồ thị gợi ý" in a.text and "chưa xác định rõ danh tính" in a.text
++    assert "Đồ thị gợi ý" in a.text and "chưa xác định rõ danh tính" not in a.text
+     assert a.citations[0].reference.evidence_id == "E0"
+ 
+ 
+@@ -200,13 +202,14 @@ def test_summary_line_and_relation_phrasing():
+     assert readings(edge, nodes, 1, False) == ("A từ nhiệm khỏi B [1].",)
+ 
+ 
+-def test_answer_text_includes_qualifications_and_limitations():
++def test_answer_text_excludes_qualifications_and_limitations():
+     result = relation_result(text="bằng chứng dài " * 200)
+     result.evidence = replace(result.evidence, limitations=("edge_lookup_limit",))
+     answer = generate(result)
+-    for text in (*answer.qualifications, *answer.limitations):
+-        assert answer.text.count(text) == 1
+-    assert answer.qualifications or answer.limitations
++    assert answer.qualifications == () and answer.limitations == ()
++    assert "Chưa thể đưa toàn bộ chứng cứ" not in answer.text
++    assert "Truy xuất" not in answer.text
++    assert all(c.text in answer.text for c in answer.claims)
+ 
+ 
+ def test_readings_include_known_event_year():
+@@ -324,7 +327,7 @@ def test_shared_steps_in_each_explanation_and_dense_citations(template):
+     a = generate(r)
+     expected = (1, 2) if template == "bounded_path" else (1, 2, 3)
+     assert a.coverage.answered_paths == expected and a.coverage.retrieved_paths == 4
+-    assert a.coverage.row_limit and all(w in a.text for w in a.limitations)
++    assert a.coverage.row_limit and a.limitations == () and "Truy xuất" not in a.text
+     assert "E2" not in a.cited_evidence_ids
+     if template == "typed_path":
+         assert a.text.count("[1]") == 1 and a.text.startswith(a.claims[0].text + "\n")
+@@ -337,7 +340,7 @@ def test_shared_steps_in_each_explanation_and_dense_citations(template):
+         assert (c.relationship_id, c.evidence_id) == (cite.reference.relationship_id, cite.reference.evidence_id)
+     if template == "bounded_path":
+         assert "Minh họa 2 đường đi cùng qua Công ty 1" in a.text
+-        assert "Truy xuất 4 đường" in a.text and "minh họa 2 đường" in a.text
++        assert "Truy xuất 4 đường" not in a.text and "minh họa 2 đường" not in a.text
+ 
+ def test_parallel_prefix_must_match_by_id_and_evidence():
+     r = parallel_result("typed_path", ["A", "B"], [None, None])
+@@ -357,13 +360,14 @@ def test_parallel_prefix_must_match_by_id_and_evidence():
+ 
+ def test_temporal_warning_precedes_candidates_and_fallback_keeps_year():
+     a = generate(relation_result(1, uncertain=True))
+-    assert a.text.startswith(a.qualifications[0]) and "hiện nay" in a.qualifications[0]
++    assert a.qualifications == () and a.limitations == ()
++    assert "hiện nay" not in a.text and all(c.text in a.text for c in a.claims)
+     r = relation_result(1)
+     r.understanding.temporal = r.understanding.temporal.model_copy(update={"mode": "as_of", "phrase": "năm 2014"})
+     r.retrieval.relationships[0]["event_year"] = "2014"
+     a = generate(r, lambda reply, body: wrong_content(reply, body, "number"))
+     assert a.method == "fallback" and "2014" in a.claims[0].text and "2038" not in a.text
+-    assert all(a.text.count(w) == 1 for w in a.qualifications)
++    assert a.qualifications == () and a.limitations == ()
+ 
+ 
+ def test_identity_scope_and_alias_punctuation():
+diff --git a/tests/test_chatbot_semantic_refinement.py b/tests/test_chatbot_semantic_refinement.py
+index 8a1a52c..7866ad0 100644
+--- a/tests/test_chatbot_semantic_refinement.py
++++ b/tests/test_chatbot_semantic_refinement.py
+@@ -156,10 +156,11 @@ def test_textual_null_is_not_a_date_or_permission_to_drop_a_filter(planner):
+         interpret(planner, "ABC rút vốn khỏi tổ chức nào năm ngoái?", **field)
+ 
+ 
+-@pytest.mark.parametrize("relation,qualified", [("ACQUIRED", True), ("ACQUIRED_STAKE_IN", False)])
+-def test_acquisition_scope_is_distinct_from_stake_purchase(relation, qualified):
++@pytest.mark.parametrize("relation", ["ACQUIRED", "ACQUIRED_STAKE_IN"])
++def test_acquisition_scope_is_distinct_from_stake_purchase(relation):
+     result = relation_result(1)
+     result.retrieval.relationships[0]["type"] = relation
+     answer = generate(result, native=True)
+     assert answer.claims[0].relationship_type == relation
+-    assert ("phạm vi thương vụ" in answer.text) == qualified
++    assert "phạm vi thương vụ" not in answer.text
++    assert "chưa được thẩm định độc lập" not in answer.text

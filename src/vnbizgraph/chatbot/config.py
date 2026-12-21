@@ -75,7 +75,7 @@ class Settings(BaseModel):
 
     model_provider: str = Field(default="ollama", min_length=1)
     model_name: str = Field(default="qwen3:4b-instruct", min_length=1)
-    snapshot_analytics_answers: bool = False
+    snapshot_analytics_answers: bool = True
     model_display_name: str | None = Field(default=None, min_length=1)
     ollama_base_url: str = Field(default="http://127.0.0.1:11434", pattern=r"^https?://[^/\s]+/?$")
     openai_base_url: str | None = None

@@ -1,0 +1,2 @@
+{"id": "edge:0787be6c593a03de97ad3d03", "type": "FOUNDED", "source": "founder", "target": "firm", "event_year": null, "evidence_ids": ["a"], "methods": ["infobox"], "temporal_status": ["historical"], "review_status": "accepted_rule_unreviewed", "split": "development"}
+{"id": "edge:c5a81eb0cb59f38d80690ad4", "type": "FOUNDED", "source": "other", "target": "firm", "event_year": null, "evidence_ids": ["b"], "methods": ["infobox"], "temporal_status": ["unspecified_at_revision"], "review_status": "accepted_rule_unreviewed", "split": "evaluation"}
